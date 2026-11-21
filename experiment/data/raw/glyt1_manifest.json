@@ -1,0 +1,37 @@
+{
+  "retrieved_utc": "2026-11-21T14:51:33.429668+00:00",
+  "chembl_db_version": "ChEMBL_37",
+  "target": "CHEMBL2337",
+  "records": 2134,
+  "assays": 88,
+  "files": {
+    "glyt1_activities.json.gz": {
+      "urls": [
+        "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL2337&limit=500&order_by=activity_id",
+        "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=500&offset=500&target_chembl_id=CHEMBL2337&order_by=activity_id",
+        "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=500&offset=1000&target_chembl_id=CHEMBL2337&order_by=activity_id",
+        "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=500&offset=1500&target_chembl_id=CHEMBL2337&order_by=activity_id",
+        "https://www.ebi.ac.uk/chembl/api/data/activity.json?limit=500&offset=2000&target_chembl_id=CHEMBL2337&order_by=activity_id"
+      ],
+      "sha256": "e36f8c6b779048b3234fa06faeb3e08a05d64275d937b7a62384412e7c3f2935"
+    },
+    "glyt1_assays.json.gz": {
+      "urls": [
+        "https://www.ebi.ac.uk/chembl/api/data/assay.json?target_chembl_id=CHEMBL2337&limit=500&order_by=assay_chembl_id"
+      ],
+      "sha256": "6ff1dc21db0c8efd41567b0ec227fc808cf5ab2bcdb6fd8489982d53fbea7707"
+    },
+    "glyt1_target.json": {
+      "urls": [
+        "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL2337.json"
+      ],
+      "sha256": "6cd2369cebc7c48f0c7f21f8e0b3ee058e893c519ec93358a9e3c62dc52a5d09"
+    },
+    "glyt1_status.json": {
+      "urls": [
+        "https://www.ebi.ac.uk/chembl/api/data/status.json"
+      ],
+      "sha256": "29dc1fb09487a8d2962253a4d0d92c4ded0aa0d831effab42445d0c3483d4740"
+    }
+  }
+}

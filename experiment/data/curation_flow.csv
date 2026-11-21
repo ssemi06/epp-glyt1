@@ -1,0 +1,8 @@
+stage,unit,count
+all_target_activities,measurement,2134
+exact_ic50_nm,measurement,700
+reviewed_uptake_exact_ic50_nm,measurement,331
+quality_and_structure_pass,measurement,329
+single_assay_context_only,measurement,315
+within_context_median,unique_standardized_structure,305
+unique_murcko_scaffolds,scaffold_group,113

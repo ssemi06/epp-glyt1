@@ -1,0 +1,7 @@
+{
+  "molecule_id": "CHEMBL1171829",
+  "name": "BITOPERTIN",
+  "raw_smiles": "C[C@H](Oc1ccc(S(C)(=O)=O)cc1C(=O)N1CCN(c2ncc(C(F)(F)F)cc2F)CC1)C(F)(F)F",
+  "standard_inchi_key": "YUUGYIUSCYNSQR-LBPRGKRZSA-N",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1171829.json"
+}

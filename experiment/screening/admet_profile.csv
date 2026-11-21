@@ -1,0 +1,5 @@
+molecule_id,smiles,role,Caco2_Wang
+CHEMBL1171829,C[C@H](Oc1ccc(S(C)(=O)=O)cc1C(=O)N1CCN(c2ncc(C(F)(F)F)cc2F)CC1)C(F)(F)F,bitopertin,-4.5906854
+CHEMBL1719,CN(C)CC/C=C1/c2ccccc2COc2ccc(CC(=O)O)cc21,representative,-4.818255
+CHEMBL4522455,CCS(=O)(=O)N1CCN(C2(CNC(=O)c3c(F)cccc3F)CCC(F)(F)CC2)CC1,representative,-4.497586
+CHEMBL201960,CCCC(C(=O)c1ccc(C)cc1)N1CCCC1,representative,-4.4289017

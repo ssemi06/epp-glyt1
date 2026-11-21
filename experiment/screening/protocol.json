@@ -1,0 +1,39 @@
+{
+  "stage": "fixed before external predictions",
+  "source_sets": [
+    "Complete ChEMBL molecule list satisfying molecule_type=Small molecule and max_phase=4. Retain reported salts and then standardize. This set covers previously developed small molecules.",
+    "All structures with any activity record for human GlyT2 CHEMBL3060. Use only molecule IDs and structures, with no GlyT2 values. This is a hypothesis-driven enrichment arm and is not a selectivity screen."
+  ],
+  "sampling": "Census of both source queries. Deterministic numeric ChEMBL ID tie order; no sampling seed.",
+  "representation": "RDKit FragmentParent and Uncharger, retaining defined stereochemistry. For overlap and candidate deduplication only, additionally ignore stereo and isotope distinctions. Retain the lowest numeric ChEMBL ID. Require carbon, supported elements and 6 to 80 heavy atoms for the molecular predictor.",
+  "exclude_known": "Exclude an ID or stereo-blind parent connectivity present among all available ChEMBL human GlyT1 activity records, curated labels, or bitopertin. Missing database structures cannot be matched by connectivity.",
+  "supported_elements": ["H", "B", "C", "N", "O", "F", "P", "S", "Cl", "Br", "I"],
+  "min_heavy_atoms": 6,
+  "max_heavy_atoms": 80,
+  "ranking_model": "The fitted model chosen by the modeling protocol using validation MAE, before test evaluation. No refit on external candidates.",
+  "min_predicted_pIC50": 6.5,
+  "activity_rationale": "Working threshold of about 316 nM IC50 for preliminary prioritization. Scores near the threshold can change under model error.",
+  "scaffold": "Exact achiral atom/bond-typed Bemis-Murcko framework. Pool acyclic compounds into one group.",
+  "similarity": "Tanimoto similarity between binary RDKit Morgan fingerprints, radius 2, 2048 bits, includeChirality=false.",
+  "max_bitopertin_similarity": 0.45,
+  "require_distinct_bitopertin_scaffold": true,
+  "min_nearest_train_similarity": 0.30,
+  "similarity_rationale": "Remove close bitopertin analogs and discard especially distant extrapolations. A nearest-training similarity of 0.30 is a permissive heuristic and does not validate the prediction.",
+  "max_mw_da": 550.0,
+  "min_logP": -1.0,
+  "max_logP": 5.0,
+  "max_tpsa_A2": 140.0,
+  "min_esol_logS_mol_L": -5.0,
+  "properties_rationale": "Course-level working ranges to avoid very heavy, extremely hydrophilic/lipophilic or highly polar parents and structures with estimated solubility below 10 micromolar. ESOL is the Walters RDKit refit; ionization, salt formulation and pH can strongly change observed solubility.",
+  "flow_order": ["predicted_activity", "bitopertin_dissimilarity", "nearest_train_support", "physicochemical", "scaffold_representative", "top_representatives"],
+  "ordering": "Highest predicted pIC50, then highest nearest-train similarity, then lowest numeric ChEMBL ID. Keep one candidate per scaffold before taking at most three representatives. No post-hoc fallbacks.",
+  "max_representatives": 3,
+  "secondary_admet": "Run ADMET-AI Caco2_Wang permeability on representatives and bitopertin as a diagnostic profile only; no threshold, reranking or claim of measured human absorption.",
+  "sources": {
+    "api": "https://www.ebi.ac.uk/chembl/api/data/docs",
+    "bitopertin": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1171829.json",
+    "glyT2": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL3060.json",
+    "esol_paper": "https://doi.org/10.1021/ci034243x",
+    "esol_rdkit": "https://github.com/PatWalters/solubility/blob/master/esol.py"
+  }
+}

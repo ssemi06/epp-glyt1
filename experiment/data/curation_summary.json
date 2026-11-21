@@ -1,0 +1,18 @@
+{
+  "release": "ChEMBL_37",
+  "retrieved_utc": "2026-11-21T14:51:33.429668+00:00",
+  "n_assays_contributing": 16,
+  "n_documents_contributing": 15,
+  "target_structure_rows": 1784,
+  "unique_observed_target_structures": 1774,
+  "cross_context_structure_count": 6,
+  "flow": {
+    "all_target_activities": 2134,
+    "exact_ic50_nm": 700,
+    "reviewed_uptake_exact_ic50_nm": 331,
+    "quality_and_structure_pass": 329,
+    "single_assay_context_only": 315,
+    "within_context_median": 305,
+    "unique_murcko_scaffolds": 113
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "selected_model": "RandomForest",
+  "scores": 2165,
+  "training_neighbors_considered": 213,
+  "unique_scored_connectivities": 2165,
+  "scored_connectivities_overlapping_any_experimental_split": 0,
+  "unique_scaffolds_scored": 1268,
+  "selected_ids": [
+    "CHEMBL1719",
+    "CHEMBL4522455",
+    "CHEMBL201960"
+  ],
+  "protocol_sha256": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+  "scores_sha256": "82a5c36fcbe815f3d7d8ad90d325512dfcc5960e75c71d00181d69b77f6c4674"
+}

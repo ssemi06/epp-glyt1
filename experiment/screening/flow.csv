@@ -1,0 +1,10 @@
+stage,count,unit
+source_rows,4174,source_record
+unique_input_ids,4103,molecule_id
+prediction_ready,2165,unique_parent
+predicted_activity,2124,unique_parent
+bitopertin_dissimilarity,2124,unique_parent
+nearest_train_support,57,unique_parent
+physicochemical,38,unique_parent
+scaffold_representative,24,unique_scaffold
+top_representatives,3,unique_parent

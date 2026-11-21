@@ -1,0 +1,36 @@
+{
+  "retrieved_utc": "2026-11-21T14:59:51.982408+00:00",
+  "status": {
+    "activities": 24527044,
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "compound_records": 3824604,
+    "disinct_compounds": 2921148,
+    "publications": 101100,
+    "status": "UP",
+    "targets": 18552
+  },
+  "status_url": "https://www.ebi.ac.uk/chembl/api/data/status.json",
+  "target_url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL3060.json",
+  "bitopertin_url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1171829.json",
+  "phase4_urls": [
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_type=Small+molecule&max_phase=4&order_by=molecule_chembl_id&only=molecule_chembl_id%2Cmolecule_structures%2Cpref_name&limit=500&offset=0",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_type=Small+molecule&max_phase=4&order_by=molecule_chembl_id&only=molecule_chembl_id%2Cmolecule_structures%2Cpref_name&limit=500&offset=500",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_type=Small+molecule&max_phase=4&order_by=molecule_chembl_id&only=molecule_chembl_id%2Cmolecule_structures%2Cpref_name&limit=500&offset=1000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_type=Small+molecule&max_phase=4&order_by=molecule_chembl_id&only=molecule_chembl_id%2Cmolecule_structures%2Cpref_name&limit=500&offset=1500",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_type=Small+molecule&max_phase=4&order_by=molecule_chembl_id&only=molecule_chembl_id%2Cmolecule_structures%2Cpref_name&limit=500&offset=2000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_type=Small+molecule&max_phase=4&order_by=molecule_chembl_id&only=molecule_chembl_id%2Cmolecule_structures%2Cpref_name&limit=500&offset=2500",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_type=Small+molecule&max_phase=4&order_by=molecule_chembl_id&only=molecule_chembl_id%2Cmolecule_structures%2Cpref_name&limit=500&offset=3000"
+  ],
+  "glyt2_urls": [
+    "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL3060&order_by=activity_id&only=activity_id%2Cmolecule_chembl_id%2Ccanonical_smiles&limit=500&offset=0",
+    "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL3060&order_by=activity_id&only=activity_id%2Cmolecule_chembl_id%2Ccanonical_smiles&limit=500&offset=500"
+  ],
+  "phase4_records": 3475,
+  "glyt2_records": 699,
+  "source": "Data from EMBL-EBI ChEMBL (CC BY-SA 3.0). Archive stores the queried columns required for replay.",
+  "sha256": {
+    "library_source.csv": "5b265479e3fced6d80a1b71911dd9eee15bf74d3455c38d0fc2eb522447b60f7",
+    "reference_source.json": "a4dcef21dd23f9f8b6b317a4ba67874f6d31209b25d803c84a7917dd89474edf"
+  }
+}

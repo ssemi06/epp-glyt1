@@ -1,0 +1,4 @@
+split,molecules,scaffolds
+train,213,79
+validation,46,17
+test,46,17

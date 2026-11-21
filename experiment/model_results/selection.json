@@ -1,0 +1,28 @@
+{
+  "selected_model": "RandomForest",
+  "validation_MAE": {
+    "RandomForest": 0.7809674661629428,
+    "Chemprop": 0.7862127325501831
+  },
+  "chemprop_best_epoch": 26,
+  "chemprop_epochs_run": 36,
+  "device": "CPU",
+  "torch_threads": 2,
+  "seed": 20261121,
+  "python": "3.14.6",
+  "versions": {
+    "chemprop": "2.3.1",
+    "torch": "2.15.0",
+    "rdkit": "2026.3.6",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "curated_sha256": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515",
+  "protocol_sha256": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+  "artifact_sha256": {
+    "random_forest.joblib": "d4bb59fb4b853d7d3174459b331aac5237ea4a7096c6e55c641682b8d919d5d5",
+    "chemprop.pt": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b"
+  }
+}

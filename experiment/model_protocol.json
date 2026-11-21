@@ -1,0 +1,12 @@
+{
+  "seed": 20261121,
+  "split_fractions": {"train": 0.7, "validation": 0.15, "test": 0.15},
+  "split_method": "Group by the curated achiral Murcko scaffold (all acyclic molecules share one group). Process largest groups first, with seeded tie order. Assign each intact group to minimize the sum of squared count deviations divided by target counts. No labels enter this assignment.",
+  "minimum_rows": {"train": 20, "validation": 5, "test": 5},
+  "minimum_scaffolds_per_split": 2,
+  "random_forest": {"trees": 300, "min_samples_leaf": 2, "fingerprint_radius": 2, "fingerprint_bits": 2048, "include_chirality": true},
+  "chemprop": {"hidden_size": 128, "depth": 3, "ffn_hidden_layers": 1, "dropout": 0.1, "batch_size": 32, "learning_rate": 0.001, "max_epochs": 40, "patience": 10},
+  "chemprop_training": "Chemprop's directed BondMessagePassing, MeanAggregation and RegressionFFN. CPU PyTorch Adam on standardized targets using training-set mean and population SD, squared error loss. Restore the earliest epoch with minimum validation MAE in original pIC50 units.",
+  "selection": "Select the lower validation MAE of RandomForest and Chemprop. Exact ties favor RandomForest. The training median is a constant reference. Freeze the choice before scoring test labels, with no refitting. Use the frozen model for candidate predictions.",
+  "metric": "Mean absolute error (MAE) and secondary root mean squared error (RMSE) in pIC50 log10 units, separately on validation and held-out test molecules."
+}

@@ -1,0 +1,10 @@
+* text=auto eol=lf
+# Snapshots and protocols have SHA-256 checksums of their original bytes.
+*.csv -text whitespace=trailing-space,cr-at-eol
+*.json -text whitespace=trailing-space,cr-at-eol
+*.gz binary
+*.joblib binary
+*.pt binary
+*.png binary
+*.docx binary
+*.pdf binary

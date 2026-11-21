@@ -1,0 +1,10 @@
+split_a,split_b,field,overlap_count
+train,validation,molecule_id,0
+train,validation,smiles,0
+train,validation,scaffold,0
+train,test,molecule_id,0
+train,test,smiles,0
+train,test,scaffold,0
+validation,test,molecule_id,0
+validation,test,smiles,0
+validation,test,scaffold,0

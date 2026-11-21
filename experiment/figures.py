@@ -1,0 +1,127 @@
+"""Recreate report figures and their structural annotations from frozen tables."""
+
+import json
+import math
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import pandas as pd
+from matplotlib.ticker import MaxNLocator
+from rdkit import Chem
+from rdkit.Chem import Draw, Fragments, rdMolDescriptors
+
+
+ROOT = Path(__file__).resolve().parent
+MODEL = ROOT / "model_results"
+SCREEN = ROOT / "screening"
+OUT = ROOT / "figures"
+INK = "#203041"
+TEAL = "#007D76"
+OCHRE = "#B35F06"
+BLUE = "#3769A4"
+
+
+def style():
+    plt.rcParams.update({
+        "font.family": "DejaVu Sans", "font.size": 10, "text.color": INK,
+        "axes.labelcolor": INK, "axes.edgecolor": "#8795A0",
+        "xtick.color": INK, "ytick.color": INK, "axes.spines.top": False,
+        "axes.spines.right": False, "legend.frameon": False, "savefig.facecolor": "white",
+    })
+
+
+def finish(fig, name):
+    fig.savefig(OUT / name, dpi=220, bbox_inches="tight", pad_inches=0.13)
+    plt.close(fig)
+
+
+def model_figure():
+    predictions = pd.read_csv(MODEL / "predictions.csv").query("split == 'test'")
+    metrics = pd.read_csv(MODEL / "metrics.csv").query("split == 'test'").set_index("model")
+    models = [("RandomForest", "Morgan + random forest", BLUE), ("Chemprop", "Chemprop D-MPNN", TEAL)]
+    values = predictions[["pIC50", "RandomForest", "Chemprop"]]
+    lower, upper = math.floor(values.min().min()), math.ceil(values.max().max())
+    fig, axes = plt.subplots(1, 2, figsize=(7.4, 3.75), sharex=True, sharey=True, layout="constrained")
+    for ax, (key, title, color) in zip(axes, models):
+        ax.plot([lower, upper], [lower, upper], "--", color="#657581", lw=1, zorder=1)
+        ax.scatter(predictions.pIC50, predictions[key], s=24, color=color, alpha=0.64,
+                   linewidth=0.3, edgecolors="white", zorder=2)
+        ax.set(xlim=(lower-0.1, upper+0.1), ylim=(lower-0.1, upper+0.1), aspect="equal",
+               xlabel="Measured pIC₅₀")
+        ax.set_title(title, loc="left", fontsize=12, fontweight="bold")
+        ax.text(0.04, 0.95, f"Test MAE {metrics.loc[key, 'MAE']:.2f}  ·  n = {len(predictions)}",
+                transform=ax.transAxes, va="top", fontsize=9,
+                bbox={"facecolor": "white", "alpha": 0.88, "edgecolor": "none", "pad": 2})
+        ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=6))
+        ax.yaxis.set_major_locator(MaxNLocator(integer=True, nbins=6))
+    axes[0].set_ylabel("Predicted pIC₅₀")
+    finish(fig, "heldout_predictions.png")
+
+
+def screen_figure(representatives):
+    data = pd.read_csv(SCREEN / "scored.csv")
+    rules = json.loads((SCREEN / "protocol.json").read_text(encoding="utf-8"))
+    cutoff = rules["min_predicted_pIC50"]
+    fig, ax = plt.subplots(figsize=(8.3, 4), layout="constrained")
+    ax.axhline(cutoff, color=TEAL, linestyle="--", lw=1)
+    ax.axvline(rules["max_bitopertin_similarity"], color=OCHRE, linestyle=":", lw=1.3)
+    for include, color, label in [(False, "#B9C2C8", "Below training-similarity cutoff"),
+                                  (True, BLUE, "Meets training-similarity cutoff")]:
+        group = data.loc[data.pass_nearest_train.eq(include)]
+        ax.scatter(group.bitopertin_similarity, group.predicted_pIC50, c=color, s=12,
+                   alpha=0.55, edgecolors="none", label=f"{label} ({len(group):,})")
+    for marker, row in zip(["D", "^", "s"], representatives.itertuples(index=False)):
+        ax.scatter(row.bitopertin_similarity, row.predicted_pIC50, marker=marker, s=68,
+                   c="#FFD166", edgecolors=INK, linewidth=1, zorder=4, label=row.molecule_id)
+    max_x = max(data.bitopertin_similarity.max(), rules["max_bitopertin_similarity"])
+    ax.set(xlim=(0, min(1.04, max_x+0.065)), xlabel="Tanimoto similarity to bitopertin",
+           ylabel="Predicted GlyT1 uptake inhibition (pIC₅₀)")
+    ax.legend(loc="upper left", bbox_to_anchor=(1, 1), fontsize=8.3, title="Screened structures",
+              title_fontsize=9, handletextpad=0.25)
+    notes = (f"Activity threshold ≥ {cutoff:g}\nReference similarity ≤ {rules['max_bitopertin_similarity']:.2f}"
+             f"\nTraining similarity ≥ {rules['min_nearest_train_similarity']:.2f}")
+    ax.text(1.025, 0.12, notes, transform=ax.transAxes, fontsize=8.4, linespacing=1.5)
+    finish(fig, "external_screen.png")
+
+
+def structure_figure(representatives):
+    ref = pd.read_csv(SCREEN / "reference.csv").assign(role="reference")
+    rows = pd.concat([ref, representatives.assign(role="representative")], ignore_index=True)
+    cols = min(2, len(rows))
+    fig, axes = plt.subplots(math.ceil(len(rows)/cols), cols, squeeze=False,
+                             figsize=(3.7*cols, 2.5*math.ceil(len(rows)/cols)),
+                             layout="constrained")
+    counts = []
+    for ax in axes.flat:
+        ax.axis("off")
+    for ax, row in zip(axes.flat, rows.itertuples(index=False)):
+        mol = Chem.MolFromSmiles(row.smiles)
+        ax.imshow(Draw.MolToImage(mol, size=(720, 355)))
+        label = "Bitopertin" if row.role == "reference" else f"Candidate {int(row.rank)}"
+        ax.set_title(f"{label}   ·   {row.molecule_id}", loc="left", fontweight="bold", fontsize=10)
+        counts.append({
+            "role": row.role, "molecule_id": row.molecule_id, "formula": rdMolDescriptors.CalcMolFormula(mol),
+            "aromatic_rings": rdMolDescriptors.CalcNumAromaticRings(mol),
+            "aliphatic_rings": rdMolDescriptors.CalcNumAliphaticRings(mol),
+            "amide_groups": Fragments.fr_amide(mol), "ether_groups": Fragments.fr_ether(mol),
+            "nitrile_groups": Fragments.fr_nitrile(mol), "sulfonamide_groups": Fragments.fr_sulfonamd(mol),
+            "sulfone_groups": Fragments.fr_sulfone(mol), "scaffold": row.scaffold,
+        })
+    pd.DataFrame(counts).to_csv(OUT / "structure_features.csv", index=False)
+    finish(fig, "structures.png")
+
+
+def main():
+    style()
+    OUT.mkdir(exist_ok=True)
+    representatives = pd.read_csv(SCREEN / "representatives.csv").sort_values("rank")
+    model_figure()
+    screen_figure(representatives)
+    structure_figure(representatives)
+
+
+if __name__ == "__main__":
+    main()

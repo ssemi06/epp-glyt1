@@ -1,0 +1,4 @@
+split,molecules,scaffolds,pIC50_min,pIC50_median,pIC50_max,largest_scaffold_molecules,assays,documents,assays_also_in_train,documents_also_in_train,most_frequent_document,most_frequent_document_molecules
+train,213,79,4.27572413,7.124938737,10.0,25,15,14,15,14,CHEMBL1139759,27
+validation,46,17,5.397940009,7.2676807205,9.187086643,16,9,9,8,8,CHEMBL4219104,18
+test,46,17,4.301029996,6.726728668,9.508638306,15,9,9,9,9,CHEMBL1146043,15
