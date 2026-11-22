@@ -1,0 +1,42 @@
+{
+  "release_status": {
+    "activities": 24527044,
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "compound_records": 3824604,
+    "disinct_compounds": 2921148,
+    "publications": 101100,
+    "status": "UP",
+    "targets": 18552
+  },
+  "status_url": "https://www.ebi.ac.uk/chembl/api/data/status.json",
+  "page_urls": [
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=0",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=1000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=2000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=3000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=4000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=5000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=6000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=7000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=8000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=9000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=10000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=11000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=12000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=13000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=14000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=15000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=16000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=17000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=18000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=19000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=20000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=21000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=22000",
+    "https://www.ebi.ac.uk/chembl/api/data/molecule.json?molecule_structures__canonical_smiles__isnull=true&only=molecule_chembl_id&order_by=molecule_chembl_id&limit=1000&offset=23000"
+  ],
+  "retrieved_utc": "2026-11-22T02:58:32.386691+00:00",
+  "records": 23329,
+  "sha256": "9b089c7163652fac2ea80be15365f69419a70ea76f9af91b369657094d8e7843"
+}

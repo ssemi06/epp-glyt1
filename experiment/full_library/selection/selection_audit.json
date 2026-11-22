@@ -1,0 +1,23 @@
+{
+  "release": "ChEMBL_37",
+  "release_inventory_sha256": "c1a2cfface3f8218dbb79add422c29cfe58d0d9a773232684ae7c8f511cb003f",
+  "release_ids": 2921148,
+  "without_canonical_smiles": 23329,
+  "rf_scored_ids": 2897798,
+  "unique_scored_connectivities": 2644162,
+  "unique_scored_scaffold_groups": 863127,
+  "scored_ids_with_density_coordinates": 2897798,
+  "unique_external_parents": 2595427,
+  "external_overlap_any_experimental_split": 0,
+  "passed_all_filters": 24962,
+  "distinct_qualifying_scaffolds": 11891,
+  "selected_ids": [
+    "CHEMBL1314552",
+    "CHEMBL1336897",
+    "CHEMBL1317922"
+  ],
+  "known_target_id_count": 2672,
+  "known_target_connectivities": 2486,
+  "score_run_signature": "2f46bbff8433ed43f2a97a18273f5df77cd4299697107f29a6001e85629e4702",
+  "selection_protocol_sha256": "d0f7cb84f91e6deb923f4c341b92791498e0e9e813733fd8ae5544f375c54d51"
+}

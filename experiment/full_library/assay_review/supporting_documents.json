@@ -1,0 +1,58 @@
+[
+  {
+    "document_chembl_id": "CHEMBL1134076",
+    "title": "5,5-Diaryl-2-amino-4-pentenoates as novel, potent, and selective glycine transporter type-2 reuptake inhibitors.",
+    "doi": "10.1016/s0960-894x(01)00253-0",
+    "pubmed_id": 11378357,
+    "patent_id": null
+  },
+  {
+    "document_chembl_id": "CHEMBL1141019",
+    "title": "New cyclic tetrapeptides from Nonomuraea sp. TA-0426 that inhibit glycine transporter type 1 (GlyT1).",
+    "doi": "10.1016/j.bmcl.2008.10.104",
+    "pubmed_id": 19013063,
+    "patent_id": null
+  },
+  {
+    "document_chembl_id": "CHEMBL1157011",
+    "title": "8-Sulfonyl-substituted tetrahydro-1H-pyrido[4,3-b]indoles as 5-HT6 receptor antagonists.",
+    "doi": "10.1016/j.ejmech.2009.10.035",
+    "pubmed_id": 19939513,
+    "patent_id": null
+  },
+  {
+    "document_chembl_id": "CHEMBL1208781",
+    "title": "Identification of N-(2-(azepan-1-yl)-2-phenylethyl)-benzenesulfonamides as novel inhibitors of GlyT1.",
+    "doi": "10.1016/j.bmcl.2010.06.085",
+    "pubmed_id": 20637614,
+    "patent_id": null
+  },
+  {
+    "document_chembl_id": "CHEMBL2169877",
+    "title": "Antagonists of 5-HT₆ receptors. Substituted 3-(phenylsulfonyl)pyrazolo[1,5-a]pyrido[3,4-e]pyrimidines and 3-(phenylsulfonyl)pyrazolo[1,5-a]pyrido[4,3-d]pyrimidines-Synthesis and 'structure-activity' relationship.",
+    "doi": "10.1016/j.bmcl.2012.05.036",
+    "pubmed_id": 22664127,
+    "patent_id": null
+  },
+  {
+    "document_chembl_id": "CHEMBL5725823",
+    "title": "Aminotetraline and aminoindane derivatives, pharmaceutical compositions containing them, and their use in therapy",
+    "doi": null,
+    "pubmed_id": null,
+    "patent_id": "US-9586942-B2"
+  },
+  {
+    "document_chembl_id": "CHEMBL5725824",
+    "title": "Aminochromane, aminothiochromane and amino-1,2,3,4-tetrahydroquinoline derivatives, pharmaceutical compositions containing them, and their use in therapy",
+    "doi": null,
+    "pubmed_id": null,
+    "patent_id": "US-9586945-B2"
+  },
+  {
+    "document_chembl_id": "CHEMBL5725984",
+    "title": "Pyrrolidine derivatives, pharmaceutical compositions containing them, and their use in therapy",
+    "doi": null,
+    "pubmed_id": null,
+    "patent_id": "US-9656955-B2"
+  }
+]

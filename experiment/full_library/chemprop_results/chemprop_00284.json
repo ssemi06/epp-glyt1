@@ -1,0 +1,13 @@
+{
+  "file": "chemprop_00284.csv.gz",
+  "rows": 8192,
+  "status_counts": {
+    "scored": 8192
+  },
+  "sha256": "9ad8bd107ec38d54ca2793705686493e9b3ee3d9e7d9f3f82c071e32627a78c2",
+  "signature": {
+    "source_sha256": "56dff89a1ee5523f02cd0e0bdb47966c0c25f5061165a4529792a95ca1010ae4",
+    "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+    "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+  }
+}

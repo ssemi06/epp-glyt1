@@ -1,0 +1,22 @@
+{
+  "reviewed_activity_file": "assay_review/extra_glyt1_activities.csv.gz",
+  "sha256": "f64115b33638b8d7eec0b6366dc3320e4fe4afcf03ac876593c5ad5f0c4e918b",
+  "reviewed_activity_records": 2685,
+  "reviewed_assay_ids": [
+    "CHEMBL1007114",
+    "CHEMBL1034791",
+    "CHEMBL1211224",
+    "CHEMBL1639754",
+    "CHEMBL1639790",
+    "CHEMBL3268914",
+    "CHEMBL4219903",
+    "CHEMBL5731542",
+    "CHEMBL5731543",
+    "CHEMBL5731811",
+    "CHEMBL864593"
+  ],
+  "reviewed_measured_ids": 935,
+  "reviewed_parent_connectivities": 893,
+  "matched_release_structure_ids": 965,
+  "new_exclusions_from_previously_in_scope_ids": 853
+}

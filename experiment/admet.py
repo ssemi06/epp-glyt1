@@ -1,5 +1,6 @@
 """Profile the reference and final representatives with the pretrained ADMET-AI model."""
 
+import argparse
 import hashlib
 import json
 from importlib.metadata import version
@@ -17,10 +18,10 @@ SCREEN = ROOT / "screening"
 ENDPOINT = "Caco2_Wang"
 
 
-def main():
+def main(screen=SCREEN):
     fields = ["molecule_id", "smiles"]
-    reference = pd.read_csv(SCREEN / "reference.csv", usecols=fields)
-    representatives = pd.read_csv(SCREEN / "representatives.csv", usecols=fields)
+    reference = pd.read_csv(screen / "reference.csv", usecols=fields)
+    representatives = pd.read_csv(screen / "representatives.csv", usecols=fields)
     inputs = pd.concat(
         [reference.assign(role="bitopertin"), representatives.assign(role="representative")],
         ignore_index=True,
@@ -51,10 +52,12 @@ def main():
         "endpoint_metadata": "https://github.com/swansonk14/admet_ai/blob/c65bf0418e19c65d7228f9e40da5d0152aade756/admet_ai/resources/data/admet.csv",
         "weights_sha256": hashes,
     }
-    output.to_csv(SCREEN / "admet_profile.csv", index=False)
-    (SCREEN / "admet_metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    output.to_csv(screen / "admet_profile.csv", index=False)
+    (screen / "admet_metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
     print(output[["role", "molecule_id", ENDPOINT]].to_string(index=False))
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--screen-dir", type=Path, default=SCREEN)
+    main(parser.parse_args().screen_dir)

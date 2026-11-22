@@ -1,0 +1,34 @@
+{
+  "release": {
+    "activities": 24527044,
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "compound_records": 3824604,
+    "disinct_compounds": 2921148,
+    "publications": 101100,
+    "status": "UP",
+    "targets": 18552
+  },
+  "retrieved_utc": "2026-11-22T04:03:05.010987+00:00",
+  "urls": [
+    "https://www.ebi.ac.uk/chembl/api/data/activity.json?assay_chembl_id__in=CHEMBL1007114%2CCHEMBL1034791%2CCHEMBL1211224%2CCHEMBL1639754%2CCHEMBL1639790%2CCHEMBL3268914%2CCHEMBL4219903%2CCHEMBL5731542%2CCHEMBL5731543%2CCHEMBL5731811%2CCHEMBL864593&only=activity_id%2Cassay_chembl_id%2Ctarget_chembl_id%2Cmolecule_chembl_id%2Ccanonical_smiles%2Cstandard_type%2Cstandard_relation%2Cstandard_value%2Cstandard_units&order_by=activity_id&limit=1000&offset=0",
+    "https://www.ebi.ac.uk/chembl/api/data/activity.json?assay_chembl_id__in=CHEMBL1007114%2CCHEMBL1034791%2CCHEMBL1211224%2CCHEMBL1639754%2CCHEMBL1639790%2CCHEMBL3268914%2CCHEMBL4219903%2CCHEMBL5731542%2CCHEMBL5731543%2CCHEMBL5731811%2CCHEMBL864593&only=activity_id%2Cassay_chembl_id%2Ctarget_chembl_id%2Cmolecule_chembl_id%2Ccanonical_smiles%2Cstandard_type%2Cstandard_relation%2Cstandard_value%2Cstandard_units&order_by=activity_id&limit=1000&offset=1000",
+    "https://www.ebi.ac.uk/chembl/api/data/activity.json?assay_chembl_id__in=CHEMBL1007114%2CCHEMBL1034791%2CCHEMBL1211224%2CCHEMBL1639754%2CCHEMBL1639790%2CCHEMBL3268914%2CCHEMBL4219903%2CCHEMBL5731542%2CCHEMBL5731543%2CCHEMBL5731811%2CCHEMBL864593&only=activity_id%2Cassay_chembl_id%2Ctarget_chembl_id%2Cmolecule_chembl_id%2Ccanonical_smiles%2Cstandard_type%2Cstandard_relation%2Cstandard_value%2Cstandard_units&order_by=activity_id&limit=1000&offset=2000"
+  ],
+  "confirmed_assay_ids": [
+    "CHEMBL1007114",
+    "CHEMBL1034791",
+    "CHEMBL1211224",
+    "CHEMBL1639754",
+    "CHEMBL1639790",
+    "CHEMBL3268914",
+    "CHEMBL4219903",
+    "CHEMBL5731542",
+    "CHEMBL5731543",
+    "CHEMBL5731811",
+    "CHEMBL864593"
+  ],
+  "records": 2685,
+  "unique_molecule_ids": 935,
+  "file_sha256": "f64115b33638b8d7eec0b6366dc3320e4fe4afcf03ac876593c5ad5f0c4e918b"
+}

@@ -1,0 +1,14 @@
+stage,count,unit
+all_release_ids,2921148,molecule_id
+with_canonical_smiles,2897819,molecule_id
+rf_scored,2897798,molecule_id
+with_selection_annotations,2897798,molecule_id
+external_after_reference_and_known_GlyT1,2895902,molecule_id
+eligible_chemical_scope,2844190,molecule_id
+unique_external_parents,2596250,unique_parent
+predicted_activity,2529168,unique_parent
+bitopertin_dissimilarity,2529082,unique_parent
+nearest_train_support,51896,unique_parent
+physicochemical,25244,unique_parent
+scaffold_representative,11979,scaffold_group
+top_representatives,3,unique_parent

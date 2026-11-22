@@ -1,0 +1,17 @@
+decision,id_count
+below_representative_cap,11888
+bitopertin_reference,2
+duplicate_parent_connectivity,247910
+failed_bitopertin_dissimilarity,86
+failed_nearest_train_support,2477043
+failed_physicochemical,26285
+failed_predicted_activity,67051
+inorganic_or_unsupported_element,8092
+known_human_GlyT1_record,2748
+lower_ranked_same_scaffold,13071
+missing_canonical_smiles,23329
+outside_heavy_atom_range,43619
+selected,3
+unscorable_invalid_smiles,15
+unscorable_standardize_error:AtomValenceException,5
+unscorable_standardize_error:KekulizeException,1

@@ -1,0 +1,189 @@
+{
+  "release": "ChEMBL_37",
+  "representatives": [
+    "CHEMBL1314552",
+    "CHEMBL1336897",
+    "CHEMBL1317922"
+  ],
+  "retrieved_utc": "2026-11-22T04:10:21.232988+00:00",
+  "role": "Retrospective source check on the selected compounds. No assay outcome used to fit or rank.",
+  "activity_urls": [
+    "https://www.ebi.ac.uk/chembl/api/data/activity.json?molecule_chembl_id__in=CHEMBL1314552%2CCHEMBL1336897%2CCHEMBL1317922&only=molecule_chembl_id%2Ctarget_chembl_id%2Ctarget_pref_name%2Ctarget_organism%2Cassay_chembl_id%2Cstandard_type%2Cdocument_chembl_id&limit=1000&order_by=activity_id"
+  ],
+  "count": 9,
+  "activity_records": [
+    {
+      "assay_chembl_id": "CHEMBL1613769",
+      "document_chembl_id": "CHEMBL1201862",
+      "molecule_chembl_id": "CHEMBL1314552",
+      "standard_type": "Potency",
+      "target_chembl_id": "CHEMBL3563",
+      "target_organism": "Trypanosoma cruzi",
+      "target_pref_name": "Cruzipain",
+      "type": "Potency"
+    },
+    {
+      "assay_chembl_id": "CHEMBL1614249",
+      "document_chembl_id": "CHEMBL1201862",
+      "molecule_chembl_id": "CHEMBL1336897",
+      "standard_type": "Potency",
+      "target_chembl_id": "CHEMBL1293254",
+      "target_organism": "Equus caballus",
+      "target_pref_name": "Ferritin light chain",
+      "type": "Potency"
+    },
+    {
+      "assay_chembl_id": "CHEMBL1614249",
+      "document_chembl_id": "CHEMBL1201862",
+      "molecule_chembl_id": "CHEMBL1317922",
+      "standard_type": "Potency",
+      "target_chembl_id": "CHEMBL1293254",
+      "target_organism": "Equus caballus",
+      "target_pref_name": "Ferritin light chain",
+      "type": "Potency"
+    },
+    {
+      "assay_chembl_id": "CHEMBL1738694",
+      "document_chembl_id": "CHEMBL1201862",
+      "molecule_chembl_id": "CHEMBL1336897",
+      "standard_type": "Potency",
+      "target_chembl_id": "CHEMBL2842",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Serine/threonine-protein kinase mTOR",
+      "type": "Potency"
+    },
+    {
+      "assay_chembl_id": "CHEMBL1794401",
+      "document_chembl_id": "CHEMBL1201862",
+      "molecule_chembl_id": "CHEMBL1314552",
+      "standard_type": "Potency",
+      "target_chembl_id": "CHEMBL1741193",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Chromobox protein homolog 1",
+      "type": "Potency"
+    },
+    {
+      "assay_chembl_id": "CHEMBL2354221",
+      "document_chembl_id": "CHEMBL1201862",
+      "molecule_chembl_id": "CHEMBL1317922",
+      "standard_type": "Potency",
+      "target_chembl_id": "CHEMBL1075138",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Tyrosyl-DNA phosphodiesterase 1",
+      "type": "Potency"
+    },
+    {
+      "assay_chembl_id": "CHEMBL2354221",
+      "document_chembl_id": "CHEMBL1201862",
+      "molecule_chembl_id": "CHEMBL1314552",
+      "standard_type": "Potency",
+      "target_chembl_id": "CHEMBL1075138",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Tyrosyl-DNA phosphodiesterase 1",
+      "type": "Potency"
+    },
+    {
+      "assay_chembl_id": "CHEMBL2354254",
+      "document_chembl_id": "CHEMBL1201862",
+      "molecule_chembl_id": "CHEMBL1314552",
+      "standard_type": "Potency",
+      "target_chembl_id": "CHEMBL1075138",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Tyrosyl-DNA phosphodiesterase 1",
+      "type": "Potency"
+    },
+    {
+      "assay_chembl_id": "CHEMBL3214953",
+      "document_chembl_id": "CHEMBL1201862",
+      "molecule_chembl_id": "CHEMBL1317922",
+      "standard_type": "Potency",
+      "target_chembl_id": "CHEMBL1795087",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Ubiquitin carboxyl-terminal hydrolase 1",
+      "type": "Potency"
+    }
+  ],
+  "document_and_assay": [
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL1613769.json",
+      "record": {
+        "assay_chembl_id": "CHEMBL1613769",
+        "description": "PUBCHEM_BIOASSAY: qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (without detergent). (Class of assay: confirmatory) [Related pubchem assays: 2158 (Confirmation qHTS Assay for Inhibitors of Cruzain), 2249 (Probe Development Summary of Promiscuous Inhibitors (Artifacts) of Cruzain), 2161 (qHTS Assay for Inhibitors of Papain: Counterscreen for Cruzain Assay), 1478 (qHTS Assay for Promiscuous and Specific Inhibitors of Cruzain (with detergent))]",
+        "assay_type": "F",
+        "target_chembl_id": "CHEMBL3563",
+        "document_chembl_id": "CHEMBL1201862"
+      }
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL1614249.json",
+      "record": {
+        "assay_chembl_id": "CHEMBL1614249",
+        "description": "PUBCHEM_BIOASSAY: qHTS Assay for Identification of Novel General Anesthetics. In this assay, a GABAergic mimetic model system, apoferritin and a profluorescent 1-aminoanthracene ligand (1-AMA), was used to construct a competitive binding assay for identification of novel general anesthetics (Class of assay: confirmatory) [Related pubchem assays: 2385 (Probe Development Summary for Identification of Novel General Anesthetics), 2323 (Validation apoferritin assay run on SigmaAldrich LOPAC1280 collection)]",
+        "assay_type": "B",
+        "target_chembl_id": "CHEMBL1293254",
+        "document_chembl_id": "CHEMBL1201862"
+      }
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL1738694.json",
+      "record": {
+        "assay_chembl_id": "CHEMBL1738694",
+        "description": "PUBCHEM_BIOASSAY: Acumen qHTS Assay for Inhibitors of the mTORC1 Signaling Pathway in MEF (Tsc2-/-, p53-/-) Cells: Sytravon. (Class of assay: confirmatory) [Related pubchem assays (depositor defined):AID2660, AID2666, AID2667, AID2668, AID2681, AID504465]",
+        "assay_type": "F",
+        "target_chembl_id": "CHEMBL2842",
+        "document_chembl_id": "CHEMBL1201862"
+      }
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL1794401.json",
+      "record": {
+        "assay_chembl_id": "CHEMBL1794401",
+        "description": "PUBCHEM_BIOASSAY: HTS for Inhibitors of HP1-beta Chromodomain Interactions with Methylated Histone Tails. (Class of assay: confirmatory) [Related pubchem assays (depositor defined):AID488962]",
+        "assay_type": "F",
+        "target_chembl_id": "CHEMBL1741193",
+        "document_chembl_id": "CHEMBL1201862"
+      }
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL2354221.json",
+      "record": {
+        "assay_chembl_id": "CHEMBL2354221",
+        "description": "PubChem BioAssay. qHTS for Inhibitors of human tyrosyl-DNA phosphodiesterase 1 (TDP1): qHTS in cells in absence of CPT. (Class of assay: confirmatory) ",
+        "assay_type": "F",
+        "target_chembl_id": "CHEMBL1075138",
+        "document_chembl_id": "CHEMBL1201862"
+      }
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL2354254.json",
+      "record": {
+        "assay_chembl_id": "CHEMBL2354254",
+        "description": "PubChem BioAssay. qHTS for Inhibitors of human tyrosyl-DNA phosphodiesterase 1 (TDP1): qHTS in cells in presence of CPT. (Class of assay: confirmatory) ",
+        "assay_type": "F",
+        "target_chembl_id": "CHEMBL1075138",
+        "document_chembl_id": "CHEMBL1201862"
+      }
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL3214953.json",
+      "record": {
+        "assay_chembl_id": "CHEMBL3214953",
+        "description": "PubChem BioAssay. Inhibitors of USP1/UAF1: Primary Screen.   (Class of assay: confirmatory) ",
+        "assay_type": "F",
+        "target_chembl_id": "CHEMBL1795087",
+        "document_chembl_id": "CHEMBL1201862"
+      }
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/document/CHEMBL1201862.json",
+      "record": {
+        "document_chembl_id": "CHEMBL1201862",
+        "title": "PubChem BioAssay data set",
+        "year": null,
+        "doi": null,
+        "patent_id": null,
+        "pubmed_id": null
+      }
+    }
+  ]
+}

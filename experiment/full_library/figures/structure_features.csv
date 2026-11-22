@@ -1,0 +1,5 @@
+role,molecule_id,formula,aromatic_rings,aliphatic_rings,amide_groups,ether_groups,nitrile_groups,sulfonamide_groups,sulfone_groups,scaffold
+reference,CHEMBL1171829,C21H20F7N3O4S,2,1,1,1,0,0,1,O=C(c1ccccc1)N1CCN(c2ccccn2)CC1
+representative,CHEMBL1314552,C21H26F3N5O3S,2,2,1,0,0,1,0,O=C(C1CCN(S(=O)(=O)c2c[nH]cn2)CC1)N1CCN(c2ccccc2)CC1
+representative,CHEMBL1336897,C18H24N4O3S,2,1,1,0,0,1,0,O=C(Nc1ccccc1)C1CCN(S(=O)(=O)c2c[nH]cn2)CC1
+representative,CHEMBL1317922,C17H21ClN4O3S,2,1,1,0,0,1,0,O=C(NCc1ccccc1)C1CCN(S(=O)(=O)c2c[nH]cn2)CC1

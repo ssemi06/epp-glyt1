@@ -1,0 +1,15 @@
+{
+  "shard": 164,
+  "file": "score_00164.csv.gz",
+  "rows": 8192,
+  "input_digest": "d3f17b272bebd9465d9b78f21b1bf950a94d5d6be96320bead5d89d5fdbe0497",
+  "run_signature": "2f46bbff8433ed43f2a97a18273f5df77cd4299697107f29a6001e85629e4702",
+  "first_id": "CHEMBL5405893",
+  "last_id": "CHEMBL5414324",
+  "status_counts": {
+    "scored": 8191,
+    "standardize_error:AtomValenceException": 1
+  },
+  "annotation_issues": {},
+  "sha256": "963181c30a3e28e7eee346e44717e7c0fa5b392dcfafe3a1f6c0a83538328a8e"
+}

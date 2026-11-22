@@ -1,0 +1,13 @@
+{
+  "universe": "All 2,921,148 molecule IDs registered in ChEMBL release 37. No sampling or prescreen on development phase, targets, molecular properties, or recorded activities.",
+  "ranking_model": "Use the saved GlyT1 model selected by validation MAE in the frozen modeling protocol.",
+  "inference": "Score every available standardized structure for which an RF fingerprint can be calculated. Preserve absent structures and computation failures as separate dispositions. The remaining filters apply to selection after inference.",
+  "eligibility": "Exclude the reference and human GlyT1 measurements by source ID or standardized achiral, isotope-blind parent connectivity. Exclude structures outside the pilot's prespecified supported-element/heavy-atom envelope. For multiple remaining IDs with the same connectivity, retain the lowest numeric ChEMBL ID, irrespective of their predicted scores.",
+  "assay_annotation_correction": "A post-selection provenance review found that assay CHEMBL5731811 describes binding to human GlyT1c while its structured target is MGAT1. Include reviewed human GlyT1 experimental records from assay_review/extra_glyt1_activities.csv.gz in the known-activity exclusions. Apply this lookup to all release rows by molecule ID and standardized parent connectivity before deduplication. Preserve the preliminary target-ID-only candidates in initial_review/ as superseded evidence. The model, thresholds, population and fixed ordering are unchanged.",
+  "thresholds_and_ranking": "Apply experiment/screening/protocol.json unchanged for the pIC50 threshold, reference dissimilarity and distinct reference scaffold, nearest train similarity, physicochemical bounds, sorting and final scaffold cap.",
+  "pilot_threshold_file_sha256": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+  "missing_structure_disposition": "An ID with absent structural representation contributes to coverage, but has no predicted activity, structural neighbor or scaffold.",
+  "scaffold_counts": "Canonical achiral, atom/bond-typed Murcko scaffolds. Acyclic structures are counted both as molecules and as a single ACYCLIC group, explicitly identified in the diversity table.",
+  "density": "Two-dimensional exact counts of all rows in the indicated population, using Tanimoto widths of 0.01 and predicted pIC50 widths of 0.05. A similarity of 1 is included in the last bin. Cell counts and training-support counts are reported separately.",
+  "budget": "Calculate physicochemical properties only for distinct external parents passing the activity, reference and training-neighbor stages. All scoreable structures retain RF scores."
+}

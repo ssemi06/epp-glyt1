@@ -1,0 +1,10 @@
+{
+  "release": "ChEMBL_37",
+  "source": "chembl_37_chemreps.txt.gz",
+  "score_shards": 354,
+  "ordered_ids_verified": 2897819,
+  "ordered_id_mismatches": 0,
+  "raw_id_smiles_shard_digests_verified": 354,
+  "source_id_stream_sha256": "0836156e2d480a65a90051c0240f16b2b4ad495f5eb7653e36d3590bf1db9b41",
+  "scored_id_stream_sha256": "0836156e2d480a65a90051c0240f16b2b4ad495f5eb7653e36d3590bf1db9b41"
+}

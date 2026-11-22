@@ -1,0 +1,121 @@
+{
+  "role": "Retrospective origin of the three selected compounds; excluded from modeling, filters and ranking.",
+  "retrieved_utc": "2026-11-22T03:57:33.645815+00:00",
+  "activity_url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?molecule_chembl_id__in=CHEMBL5980523%2CCHEMBL6010606%2CCHEMBL5894473&only=molecule_chembl_id%2Ctarget_chembl_id%2Ctarget_pref_name%2Ctarget_organism%2Cassay_chembl_id%2Cstandard_type%2Cdocument_chembl_id&limit=100",
+  "count": 9,
+  "activity_records": [
+    {
+      "assay_chembl_id": "CHEMBL5731811",
+      "document_chembl_id": "CHEMBL5725984",
+      "molecule_chembl_id": "CHEMBL5894473",
+      "standard_type": "Ki",
+      "target_chembl_id": "CHEMBL2375207",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Alpha-1,3-mannosyl-glycoprotein 2-beta-N-acetylglucosaminyltransferase",
+      "type": "Ki"
+    },
+    {
+      "assay_chembl_id": "CHEMBL5731811",
+      "document_chembl_id": "CHEMBL5725984",
+      "molecule_chembl_id": "CHEMBL5894473",
+      "standard_type": "kon",
+      "target_chembl_id": "CHEMBL2375207",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Alpha-1,3-mannosyl-glycoprotein 2-beta-N-acetylglucosaminyltransferase",
+      "type": "kon"
+    },
+    {
+      "assay_chembl_id": "CHEMBL5731811",
+      "document_chembl_id": "CHEMBL5725984",
+      "molecule_chembl_id": "CHEMBL5894473",
+      "standard_type": "k_off",
+      "target_chembl_id": "CHEMBL2375207",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Alpha-1,3-mannosyl-glycoprotein 2-beta-N-acetylglucosaminyltransferase",
+      "type": "koff"
+    },
+    {
+      "assay_chembl_id": "CHEMBL5731811",
+      "document_chembl_id": "CHEMBL5725984",
+      "molecule_chembl_id": "CHEMBL5980523",
+      "standard_type": "Ki",
+      "target_chembl_id": "CHEMBL2375207",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Alpha-1,3-mannosyl-glycoprotein 2-beta-N-acetylglucosaminyltransferase",
+      "type": "Ki"
+    },
+    {
+      "assay_chembl_id": "CHEMBL5731811",
+      "document_chembl_id": "CHEMBL5725984",
+      "molecule_chembl_id": "CHEMBL5980523",
+      "standard_type": "kon",
+      "target_chembl_id": "CHEMBL2375207",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Alpha-1,3-mannosyl-glycoprotein 2-beta-N-acetylglucosaminyltransferase",
+      "type": "kon"
+    },
+    {
+      "assay_chembl_id": "CHEMBL5731811",
+      "document_chembl_id": "CHEMBL5725984",
+      "molecule_chembl_id": "CHEMBL5980523",
+      "standard_type": "k_off",
+      "target_chembl_id": "CHEMBL2375207",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Alpha-1,3-mannosyl-glycoprotein 2-beta-N-acetylglucosaminyltransferase",
+      "type": "koff"
+    },
+    {
+      "assay_chembl_id": "CHEMBL5731811",
+      "document_chembl_id": "CHEMBL5725984",
+      "molecule_chembl_id": "CHEMBL6010606",
+      "standard_type": "Ki",
+      "target_chembl_id": "CHEMBL2375207",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Alpha-1,3-mannosyl-glycoprotein 2-beta-N-acetylglucosaminyltransferase",
+      "type": "Ki"
+    },
+    {
+      "assay_chembl_id": "CHEMBL5731811",
+      "document_chembl_id": "CHEMBL5725984",
+      "molecule_chembl_id": "CHEMBL6010606",
+      "standard_type": "kon",
+      "target_chembl_id": "CHEMBL2375207",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Alpha-1,3-mannosyl-glycoprotein 2-beta-N-acetylglucosaminyltransferase",
+      "type": "kon"
+    },
+    {
+      "assay_chembl_id": "CHEMBL5731811",
+      "document_chembl_id": "CHEMBL5725984",
+      "molecule_chembl_id": "CHEMBL6010606",
+      "standard_type": "k_off",
+      "target_chembl_id": "CHEMBL2375207",
+      "target_organism": "Homo sapiens",
+      "target_pref_name": "Alpha-1,3-mannosyl-glycoprotein 2-beta-N-acetylglucosaminyltransferase",
+      "type": "koff"
+    }
+  ],
+  "document_and_assay": [
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/document/CHEMBL5725984.json",
+      "record": {
+        "document_chembl_id": "CHEMBL5725984",
+        "title": "Pyrrolidine derivatives, pharmaceutical compositions containing them, and their use in therapy",
+        "authors": null,
+        "year": 2017,
+        "doi": null,
+        "pubmed_id": null
+      }
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL5731811.json",
+      "record": {
+        "assay_chembl_id": "CHEMBL5731811",
+        "description": "Radioligand Binding Assay: Radioligand binding assays using recombinant CHO cell membranes expressing human GlyT1: Radioligand binding to human GlyT1c transporter-expressing membranes was determined as described in Mezler et al., Molecular Pharmacology 74:1705-1715, 2008.",
+        "assay_type": "B",
+        "target_chembl_id": "CHEMBL2375207",
+        "document_chembl_id": "CHEMBL5725984"
+      }
+    }
+  ]
+}

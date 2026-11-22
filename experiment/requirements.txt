@@ -1,6 +1,7 @@
 # Analysis environment used for the saved checkpoints (Python 3.14.6, CPU)
 admet_ai @ git+https://github.com/swansonk14/admet_ai.git@c65bf0418e19c65d7228f9e40da5d0152aade756
 chemprop==2.3.1
+cuik-molmaker-pin==2026.3.6
 torch==2.15.0
 lightning==2.6.6
 rdkit==2026.3.6

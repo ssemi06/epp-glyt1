@@ -1,0 +1,19 @@
+{
+  "unit": "ChEMBL molecule IDs, including duplicate parents and known target records",
+  "inventory_sha256": "c1a2cfface3f8218dbb79add422c29cfe58d0d9a773232684ae7c8f511cb003f",
+  "release_ids": 2921148,
+  "release_no_canonical_smiles": 23329,
+  "represented_in_structure_archive": 2897819,
+  "rf_scored_ids": 2897798,
+  "chemprop_scored_ids": 2897798,
+  "both_scored_ids": 2897798,
+  "pIC50_threshold": 6.5,
+  "prediction_pearson_r_over_paired_ids": 0.021687416545218642,
+  "mean_rf_prediction": 6.994457985438425,
+  "mean_chemprop_prediction": 6.981088282118908,
+  "pilot_ids_checked": 2165,
+  "pilot_scores_replayed_within_1e-8": 2165,
+  "pilot_max_absolute_difference": 0.0,
+  "validation_test_max_abs_replay_error": 1.2995511688984607e-07,
+  "ranking_model": "RandomForest chosen on validation MAE; Chemprop supplies a second prediction trained on the same labels"
+}

@@ -1,0 +1,22 @@
+{
+  "release": "ChEMBL_37",
+  "expected_compound_ids": 2921148,
+  "distinct_compound_ids": 2921148,
+  "ids_with_canonical_smiles": 2897819,
+  "ids_without_canonical_smiles": 23329,
+  "duplicate_ids": 0,
+  "source_overlap": 0,
+  "structure_archive": {
+    "file": "chembl_37_chemreps.txt.gz",
+    "url": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/chembl_37_chemreps.txt.gz",
+    "sha256": "ea6181ce8dc7af41974e35b92e1febb0c9dcbe2c62f7ccc4a5d983ac19f696e7",
+    "size_bytes": 292540141
+  },
+  "official_checksums_url": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/checksums.txt",
+  "release_notes_url": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/chembl_37_release_notes.txt",
+  "missing_id_file": "missing_smiles_ids.csv.gz",
+  "missing_id_file_sha256": "9b089c7163652fac2ea80be15365f69419a70ea76f9af91b369657094d8e7843",
+  "inventory_sha256": "c1a2cfface3f8218dbb79add422c29cfe58d0d9a773232684ae7c8f511cb003f",
+  "inventory_hash_format": "One byte per numeric ChEMBL ID, from numeric ID 0 to the largest ID: 0 absent, 1 has canonical SMILES, 2 missing canonical SMILES.",
+  "data_license": "ChEMBL, EMBL-EBI, CC BY-SA 3.0"
+}

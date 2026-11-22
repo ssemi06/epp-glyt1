@@ -1,0 +1,4638 @@
+{
+  "model": "Chemprop D-MPNN",
+  "role": "secondary prediction; validation-selected RF ranks candidates",
+  "rows": 2897819,
+  "status_counts": {
+    "scored": 2897798,
+    "no_standardized_structure": 21
+  },
+  "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+  "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8",
+  "validation_test_max_abs_replay_error": 1.2995511688984607e-07,
+  "source_manifest_sha256": "efa8b52c16dc993998720656fca0a5337c9566938fc6c04e540070ee222e27d8",
+  "versions": {
+    "chemprop": "2.3.1",
+    "torch": "2.15.0",
+    "cuik-molmaker-pin": "2026.3.6"
+  },
+  "shards": [
+    {
+      "file": "chemprop_00000.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "500c4c1d7f0958c14f651c14fafb5fae05a0b0c4a55bcdac1296bc2297b56a55",
+      "signature": {
+        "source_sha256": "0e50c94676ca03d14fe47aa64c7613df1b1017b3923544c8abf835ce6214ad19",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00001.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "af8d5dde568dee070cf64eae3537e9746e1c6a342c1cf3dafd841f827f75536b",
+      "signature": {
+        "source_sha256": "e292611155f622a9b43261c6d268b1b727908f2fe661b22ef7fedc9e963ff6ea",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00002.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "4e56af4dc3bd616bc485d8fdf80a05485cff47e6f142c62ea249eb9ad9e80a1b",
+      "signature": {
+        "source_sha256": "b947606619f61874af3b783ad13901a163e7a221e7c2e97b560794fc71092a0e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00003.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "4e6271635f44e97800e0a354dc2510c2353989fad6a42aae9f6f30c51fb63920",
+      "signature": {
+        "source_sha256": "6bb3cf4e2ef8144fa703e089660e4c53f5ec237e67c5f7f4e541e39c5b8d1629",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00004.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "6706e69fa06bb004fd05be6d9a671898098c24daa4bc930474f8fc342cacedf5",
+      "signature": {
+        "source_sha256": "78eeaa232c9eb6cd47bb8bd58be3f351597dffb650cbfa89aa5a943dc0fa9cce",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00005.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "b25b65349712081f10ebb3406c73774246b704b92cd54bea4b27e03bf7311f8d",
+      "signature": {
+        "source_sha256": "5c7d2cad08281e39d5279d6a969a34215649ff9ea559c1c2660a95c038659deb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00006.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8190,
+        "no_standardized_structure": 2
+      },
+      "sha256": "da9181159ca4dddaf674777b74ab23b783c318c545cc039e310bdf0bbcd59fe9",
+      "signature": {
+        "source_sha256": "115a83d0beaec7634f2da623c535f63af749d4dfcae4b6641babb5e00c2f0d0a",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00007.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f549eb8d034b9396e2572f4e91f9f19a0e78a429393d1bb791b1bb5ce439e6e7",
+      "signature": {
+        "source_sha256": "9865f63ac39b66bf979a674dc7279cb9fe84aa77e1f360ba6cf370ff875b7509",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00008.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3bd385268fc8258565a25c9fdb5f651313c08b79112deeea9df05a85b3ad8384",
+      "signature": {
+        "source_sha256": "072ba836e06e8848b93ffea02fb5b1bbc7c1e62336e6535ad2155b107a4dd8e5",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00009.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "55b324b8903ecc66a41bbcca8b08d9faf9fa268ba0ee2d6c4b6f9ebd8e1529b2",
+      "signature": {
+        "source_sha256": "ab6aa63f988e8a0630e59a83bf18613be6006813a05bd6d41877c796b7b290fd",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00010.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5dfdea2f07f7027cf7f3cf1dd72567818f105e758460db3706db38e2e88e209f",
+      "signature": {
+        "source_sha256": "c1597598e198a3aca5d732af48fd8bc868d0b42609184b5a5bf1142cdbf4db8e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00011.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3f6c35bd69ce0bfffa1159ae9516e4534d6063e66c5b09bd4a0d0f3cfb78bd19",
+      "signature": {
+        "source_sha256": "d619211e27eafa51d4febc7fbf7ea61ae1a95437217d2f6b31c6a706ecc47817",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00012.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9cea691ecd98cf4f546430ea01f7d1c4bf3a1a55a8be4680f9a98762063af580",
+      "signature": {
+        "source_sha256": "be9238dd9b72a7170d7866c4083d27c3d08794f6a60596f98de647ed9d14deeb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00013.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a6154ec308e4f39d4d5b05e19c57e66f35d6216f69b22886db81b96e268342df",
+      "signature": {
+        "source_sha256": "c354a8086cd90f52a5b6b9d0ac910d6b19b7e706fb6b401c1c61e771937d1b48",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00014.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "22e8da1921bf0045dc8d06014b4307dedeb04c09a161476c152b7c90d0b70d39",
+      "signature": {
+        "source_sha256": "84e518346444e8bfc56bfecd9e223ffcdd7895e56ea7c3b4cb23e406b6373133",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00015.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "8317ca42a6eb43a2c1315db20de9217528b6f70db3427923ba202a285373bda4",
+      "signature": {
+        "source_sha256": "a4b86bf2cca4e14e09063982b754cd817d2c1f58151ab3e110dff5daee064cc3",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00016.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "1537060cc9213365b50e39d230daff00478c8096e5d157a799cf846b45364f96",
+      "signature": {
+        "source_sha256": "df75e2e59984d5f72e6bda5d0db6c5fb6caeed1a3172113283e0ab20ec624535",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00017.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f595feed09f6a017f7214e486d58e3023c03bee749cd60d3370a8576c8835b91",
+      "signature": {
+        "source_sha256": "f28403f9358042acfb5c130591f42b229765051b5295b7768ed090459c271147",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00018.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b0de526dc49f4c039dea8d629386b342c707105c15a46f3a144bfaa554d7701c",
+      "signature": {
+        "source_sha256": "9f18f12a424d3fbde374ceaa7bcdb68a92c796d9e95f5c79e5d5d647823d8fda",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00019.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "73d4fe011239e8c5acfcb42c037b68c648df053294c55d818746fbbc77764008",
+      "signature": {
+        "source_sha256": "bc7c353322fe1fc8e1fdd11acd330223afc5fb5f0f28d5c468df7bba383e9402",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00020.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5eddebd346b375ddfbe0c1444292efadee89eec4d8b4ca163f81a9664925aaea",
+      "signature": {
+        "source_sha256": "edf6c66c89917e3b73196c3464515a47213f2e8eadf07d0f19dda2d8630bf425",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00021.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "2a3d06e6d7d4b409431648c1a6a62784e62e1b46745b47ff42651596b2e843d2",
+      "signature": {
+        "source_sha256": "9201649c81bd98985987f7571f69cbe84d27a45f312d24321c782a0a03b3795d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00022.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "0f7855cbeffcd0eb00bcc5030037e157ecbef9bd0d0e9d2be3509e1146c167bc",
+      "signature": {
+        "source_sha256": "112b142c19f5976854b7d2df750a364c360871b2cc5c8e39888bc7f0b59c89b1",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00023.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "1335a7d91dee4cf403dd0728dedd78793a458cdc4ff910a47da8a1ec8d1e1f66",
+      "signature": {
+        "source_sha256": "bdae63d96ae178859d2cabd85cc72cff602e3748a7bf42cde1f8550b8da6905c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00024.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "333c419d983af354f5cc6f67b871cf032cf2b5d4c41cedd4c0962a404beeee25",
+      "signature": {
+        "source_sha256": "c7a88ec6b5e866779a5b3bd4fa6c7369ce65afccad3fb3a50c7a9271bece5f06",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00025.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d834e7b11a85cbe2cf712ed4473e1d4b28d7996910ee3d29beb2c8614e1d7d2d",
+      "signature": {
+        "source_sha256": "085625df489be9bdef8cc9bd7cb041be8844352cf025075ff300f91e47d65e50",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00026.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "53c87537ae47c2b58f4c2480258c6b4da31a3c1fd40f861b278ede3076185b63",
+      "signature": {
+        "source_sha256": "a2c1a81f105ed708845c20527c6c845866a1600925c84822e712b82104465e3d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00027.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "985dc9be134925d17815bf96c805f03e9dda730e864cef4d7ba2ee6995624ddb",
+      "signature": {
+        "source_sha256": "4ebb77edb4503b93e52b8736e07c855df07af7d3454c996b43a062d2f6a9a8d7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00028.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "2a8c3895edf7493261c4167fa5293f443ad4e41572a9065886b8c37e507e235f",
+      "signature": {
+        "source_sha256": "1c61dc257913ce13fa8050565c486f28286cf0e9086b94ae6fbaef1c66c87269",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00029.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "4792a25fe9c3ca98b9d4201868bdb763ce35e078f03176f0bccae636ae86c2e6",
+      "signature": {
+        "source_sha256": "d052b4ac9389e4db1dd00a7c76125151d1b4b49bdb69581082c0d1a25e7536bb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00030.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "7a84e5799ccc66d48a552c34bfbaaed95165c53a68bc9a54462e74adf1b88a2b",
+      "signature": {
+        "source_sha256": "d0b8965ff4f3c6efa061842a9f166960853447ec261915228f4f64b1ffd08056",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00031.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ed0f819e376b580efaf4b7b5020809513124487c152133593782073b8848e882",
+      "signature": {
+        "source_sha256": "dd4e0f9a10de4b6dbfebe741d4ab63a9b5cf7f50f0a00f426c7d7ef3b833ddcb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00032.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d18bfe365c1134c9bc7085e6cf5cc215d5d5ba1d2c3a0164c09ada6a58f64bd1",
+      "signature": {
+        "source_sha256": "2642d02845412c3aed145e0e3348ae9a69409912f370a7f7e83bcbb4a1047ca4",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00033.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "7d10c93a10b40e838e1eaeb647dbc3715a7a1b4f60c9d5c5735c0e757e44c376",
+      "signature": {
+        "source_sha256": "13738129ed2a114aa67bd77189f0506375e61803b4c262a8feedeb2c15686754",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00034.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "0787e4fec3e682cec3d4f22515983a4804807fb311841b1231c654c87cb979ce",
+      "signature": {
+        "source_sha256": "45f36508df66b704a02ddfb317616b51f675b333685813e32ef21c8a46637042",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00035.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c44ef441ed7fa8c579b6417eb1f744fc0cf0ab94fe3bc7ed1c5366a15fb87a50",
+      "signature": {
+        "source_sha256": "ecb88dfc32c4a66853f60343d8e35afee1c11d3ab2ef2285e4787570b27bbd0d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00036.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "dbcfd89b254acf29ae3943922a245c4a977be2e0a080220a1aafefb1d3bbb8d2",
+      "signature": {
+        "source_sha256": "71644252601bb5bd987f5c3717a838c7d60eda315c2a70b5c1f4c1d136e2d76c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00037.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a956395d6e9edfdf4b7eb52d4caca5610fb4f301c731701bac1b1af989e739eb",
+      "signature": {
+        "source_sha256": "2a5026b2914f435cb46ac3ac155912fa495a06e79c5982bdd079e3113f875ae1",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00038.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "60a1ffa5d10992c7f82b9fb344a09d1da8f5dc24d46007b3be391300cafff976",
+      "signature": {
+        "source_sha256": "eda91a6533e97c39942b8fbb280c0bede76846e885a40325faabc42c0b7edd39",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00039.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "8cd24a56a3b9644646143c052c231d8197410890fe0a05fea5889f112e800559",
+      "signature": {
+        "source_sha256": "5a34a3588cc21a629fe922687fd63cfaf0314cf916fc02ae1fa0d27f1bceb650",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00040.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e8de5c0563f4b0d8eaff2bfe09c311d0036f05d18e5e5dc8a5ecbd7c139186f6",
+      "signature": {
+        "source_sha256": "a262b0dfd0f7d61528ab0dfdb7f189813cae2bb0ffd2db516382e1d609059f2b",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00041.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9ad5c5fc57380a85072cdab158f83c17420a4b2ff50025bd02ab16339a3efe36",
+      "signature": {
+        "source_sha256": "7f3c95493652bd9576f16c09fc78eae31e4d6a66ee36fe1c297d26f25fb50ea3",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00042.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b8ea277603e8f0388cbb2f85e5ebe58a91b955c8b10ac87351ef4697a4d83f24",
+      "signature": {
+        "source_sha256": "7f90ac534bf338ec02cb4c59aa7a200775850acf05aab1e2d5163bbecbe169e1",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00043.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3fc9f0f13ee9a8886dd145d10ea7c31088981c873ce91090abb529aaac632506",
+      "signature": {
+        "source_sha256": "76de00b40cf91b36959c07b3afff308a8c794a9e4b8e4ee303fc1b4295cad9ed",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00044.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9e8f9926aa72d659ae578248b7e1c9febf54b1da229e88ebc9b4d07aaac15de9",
+      "signature": {
+        "source_sha256": "3a6d55a3237367cb216f39738e29fddc4f875196538a4f32987ae05f22e73c6e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00045.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "82b3ff5cd107d64be9d5fa5757bc4d0d6754ede7102f824e7ce4bbcec56e514f",
+      "signature": {
+        "source_sha256": "2db187a03c968d17f8f71f23e17be776f1090d394bae31175edf2fe1e2ddffb8",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00046.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e68e2bca64309bffde777af8262991c0385285c1d77b1d12eecae44bfce37818",
+      "signature": {
+        "source_sha256": "ee870584d20815a91cf07f8fb8786c0c3b1959b964fffa26cdf0eda6aeeb9e2d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00047.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b98f6d53f9509de6970fc5e8e6d6a991d23f8b7bf00e2b6b39442ae48a886d61",
+      "signature": {
+        "source_sha256": "d9687017178b046473bccf7df90e0f15bbae3475accc274675ddf5a306a65371",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00048.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5048d77c4de2c994a466e16749448d5e5404d55f38a155c1ca7ff9a99d71f302",
+      "signature": {
+        "source_sha256": "97e7f3caacb2859ae742cfe92e4d56365533528066770048d3b6bc88910ff330",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00049.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9888d46eabec0499c06240410eb542d7b005dc30801c9b2d425a869bb59509d7",
+      "signature": {
+        "source_sha256": "f40d363d65c1f6e90f696849dc83e18b6a84b3c8d8d36cf2e47ed67060bfd462",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00050.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "928680a72ccfb20f517e837c4de754defb9ab969ef030fde330588a3e55a3fc5",
+      "signature": {
+        "source_sha256": "e1501855289457a2c1599b92a3f21b996433da62599146d91cc3dbd5bf8bec9c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00051.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f4c036113f3c26163db9b97b3f32af7e3cb4f6ae6d7d8636b6aa22a8fadeaab4",
+      "signature": {
+        "source_sha256": "f2b1d84766d1fed29006c796e22dfeb66d04190bfbce61be247c9dacb0d11fdb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00052.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "bf6615a2d30ca51d29c13d347abf6a6e74f6ca2ddffac8812a7d68c1056f500b",
+      "signature": {
+        "source_sha256": "704b7af924d9e9bbad1c4d34a3a8704d1c44bfa61b21782b9b9c6c4a3807d277",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00053.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "49a395994a69d82b9771f438425c00287dc45ba56e544074268a68edcaf7482a",
+      "signature": {
+        "source_sha256": "c8bf749d6fe652cb9490a01d541e1e5fa1d017ac9bbdca9e7f8f68df71d4151d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00054.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "de7830a07713ef08729abfd12a61dd1c0560fadfd4d894c5dec7f10b6071580f",
+      "signature": {
+        "source_sha256": "494bfc30cb4d0a1d9f322f5ad95583b9361292028149892304d023c1e785f17e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00055.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a204a50ebcaa77349a9ec469cf49a795073ae3cde8496852ff90df6d12d4fbe0",
+      "signature": {
+        "source_sha256": "8a25755ee875c2d9fcda2431673df28788121f9e60927ce64f41fac894ce045c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00056.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e6e62bb3c435ab542270bc110c2a2f4e4d688dc66a0a2b9f9d76c6d55f4e7774",
+      "signature": {
+        "source_sha256": "2c2ca34cb139f7e15f834c993ce7c3d5e74efa5966347d63b5ad91acdf0f54d7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00057.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "26ba2749786b51635e90cc0f00facfed24db6c2d3cb73117242197acb8d923f0",
+      "signature": {
+        "source_sha256": "930530bfc7b7aca0fa9df4d0b0e03551b518f1d7adfdfe0a3e719db8b14dd29a",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00058.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "7cf6988fa6d8d98d1ef5933ec6be22dd32d8a1f3da517dbe7f35cc1cbcd58697",
+      "signature": {
+        "source_sha256": "ef4e4a85f0b79506a605acb1332ad8e14058e35311ba4737ab36f2c279f038f3",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00059.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5add3e6aec9cbcc2ccee84d912343d3c262c1bdead0b571938f30af979c40b6c",
+      "signature": {
+        "source_sha256": "3c0ee1fe9b92f7902509ebf766136f34b283fd6c5345a9559b94558ac83e7094",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00060.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ea857d80369baa4fadd0079cf4465e231d96111e95d97b3810ffca32338ebf0e",
+      "signature": {
+        "source_sha256": "0968041b47b1f391a98773d56847ac27f6195a6d7495fe1a018a5a98c75a75be",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00061.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f8f5b0072105eaff276f46ea98304419054684ec2e6acb35f18d343c60c3e684",
+      "signature": {
+        "source_sha256": "0c4559c0cd91144f470e9293018eb42ccc0c8f251a8de6b476b0b0461d83568e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00062.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "76c4236309e49ae93cf230a5195854958bb9c6f00ff88b12cec182fb4d4e35db",
+      "signature": {
+        "source_sha256": "2280a867d71411687909c0d27bc8d0f28671ba6932a82bf9524f80a96444aa91",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00063.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a49f894598d061688d58bc0ec8655c274c9ed71d28ef079b377ef9f687082b85",
+      "signature": {
+        "source_sha256": "e3809865a866a1f7b191d03d09d11980e808818ebe00ef484dde7b93df59d404",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00064.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "57fa8ce91b0767d63b6086eb1a11c4e71a91d8c07d5ca565e5c3388de2d0242d",
+      "signature": {
+        "source_sha256": "977915a7c2295282a72736b14bf6aa050b83291d48a97684ab2e800030d6583b",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00065.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5f4aab74a0af39872b50ec7cb76b8901f1e9eebb31d1b40dc03e5d2cf71ee377",
+      "signature": {
+        "source_sha256": "ca2465a73900ef0b19c43170bd404ff15cbc513016981d7b448f85004dda464d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00066.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5c907652025bc915085af2352c5948a93a279e4640064843616cd5ee5cf49d92",
+      "signature": {
+        "source_sha256": "2099660441fdac0cfe7adc140dd25e2a2729b61df26e42fa598e585b5d8993e6",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00067.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e2142ffeb5eb0d736132dd489ee8b70018450228d74dd6de96617d84646bb4b3",
+      "signature": {
+        "source_sha256": "e5084972bae9e80109b1771f6054e82dfb69d6b44b961908224f8cff02a4f2a4",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00068.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "529e1e68d614dd38776aa2e0953c74aae539050cc736c30d611ba69af88a2267",
+      "signature": {
+        "source_sha256": "3ffb90e577ad4dfe57b05c58ff6c8d2aea4d0ea6113d910ab4126dda78ccc676",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00069.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "85d9ff8c0573e954ba370aa72b596c34dcfe99db3d78b8ae48e18fa885a4f471",
+      "signature": {
+        "source_sha256": "615d53ae13073648e06140796eef51cca237643562915773572018fec7d8fdfa",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00070.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "80f4d8227b47881efb71ed750fcb64eee209df985d56ca72e19e2eea30281ad8",
+      "signature": {
+        "source_sha256": "2be4bcda2abbbca79f581b82901f7b8de741836390d56580fa68c17f6225b22f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00071.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3dc6f1ef4a316bad085a058d3e0c796f0f69c2c7417920d9bdb15b3f6276d6e7",
+      "signature": {
+        "source_sha256": "2239fe11777728d515a2a05aefe06fa77de4b8decaed13fc91b8bac330a84608",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00072.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9b2f44a25dd5be935d04f4867648abbcea437ae173f96a5ac3590563789a553b",
+      "signature": {
+        "source_sha256": "c9d2017a378c86c4a27baa064853fbdd5a2a60d5684ed81eb1ee8bf419fbde2e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00073.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "755a44ab335194de00ebb5d3c3b999b0695b31714e431c8376af30d8a764203b",
+      "signature": {
+        "source_sha256": "daf3b242233b7fd410833f767b017911333450db302f40302d6a60461bd9d893",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00074.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "cf9b3705c731ac4e28569231cb2b97283fdb2f2c4b2f70605f2302523b9c4a97",
+      "signature": {
+        "source_sha256": "07b0b58afb4c0834c45c183ea533cc46a25f9a04d153c7caeced18987cd3b0c6",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00075.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "701ccea72f3f6dd77343231691dfb7535dbdcd48dd7a04dac092e80f6cbdd836",
+      "signature": {
+        "source_sha256": "eeae957e09bd5ca4a571a08527fa8fac7cac9255b9c02bb0db80c788970a879a",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00076.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "05a72e9e13c3ccabc484eabd8a6d1fe9dae2f48986bafee48de792d40cd3d65e",
+      "signature": {
+        "source_sha256": "249da5944c165bc10d9cc6d762b35095eb451fa5c570a06e768c3e50dd2a25ef",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00077.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "335d44c3c4ec074c82f615e31474ae513426ec57705502ef371b958bcb8caf4b",
+      "signature": {
+        "source_sha256": "705bfdbf9a538d6420cc32af4f836558d84e1d93c6acfcc4ab219fadc699fa43",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00078.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "60e2eda4d93295b14f58d6d227676337a89b1bf5bf6964a4dc87f7bbc18e6d82",
+      "signature": {
+        "source_sha256": "c52be888d4916b930669a0331eb8e18987a93199431fa20e05ce7a034c6d1c27",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00079.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "310e872a2452c852d3707f46f32a3012b8e1f6069bf2dc3025deda8f8acf951d",
+      "signature": {
+        "source_sha256": "cf7428c13a93510afe6690ea4bcb41404154b4952f1e80985ee3f49ac99255ee",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00080.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5bba2ad3c67a512a4db6ed5ed2abd5fd37d41bd64bdc10461ed4600d8125bcdc",
+      "signature": {
+        "source_sha256": "f4cccec1c84876f494727249ffb049be8d3ea1a80176c0212303bbf0664b8ca1",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00081.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "10860b3257fcbe992752c47587d866bdc688daf5e10562f7bb6f8a376895d52b",
+      "signature": {
+        "source_sha256": "dc02bd40580dc1e3ce965230ae8fb9ed58a1ddb02c7dd231cac2d48134ff6959",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00082.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c2c31b964cffa3cdafae6a28de3082c13b0200ef2ce79dd229e570226796ec57",
+      "signature": {
+        "source_sha256": "e9990e1ba89765b02d4a444f7daf22e42312979b67f1fd4c87787f7cab937c7e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00083.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "be1377413a90e94798a5bb8525ef71d11276d8df747b6c4dcc719f054e84ea92",
+      "signature": {
+        "source_sha256": "ac05f350575d3ad92adb1d0adad7d630d717b0404341eff2ec6b3ddcd2925eae",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00084.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "6fbf49ef821047efa0c90c849b67d4dc99e06dbacfade8999513a7b89bf9214d",
+      "signature": {
+        "source_sha256": "b3854884e22af05262f227a4abdae2b1af3ab1db1467c3835feed49f027ce8ea",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00085.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "2bab61ffb50e3932c6b6cf2fb19bebf143b6f5cc65cd300faccfe2d7e79c49f2",
+      "signature": {
+        "source_sha256": "461fdd13a15b6f97e0febbb9ef8195a5d7b43380db29af34c823caf7672fa19c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00086.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "79cf221062cb009cbcd972a9f304fa8d2df9199250cd7940d6d7f30d36fe5980",
+      "signature": {
+        "source_sha256": "be1477dbc9ad3758096055d89ca55ca1cba13a672ecb0b596b860824639f8349",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00087.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c8d8f09dfd844c90d2006c71874124587687a0fcd827956927da3f82426a0550",
+      "signature": {
+        "source_sha256": "70c56f368fb262b0d8eeef7567daba6ce0711912ca6a4628ce3e76e81dc5394c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00088.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "cd5c2e2392a2b18500b646746ff33132fdf81c568183f4c044305511c10c2db3",
+      "signature": {
+        "source_sha256": "5fb9cfc91cbba5d285064ca6c9d238aa2ebc9dfdcc1b3c610a175b851f8c43f5",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00089.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ada236b2d1912ee21808c645244cd41854a5ed474187f4f0dff3575e16682eac",
+      "signature": {
+        "source_sha256": "8a4c11d538a9568d42db8ecf61f740ac3dc1a202bcd856093518f047f75f38f2",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00090.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a23fe83a34b4998164687eafe69c8e9c8ab83946715de57a5ccc30abab685191",
+      "signature": {
+        "source_sha256": "c9d4ead171895794210a245179fd865f4350301927ac8bddd1f1c5ed68c1f5cb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00091.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "7d367c6a03810141cdb7c1c19ac94ca3886572cd2718368b188c33ede345dbd3",
+      "signature": {
+        "source_sha256": "6d11e4fc80e44135e0196e08412dc4f9fe1859d7b36c0cba149ad5260f568ee7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00092.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c7e788a937993c2415be31822b99f018afa9eafbd047193d9b711869b8bb2148",
+      "signature": {
+        "source_sha256": "5587aaf9c8c0a5f786a06f603f111b7d8ba84e27e8b72a10c7f2cf6288fa088d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00093.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "01fa2f78bfb5c2b19b1a86fae5d68ae951c112cc3b4451b708a520da3ffe8904",
+      "signature": {
+        "source_sha256": "62a3517cffed0599abaecec6d7d79d6dec0dba5201535f8f7123863ca5d9d1c1",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00094.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "556ceae4af89aa86bd5356e851c32efc412597e81a8cfc096151cf806b00c0b7",
+      "signature": {
+        "source_sha256": "57314e3ba5f232036b05146ed03bdcadf0394053e73a4bfe46430c103cc1df97",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00095.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "1ecc46bab7448288a038479069d9aac6457d7821e3e0af9f1d67c7961af5e74d",
+      "signature": {
+        "source_sha256": "43fadc768fde45591039c22e25c22e8caf0ab3947571799850d9dd7f5a84116c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00096.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "be9a8a0344a8c0112d58ed5fa6afcb7d55536611a388e9aa6f7e8158fad8a48a",
+      "signature": {
+        "source_sha256": "3a56d34723e0dbfc4e0060af580c69619225fd0144aaa50cbc8eaff65bdc4deb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00097.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "33d1e16ab15051f047b9a77b3f68dce4c1b83a4813f6e60f34d2e6420208c52f",
+      "signature": {
+        "source_sha256": "cb2a14ed4311d9b05bc049cbdbc6e48ac50c9d9aaf22fdabbd3f9140d4d9de8b",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00098.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5d6e5c49cf70be97a5d8f252b0c7b40e4a0c362d4fa3aa66efe180d12dbb6937",
+      "signature": {
+        "source_sha256": "3ca78716bafcb53d40c7b8447f0f1e1ff186104b3a2989a954a6e8bbaae8bac3",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00099.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "7cb68e142d9a5df1932ee73b368fdf7884c5cfbd2288166d1a98b03492ba90d5",
+      "signature": {
+        "source_sha256": "fc1c16fe1bdbe14b9dff943a40301b8d3c4446bbaf7945a7c53198a96c9c4eb7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00100.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "58417d12771eedd44572916c4dfabe3ece332f9a7806a5ced488c91ca5c3b80b",
+      "signature": {
+        "source_sha256": "100500fb7560e1f347023e4ee532e48cf0d7dabafbad2c349278a37b3e8d1fc0",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00101.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d46cd271aaf52b2e5d2a19007d7a9999ea9e210e84c492063ad72585f6349e08",
+      "signature": {
+        "source_sha256": "de8114b0e28bc3ddeb8c05ed8164cba2b7ad50eaeb99788288bd0ad0f2341249",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00102.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "991c6c5e1a0ab59ec8c42d9f492b2f25f63a8d0b09e790d95aaca8c9be97dfc0",
+      "signature": {
+        "source_sha256": "10ba0a246dc93f315cc3c8f2f76f93919e617dd441ce9f464e5811edf7c66e56",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00103.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "00c9f09acd7a73d4dd5c95887b2efad930d34eb53d919959181db0efae32f81d",
+      "signature": {
+        "source_sha256": "361ccdb15491375ec1a38e8f93fc75e67deb9c695c0d2b11717f10a8b783fda4",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00104.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "cd9bcf2aa5b8f113d69c05481946873bf5ac79f19932920a5a48b39245b258fe",
+      "signature": {
+        "source_sha256": "5995115a34cd5f8e472b3cbef1ea2f8292140fb5d6d5d7be36eaf2ad48aa32a8",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00105.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "8232e99cc423a63b66357d40057521b1ac5976d4902cb0796aa41697cead1373",
+      "signature": {
+        "source_sha256": "94af348d8d812f54451759d28b905a43c5cfaa0a32425a7d55d8c7d1c965a45b",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00106.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "bd36ed7782174e3ca345826bbbda75acc7cb82698e1d27826566192c4be6141c",
+      "signature": {
+        "source_sha256": "151c2b45c66fb66edfbbb0307e4eb89889371d6c14ebbea2bcfc898d1ce7c9f6",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00107.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3e5eb5e712f38ee70120101c43050bce6815ae85566c602d6ccb0f62945847d8",
+      "signature": {
+        "source_sha256": "2c80881b503ed424669aa28afb7a7efc1cecaa387b6631d64fcea6eba55f0e8b",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00108.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ac6978197545eb3b062d942cbd2222db1353023787b08cf744d23eaff68351fb",
+      "signature": {
+        "source_sha256": "04def90165a9e2c21519fd3954254f4ff9528022c6f70eb2b6ceb5893bd5f4c1",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00109.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "cf06cdef10bb37c02bc569ea4205d03106a8ea4b37358507c68eb835ec788dce",
+      "signature": {
+        "source_sha256": "974d553c510816e42a47e09587ddc216de57fe0839a92d34b10aedd002f8b872",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00110.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c2eed8966d600c45a3f993b2c49fd77997648ef1897aabe5bcc098902f3388a4",
+      "signature": {
+        "source_sha256": "cf9fb3b0dbe965dc43bb9a11ba894e3bb4b337abe40264aa104665fc97da4a72",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00111.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "492f7901354e3099d35a10e507e5cf799f7c338150c02dcdf5396bf6c340bb28",
+      "signature": {
+        "source_sha256": "fe742e0980c3a294104e97fdb4b3fa41e07bc7cc37145627a57d4d7c1e607328",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00112.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "1f0c5b36110d1a5103db0601f5f5bec7e9b994ead37b0272481f32307c524e77",
+      "signature": {
+        "source_sha256": "180a8c410f0f0784b779ab9aca5a4a175188d84059a2735bf69f503b51bb3bf5",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00113.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "dc445bcb50fb056879b63493522801567d9df6ba8cb9b9a2fc9ca09b2da7bd85",
+      "signature": {
+        "source_sha256": "01618f96d9bb8b4e9726ec21a471e4f9614a846a5124a995007fcf55a7a47d04",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00114.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9a6152d626215214156ec87d415251a7abe2c87f6664e72e71e44fa8f6796d77",
+      "signature": {
+        "source_sha256": "a671735ab49ef44d5edbaf65cae87cec019c061dc7e6583cafdb34a48fad9f4c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00115.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "be519cfcec7004de2fcd0b70b5a55919b1549263672d2ff92a5cf692a66ad4ca",
+      "signature": {
+        "source_sha256": "f62113afcc6434ffbd194f08baa7c7adfeb94e4e15636933828acb71b6a15a81",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00116.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8190,
+        "no_standardized_structure": 2
+      },
+      "sha256": "2395ea343486d8620eb4bd8a51b5cd62eff2cc31df00b8b188412ac86e1422e4",
+      "signature": {
+        "source_sha256": "89fb03426daf6a1140d5e12933b2435fe7c0ba38efdfb989d69173d778303f82",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00117.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "6bc3c65b852e478dd968cfa9a988d8b52ba204b3a47ddf80faab2c6308e9a562",
+      "signature": {
+        "source_sha256": "dd6d26c2e976253c61eef744740dce6f56f1c2839400c58f2e0d82737f5fd959",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00118.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "27a4b522d4b1366128f95e3e7eb109ff87723bbba5501417a5f0c250628b8d56",
+      "signature": {
+        "source_sha256": "098e45942b8d9bde87c9866599ba0c8756d3a57d60ea3893846741d9a119bf53",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00119.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "2f9de0994648136a10b21d190f2a7725c07dbc9a9e6b199746ecbc1ed2e5bcc0",
+      "signature": {
+        "source_sha256": "01a894578ba6136a7c0af0a948e3e65e5d53c9257a6000b0215791f64a219bee",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00120.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "4d91436966b34224d3921390208b1c43e64e56dc5965f3e866254b6f2439f206",
+      "signature": {
+        "source_sha256": "eabff675a5b07c71f997f24845ef3c458fa2b3ba203c11bb6355763eb51ba1a0",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00121.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "2c8f85b1c80ff5a4b9cdf013fb330cd95e061c8087a0af69cbd0bcfbac09643f",
+      "signature": {
+        "source_sha256": "d19a56257641710bce84caf4ec1e7e54ab86ead1ec631cbc590d61c35e223746",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00122.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a87e899306a210e0f32546d188de2d21a8e026cd93f3790b8af4b8d653bb9102",
+      "signature": {
+        "source_sha256": "415d2aeae305d72a52f208ccf1cd64361ef380f1bc658cf27c14ba829117e10e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00123.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3274481802b9f51f5713c6795a70b053967b782ac7e5dbbd1eb4fd1062d34ace",
+      "signature": {
+        "source_sha256": "0af056196cf067bf747991c99e64e896c10c09411445ae65f37e158fa7ae505c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00124.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c39058bab01cc79391272e04184dfd290104fc238fd7640e781a744f58309c82",
+      "signature": {
+        "source_sha256": "bb4c5100f674ba9f86efb371b39f27305198c89af610f7c020beba713bf15fe9",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00125.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ab5cf17f02e9510072649da9154d24840ab4f2d99a02e9cf1574edfe8bcf7801",
+      "signature": {
+        "source_sha256": "fda50964650cb184a8554d4c45d9aadfd730903205bed4b6cd333f34aa9f8303",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00126.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "88f01600f15702ec99e307e77bff5cf53385fd3e16a94b5edd9bb3313a47ac70",
+      "signature": {
+        "source_sha256": "2ef182ec5c3f85f722df22f21bf1afc1cc1c19882744c8c3d1035f1326797566",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00127.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "142b4bc616b69ca7a39cc2afb570aaea57c039bc79d82cb04b32237841d0cefa",
+      "signature": {
+        "source_sha256": "f06b7086c4fe42b9ad208aea9761e4ea1286e3bd5a86067294f0176831580243",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00128.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5080cd2d57f502392c505f67c5cbf95e08c80687799babd4cf4f03b3cc68556f",
+      "signature": {
+        "source_sha256": "ced6dba3847623b02d8b4ed770c479f2e9034b74391e2da9a29926f900aa100d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00129.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e830e650126526042237a43cd5701347ae09c775c8485ba6ccac25baa34f9449",
+      "signature": {
+        "source_sha256": "d35496db6e8d93572529052b69e6fe59913a36ea1d9bf16a8dbe19b94ee09506",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00130.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "0bea0c316ac783ef1a9c2878d2b8d9a1c2619fbeccd86931cc745a46877e986e",
+      "signature": {
+        "source_sha256": "e2d182fb298c84f6bb15d9d5bdf74803c491ae78957774267424b149da29189f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00131.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "2aac0e4b35d70124f0a595915ac7b7e998ea57b798a1d2c02fa83d8bfbf4c6fe",
+      "signature": {
+        "source_sha256": "f707dc7ddcda0b40b71f0580b092ef09b20a422f928ddf8692d411df04978ce8",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00132.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "14c1eb06cc5cd820c6fccc9afe3773ff17d93f61ea8540a83a03c46fcbabbd74",
+      "signature": {
+        "source_sha256": "4f174ae5be4f6aae105b09ef7063092e5c9b07561c2ed6e34544e7640aeb463e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00133.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "11309448a26fa058a6e25aaddcabe1e4d17621134f21deb1e4c21db69b47bee8",
+      "signature": {
+        "source_sha256": "c14bd6a9e14eefea4c0fcde5024076b5703c115faff73745a61df8c044cbf5ef",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00134.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d120a1400f135764d8a3e2c96ec344c048eb5bbe36f1423723ad9f28e7c6f13c",
+      "signature": {
+        "source_sha256": "88af6cfeb790fe3b9b02a2b3bc602041283f6767c54ce788e810fd53db552223",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00135.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "6f814ecd29b7b2744e0b93b07cf05fc16d90cd52dd8e5c0f74ec8416ca2deb53",
+      "signature": {
+        "source_sha256": "fac1d7a18349fb9c1a8ef726c167e0bfb206dae86bca129320208a4da3249aee",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00136.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "8c0e7cc05f561b45fc04bfe7b2c9ebc7cdc8595d7c13cafae38d6a968ae0737d",
+      "signature": {
+        "source_sha256": "1cc5bdd1d5597c0f1e537a4ce8c04218d6f1fa5e6d06a954770cf9a8dd4568d0",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00137.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e49d49de9422b08fb9858fbe5901fd6f608a68b877399e6bbce686a39a15e006",
+      "signature": {
+        "source_sha256": "7a299e6aa002b286cefd07a47b07d4031dede73f57830ba5598a82089ef80fc7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00138.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "cf72b1464fe272cb49b328284a12c68662d5f24cb91078b1a932dd9b35d85745",
+      "signature": {
+        "source_sha256": "bfc9d1d1cf7a10e0ea7008266ba545f1947ae02399bb390b77b859bda0ea2c8d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00139.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "fa58b0228a6b5f0de0a3ce1341822393c1d3827be6530ca4b06ae7aee733bc3f",
+      "signature": {
+        "source_sha256": "7370efc24ece7f846995d27b279ffd4f2337f2255f9eda8c7fddba6ee60a0b37",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00140.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "bddcb84f1478b77764651c3476f3fd4e5550a0a38543a50a7cadce2b4858845c",
+      "signature": {
+        "source_sha256": "45e48e47050e06bc06885c100ad98fad8b2273cec0ed7d72112f82be51d2a7f9",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00141.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ff752d99351772e74e17d77a5f2ee751db9cc1a9be11187b9661bd0165379f62",
+      "signature": {
+        "source_sha256": "93d49ca74fbefc272fe24cceefe763672af23a32ac2ab637235d444a6f5eb20e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00142.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e8f3b05b9b0b07d6bd723885b3cc9bea0491e850f94a967f0732c7275b06dcbc",
+      "signature": {
+        "source_sha256": "98fc79b89ce2821432beaa60207a80114cc19d4c181a5d1e9e1e8a6ab24b35be",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00143.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5c99755de6750e6794708f46515965e50af9225132d1bb685b4d8103938ac1c0",
+      "signature": {
+        "source_sha256": "ba8a11f5e4bcf078c540172d8a86373cadf413de33aef5cfec172e6a0cf745d5",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00144.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "1efa7891f1f8c392cef63b72cee6d6ef13b3edaff832c0c24df67e11244b66cf",
+      "signature": {
+        "source_sha256": "30f8518136246f5adafffbff5da549bc7ba1f486b2e429d98f8539ef273fd78f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00145.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "7dd4fda6654055d575950ccd09474092e2c492fb0f131860b00f68b26b572ae9",
+      "signature": {
+        "source_sha256": "aff847ddc51dd197ef3c8aeef8d3e831e35245e11f2f1886e8e6078888c1ccc8",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00146.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9c16c7b433e57b348816e81912f7423a8e0db476db5cca461088ced0fe142029",
+      "signature": {
+        "source_sha256": "c44f41ec2f3c0a166c51a09d975eb1326e79d8c6884839997096a139f5788d46",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00147.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8190,
+        "no_standardized_structure": 2
+      },
+      "sha256": "41ca2c113d947f558792ddbe904b91b74174f633f14e40093881956c551c01e5",
+      "signature": {
+        "source_sha256": "5b0f59cab0b6dc5335c993a880e8d883aaa5605b947962f2dbc0e08177264ea1",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00148.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "ea2d621cbbee88bac37294926e5ce2efbc7e0648c09ea3db70a04798b893e3cd",
+      "signature": {
+        "source_sha256": "bd5fa984032d459a5355c7669ec85afa86e472d98dc4c6b086fb01b814a08fd5",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00149.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "4c876aee65acc5d10c6299720d19cc3c5c5cea0b6972b061067e31cba0d62543",
+      "signature": {
+        "source_sha256": "8f795e3155dbd372413d66dcd78f0f44a3707e65d5db06d3a95d4bd141067279",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00150.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b7f6ef6a2621fd8dcabb161791f27a56aba50b2a5fdb97ebfdd6b223caf086d1",
+      "signature": {
+        "source_sha256": "7101963342cb2aacc8127499206ffca277e7e5e22d125fc872a69828ea297076",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00151.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "48bf0097f9ddbfe871636bb31e69cb85d22f6d7cae39bdb7331ffb307f02c3fe",
+      "signature": {
+        "source_sha256": "c6c9ee94053d3d469f6303719090cafbbfd5b646ef225f317bd2a99343022a4c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00152.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3e7ee2f9d7b047c8533fa64fa121249d2cc7ea5a475b3182ed31f54f465dd113",
+      "signature": {
+        "source_sha256": "485cde0d0af5f48cbba79ab120dfd5b2681a9216c60748cc6df6f755c22d082e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00153.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "7583395fc94752bf4b7baea69da3fcbc6c1515d349f6b9f1a51b99716e6d96a0",
+      "signature": {
+        "source_sha256": "ce8b85e2bac57e34d98d71cd6e0946c4d09beba3e04f537e2e5d5f820877b869",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00154.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "1ff5dd7fa246ac776e524444a754056bcea2fb1fc2c72751c9e559690d3b9fac",
+      "signature": {
+        "source_sha256": "e4529362216ad8b745301444295e244998c16674a128d5b13ee61e8c0e6e92a5",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00155.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "651c420256bafa577948c6225f5ee1877307e347e6fcc54d06fa5b850306c287",
+      "signature": {
+        "source_sha256": "84d3e1f53ef14e685a4275fafc3573a287dc063b11dd4841338cc3ccb2c06dc7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00156.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "8a26bb736ddf2eac6f940b4bec3a511ebe3d335a64509817492be76e88cf8e88",
+      "signature": {
+        "source_sha256": "d3b091738c43d202b710a1313d610b0b18ffc32ee55616eedd7b83fdfd99d854",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00157.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "7b499582e2dfed1dc801bf63e4f75b4c0dd3fb4fd7249d28300c87668ae605db",
+      "signature": {
+        "source_sha256": "556991fc2d228bcaae5775ee417c779b29590b348e0c5e9d4da1738d73ca27d7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00158.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d1826158c99ccfa71952a7d32a8768aa10961e4dcdb8a70520dc943b24648c4a",
+      "signature": {
+        "source_sha256": "4dbdfd8823ae725fd90c36b1d33493c3464a1d58bf337d014fdbd2ac88c804fb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00159.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "afa965d7854d2c703dd1e083413cffc151673d387e564df232efa09e0caae1ca",
+      "signature": {
+        "source_sha256": "beae6376c799227a40b5109f877f730947ccd5fd3c0e60c13d246f85d0dc271d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00160.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e1d1135dd436ab4567728dee47201948f979055adecac54a9ac092334655e7d7",
+      "signature": {
+        "source_sha256": "57365bc703a8208fcc7a10ef64d46e59a5ddd2fd1eff225c76c01064a0b13193",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00161.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d26508c6db5ac3dee3938202634f64336d39ffa74ae97a82353c8b05c765846b",
+      "signature": {
+        "source_sha256": "3eafd085c5a27978bb559039e232ea34d3c009055ae5ad7bbdac0dab0729f42e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00162.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3f86a86bb323e1ab41f258180ea0951716b4fc114773f60438b4ee8d040f441a",
+      "signature": {
+        "source_sha256": "dc8961db7f1c2a3ff6dad12e56e5dbc670c43542644882b50aacb9b52cbbaec4",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00163.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "040a85525d8d8719a57803161d9c0e3ec5b7de4d33298a326021b5f7d449edfc",
+      "signature": {
+        "source_sha256": "1ee68f42827479eb73e85284fa9702d3e865d537db6c3b773636b5cfd866ef15",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00164.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "43e999becc4a52ab4369e317505641bc1c659e9274258cb3d1edb143090d4c61",
+      "signature": {
+        "source_sha256": "963181c30a3e28e7eee346e44717e7c0fa5b392dcfafe3a1f6c0a83538328a8e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00165.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "2574145d55806663da8e313ba20b92ba12212d56935d29c2957a57583e8e14bd",
+      "signature": {
+        "source_sha256": "59452af1fa19e23400d96bbe504454346769bc790082dcdb95889f709c056e9e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00166.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "8d7304f4c87788fb235b95c7cec0d3bf1f1defa41de465fa695365ba258df552",
+      "signature": {
+        "source_sha256": "224a85d3757e9ce87c93a347ba5538cf3f844d952c56f024639f5d49a2f8fec9",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00167.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "0b84d33953faee3399f984de853eddf8e7d1b005def967f0db866594a97d49ee",
+      "signature": {
+        "source_sha256": "9b93d4a39544c4e15d110c1109698646f847e3c49e0911e4968d8d1c93f5b1bd",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00168.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b4e6ec5fc16f0c3452e2d2b137d804aed947b8b9b19d0f5d3c71e7bd24e4b7a7",
+      "signature": {
+        "source_sha256": "fe317ce4ccce43b5ed213ab06d06e0d7bfbd7873c5b7129605c76dc0669d0a1b",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00169.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f2a27649feb755cb355063d9a98861cfa98b94f1b2cd3ce6e6e455db8de8c183",
+      "signature": {
+        "source_sha256": "874807c0363189c1b41ea492904b06837dc82388e2e6451e58c37f32fd7e3664",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00170.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "0a4f0d52c6cacc4fbbb38654671e591a67b502662ef08d3a58955cf20d4867db",
+      "signature": {
+        "source_sha256": "0553f2d70edb1ef84e37d26e94f674980857d2634294edd989a5d841cbe64db4",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00171.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "57e7188763dcb483f83cac448ce983131a50c161d4b6376b60efa9935e4ceff8",
+      "signature": {
+        "source_sha256": "9d8f8a54896f57aae13b0f7a25e009227ee0c14cdd9ecf6f0a8bd516ffb1d08c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00172.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "72370dafcdb81b630385d22d622dacfc8ae67d71f66e99eecbfc075b2bce6e89",
+      "signature": {
+        "source_sha256": "c05cb558170645a9e04928c39de40f902ed5d37184e46b174a4180917f09b6fd",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00173.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e43f1bfa5bb8e70c8675648b6d9e61869aadfc5941b14417471fe52f3906298e",
+      "signature": {
+        "source_sha256": "ff7e91008c5c5c2d7392b2888e87f01bf6c10994fc92fa9c0486f0e3d4c4144f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00174.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "0c74682ca1c9833cf528765e02df4b4e49f7dbab6faab4f2d7c0be4dd3029764",
+      "signature": {
+        "source_sha256": "bf4d9f5d2ff04e493383a5eb40bed623bb540271e5fabc42aeeea576b237e3d3",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00175.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "1dfb128043769c617502d715e9d5b7c2021cfc80ff4da9fd5c44c9e2ff54fe73",
+      "signature": {
+        "source_sha256": "641d8befc085e422ac0c9636e065658c133add59e540cc659204c04ce264e061",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00176.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a84c52a8d39ad8ec98e7205b42b31258095ab359678774880d788acf4456164c",
+      "signature": {
+        "source_sha256": "c62bb078ca804e0595fc25c47180baa8f64fcae18bc5d0573675e4882d2655f9",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00177.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "eca37227f777999c4804c663906749355861c83fce151891c59ce11c8f26d835",
+      "signature": {
+        "source_sha256": "3b25fe0d56082af3d1b534142c2d877e5ed3729c6e2d78172eaf25dc4bc3f3a2",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00178.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "0a63a5378800d28fb8fbff46cdac1e94fda19001313e15890276452bc16dea32",
+      "signature": {
+        "source_sha256": "b0d487f5aaca34930f5980a6fe8c76cdb3ce94645d7479f1250b396e7996f404",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00179.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f4ca6a2a09e25c309fa319f1fc7ac4c0a9a45b0a2cd7618b63a7634464b4cfa2",
+      "signature": {
+        "source_sha256": "63515516a45d1f3cca64b220409b6b7ee3689742401c055233eae374a1c24c91",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00180.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9289b410b71ffca7e7e8e4e89bf8103d3df5e5fb3bb294cb902e917d227c880a",
+      "signature": {
+        "source_sha256": "8cbff099ae49a7d59c78c4510bd55266fea015ade85a3366da8ca955e46a1d49",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00181.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a6ca1c530a43da69cc1197e1972bdf23d97e57252680eb6be00a0102c1f1b093",
+      "signature": {
+        "source_sha256": "77dc2f41a6692efbca8ebff9a72920a20eebca2a174e4bac2a53509e6c3257ab",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00182.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "0df12f9b52358e1de353bc07837d4b5d310451c1171e334efbc4be08d675323b",
+      "signature": {
+        "source_sha256": "e4ec143b9a73186dcbc76cf576163d78d72f9e0a7aef2c03b3b2061b245d32ab",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00183.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "24d41ebea0a266de1d841c7b066527eaef8cd9796f55a444c99d880e325bc4f6",
+      "signature": {
+        "source_sha256": "880913469efff2947e4eb9456d3f19b27dbd003ac0d2935d9f4b44602053ea71",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00184.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "6c099b7124ea61f59cc357855475da6b8dde29d41c64ae179027a605570762dd",
+      "signature": {
+        "source_sha256": "ef617e5f9079744f79f3053e835d710052baf0b187a682c0b41718701132248c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00185.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "6aa16f0711e555fe3d9245be8073b1eb5fa28e5f6ad32ee1de0e06291149d9c2",
+      "signature": {
+        "source_sha256": "9b074551af1dedcbad23e3f82574b8b4f36999d8976d4a96f5bf25a5371e5bdf",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00186.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "74ebfc94df4e2b5db738b3de775e1e59d929337d29f4238285d994e01958e5ee",
+      "signature": {
+        "source_sha256": "8b04252370e89fd772d9f8745fc00ff8a8cf469d2b06d406f589db6ce4f9029f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00187.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "2140a00c07f8276f9db5039b0dfdd2eb5097b5a03cb6e91365cdeb583de3dbf4",
+      "signature": {
+        "source_sha256": "c79033d552b17e14db88ee024e8b10041ae2cea64aed48e408ac077e5dd050bf",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00188.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3d7631ce8f8c004ef5e7275355a6db41fcfb29743082f5c2411b794da8e0c23b",
+      "signature": {
+        "source_sha256": "1856ea0db539d888561e4faa93036d2a69e917581493f34a0c254dd19aed78f4",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00189.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b2a740ec22bc9f7e9c8a59ecec1385b1fae582fd5ec08087f711b285b99f85e0",
+      "signature": {
+        "source_sha256": "13abbb3d8d8241defce6a252e4081f82838ad40e4c9bb34ab65af361932cb800",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00190.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f317f7cb57d4a387e130d37ac8af40a4ac9724fda0b45de1df1ebc9aa3dae2e5",
+      "signature": {
+        "source_sha256": "8a00e14ecf53183a67dae08f52fafe69e8a91b6cd14a34fb72a65b2451c1fedc",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00191.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "2361ee24a87afb30a33c016d73433c38b1bd2ddacc8897eb0dbc80d984d2e3ff",
+      "signature": {
+        "source_sha256": "d7b82cbc4c56b3d351426587968b0aa29df9a8b787f1120c247086350a5fdbdf",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00192.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "09a89bf342374d900b35243b78f0e84dabc211272f494414d7e5bbdb0c91aa17",
+      "signature": {
+        "source_sha256": "fbbb91276634cd1f31d487a9f437c8a1c337dd0097aec255bc0f6486dc9ed6aa",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00193.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "0cc564c6bc5ec7d525b7b1b4b440ee85f2d47782ccecda83d61ccd9922353ddd",
+      "signature": {
+        "source_sha256": "89c451bb6de1a2e0dc2c5e53a0b7139a6214003160741e66a8f2f7c1a7240f11",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00194.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "dc8c3beeb39a6ec0803d7a2fc460fadb85754468a858590c5788dc79aff27cd4",
+      "signature": {
+        "source_sha256": "fc08d53bbe481a2374660495047c77798e81ea38f8175949611056c3c91fd410",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00195.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b5e0b12c49c453da19d63a84ebf7ffdc667e3904367f497c0a1af2c22009f17a",
+      "signature": {
+        "source_sha256": "37e1c3bcefb2ba708172b59aed9fe5d44c4c533a952cde88c423d1d1f61b51d5",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00196.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "924933ae8c8c0c8f8c78f2d7989f4bf85ac6848c16d304816325f5d83e50263c",
+      "signature": {
+        "source_sha256": "0f60d2974695c203c9a58992f6db7b17b6c3ec9cfb70082834445331db5ac3d2",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00197.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b0d8dc198d0e05382e5f5249a434bab451bfacbf0d79eb05668a39314bf7eaa1",
+      "signature": {
+        "source_sha256": "44906454d5173760e1016885b6befb6dfc42e514d80e3e2e8e39a2576ea6a147",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00198.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f67d48dca25d34f19d854a05b192130bb78f31528d725df6d79bf0d0291d1607",
+      "signature": {
+        "source_sha256": "ea1498ecc8b4eff35ca8f02fe55fecd55e087c8791b7f713b8d38c9deea87060",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00199.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "4368e225ea019f9595796195b70e52c55a54b33e62289f9748f913e68eff0a28",
+      "signature": {
+        "source_sha256": "f5b669bbf203532901eb5c2deeb2cd398850967e738514c67beae7fc78e2c767",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00200.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "aa51d71119d3345246e1f4b8513d8d7fd134a9d1c40988c3d2165f0fa21be502",
+      "signature": {
+        "source_sha256": "207896ee1b3885c0242c6b82b56f5be41fd17edd78615160cf2fcf0087397754",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00201.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5856d3881e956790b7f30ef784eaff90b1ed1e1ae320706b98a6e8d5de14da85",
+      "signature": {
+        "source_sha256": "d6061868ce46240ba6a1643725a324ea46b49cfc8919a1463a935ec29dce7bbc",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00202.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c66c7588f5f6a07cdcdc8a14b7c66513c0aebaea076bf75fa50fc561b461eb7d",
+      "signature": {
+        "source_sha256": "f8418695d3dcec1108e95b52dca0385d784e3bdc552e3deecf68e31af5e34ace",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00203.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "90fcfb07865f399e185e1bbb95122f28d97db2bf85cb1dd63064d012e785ae6a",
+      "signature": {
+        "source_sha256": "25dbf1d606c6ecfae51214387fec5b0c1e7e51087bd5a93466aa741e2c1c8e4f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00204.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a9de8d8799439c5aba587015e5f324b07242bb3de0c340d38db7695fdf9d99ac",
+      "signature": {
+        "source_sha256": "46441ffec731a5ed3ea05c8794452f73c5eab95b2b3c7b63ca2292dd2c45a665",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00205.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a6322c37f4cc5137e2aaf7f03333d4e41bd429b115aa0168f2aac3acf8ce4403",
+      "signature": {
+        "source_sha256": "ac543e2eb6550e05f3df00ff4bf5e383dc4e9221537f750a0cac46a6a4a4b3a3",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00206.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "38347b16061bfa6f21912de1929c8a7b30a45f3b2188c15f1416266a161d1a32",
+      "signature": {
+        "source_sha256": "77fe416875524828a9aaa163c1450ea2f2912c6cbf5708074c80c29ae1c33178",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00207.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "1cffe4f71df354badb9d6388224269ef3a8f847d5861df8212cf2d9e8dc2438b",
+      "signature": {
+        "source_sha256": "55df10ee4fe21b5887e01d418f862c9a010e75505a687798df3a8b1b16d54238",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00208.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c6a9c2d27c91e7eb66416ebd376e161c1540e3faf087b59ed13863a1e9cc109b",
+      "signature": {
+        "source_sha256": "291f40e3ca179089a0c6081f9db8716cc83323808b2f056ccb560489d5199f40",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00209.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "bb53132e70353e853735662ca9ce003952acdd35ba9eece2a4ab81959d64feaf",
+      "signature": {
+        "source_sha256": "fb87c82a9bb02a8559f0658a6a5e46609ab865d22823f00726e4a56dacd41470",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00210.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a52b6ae3e4d02f3640c6eaea8d01e50f66757d10327a50bf61896618395bd4e1",
+      "signature": {
+        "source_sha256": "d6f6a46bc59dc6c43eb18c91b662c1216dc4ef0d019dbb9d071e81d78dc93dfa",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00211.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "bde48067d6e25399c1c06d5da12d4a7edf23cd4230cf5c107307a2ed86a0c44c",
+      "signature": {
+        "source_sha256": "867b72cc6e5a5622e64a9c09ee434346c1a238a7ed09dc7ec4d9a7029a974a5d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00212.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "08b08ce568723254fab9906e4345783839485741daf92c2ac4b9bcb1a07a1589",
+      "signature": {
+        "source_sha256": "ab0912aef2f024827313f49eea5b2a59841eaf9924671df25d6fa430b22ddf0d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00213.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "0025d89a933cac815cec9f4ff24713a2f6b4dc93cfb217488e8b77d39a793a03",
+      "signature": {
+        "source_sha256": "3395afb8e2a871bbb52a2ce4f76ba4e052bb5b4c7b0708813ce810b0aeb5f5a2",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00214.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3a3a16cc8474e1ed1fe392655f2ff37b7392211bde006475bb2bab8c9ac57c02",
+      "signature": {
+        "source_sha256": "e9ad17bfa433b9570a3294a5c4540d898c87159500712e179f736c1364c2a416",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00215.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d1535e8b430c16ec90338fdbfe6c59803a4da589b9f9b0bc969ed36eb0736343",
+      "signature": {
+        "source_sha256": "65da3feeba76c427a71993ff4d493d75702a73760f7321a43667adb466c5fc5f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00216.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "69725c3d8f6cc8e7ff402bc8c8580ec82336a2380b57ad1f362278b148fe81d3",
+      "signature": {
+        "source_sha256": "94ec16cfc6c058de4d43cb2f1dddaa32ac1765d614eefa04fd7175517f7b7e6d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00217.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "efaf828606a1dc157f8ac7860a886c0610fe870adfd0be3152d77ee2244e91b3",
+      "signature": {
+        "source_sha256": "a0aba5e8073bf41e098a8529e81d16c7eaf375c56366a7db242368d994db0454",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00218.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "8a0ef0a9be887eb74cfa4d5379620c44a9004b1138145b927c704a999d08dd54",
+      "signature": {
+        "source_sha256": "1c8c5a047c7cc76858a11ed7af8db5d23f4475727dcaf35236d7f694a8e0a8fd",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00219.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "80712c6b3b162f9098aef1b522b9f91f9a51a2299dcaad8623fe74369a0dfaf0",
+      "signature": {
+        "source_sha256": "49fd2e16113db53a5ad405899d1c4e783fe5feb71e2f179f469f78d0c7a193cf",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00220.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "65ebb7ce01b3519fd737704b9363519773708c6b61b3fa62ad2b1751d6f88093",
+      "signature": {
+        "source_sha256": "3ed263a5300ff92b48d2821df50bbb08f05027cc31e2e928ec55fcf36ce161ff",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00221.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "94a793b453c1014cb04c89070a0156b504a51901f46da301a155ef0db178e3d3",
+      "signature": {
+        "source_sha256": "d6f71692659ec7fccf74184e2de383e5cc63a5f1aa89967a84756996d411c51e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00222.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "15b3b26760160af112572fb37c0b859c34e49275fc17026f3bb0acc4bbd040cd",
+      "signature": {
+        "source_sha256": "e3fdce99d3f3d8a06dd73ac22109acab5db3449d424d66778a634c14165b35ed",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00223.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "4c3e5973ca75da028718c03f58f53fc930dad627c0e82bf50831d46bfc32ccfd",
+      "signature": {
+        "source_sha256": "03bbfa5d21c964140388193f8098d1f49f6bcb53a1319f9a8c007efcf09ea6e1",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00224.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ea90a47cbc83a08820324a354c67581542daf6c7b8ed572cadbf047fd46ae85c",
+      "signature": {
+        "source_sha256": "edbc5b31b6367525467661a3a3811119377c92feff225e13105fc202dbbebe57",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00225.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "cdcfbff50891ac14ec085f161f034008d14c652d301ea63edc20bb821d0aabcf",
+      "signature": {
+        "source_sha256": "0d8fddece2635eeb608351737081774188025fb16a21028d5c67ed21149521bb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00226.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "6ebbf5ce15d1ccefbb77fd8499b26ae9f47443b32a852ec2120c397b3b92f2aa",
+      "signature": {
+        "source_sha256": "62644d0fede60201575b7d55bea1dcf6be864f4da9d07b210eb9c7e6d846ac09",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00227.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c25e9e27ba2b1e23f0fe6873a66f44946eea122e3f2f71fe73d98613a51e0733",
+      "signature": {
+        "source_sha256": "f9012e6df778f7851a4abdbdd15c30d55b1742c4591e2529500e749fa97bad1a",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00228.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "260fed83d8ce77ade3f8473349056adae804e4f7ec2058f3aa21797ededce3a4",
+      "signature": {
+        "source_sha256": "ca660af0b7f8917c6d721b5ca2315e4b8c03e2cc4ce18c3a982c3dc7084843fb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00229.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "74da6b6f469ed15f6acda769115e971d0a050850f19ab68b2c61157e3837f981",
+      "signature": {
+        "source_sha256": "efa3b372307007aba45339e051cf99fb937bdfa35c1d16c4609449d52060eef4",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00230.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b74e110d8977f46044a56b327e8c2719c88f7be971f1deb7d77562879bc5928c",
+      "signature": {
+        "source_sha256": "3974fdd546cdb518c183368881bc71f8b061da62f6cba79d706b2ac9fc5603e0",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00231.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "512efb766f2ae6b6b2110267f1431aa1b8bfb2e5a566bc1ad988e8a43f2e1ca0",
+      "signature": {
+        "source_sha256": "b039cc8cceec1cebf82d8d0b22e8040dc039f916366cc184fdc14b1b2d739e19",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00232.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c7ade7078d7bf0aeabcad533a762531c719247d0f5e5f37a16ee577143a3aeaf",
+      "signature": {
+        "source_sha256": "0aaf2e42b5f77d24a66e2b7298d848a218c295d4eda47f1e0173a74818187635",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00233.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "78178719dbf1d8d6ce78bc80cd68fc12b2060f20b128e45047ac04b5d9a75dcb",
+      "signature": {
+        "source_sha256": "d94a2f85f11c2509d4eeb910c4230257a91161bbf2963c13b606cc68ab9b1aca",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00234.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c1e54bb6dfd2671b26a1058fa51cfd38bbc2f8ca49ad8db936976512d8deef75",
+      "signature": {
+        "source_sha256": "5dfc796c84e3678b8dfd23b57a7440682ddb1578347c92f1d700c3b910ff8640",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00235.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "1e87ef42ceebe8246115a89c1f7a05085813879f135cd628c59e8bf24ce6be1f",
+      "signature": {
+        "source_sha256": "202385038dfa6f01330193876df41dd30da12ae6df31c620d4c6afa92727e0c2",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00236.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5e821cedca470b036831b347bc4f9ba0ece743ee7d8ea0d23c3f3578262a82c2",
+      "signature": {
+        "source_sha256": "7d02bcdebf83480585679c53ca12d0588782af00ee1495123cad417eea4e30de",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00237.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ca9aa24d9a4107bf27701c041e0ac5bd1b34bdaa0da91cf955abf7384c7d41a9",
+      "signature": {
+        "source_sha256": "53de3c1c1837f7f28cd023c4a7330d2eef46017bceab33108f6c6cba12492ad7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00238.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "702c20162c4e5174c0927121f3b104f0b43c3c40dbb3c64a42ce75dcf1cc5312",
+      "signature": {
+        "source_sha256": "0ddbe5f89068909c1515513b1f5b05465166496de8db0d2feafd2ef3b61f0405",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00239.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "15fe4b103156a5b7f774bee88ebfcbd0600a399795697173225c6eb180665489",
+      "signature": {
+        "source_sha256": "fe0c17426e371425d48fa53de1f827b93be3809800403ccdbabda0b048ac6483",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00240.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "535fbf7d6fef6e82b968b8dc08fd2662a85eae0e4e7a97d7048d335a7e6c565d",
+      "signature": {
+        "source_sha256": "82ee57fa099356a7f164552ddff73b95bd7dc168abf2c11a4dc8c832e01b785a",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00241.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b21fb496cd76ffc46c401c89290add03f4cd74be6b263aa60f3c3bf8101d5600",
+      "signature": {
+        "source_sha256": "c4bab42d1e50a6ac8f6b2a6f1933d5bba324c3b6a468c91d54c2de654cfc8c12",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00242.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "00a09d7b739f87562b5d5df9380879757a0685e66ebdac691e5a3db510b90155",
+      "signature": {
+        "source_sha256": "99f7aecfe98cac0f00971d622ace92e51689303a018e4ba06a736a51aa9d5fd1",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00243.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a0b24d7d4d582e234ea6bbcff6a0ad0b53d38d1ded12b96ac4454d1caaf1dde9",
+      "signature": {
+        "source_sha256": "101e284db3e7f611a8642baf23d76ce13ac4597265496d0f6d8f74684489d3a7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00244.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "609fa45e88474dbb53cabc96a23f3f888d07355a798e9fa32bf5912c4044626f",
+      "signature": {
+        "source_sha256": "56780623300f02b97f1989c8ecd7e6914c6604f70cb97f2df389b5bb0238adab",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00245.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "28c67f77ff1feb17942ff9db96615cfc77e2e7fa78875e029da0f1927bb06611",
+      "signature": {
+        "source_sha256": "2bf93d5c9f8d6152c8bb2d1ec406ddc1eeb97bd0fc80b91459016ce37ffc8451",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00246.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "0b18d990f6f1b3859cd327d47ed28dfcc2f03e4a83cf251156234ca9608d9276",
+      "signature": {
+        "source_sha256": "10319d956a6fcd3cf74b006914a6dc3b91571b7f961ee8bf88591a44d5377697",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00247.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "04074f815360d641e75049c2c42cf3b857e0a39daa280d871e16abaaa8857190",
+      "signature": {
+        "source_sha256": "8822d2c9b3d659b522f58f09eb3d358953f86f72d797f91f9e29490ab7bbbcfd",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00248.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d220a9f8b3245354ed16de9881ff032733818ee50b1db7076bf53da43a9d944b",
+      "signature": {
+        "source_sha256": "ffcb01c8dbc08d0f90a8dd1001daf6efadbc34895626a4798f5ebc72d0b4c677",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00249.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "8875ad404001c21b14381da08a6ed44e4c138d7d91431e51a7cffa0a78e6ecb1",
+      "signature": {
+        "source_sha256": "32edd140a0b6f92ab6a63cd63e5a70ebc3da455559e914a15cb51a36925f08b7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00250.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9a2316f1b6e56d312034ae3d38c0233b8b311a38e2be639c39371c77d31b9399",
+      "signature": {
+        "source_sha256": "19913f077fb57a9b5df6fece59c98927d71c79c03d3f830862e2cb8c89b091f3",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00251.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "fb9732852f2ebf8b4ad6e6e4a5897f2eb3cf218b84042929065aaab1436867f5",
+      "signature": {
+        "source_sha256": "cd4c16ef12e437d0977eaed6849ae101447b8a64033e83a0d472ab96f89bad4c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00252.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "cc637a42a6fbe7d965afae1ed6390ab5e4535f59148cf5d98cab52488e600d44",
+      "signature": {
+        "source_sha256": "70e1302b6783d0e018753456e2a6741fd3007b198463db0cae12e48360e31d9f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00253.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "4cacc8e0b07d18349477d279c4ad1e05dbf420d54b27c5c0e37f97f22b708b54",
+      "signature": {
+        "source_sha256": "2b368f64fe15bd2a4d28d5cc0d68bc56a49dc1cae957598ed3d0517cbbe9f279",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00254.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3036ade93779fa1a6fe5e1383ec2bdc45373178b47669a0e1b4349c475551798",
+      "signature": {
+        "source_sha256": "0719074e7b0c1ae5480c196c7bd46c0f9a515255853a5321e9b441c6b1799597",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00255.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "58eb682e0df5c403587b9c55e168383e84da8e5dc1bc3b51e6841c50e07fe2cd",
+      "signature": {
+        "source_sha256": "3ec568f2914abec802cc6faa53fa0002086896f0165824275c83af1f3529f0f7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00256.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "01576456003ecb6d7550557cf27480579923e6551a3bb6d9ab48cbb97661d9af",
+      "signature": {
+        "source_sha256": "7b41fc15661cb971ee93fddf86740682c53ba28ba099d4aec47f212b9e9df615",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00257.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9eb1d48a0890a4517171c9cb815d3fd6ef7a7f141b1e28dff6e02e9d05799edf",
+      "signature": {
+        "source_sha256": "186e9c2b0f9a478207856846ec99ecf8289c1b4b37c1ce41d867b33c0e465d00",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00258.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "75326f50d4f63ca4612235d9b114cace898f604cdc742bd4bc68557f15810034",
+      "signature": {
+        "source_sha256": "384941da6ffe22d950a637be58837885d3b17cc022118e966df3d40d81320966",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00259.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5f3edd3a2f833d2d055396a66c4eaf112c1f6903d82a966a8d40a9b4ee49dd8e",
+      "signature": {
+        "source_sha256": "373f66a73cbac6901801574c76b7a323bdb996105472ab79cbaa0eb580555067",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00260.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ebcd99d414d9289ab83795117feac119663772e4eb329220041da0437bc45712",
+      "signature": {
+        "source_sha256": "19a3b32add3d78c5c4812465c0e86bf64140519ddd00bbdc4580a95569be3e77",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00261.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ce602108c7fc8d8f5a3d5735bb68ab2c7b93c16cabfbc8d19e100569489edec3",
+      "signature": {
+        "source_sha256": "5b349c00f4f4788b351690af718a1c8352f307176f2f7fe2070d77ad3708e117",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00262.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "4e6dbbb446c9e33d198a0c6f28ae8d537beb50b1792ae10ff2e123b84d015ade",
+      "signature": {
+        "source_sha256": "574be8a310d73e13c5bd9f8bb30f85a92ae99ec46e8f97d9ba1d1a8a1524f759",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00263.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "84390e1297f47ca51f211fe8024706a96700b39ef48f196e0609e7e84401f176",
+      "signature": {
+        "source_sha256": "1545a26d1c4791ed9bbd434bf860000dde88d3ee0cdff07ec917740dc2a3107b",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00264.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "32bacbf8efd0b7e8aaf5978c0bf60ac605100cfc63125a3699465a176cc76cd8",
+      "signature": {
+        "source_sha256": "997230212b61ac7f6a707de7a045a1ca8d1f910044ae0264af101c4ef63db930",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00265.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "65c57a61988d98a3e0c7eb3f15a5c1f819c13a87b60b6012b22b077878c6febd",
+      "signature": {
+        "source_sha256": "e5580297c0a58607771e9960b5dc2ac5193775601977e81c12bd497c8b775b05",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00266.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f6768fd44008623c33215bc89c145bafc0b22d92a815bb90f5e39568c2455c10",
+      "signature": {
+        "source_sha256": "93beb211873797c51b10a34b715292c7d357dbc69d23fda802cc697842b0207a",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00267.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a724fb45aeb4e4364022b9d471851e318a82456535f6588c6b9d4236185b8b93",
+      "signature": {
+        "source_sha256": "7edc3a843de65af730cb2dea244476469693ecd722d6394a43c929ef8436ad39",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00268.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "7ae5aae02be9977f03875e5a1814dd6908fe21ca0aa9b74118b79de4736874c6",
+      "signature": {
+        "source_sha256": "a83dca3733f832035479250f824830be65c5adf141175d48f642400f3e9a30bf",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00269.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "09b98ae02be39a2ca09bed36d52fcee712bce1e71d67598daf91001ae0519933",
+      "signature": {
+        "source_sha256": "58bb4d5f0bba9e6df0e983531cb72f84ba8509ee898d1dc036cb13fc1d3dc384",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00270.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "fbaa8735339a1798cb711af23011f4b72c8baf1d4d1ce8dfb76477e4ab0db590",
+      "signature": {
+        "source_sha256": "92ff8084aeda5f8ee51b524f9670df2a6a0a3fdc03e6db4d45c7453c5ffe7b1d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00271.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "eb1fd246e9f3ba6ddcf51b618c7748fd8f8f9299e15a24d52b8d06c77ba4bf1e",
+      "signature": {
+        "source_sha256": "55f6588375eff1c2d355892398257c1a8c19d0690e882da64f6237cea992899a",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00272.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "6bc47878ba2a35305f21801c1a3733a7b8cb9efed0f35f52e90b5ef15ff37cab",
+      "signature": {
+        "source_sha256": "8349791cd3ac84bf078037049e0b955f7c1e60283b33f39d2560c974a49b53e3",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00273.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ade01413d0d4885e1bac121292b9b87834b4588e33df46c66be0f0b98737e229",
+      "signature": {
+        "source_sha256": "8e83113d9b093c7ce1d064ccfceea12a32130be31c9c5fe0948d901a00387509",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00274.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "776c63a8c847d6f77afebd3d5bde32e48958df9b845be2428722795048ae6785",
+      "signature": {
+        "source_sha256": "c5a65eeeea32ba4eb1123860ce97021336f5d14fa01ca6974ef1356ef6357749",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00275.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e6b8bb382b9e69de8d86bc9c5af9f1bffd54c2fc6859c887d555c1390efcffe5",
+      "signature": {
+        "source_sha256": "6a5abe19f028c64b7580d3a1e34c70e25f749ed4460f009e0d0d40526ca19f66",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00276.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "08745c9f0df9f06e7f579293e77152ed08dc504df54298817a983fc38d68f348",
+      "signature": {
+        "source_sha256": "df129c27e866b240e980b4a386b5a9bf257edb653cfa4f79795d0af98f0698a2",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00277.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d69055b36236e97ef16154792986825502412ec2d8775119fd6106d4797faba2",
+      "signature": {
+        "source_sha256": "3c989800563d71fa005e0f963d32c32f44d0eed4f498e02290b99c2a11b9e420",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00278.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "76ae824679821a30c2867aac2fad239dbb4652b39b41ba8c7aef8cab08bebd4a",
+      "signature": {
+        "source_sha256": "17825fdcc0a4358edd6c316fd87a6947eabecc3d4720f5f9f59f8d409e8336ee",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00279.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f1a99cb49bfc1329a88de27f62f793f00a73e880d634ff6c62bcfc3145443a1a",
+      "signature": {
+        "source_sha256": "c874da282876a0cd07ee4bab7629b4eacdf058523bf2c01303947e5670cc7601",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00280.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "5f4f4feee77924f4087f6a422783ae094d31f9b470bf5a3bee22b8840a362542",
+      "signature": {
+        "source_sha256": "d3496b25f76251b5a57c8165bffca123d25d6616de65f2f67c676ddc90457826",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00281.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "fc8a3076504ea23736124a438e66ddb7a1821202f9974e6a45448692e05a4842",
+      "signature": {
+        "source_sha256": "ef8a1918f632089c3785618fb9cbd090ac8c4a13fd216b23c7c23506d932c1e7",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00282.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "80a1a527ff6a60712427914d761e3d52a580aa001e92f618916ab5d094bfea00",
+      "signature": {
+        "source_sha256": "f7c093d0ec05cb1d2937be63bcb62c3a40764848bb05566e9cc8e36d96fc64cb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00283.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "fb48da00b9d892057a5e82b6944b3b42b1b4550bb5bf9985b4cf5ad1f92d5705",
+      "signature": {
+        "source_sha256": "a3b9874036e9d87600658d1b84e69569982012cdcf53034ffdc6756a325edd4d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00284.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9ad8bd107ec38d54ca2793705686493e9b3ee3d9e7d9f3f82c071e32627a78c2",
+      "signature": {
+        "source_sha256": "56dff89a1ee5523f02cd0e0bdb47966c0c25f5061165a4529792a95ca1010ae4",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00285.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "564e48363432666b942ea16b9a78429b6282664dc142e29c87a27f78adedcacf",
+      "signature": {
+        "source_sha256": "e279c8baba09f17cef4d3caaf9c41a2c2a62c5c3260ee1eab06a734a3445c006",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00286.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "4f1471616352a2b9b9f6214b734536b762d19cd3f3139cabfb4a56cd84034926",
+      "signature": {
+        "source_sha256": "edd417ca737d35b9f1e1ab26d8ee46a4dced3b7d19ddd0288dad88ede88f05ab",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00287.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f92362e771a72606a284bfc056d40da2c334dc4c4543aebdb3ffa0e6bec83777",
+      "signature": {
+        "source_sha256": "96ec0dd43e5c03e10a44d3ee69c12225afb6b0fd890496f4a1c5e1ce4493b893",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00288.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "4d6261055cf4a08dcd45c72a3af76d8811e28fe94b9be1212b9e8cb92f690c28",
+      "signature": {
+        "source_sha256": "429e934e60d7e9a9b5ad234edce3e1fdf463abde88b2bba053239eb0b3c69a6f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00289.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "66173cb5728f1ce6c640248483077a90246e8ef3d2a1528b06c7bdf90d6ff461",
+      "signature": {
+        "source_sha256": "54690150d1ce13da8a7e81cec5594e104cebdb434e6c643c0417af4f58519ad8",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00290.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "8067dd8d8c8d832b8e08f1dc513d1f5086113507cf7a64b208028bd1ded5bcd4",
+      "signature": {
+        "source_sha256": "1b959aacf14a3d95bad685d4c004f14068d398dfabcfcc386311e61986f62629",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00291.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "517e0e5e8a5cd61cda00bb51c7cfcbecd82bad118ec4d22bc8977aebad533242",
+      "signature": {
+        "source_sha256": "ad9f1b99ae75d32134f24d7b8e185c536746ad1c5c686b4ebf8e38ab5f7d7c81",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00292.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c8673b96a916397702eebeb9e27b3bc9fd1c681e44b5f6b17955be81c8ffd050",
+      "signature": {
+        "source_sha256": "a29ddd136cfdf382acd28820dd94520b1f511e22e8e82d2dcdcf4eca221fc20f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00293.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "cbb358f3c6a3d53044e6a063728a44823a35a493f9a33cd14586d28fc45959e5",
+      "signature": {
+        "source_sha256": "29d77eee9641ba41d234c5a226e38695ce98427f6414192be29f733e0f578330",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00294.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "55e04ca87d35a329e26dd38bbb8929dd5bbc9a67bb420c3f49482c63fa7c4612",
+      "signature": {
+        "source_sha256": "9100f69f495691d161fc5550a9881b7f7435bb3c69669f322a30cfdd4d757cdb",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00295.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e48703f3be16d8145bcb0af1192f40e24e1f987e11883fcfcb3e6b2bb4ee7741",
+      "signature": {
+        "source_sha256": "18fedd13240c3e2f667a5e87a33d3038e6561cd4862b895405895960cf4e5697",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00296.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "727fd3cf539bed20e3a79374334471d80b4b8b910301501840358b12e7523da0",
+      "signature": {
+        "source_sha256": "7fb621532c7a7458a3c9c157d2574e8c5b2af8d32f63802ddecf097c9ba307da",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00297.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b0874966b9f98ab41e2283b6488c42c3cd68bc6d1663bb4520562c83bf5d7471",
+      "signature": {
+        "source_sha256": "fbd9d5d064915b90977f79495d60bbc2f83531752f19ccc6c12ccd3f9a64d370",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00298.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e16df513dfa430d44c8c7bd6bb4a5e19aa106f9970b4a0065079f6b93d253e4c",
+      "signature": {
+        "source_sha256": "d95742e87311f4842f66f9016422ed31a3371abe05db5dbd708176009445eb99",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00299.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b1cd3a004752e238073ae3f508dc134694839a7a1b13ba001a45e205d45978c9",
+      "signature": {
+        "source_sha256": "d9810f98130bed3500045551a069e686ecf525b2d3ee7bfd811cd78d8cfd6de3",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00300.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9e7fddf37a951ab394bdddc4942d6ea4d49de0e9731c9bfa0389de889f94d2c8",
+      "signature": {
+        "source_sha256": "b89ae8e7c51619322cc7f5eedbce53fe7238767bf513698ff5636233458f8469",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00301.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b7ff5019cfe07d63eee7aac8d4881e9762ffd886f223071a5b1e070755204780",
+      "signature": {
+        "source_sha256": "a17b7563ab917de2b776c0a444db91f15f2f4b31a24818fa590225ee5e48f952",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00302.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "cb51596a2b22b71eb55cac18b47a9ff47315364dc37663eed288506dc8494736",
+      "signature": {
+        "source_sha256": "2196b122fc445260deb57bfea0cf3439bac5e4ae01590f5f7d438f63423c053f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00303.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f834108b32e17c412636c0a13829a5fc38951fe054716617eff6a50e13341af1",
+      "signature": {
+        "source_sha256": "2f828af0328274092f9467f583a39a2aff6dd53d1ea2c8e3b4a746569d67fc23",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00304.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f613e1c5cf4aad737881fc258e39ee3b9dc698b657cda795011bcf699c3701b4",
+      "signature": {
+        "source_sha256": "c46008bc63b1d306bfea0bf5be1d77e6c8e7acad9589fe2da1f1567f66bc8d2d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00305.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "2235e3268dfb994b913ff094c3eb91fe26b8b1aaaac796470d9caa7682b4dcbe",
+      "signature": {
+        "source_sha256": "0373c34c97dcc3b340c63c556dca07564d6ebbda7ce51a59ab94d0ace8c47067",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00306.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "a1663db633400cdad824ff6448049789814a7e35c9cbc77e8489630a43dff50b",
+      "signature": {
+        "source_sha256": "87e5ad11304f31dd046303e010d36b949c6fc1e39a335fc0ea8cd0b56ec6e2a3",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00307.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "401407699aab4ec418ae199ba3c91f52070084bd446cbafcec4015bf0baeb04f",
+      "signature": {
+        "source_sha256": "51fa76b7ee541fa4219e8e7175cd4a98e8ad74abf2b4399f5b23bba7818bb755",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00308.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "128d33f505ee822ccd8ae07b60e388d3f2241d7b7b7b815badcdc7f23b78e32a",
+      "signature": {
+        "source_sha256": "13c6d9fb811fefa986f5a17a9609c72ab5946c8860f8d67fae7fcb4dc1f6b7ff",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00309.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "7a2edabbd967a2128268a1aab329f2ef0239818564d610643b8038eca548f518",
+      "signature": {
+        "source_sha256": "4de1b04f45b02967a1184239c39f1a32acc42b46b8e654d9db158af4d2dafc30",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00310.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "992d7a52a5780f93d18e7be0da50a538219dc923198f49b1f56681cf93dc8abc",
+      "signature": {
+        "source_sha256": "d1f96bc78aa723ad6465595c229d0787a8866fc4235fa357923cf13655d14f45",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00311.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "1a6755c1b2f8f8b1f3807796ba77ccfa02f13a0163703fa060e3f6eeca2b1e37",
+      "signature": {
+        "source_sha256": "daff3aa083b2aa5b229a89a563e2c7a1c0966337db54542f5b804a6567668c9d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00312.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "19bd5bc254bc805f8ffe4c1b3df04a90f18a45044d60bd6ddc1d3300c33659cf",
+      "signature": {
+        "source_sha256": "6c21840f296827ddf87ac7bf9e5e228e5fb34d4d8a5a5311a32fae2d0a939775",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00313.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d949e2c5bd13aeb42c7cec3e6ca77a3bd328789188bf67248cddd84ab4bd4dc0",
+      "signature": {
+        "source_sha256": "2045c6ebb10b8d5a4cc9359995d0c4c4902759a3f3f4b6e2d32d100658a1124b",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00314.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "b83740427c212b7305520bda3bb3a0c6371d138ac583f2a053cc715e4f4679d1",
+      "signature": {
+        "source_sha256": "8e0a840f4fcd8290270d7e3e30d61ad4b794a3b8ab4b9532d30237b7eeddec78",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00315.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "3e7644b70b4ef2c27be86f5f33e53e7f662667a72f87d42a1cd36c5593b64561",
+      "signature": {
+        "source_sha256": "9e478c7f80e02f100ef19137247c1c418427bfd4e448aef59d5a03f0a0d4fa1b",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00316.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "542701e5de6bfd588a28ea6ebe9f8b468311109d148f2507862e68267ab81e92",
+      "signature": {
+        "source_sha256": "cfdbf5961254b0dff8ae7a9febc61823f624b9e789b304f07c91032a4a84b32e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00317.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f58dcc35d066b2dd0824ca98ac643c83f9a6970a3a49f3c7de42917f0078a0f8",
+      "signature": {
+        "source_sha256": "b62dc57305eec1dd62c0a2f15f0322e060844fed3524289703de51a36aef7e36",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00318.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "cbfc2d0e674d19f76105aceec0a76b2ca9da05097b8432627b81ef1109ed7c67",
+      "signature": {
+        "source_sha256": "2d4e9ddc2683861cc6dc0d470408bf29c22a00117e6aeaff078b38b0174d1981",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00319.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "cc143923bf620ca719f60b3e45c3b0ac1b7d41afd254e9f638b89a75ef92a9fd",
+      "signature": {
+        "source_sha256": "ed5e5f93119f06e33ec1657d5c27405e9f529296664dd4215c71790895532032",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00320.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ae4021726793bd4eaf2f2d72fd39217e04f2e2c48f6b15584e6292d85ec8aad6",
+      "signature": {
+        "source_sha256": "0934224f05094f51cb478fadd7f70a265b46b01eb726dfdd621b680bac5712fe",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00321.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "dab087436844f58023d426337396d3da9ea55ecd7433f8c493eb85e431018de9",
+      "signature": {
+        "source_sha256": "2a115d26526b40ad036657d2855b90603bd92ea41c92b60c0f31b563f593f496",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00322.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "52cea217e3fb67a338decffae0edc664afe3b66b46995e3b3267575183d008c3",
+      "signature": {
+        "source_sha256": "dc2d6c79239b0923b3387305fdf2a1de9769ba6592fd509020f7be25a464b881",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00323.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "16b9650dd0bee39de52d62d82416f6b8e09952468fbc14fe2606404bde5ff44e",
+      "signature": {
+        "source_sha256": "764c622c82f31b3a2671c823568c9a247905eacb880e2ec44e369a30b32350ad",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00324.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f57593545cebf54117cf108712446cda6edbe965249b451c1091bbf48125c01b",
+      "signature": {
+        "source_sha256": "f0d7c881a94658868972eabe27416bea2b9b671846fb1ece3942448065163b58",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00325.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "6adb9fd980079cf241b5a3dcccc656ec5504771f2050d006cd1eb5671d1b0265",
+      "signature": {
+        "source_sha256": "78a168a145b7e731362a33360a586210c75213d85d941e552857373e69e26c10",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00326.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "9c094a5bfcb0f4f53e3679089546fa62d77e59a5f68a4600c083e7516b78dc4b",
+      "signature": {
+        "source_sha256": "d6bad0f30a93836ab45944e8868d6962794126a05763495346a1539323c511b1",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00327.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "73b87cdd98b48dbc1bc7eecda6514aaee2084baf1964507654d7f8bd232645ab",
+      "signature": {
+        "source_sha256": "3cc73995687981394f67c02d9b1f87744ada0e55872a3ee738f7a24a45844e6a",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00328.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d163e741578974f660982499dc3e5c45186592623fb882e92294068f2ab8d1ea",
+      "signature": {
+        "source_sha256": "efbea6b43fd33bbdb6b16634217ca2c2f022afae6d27c690a584530579d9964f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00329.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "e576f460b98cff8bb8cea6a4aee5447c4495ff011a6676a96bf9dbd23aa67f13",
+      "signature": {
+        "source_sha256": "7130e503149f05b2313e35d6e77daa03414a0b0188b7a46a756d83fe1e61b7de",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00330.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d3720909920b04eda6459c60cc84758fd75cda8f6431cbb4350e3a5117cb18d4",
+      "signature": {
+        "source_sha256": "d741592ca05b9ab55b46470770e0d4206fe5c78c5024e073a74aa78746076608",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00331.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ca45a03bf009605b0b66ea2b683111f96e82ec82219f10743c32a22f011389aa",
+      "signature": {
+        "source_sha256": "a5fde52d468749b3e8e2229d83af6876e934b56efde93401d5fa81f2635dd0ee",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00332.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d0f464440775b22740b4b9cb70cb3cbf2e46a3b7d90f421b0d7ee188aa8535b5",
+      "signature": {
+        "source_sha256": "2af83e199005686ef2653db3b6d04ea2102ecc31fe9bdf296b154f0e1fa0ef53",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00333.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "7bf370aa0b6ad10e3fd80a0a80e9c81c9ecffd11a3a055ac3864f3e05d1682b5",
+      "signature": {
+        "source_sha256": "46297eef4173e2cc68c697a3215e10004efae291a5dd316f20c90d67cae57d8f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00334.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "109e5ffad87a939a59a71b2c5347b2002dbd193639e18f027c50ef286de96097",
+      "signature": {
+        "source_sha256": "8f8e5e336010808e92913f314889e422e06a84e5db24eb989e8211ec8576b749",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00335.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "d27b0add2b4140ecdaad35f7fbf05dd0dbd6393abc256c1fcaaf0b3addc0b976",
+      "signature": {
+        "source_sha256": "7c21343f6621ea279e91e16804ac3a557dfe5861fb55bf4c413ec7afbd5663cd",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00336.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "20a4dc7b407b89311f70df6cbf47a69e2684d36cc12344133437812748f0dab7",
+      "signature": {
+        "source_sha256": "cc6694f8c67fd3b4ec95a32910bd762fa6a7b4eb0a63574394f119d4d5af0b21",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00337.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "0a447cce2689c12c345640bd46de9f9aaf06cf4a85ee27c1a89f1a919c0f9f01",
+      "signature": {
+        "source_sha256": "46304b15bad53bcd214e67e667ec1dd67a1b8db8dd497de4cc35534315a2f130",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00338.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "8bf705863aa1c0fa91dd1b808242c5a6a5f07392ddb828528b14f16024786887",
+      "signature": {
+        "source_sha256": "25db51acfbe9bd88773e744d2ed9835bf3fd4cc16499a74ecbba294f9f654e2d",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00339.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "69df49dfe7f7a124c5ef924c89d1cf5dac156cf19de7ffdd51f05fb18501c75b",
+      "signature": {
+        "source_sha256": "86e9df1e1ab5c46118a232f2a7d1b7275ae3c8ff2b1f0d90c97cfd3d8546b44c",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00340.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "fb705eb2b819e54a7e8aeb02da0716c7d94986bfc5f054e6c5f5dbd66fca76aa",
+      "signature": {
+        "source_sha256": "a3b9b32f4bc55c1e86f9484ab0c9bf32e832c7d0daf5aa15dc133b509593a8a3",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00341.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8191,
+        "no_standardized_structure": 1
+      },
+      "sha256": "a5b2c46bbfa4f8a2edce0a2182e87324979e3ba1f8a5a318304e5e18dadae17f",
+      "signature": {
+        "source_sha256": "dd6a0d1080e9bbb13afa34a8058e242b72fc00664b81fb9af3d0fd4cb61b4d3e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00342.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f3c007f92d309f314129064854dd72191be17cbe2d1209d44baaf551ffffa37b",
+      "signature": {
+        "source_sha256": "cc2c77a8d17cebcdc433083ce920d96698a82205b527f0b459627beafe5cfa19",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00343.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "f8015fbb42bdf5261ee76bcba5d6612e82a13f5b558fe4fdcc779f693ddfc66b",
+      "signature": {
+        "source_sha256": "fb72e96acee65fce92bf958bfeeddd3cb196c1e84c99b1c77ca229e34ada810e",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00344.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "701aed4a0d760ed88584a8eeea84136501513dc75b8e1c470a2526e5f5b6f0ee",
+      "signature": {
+        "source_sha256": "33f3cddfecdf834f1c235f63bc89df7d0000fff34b587d431b0ead9d20e5c161",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00345.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "50c60baa00638173a535a7d7304e86e26a5f3c2a5775e734d03d78056c4b95d3",
+      "signature": {
+        "source_sha256": "1905cc09dec379992152feb9772c67bad56ab41d1f9620befcf186e1a530b277",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00346.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "c1e96c2ae114f5b52f196033c3991da2a02d5401cc7469819dbc967175bd541c",
+      "signature": {
+        "source_sha256": "eaf9bef0fea5c0c110d8eba27fdb849df9076252e27fe165d1937b673700fe6f",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00347.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "51fd6955acf1a10f06da21c99e07bbd86f8d549fc80e4b8c35a11affe6d6395c",
+      "signature": {
+        "source_sha256": "c15d31db3431d8e87c8cae93afbe2e8ab653e14492aa77c3a96d709e62c2bf43",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00348.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "771cf7d21e3d5db9aa7b40bbe0ff80d7f5d861385ebc776398e665d685aee7f1",
+      "signature": {
+        "source_sha256": "d37b35dcbb9dc559a0d52f8e400133c34330fde2af16ffef924d5bcbacf12652",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00349.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "6160555bfb0cbd24bd6cd3a02cf9581e444d8a758bbbc618fd920dec42d31e22",
+      "signature": {
+        "source_sha256": "3b165b1fc4d83a120681232f504066521c3f95bdd76965b22099d3ebe1fff6e2",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00350.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "2fc1da1ed90763ce68f698e58e40e995c818ebc41e9045de0b7b73d2d620874d",
+      "signature": {
+        "source_sha256": "d079a488174a9c45280f2439e46e0adba975001d9af2741c8467682e93dcad09",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00351.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "ee502f32d10ca62acb8c6ea2dcfe8310b4a0c55130cf598b3c06f0a5f995ddfa",
+      "signature": {
+        "source_sha256": "46f1e72d77aa9827fa6adbfd8a43f480e1b30489fc07fc3185d105e1dc917ece",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00352.csv.gz",
+      "rows": 8192,
+      "status_counts": {
+        "scored": 8192
+      },
+      "sha256": "03feee702082c0b446ad64ef4d0b033f2e10f8d0be99b54c3f6b8c06d5a1be43",
+      "signature": {
+        "source_sha256": "47c1b71bd362098b6891c8c2fbe0b6d7b459491634b8b39be11067ac4b9c5b30",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    },
+    {
+      "file": "chemprop_00353.csv.gz",
+      "rows": 6043,
+      "status_counts": {
+        "scored": 6040,
+        "no_standardized_structure": 3
+      },
+      "sha256": "82cf86330e27166b67a791fe7348ec492351dc52dcd15d655b3de4d04dc3f40f",
+      "signature": {
+        "source_sha256": "af58849a3828a7d4017180c7b3d451cbab8a05b62cd0e280ff9fcaa25d6991f5",
+        "checkpoint_sha256": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+        "script_sha256": "0927b97e861550bf35c902634cf6563a98579ad321b8e55d6a2b8be7f38a90a8"
+      }
+    }
+  ]
+}

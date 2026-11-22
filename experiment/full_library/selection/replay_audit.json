@@ -1,0 +1,10 @@
+{
+  "checked_ids": 357,
+  "representatives": 3,
+  "source": "Original ChEMBL canonical_smiles, then reference standardization and model code",
+  "rf_max_absolute_prediction_difference": 0.0,
+  "chemprop_max_absolute_prediction_difference": 1.2995511688984607e-07,
+  "rf_tolerance": 1e-09,
+  "chemprop_tolerance": 0.0001,
+  "all_within_tolerance": true
+}

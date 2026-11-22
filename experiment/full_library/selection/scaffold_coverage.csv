@@ -1,0 +1,3 @@
+stage,molecules,scaffold_groups,singleton_scaffold_groups,scaffold_groups_absent_from_train,molecules_on_scaffolds_absent_from_train,acyclic_molecules
+unique_external_parents,2595427,843630,575329,843610,2591993,18320
+qualifying_parents,24962,11891,8739,11882,24733,3

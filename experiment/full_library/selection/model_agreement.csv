@@ -1,0 +1,5 @@
+rf_at_or_above_threshold,chemprop_at_or_above_threshold,molecule_ids
+False,False,16230
+False,True,57363
+True,False,482846
+True,True,2341359

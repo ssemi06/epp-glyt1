@@ -1,0 +1,32 @@
+{
+  "release": {
+    "activities": 24527044,
+    "chembl_db_version": "ChEMBL_37",
+    "chembl_release_date": "2026-05-01",
+    "compound_records": 3824604,
+    "disinct_compounds": 2921148,
+    "publications": 101100,
+    "status": "UP",
+    "targets": 18552
+  },
+  "retrieved_utc": "2026-11-22T04:00:02.984328+00:00",
+  "queries": {
+    "transporter_or_gene_alias": {
+      "regex": "gly[[:space:]_-]*t[[:space:]_-]*(1|i([abc[:space:]]|$))|slc[[:space:]_-]*6[[:space:]_-]*a[[:space:]_-]*9|p48067|solute carrier family 6.{0,60}(member|number)[[:space:]_-]*9",
+      "assays": 241,
+      "urls": [
+        "https://www.ebi.ac.uk/chembl/api/data/assay.json?description__iregex=gly%5B%5B%3Aspace%3A%5D_-%5D%2At%5B%5B%3Aspace%3A%5D_-%5D%2A%281%7Ci%28%5Babc%5B%3Aspace%3A%5D%5D%7C%24%29%29%7Cslc%5B%5B%3Aspace%3A%5D_-%5D%2A6%5B%5B%3Aspace%3A%5D_-%5D%2Aa%5B%5B%3Aspace%3A%5D_-%5D%2A9%7Cp48067%7Csolute+carrier+family+6.%7B0%2C60%7D%28member%7Cnumber%29%5B%5B%3Aspace%3A%5D_-%5D%2A9&only=assay_chembl_id%2Ctarget_chembl_id%2Cdocument_chembl_id%2Cassay_organism%2Cassay_tax_id%2Cassay_cell_type%2Ccell_chembl_id%2Cassay_type%2Cconfidence_score%2Cdescription&order_by=assay_chembl_id&limit=1000&offset=0"
+      ]
+    },
+    "glycine_transport_or_uptake": {
+      "regex": "glycine.{0,45}(transport|uptake)|(transport|uptake).{0,45}glycine",
+      "assays": 139,
+      "urls": [
+        "https://www.ebi.ac.uk/chembl/api/data/assay.json?description__iregex=glycine.%7B0%2C45%7D%28transport%7Cuptake%29%7C%28transport%7Cuptake%29.%7B0%2C45%7Dglycine&only=assay_chembl_id%2Ctarget_chembl_id%2Cdocument_chembl_id%2Cassay_organism%2Cassay_tax_id%2Cassay_cell_type%2Ccell_chembl_id%2Cassay_type%2Cconfidence_score%2Cdescription&order_by=assay_chembl_id&limit=1000&offset=0"
+      ]
+    }
+  },
+  "unique_assays": 327,
+  "outside_annotated_target": 240,
+  "file_sha256": "8a61fdcfca894cda9593dc6c15e752d00291b300da36276ce3702b41abd0fb50"
+}

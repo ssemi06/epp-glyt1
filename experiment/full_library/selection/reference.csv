@@ -1,0 +1,2 @@
+molecule_id,name,smiles,scaffold,mw_da,logP,tpsa_A2,esol_logS,rings,aromatic_rings,amide_groups,sulfone_groups,fluorine_atoms
+CHEMBL1171829,BITOPERTIN,C[C@H](Oc1ccc(S(C)(=O)=O)cc1C(=O)N1CCN(c2ncc(C(F)(F)F)cc2F)CC1)C(F)(F)F,O=C(c1ccccc1)N1CCN(c2ccccn2)CC1,543.4610000000002,3.935000000000003,79.81,-6.376489847815071,3,2,1,1,7

@@ -1,0 +1,14 @@
+{
+  "shard": 238,
+  "file": "score_00238.csv.gz",
+  "rows": 8192,
+  "input_digest": "3ab8446447be014e6f06bd70ff632470fc85d4374b117cf7f227260dffd424b7",
+  "run_signature": "2f46bbff8433ed43f2a97a18273f5df77cd4299697107f29a6001e85629e4702",
+  "first_id": "CHEMBL6170651",
+  "last_id": "CHEMBL6175568",
+  "status_counts": {
+    "scored": 8192
+  },
+  "annotation_issues": {},
+  "sha256": "0ddbe5f89068909c1515513b1f5b05465166496de8db0d2feafd2ef3b61f0405"
+}

@@ -33,8 +33,8 @@ def style():
     })
 
 
-def finish(fig, name):
-    fig.savefig(OUT / name, dpi=220, bbox_inches="tight", pad_inches=0.13)
+def finish(fig, name, folder=OUT):
+    fig.savefig(folder / name, dpi=220, bbox_inches="tight", pad_inches=0.13)
     plt.close(fig)
 
 
@@ -87,8 +87,8 @@ def screen_figure(representatives):
     finish(fig, "external_screen.png")
 
 
-def structure_figure(representatives):
-    ref = pd.read_csv(SCREEN / "reference.csv").assign(role="reference")
+def structure_figure(representatives, screen=SCREEN, folder=OUT):
+    ref = pd.read_csv(screen / "reference.csv").assign(role="reference")
     rows = pd.concat([ref, representatives.assign(role="representative")], ignore_index=True)
     cols = min(2, len(rows))
     fig, axes = plt.subplots(math.ceil(len(rows)/cols), cols, squeeze=False,
@@ -110,8 +110,8 @@ def structure_figure(representatives):
             "nitrile_groups": Fragments.fr_nitrile(mol), "sulfonamide_groups": Fragments.fr_sulfonamd(mol),
             "sulfone_groups": Fragments.fr_sulfone(mol), "scaffold": row.scaffold,
         })
-    pd.DataFrame(counts).to_csv(OUT / "structure_features.csv", index=False)
-    finish(fig, "structures.png")
+    pd.DataFrame(counts).to_csv(folder / "structure_features.csv", index=False)
+    finish(fig, "structures.png", folder)
 
 
 def main():

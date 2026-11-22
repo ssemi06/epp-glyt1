@@ -1,0 +1,12 @@
+assay_id,target_chembl_id,document_id,measurement_kind,activity_records,unique_ids,ids_already_in_target_query,ids_outside_target_query
+CHEMBL1007114,CHEMBL612545,CHEMBL1141693,derived_human_selectivity_ratio,7,7,7,0
+CHEMBL1034791,CHEMBL614775,CHEMBL1141019,native_human_cell_uptake,12,12,2,10
+CHEMBL1211224,CHEMBL612545,CHEMBL1208781,direct_uptake,44,44,0,44
+CHEMBL1639754,CHEMBL612545,CHEMBL1629713,derived_human_selectivity_ratio,1,1,1,0
+CHEMBL1639790,CHEMBL345,CHEMBL1629713,derived_exposure_to_human_GlyT1_ratio,3,3,3,0
+CHEMBL3268914,CHEMBL345,CHEMBL3259663,derived_exposure_to_human_GlyT1_ratio,2,2,2,0
+CHEMBL4219903,CHEMBL612545,CHEMBL4219040,derived_human_selectivity_ratio,1,1,1,0
+CHEMBL5731542,CHEMBL2375207,CHEMBL5725823,direct_uptake,51,16,1,15
+CHEMBL5731543,CHEMBL2375207,CHEMBL5725824,direct_human_GlyT1_assay,114,35,0,35
+CHEMBL5731811,CHEMBL2375207,CHEMBL5725984,direct_binding,2424,790,6,784
+CHEMBL864593,CHEMBL612545,CHEMBL1148567,derived_human_selectivity_ratio,26,25,25,0
