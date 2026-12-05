@@ -1,0 +1,7 @@
+split_seed,molecule_id,activity_id,exact_scaffold_split,training_disposition
+20261121,CHEMBL180202,1439972,train,added
+20261121,CHEMBL184996,1440292,train,added
+20261121,CHEMBL182618,1440414,train,added
+20261121,CHEMBL182015,1440426,new,added
+20261121,CHEMBL209474,1757107,test,test_scaffold
+20261121,CHEMBL4225253,18573377,new,added

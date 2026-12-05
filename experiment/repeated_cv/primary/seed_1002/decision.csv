@@ -1,0 +1,2 @@
+split_seed,selected_model,RF_validation_MAE,Chemprop_validation_MAE,chemprop_best_epoch
+1002,Chemprop,0.8608734436863653,0.7518594137761153,11

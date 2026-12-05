@@ -1,0 +1,4 @@
+model,train_n,validation_n,test_n,documents_n,document_molecules_n,validation_mae,test_mae,document_macro_mae,document_pooled_mae,selected_for_ranking
+TrainMedian,213,46,46,15,259,0.840426282326,1.59007292941,0.98853720416,0.906601629965,False
+RandomForest,213,46,46,15,259,0.780967466163,0.98149332375,0.995977207065,0.931728213063,True
+Chemprop,213,46,46,15,259,0.78621273255,1.06290928076,1.02521435681,1.00893363364,False

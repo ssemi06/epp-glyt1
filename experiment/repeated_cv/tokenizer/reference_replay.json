@@ -1,0 +1,19 @@
+{
+  "training_function": "experiment/model_comparison/b2/chemberta.py:fit",
+  "implementation_sha256": "5dd6ee42d95e2c40c133ac676e595a9748e7317e1042ec104ce143a48f659a2f",
+  "original_protocol_sha256": "ed4c67631de2ec2a78346ce439338aa0f9338e8012ed326ecd27f78d2b7ff426",
+  "archive_split_sha256": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+  "original_repeated_training_sha256": "d36f22684b6730edfadb8869491d503ed02e27a25d5422b886823c6b99080416",
+  "variants": {
+    "official": {
+      "heldout_rows": 92,
+      "max_abs_prediction_difference": 0.0,
+      "checkpoint_sha256": "8d17dd9f2ebd811bea52be0f7c08a08e35c7c580b36d910821e15979dcedb148"
+    },
+    "atom_aware": {
+      "heldout_rows": 92,
+      "max_abs_prediction_difference": 0.0,
+      "checkpoint_sha256": "1d4ee0a520aea50be90f16eda50a300c13b1e07c68dea973b5824515ddc4969e"
+    }
+  }
+}

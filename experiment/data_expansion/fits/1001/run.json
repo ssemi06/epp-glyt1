@@ -1,0 +1,40 @@
+{
+  "inputs": {
+    "data_expansion/fit_uptake.py": "5a11892e2c89d312f47ea596d163667060e8a767befda4f8614aace7d9e842fe",
+    "data_expansion/protocol.json": "64641d0ad93507d503583321bf069d063b67eef1eb2e6aa8930aa62a35593154",
+    "data_expansion/uptake_audit.csv": "aa660d3b6a9b1a04bfe8085443246ab84ab792b0537d997149f20a9b32981d1f",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "model.py": "9a2dad243816e9b088ec4994a067d08cbc2af9381cb6fb815d2f82b9e3ea6bdf",
+    "repeated_cv/primary/fit.py": "d11a5b2f89bfd141f83736b5d6fbcdfa7ff397e7235496fab736e46fba455925",
+    "repeated_cv/primary/seed_1001/predictions.csv": "d9513241317f09bd6b3dc0378caf9c11c4523a519108bc867470047de8ce9d6b",
+    "repeated_cv/primary/seed_1001/lead_predictions.csv": "4b79ffa6004436ef9bc963dd27a4011e2a7f384c7a17e91ae3ce20a435ab5844",
+    "repeated_cv/primary/seed_1001/decision.csv": "6b2540ddae117f0b6bcc99f784568592e3adcb0357aa10b7e2d07b7ed413632c",
+    "full_library/selection/representatives_all_models.csv": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167",
+    "repeated_cv/splits.csv": "1e26e826950916df3904771803852de92f0762391a8b63f6c7790cd4cba7f9e3",
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "week2_validation/predictions.csv": "2ae863c6f96ac7eb3cadc119ab455ceb5a2c6e6de8492816d8fdfa2d5dc5c434"
+  },
+  "outputs": {
+    "leads.csv": "7a4c63e81863ccb0b7bd8dbbd736dcd3019b9829436f18f9dc27da71c0175e86",
+    "predictions.csv": "f5d4b726e14369c58dd0bd91093a6c7ee1545c75e0ba1ee6fbd273eda51fa05a",
+    "history.csv": "bdc44e5365f16e10cadb11ee6e9e307a87e114e5ffcfae8517f9b320d34ec6af",
+    "additions.csv": "364d93aabb395dc16daacc591680bfddd891b7dee6feb3f5d07d922b2b3dd5ee"
+  },
+  "seed": 1001,
+  "model_seed": 20261121,
+  "train_n": 399,
+  "scaffolds": 133,
+  "baseline_selection": "RandomForest",
+  "expanded_selection": "RandomForest",
+  "chemprop_best_epoch": 8,
+  "versions": {
+    "chemprop": "2.3.1",
+    "torch": "2.15.0",
+    "rdkit": "2026.3.6",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "seconds": 41.223
+}

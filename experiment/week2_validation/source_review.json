@@ -1,0 +1,45 @@
+{
+  "scope": "Table 1 of two United States patent grants, biological testing section. Both disclose human GlyT1c expressed in CHO cells and [3H]-glycine uptake. Compare the glycine-uptake IC50 column. The adjacent column concerns binding.",
+  "reporting": "The authors report concentration-response fitting, then publish inclusive upper or lower bounds. The table header prints IC50 [μmol]. ChEMBL's normalized nM bound is 1000 times the printed number. ChEMBL stores strict signs. At a cutoff of 10^(9 - 6.5) nM the strict and inclusive signs yield the same classifications for the tested bounds.",
+  "independence": "Both patents list AbbVie Inc. and AbbVie Deutschland among the assignees and describe the same uptake method. Between-patent results therefore do not represent two independent laboratory protocols.",
+  "mapping": "Match the archived activity record_id to the ChEMBL compound record and its patent example name(s). For each listed example check the inequality direction and concentration in the patent table. Some compound records have multiple example aliases, including additional compatible looser limits. The CSV preserves record names and matching example number(s).",
+  "scope_of_csv": "The CSV contains every archived quality-eligible measurement in these two assays with an informative side of the project's 6.5 cutoff. Rebuild using review_patents.py. Inspect any compound record by appending /compound_record/{record_id}.json to the ChEMBL API base URL.",
+  "documents": [
+    {
+      "document_id": "CHEMBL3638740",
+      "assay_id": "CHEMBL3705884",
+      "patent_id": "US9067871B2",
+      "patent_table": "https://patents.google.com/patent/US9067871B2/en#TABLE-US-00001",
+      "chembl_document": "https://www.ebi.ac.uk/chembl/api/data/document/CHEMBL3638740.json",
+      "chembl_assay": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL3705884.json",
+      "chembl_compound_records": "https://www.ebi.ac.uk/chembl/api/data/compound_record.json?document_chembl_id=CHEMBL3638740&limit=1000",
+      "patent_table_uptake_examples": 84,
+      "archived_uptake_activity_rows_checked": 84,
+      "dispositions": {
+        "excluded_by_archived_quality_rule": 15,
+        "unresolved_at_cutoff": 52,
+        "active_side": 14,
+        "below_active_threshold": 3
+      },
+      "excluded_lower_bound_examples_with_quality_warning": [
+        81
+      ]
+    },
+    {
+      "document_id": "CHEMBL3638939",
+      "assay_id": "CHEMBL3705491",
+      "patent_id": "US8653100B2",
+      "patent_table": "https://patents.google.com/patent/US8653100B2/en#TABLE-US-00001",
+      "chembl_document": "https://www.ebi.ac.uk/chembl/api/data/document/CHEMBL3638939.json",
+      "chembl_assay": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL3705491.json",
+      "chembl_compound_records": "https://www.ebi.ac.uk/chembl/api/data/compound_record.json?document_chembl_id=CHEMBL3638939&limit=1000",
+      "patent_table_uptake_examples": 118,
+      "archived_uptake_activity_rows_checked": 118,
+      "dispositions": {
+        "unresolved_at_cutoff": 86,
+        "active_side": 32
+      },
+      "excluded_lower_bound_examples_with_quality_warning": []
+    }
+  ]
+}

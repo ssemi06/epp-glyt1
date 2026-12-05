@@ -1,0 +1,11 @@
+{
+  "task": "Retrospective recovery of known human GlyT1 uptake actives using the frozen ChEMBL 37 screen",
+  "positives": "Activity threshold from the original screening protocol (pIC50 >= 6.5). Use held-out scaffold-test structures plus independently sourced week-2 patent structures whose reported bound establishes the class. Collapse duplicate achiral parent connectivity by numeric ChEMBL ID after checking class consistency. Exclude training and validation parents. Keep measured below-threshold controls for a separate measured-only analysis.",
+  "background": "Draw a reproducible 30000-parent random background before screening gates. Construct a separate property-matched background from the same release, aiming for 50 different structures per active. Record the actual matching coverage and balance. Background molecules have unknown GlyT1 activity.",
+  "frozen_screen": "Use the original unmodified model checkpoints, activity, bitopertin dissimilarity, training-neighbor and physicochemical gates. Withhold the known-target exclusion only for labeled evaluation spikes. Retain the bitopertin identity exclusion. Compare one representative per scaffold within each reconstructed panel, breaking RF ties by nearest training Tanimoto descending then numeric ChEMBL ID ascending.",
+  "methods": ["rf_score", "chemprop_score", "filtered_rf", "scaffold_rf"],
+  "primary_method": "scaffold_rf",
+  "evaluation": "At 1% and 5% use ceil(fraction * all scored rows) for EF. For ranked metrics, put all rejected molecules in one bottom tie and average tied ranks. For operational recovery and the actual top-three budget, keep only eligible molecules and never fill unused slots from rejected rows. Compare AUROC and BEDROC(alpha=20); show both source groups separately. Sensitivity analyses do not revise the frozen screen.",
+  "scope": "Retrospective positive-versus-background discrimination in two sampled panels. Enrichment is conditional on their composition. The measured-control comparison uses true assay labels. The 2,921,148-ID search and its three candidates remain the recorded production screen.",
+  "references": ["https://doi.org/10.1021/jm300687e", "https://doi.org/10.1021/ci600426e"]
+}

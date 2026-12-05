@@ -1,0 +1,11 @@
+standard_type,standard_units,standard_relation,measurements
+EC50,nM,=,349
+EC50,nM,>,38
+Inhibition,%,=,13
+Inhibition,%,,19
+Kd,nM,=,3
+Ki,nM,<,577
+Ki,nM,<=,5
+Ki,nM,=,104
+Ki,nM,>,8
+Ki,nM,>=,1

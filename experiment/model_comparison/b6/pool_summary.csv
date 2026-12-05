@@ -1,0 +1,2 @@
+qualified_parents,qualified_scaffolds,lightgbm_unique_scores,lightgbm_parents_in_score_ties,lightgbm_at_or_above_original_cutoff,rf_lightgbm_spearman,chemprop_lightgbm_spearman,original_parents_in_top3,original_scaffolds_in_top3
+24962,11891,7207,20322,14617,0.012913083799840012,0.054735972025883185,0,0

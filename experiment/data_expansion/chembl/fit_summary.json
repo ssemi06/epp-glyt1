@@ -1,0 +1,24 @@
+{
+  "input_sha256": {
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "week2_validation/predictions.csv": "2ae863c6f96ac7eb3cadc119ab455ceb5a2c6e6de8492816d8fdfa2d5dc5c434",
+    "data_expansion/chembl/auxiliary_labels.csv": "f01f53ae09fc6b8aa7fc36d1250782bd40df263db14e1e17c2f4de4ccca24dd3",
+    "full_library/selection/representatives.csv": "5d212e3028544d2b9526ebd3de848dce4aed109d9221a7d38a3e8b69f1f5d8f3",
+    "model_results/chemprop.pt": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+    "model_results/predictions.csv": "ddbf3388e2de2b65ced815182891ca1e6586a7722ef594f5bd0a3ffaf7051531",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "data_expansion/chembl/protocol.json": "e2a7ef1dc5be8913a239c4a6161c1aca920dd6a2a6831ea73494a8e60e6344c4"
+  },
+  "checkpoint_sha256": "9bbbfc2b205904082e92cb0c70c02161e44f37ac40d8e284dc03dcc2e376fdf5",
+  "archived_primary_baseline_replay_max_abs_error": 6.497755933310145e-08,
+  "best_epoch": 7,
+  "epochs_run": 17,
+  "seed": 20261121,
+  "primary_train_labels": 213,
+  "auxiliary_structure_labels": {
+    "uptake_pEC50": 228,
+    "binding_pKi": 76
+  },
+  "combined_training_graphs": 517,
+  "combined_training_scaffolds": 203
+}

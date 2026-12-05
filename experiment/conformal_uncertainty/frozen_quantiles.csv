@@ -1,0 +1,7 @@
+model,method,unit,n_calibration,k,q
+Chemprop,absolute,molecule,23,22,1.9953434660945009
+Chemprop,scaled,molecule,23,22,39.906869321890014
+Chemprop,scaffold_absolute,scaffold,9,9,1.9995412576438412
+RandomForest,absolute,molecule,23,22,1.6055984244676562
+RandomForest,scaled,molecule,23,22,2.295961926297156
+RandomForest,scaffold_absolute,scaffold,9,9,1.9554405785542839

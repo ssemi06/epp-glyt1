@@ -1,0 +1,10 @@
+{
+  "release": "ChEMBL_37",
+  "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?assay_chembl_id__in=CHEMBL1034791,CHEMBL1211224&order_by=activity_id&limit=100",
+  "rows": 56,
+  "assays": [
+    "CHEMBL1034791",
+    "CHEMBL1211224"
+  ],
+  "sha256": "0f5e93e1f26f71faa1cc94ed6926f941eb414ef7f3d11edd820762347cc51d6b"
+}

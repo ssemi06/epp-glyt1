@@ -1,0 +1,219 @@
+{
+  "endpoint": "https://api.platform.opentargets.org/api/v4/graphql",
+  "method": "POST",
+  "retrieved_utc": "2026-11-23T04:48:39+00:00",
+  "search": {
+    "query": "query FindEpp($term: String!) {\n  search(queryString: $term, entityNames: [\"disease\"], page: {index: 0, size: 5}) {\n    hits { id name }\n  }\n}",
+    "variables": {
+      "term": "erythropoietic protoporphyria"
+    },
+    "result": {
+      "search": {
+        "hits": [
+          {
+            "id": "MONDO_0001676",
+            "name": "erythropoietic protoporphyria"
+          },
+          {
+            "id": "MONDO_0010420",
+            "name": "X-linked erythropoietic protoporphyria"
+          },
+          {
+            "id": "MONDO_0019263",
+            "name": "autosomal erythropoietic protoporphyria"
+          },
+          {
+            "id": "MONDO_0060729",
+            "name": "protoporphyria, erythropoietic, 2"
+          },
+          {
+            "id": "MONDO_0009902",
+            "name": "cutaneous porphyria"
+          }
+        ]
+      }
+    }
+  },
+  "association_query": "query TargetEvidence($id: String!, $targets: [String!]!) {\n  meta { dataVersion { year month iteration } }\n  disease(efoId: $id) {\n    id name\n    associatedTargets(Bs: $targets, enableIndirect: false) {\n      count\n      rows { target { id approvedSymbol } score datatypeScores { id score } datasourceScores { id score } }\n    }\n  }\n}",
+  "comparisons": [
+    {
+      "variables": {
+        "id": "MONDO_0019263",
+        "targets": [
+          "ENSG00000066926",
+          "ENSG00000196517"
+        ]
+      },
+      "result": {
+        "meta": {
+          "dataVersion": {
+            "year": "26",
+            "month": "09",
+            "iteration": null
+          }
+        },
+        "disease": {
+          "id": "MONDO_0019263",
+          "name": "autosomal erythropoietic protoporphyria",
+          "associatedTargets": {
+            "count": 1,
+            "rows": [
+              {
+                "target": {
+                  "id": "ENSG00000066926",
+                  "approvedSymbol": "FECH"
+                },
+                "score": 0.8454222305873569,
+                "datatypeScores": [
+                  {
+                    "id": "literature",
+                    "score": 0.6130365101296069
+                  },
+                  {
+                    "id": "animal_model",
+                    "score": 0.49851760796313954
+                  },
+                  {
+                    "id": "genetic_association",
+                    "score": 0.9319429545556651
+                  },
+                  {
+                    "id": "genetic_literature",
+                    "score": 0.8530931427949455
+                  }
+                ],
+                "datasourceScores": [
+                  {
+                    "id": "uniprot_variants",
+                    "score": 0.9688369669963677
+                  },
+                  {
+                    "id": "genomics_england",
+                    "score": 0.9416239896667017
+                  },
+                  {
+                    "id": "eva",
+                    "score": 0.928372307879097
+                  },
+                  {
+                    "id": "clingen",
+                    "score": 0.607930797611621
+                  },
+                  {
+                    "id": "orphanet",
+                    "score": 0.607930797611621
+                  },
+                  {
+                    "id": "uniprot_literature",
+                    "score": 0.607930797611621
+                  },
+                  {
+                    "id": "europepmc",
+                    "score": 0.6130365101296069
+                  },
+                  {
+                    "id": "impc",
+                    "score": 0.49851760796313954
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "variables": {
+        "id": "MONDO_0001676",
+        "targets": [
+          "ENSG00000066926",
+          "ENSG00000196517"
+        ]
+      },
+      "result": {
+        "meta": {
+          "dataVersion": {
+            "year": "26",
+            "month": "09",
+            "iteration": null
+          }
+        },
+        "disease": {
+          "id": "MONDO_0001676",
+          "name": "erythropoietic protoporphyria",
+          "associatedTargets": {
+            "count": 2,
+            "rows": [
+              {
+                "target": {
+                  "id": "ENSG00000066926",
+                  "approvedSymbol": "FECH"
+                },
+                "score": 0.7137424197654695,
+                "datatypeScores": [
+                  {
+                    "id": "literature",
+                    "score": 0.1894416818590826
+                  },
+                  {
+                    "id": "animal_model",
+                    "score": 0.49851760796313954
+                  },
+                  {
+                    "id": "genetic_association",
+                    "score": 0.607930797611621
+                  },
+                  {
+                    "id": "genetic_literature",
+                    "score": 0.8790057711061644
+                  }
+                ],
+                "datasourceScores": [
+                  {
+                    "id": "genomics_england",
+                    "score": 0.9467745144798002
+                  },
+                  {
+                    "id": "clingen",
+                    "score": 0.607930797611621
+                  },
+                  {
+                    "id": "orphanet",
+                    "score": 0.607930797611621
+                  },
+                  {
+                    "id": "impc",
+                    "score": 0.49851760796313954
+                  },
+                  {
+                    "id": "europepmc",
+                    "score": 0.1894416818590826
+                  }
+                ]
+              },
+              {
+                "target": {
+                  "id": "ENSG00000196517",
+                  "approvedSymbol": "SLC6A9"
+                },
+                "score": 0.31557397180819224,
+                "datatypeScores": [
+                  {
+                    "id": "clinical",
+                    "score": 0.5190952211139629
+                  }
+                ],
+                "datasourceScores": [
+                  {
+                    "id": "clinical_precedence",
+                    "score": 0.5190952211139629
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

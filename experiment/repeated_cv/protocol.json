@@ -1,0 +1,46 @@
+{
+  "frozen_utc": "2026-11-22T12:43:41+00:00",
+  "design": "A-4 repeated random scaffold holdouts. Ten prespecified partitions of the same curated 305 molecules, sampled without view of activity. Not mutually exclusive K-fold folds. Original, historically observed partition is an external reference for the procedure and excluded from all ten-repeat summaries.",
+  "split_seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "training_seed": 20261121,
+  "reference_seed": 20261121,
+  "split_counts": {
+    "train": 213,
+    "validation": 46,
+    "test": 46
+  },
+  "scaffold_counts": {
+    "train": 79,
+    "validation": 17,
+    "test": 17
+  },
+  "partition_rule": "Sort the 113 unique scaffold strings; use NumPy default_rng(split_seed). Randomly permute them and assign the first 17 to validation, the next 17 to test and the remaining 79 to train. Accept the FIRST permutation with both evaluation sets exactly 46 molecules. Each admissible scaffold assignment has equal chance within a draw. No activity, document, candidate, performance or class balance enters sampling. Verify no train/validation/test overlap in ID, SMILES or scaffold; retain split imbalances and document overlap. Also audit how many test assignments change under the original largest-first allocator, whose seed only breaks ties.",
+  "primary": "Refit original RandomForest and Chemprop recipes on each training partition. Fix estimator/initialization/batch order RNG seed at 20261121 across partitions, hold hyperparameters fixed. Restore Chemprop at earliest lowest validation MAE, select lower validation MAE of RF and Chemprop with ties to RF before scoring each test; training median is reference.",
+  "metrics": "Compute MAE, RMSE and AUROC from continuous predicted pIC50 and observed pIC50 >= 6.5 on each whole validation and test subset. AUROC undefined when one class absent. Show paired split-level differences, winners and median/IQR/range. Ten repeats overlap; dispersion is descriptive and not a confidence interval or a new external test. Historical split is analyzed separately.",
+  "candidate_scope": "Score the same three original ChEMBL representatives with each fitted model; report top-pick frequency and ties within this fixed panel only. Keep original shortlist and full-release ranks as previously archived; no full-library reranking in this validation.",
+  "secondary_tokenizer": "On precisely the same partitions repeat both frozen B2 protocols, including pretrained encoder, optimization, fixed training seed and independent validation epoch selection; compare within-seed test MAE for atom-aware minus released, wins and any reversal from historical split. Descriptive paired comparison, never select a checkpoint using test labels.",
+  "active_cutoff_pIC50": 6.5,
+  "sources_sha256": {
+    "data/curated.csv": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515",
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "model.py": "9a2dad243816e9b088ec4994a067d08cbc2af9381cb6fb815d2f82b9e3ea6bdf",
+    "model_results/predictions.csv": "ddbf3388e2de2b65ced815182891ca1e6586a7722ef594f5bd0a3ffaf7051531",
+    "model_results/selection.json": "e0efebbb70ec97930b7a04f49d54500b1ef1171c7d2eccca1d8d0e258178a025",
+    "full_library/selection/representatives_all_models.csv": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167",
+    "screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+    "model_comparison/b2/protocol.json": "ed4c67631de2ec2a78346ce439338aa0f9338e8012ed326ecd27f78d2b7ff426",
+    "model_comparison/b2/chemberta.py": "5dd6ee42d95e2c40c133ac676e595a9748e7317e1042ec104ce143a48f659a2f"
+  }
+}

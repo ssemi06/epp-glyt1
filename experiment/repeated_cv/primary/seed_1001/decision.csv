@@ -1,0 +1,2 @@
+split_seed,selected_model,RF_validation_MAE,Chemprop_validation_MAE,chemprop_best_epoch
+1001,RandomForest,0.7151522186140664,0.9658697897338032,39

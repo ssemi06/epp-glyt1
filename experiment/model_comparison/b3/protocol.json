@@ -1,0 +1,36 @@
+{
+  "study": "B-3 AttentiveFP regression for human GlyT1 uptake pIC50",
+  "model": "AttentiveFP",
+  "source": "https://pytorch-geometric.readthedocs.io/en/2.8.1/generated/torch_geometric.nn.models.AttentiveFP.html",
+  "paper": "https://doi.org/10.1021/acs.jmedchem.9b00959",
+  "implementation": "torch_geometric.nn.models.AttentiveFP, randomly initialized for GlyT1",
+  "featurizer": "Chemprop 2.3.1 SimpleMoleculeMolGraphFeaturizer defaults with RDKit, exactly as for the original project D-MPNN; use V, E and directed edge_index with chemical stereochemistry as encoded in original SMILES.",
+  "split_file": "model_results/splits.csv",
+  "split_sha256": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+  "original_protocol_sha256": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+  "counts": {
+    "train": 213,
+    "validation": 46,
+    "test": 46
+  },
+  "seed": 20261121,
+  "threads": 4,
+  "architecture": {
+    "hidden_channels": 128,
+    "num_layers": 3,
+    "num_timesteps": 2,
+    "dropout": 0.1
+  },
+  "optimization": {
+    "batch_size": 32,
+    "lr": 0.001,
+    "max_epochs": 40,
+    "patience": 10,
+    "standardization": "Population mean and SD of the 213 training targets only.",
+    "optimizer": "Adam",
+    "loss": "standardized mean squared error"
+  },
+  "selection": "One architecture and seed, no tuning. Keep earliest epoch with strictly lowest validation MAE in pIC50 units. Stop after 10 epochs without improvement, restore that checkpoint, then predict fixed test and any subsequent datasets without refitting.",
+  "comparison": "Same seed, directed molecular graph features, hidden width, depth, dropout, batch size, Adam learning rate, epoch and stopping budgets as the original Chemprop. Attention passes and gated molecule readout replace the existing D-MPNN architecture.",
+  "frozen_utc": "2026-11-22T12:11:48.341837+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "split_seed": 1001,
+  "variant": "atom_aware",
+  "fixed_optimization_seed": 20261121,
+  "a4_protocol_sha256": "1675914862003fa27f3b6c912e69cf0253bb48556d84889768fbfa0c18954fb6",
+  "all_splits_sha256": "1e26e826950916df3904771803852de92f0762391a8b63f6c7790cd4cba7f9e3",
+  "b2_protocol_sha256": "ed4c67631de2ec2a78346ce439338aa0f9338e8012ed326ecd27f78d2b7ff426",
+  "b2_implementation_sha256": "5dd6ee42d95e2c40c133ac676e595a9748e7317e1042ec104ce143a48f659a2f",
+  "leads_sha256": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167",
+  "checkpoint_replay_rows": 92,
+  "max_abs_checkpoint_replay_difference": 0.0,
+  "outputs_sha256": {
+    "fit.json": "5393e7496fd037375a76bfcbeeb87021b84e87e7e6c4a20370b5a3bed2b4e527",
+    "leads.csv": "bb53ce206794693ed01b782dea295e6438985a42bc394a706b2a13a3c737fbff",
+    "metrics.csv": "96de3e099b23996f4889afbf8e106f1c1d1810f24248061ba336426ffe208cdc",
+    "model.pt": "cbe4770701b7639fcbb0f20efd951cef849f948ac405f4d93dc09fcdecd1f60b",
+    "predictions.csv": "12f6b857b54aceca5b0dd8dbaf92e6ba1bb31cf2c8d1950b0db4eb2140fabdd6",
+    "protocol.json": "20e8f564fc6157e86bc6cb42ea3b51657e94a61994dbfb992bdd989b5e06a9fd",
+    "token_audit.csv": "88181b659f70f563e1ed3533c69ac38424aaef6448e54c3c2d12d10f27998bad",
+    "training.csv": "01860feebbea529f005385e78331901e62ec6e7a2a12edd97588dae796cfbc55"
+  }
+}

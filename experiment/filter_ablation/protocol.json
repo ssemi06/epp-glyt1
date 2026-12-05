@@ -1,0 +1,23 @@
+{
+  "study": "C-2. Counterfactual contributions of the frozen human GlyT1 ChEMBL 37 screening filters.",
+  "release": "All 2,921,148 IDs of the original release. Unit after pre-selection and connectivity deduplication: the lowest eligible numeric ChEMBL ID per stereo- and isotope-blind parent (2,595,427 parents). Use original model weights and eligibility exclusions including the original supplementary assay review.",
+  "gates": [
+    "activity = original RF predicted pIC50 >= 6.5",
+    "reference = bitopertin Tanimoto <= 0.45 and a different Murcko scaffold",
+    "train_support = nearest training Tanimoto >= 0.30",
+    "properties = MW <=550, -1 <= logP <= 5, TPSA <=140, estimated logS >= -5, as implemented in the original protocol"
+  ],
+  "rank": "Descending frozen RF pIC50, descending nearest-training similarity, ascending numeric ChEMBL ID. One leader per exact achiral Murcko group, then take three. Disabling training support never removes the frozen ranking tie-break.",
+  "comparisons": [
+    "frozen",
+    "no_activity",
+    "no_reference",
+    "no_train_support",
+    "no_properties",
+    "no_scaffold",
+    "no_similarity"
+  ],
+  "order": "Enumerate every permutation of the four molecular gates. A first failure is attributed to the first nonpassing gate in that permutation. Mean first-failure attribution averages equally across 24 orders; each parent failing k predicates contributes 1/k to each. All 24 orders have identical survivor sets. In additional stage-order tests, choose one leader per scaffold either before all four gates or after the first three, before properties. A failed leader cannot be substituted with a runner-up in those counterfactuals. Bound of three is applied last.",
+  "ranking_sensitivity": "Rank each frozen pass set separately by the RF score, the archived Chemprop score, or nearest-training similarity. For predicted-score ties use nearest similarity then numeric ID; for similarity ties use numeric ID. In all cases recompute one representative per scaffold then take three. The blanket RF threshold stays active. This only tests the ordering of molecules that pass.",
+  "retrospective": "Two frozen C-1 panels, each with the same 24 test-set and 46 external patent actives. 30,000 random or 3,500 property-matched ChEMBL background parents have unmeasured activity. Chemical scope and bitopertin identity stay fixed. Operational EF uses actual hits and the full-panel ceiling budget; unfilled slots are never filled from failed compounds. Tied-bottom ranking enrichment answers a different question and is reported separately. These analyses are descriptive and conditional on the two panel samples."
+}

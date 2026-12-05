@@ -1,0 +1,47 @@
+{
+  "split_seed": 1004,
+  "initialization_seed": 20261121,
+  "sources_sha256": {
+    "repeated_cv/primary/fit.py": "d11a5b2f89bfd141f83736b5d6fbcdfa7ff397e7235496fab736e46fba455925",
+    "model.py": "9a2dad243816e9b088ec4994a067d08cbc2af9381cb6fb815d2f82b9e3ea6bdf",
+    "repeated_cv/protocol.json": "1675914862003fa27f3b6c912e69cf0253bb48556d84889768fbfa0c18954fb6",
+    "repeated_cv/splits.csv": "1e26e826950916df3904771803852de92f0762391a8b63f6c7790cd4cba7f9e3",
+    "data/curated.csv": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "full_library/selection/representatives_all_models.csv": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167",
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "model_results/predictions.csv": "ddbf3388e2de2b65ced815182891ca1e6586a7722ef594f5bd0a3ffaf7051531",
+    "model_results/selection.json": "e0efebbb70ec97930b7a04f49d54500b1ef1171c7d2eccca1d8d0e258178a025"
+  },
+  "outputs_sha256": {
+    "chemprop.pt": "66e13822b918a0beaa136629f0a4dda1eca70d62dc120d49099fbccec77d2870",
+    "chemprop_training.csv": "53992fa546acc2942c8a5004d659bf46671f0c5c06d258bc690e0793b7f801a6",
+    "decision.csv": "c011f8e538b83b6d155f4ac88ab9ded4d9b6405221d9cefc35e3b303fd9407a7",
+    "lead_predictions.csv": "72913fe0ef26f2dbb3f676ce625fd48e39e96a400446a022af23c870c5d92f66",
+    "predictions.csv": "51921efce3c6af79bcce252a8356b0bd3dd5ab2a0baaf55756c8a6b7edd0d913",
+    "random_forest.joblib": "e2ea85f84bab6985aadb9e697e6924d27a6c6cfa906067561e1da0d1d1fb567c"
+  },
+  "started_utc": "2026-11-22T12:45:49.314610+00:00",
+  "finished_utc": "2026-11-22T12:46:15.244403+00:00",
+  "elapsed_seconds": 25.928784899995662,
+  "versions": {
+    "chemprop": "2.3.1",
+    "torch": "2.15.0",
+    "rdkit": "2026.3.6",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "python": "3.14.6",
+  "torch_threads": 2,
+  "rf_jobs": 1,
+  "chemprop_epochs_run": 40,
+  "decision": {
+    "split_seed": 1004,
+    "selected_model": "Chemprop",
+    "RF_validation_MAE": 0.6720594919891179,
+    "Chemprop_validation_MAE": 0.6512489309204557,
+    "chemprop_best_epoch": 37
+  }
+}

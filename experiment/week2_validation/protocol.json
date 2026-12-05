@@ -1,0 +1,9 @@
+{
+  "design": "Retrospective external check of the frozen ChEMBL 37 GlyT1 uptake models. Eligibility and metrics are fixed before inspecting predictions. No refitting or threshold selection.",
+  "bounds": "Start with every reviewed human uptake record excluded from the exact-value regression only for its inequality. Preserve its relation, bound in nM and activity ID. For cutoff c = 10^(9 - pIC50 threshold) nM, IC50 < b (b <= c) guarantees active; IC50 > b (b >= c) guarantees below threshold. Leave all other inequalities unresolved.",
+  "independence": "Exclude documents, assays, source IDs (including curated aliases) or stereo/isotope-blind parent connectivities appearing anywhere in the exact-value curation, including its validation and test splits. Keep one observation per independent parent; flag discordant labels, different stereochemical parents, or different assay/document contexts under the same connectivity rather than silently pooling them.",
+  "prediction": "Use both frozen regression checkpoints on the standardized isomeric parent and check against archived whole-library predictions. Predict active at or above the original screening threshold in experiment/screening/protocol.json.",
+  "baseline": "Use the median pIC50 of the original training split as a constant. If above the cutoff, this is the always-active baseline.",
+  "metrics": "Report molecule-level TP, FN, TN, FP, sensitivity, specificity, accuracy and balanced accuracy, pooled and by document/assay. Leave a metric undefined when its required class is absent. Preserve all misclassified IDs. Do not treat a censored bound as an exact response for MAE or RMSE.",
+  "population_scope": "This is the quality-screened, class-determinate subset, with no presumption of representativeness for the whole chemical library or the proposed week-1 candidates."
+}

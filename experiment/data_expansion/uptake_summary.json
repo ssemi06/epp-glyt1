@@ -1,0 +1,71 @@
+{
+  "audited_rows": 218,
+  "counts_by_source_and_original_disposition": [
+    {
+      "source": "BI_patent",
+      "disposition": "ambiguous_repeated_structure_or_context",
+      "rows": 2
+    },
+    {
+      "source": "BI_patent",
+      "disposition": "eligible_before_split",
+      "rows": 137
+    },
+    {
+      "source": "BI_patent",
+      "disposition": "patent_low_solubility",
+      "rows": 2
+    },
+    {
+      "source": "BI_patent",
+      "disposition": "unknown_absolute_configuration",
+      "rows": 20
+    },
+    {
+      "source": "CHEMBL1034791",
+      "disposition": "eligible_before_split",
+      "rows": 10
+    },
+    {
+      "source": "CHEMBL1034791",
+      "disposition": "no_exact_uptake_ic50_nm",
+      "rows": 1
+    },
+    {
+      "source": "CHEMBL1034791",
+      "disposition": "original_cross_context_parent",
+      "rows": 1
+    },
+    {
+      "source": "CHEMBL1211224",
+      "disposition": "eligible_before_split",
+      "rows": 38
+    },
+    {
+      "source": "CHEMBL1211224",
+      "disposition": "no_exact_uptake_ic50_nm",
+      "rows": 6
+    },
+    {
+      "source": "PubChem_publication",
+      "disposition": "eligible_before_split",
+      "rows": 1
+    }
+  ],
+  "eligible_before_split": 186,
+  "original_added": 186,
+  "added_by_source": {
+    "BI_patent": 137,
+    "CHEMBL1211224": 38,
+    "CHEMBL1034791": 10,
+    "PubChem_publication": 1
+  },
+  "new_scaffolds": 54,
+  "added_scaffolds": 54,
+  "added_achiral_parents": 184,
+  "original_train_total": 399,
+  "original_train_scaffolds": 133,
+  "original_additions_active": 148,
+  "matches_among_24962": 0,
+  "matches_among_three": 0
+}

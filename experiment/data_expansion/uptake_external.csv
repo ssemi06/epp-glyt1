@@ -1,0 +1,5 @@
+arm,model,AUROC,TP,FN,TN,FP
+baseline,RandomForest,0.6014492753623188,46,0,0,3
+expanded,RandomForest,0.4057971014492754,27,19,1,2
+baseline,Chemprop,0.8840579710144927,37,9,3,0
+expanded,Chemprop,0.5724637681159421,39,7,0,3

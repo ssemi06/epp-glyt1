@@ -1,0 +1,57 @@
+{
+  "model": "ChemBERTa-2",
+  "variant": "atom_aware",
+  "utc_start": "2026-11-22T12:22:14.965443+00:00",
+  "utc_finish": "2026-11-22T12:24:24.361475+00:00",
+  "elapsed_seconds": 129.38901019992772,
+  "source_revision": "ed8a5374f2024ec8da53760af91a33fb8f6a15ff",
+  "weights_sha256": "95571af26b61ba8d56b9d61ff108b5c9afe96fd69ea3cbd1901d9421e3d2dd6d",
+  "protocol_sha256": "ed4c67631de2ec2a78346ce439338aa0f9338e8012ed326ecd27f78d2b7ff426",
+  "implementation_sha256": "5dd6ee42d95e2c40c133ac676e595a9748e7317e1042ec104ce143a48f659a2f",
+  "splits_sha256": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+  "selected_epoch": 12,
+  "epochs_run": 17,
+  "validation_MAE_at_selection": 0.8018645422893396,
+  "train_mean": 7.052797146929578,
+  "train_population_sd": 1.090142534423297,
+  "cpu_threads": 4,
+  "trainable_parameters": 3279985,
+  "pretrained_encoder_parameters": 3279600,
+  "first_block_query_weight_max_abs_change": 0.0036135446280241013,
+  "metrics": [
+    {
+      "split": "test",
+      "n": 46,
+      "MAE": 0.960029948734815,
+      "RMSE": 1.0667943154794468
+    },
+    {
+      "split": "validation",
+      "n": 46,
+      "MAE": 0.8018645429956174,
+      "RMSE": 1.023449948494164
+    }
+  ],
+  "unknown_rows": 0,
+  "uncovered_rows": 0,
+  "uncovered_symbols": [],
+  "truncated_rows": 0,
+  "max_tokens_including_special": 80,
+  "unique_sequences": 305,
+  "rows_with_token_collision": 0,
+  "package_versions": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "huggingface_hub": "0.36.2",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "outputs_sha256": {
+    "model.pt": "1d4ee0a520aea50be90f16eda50a300c13b1e07c68dea973b5824515ddc4969e",
+    "predictions.csv": "0f5e2dd0053530ce8114bc7080ee916ba13e65cc4c389c2ca81c1d78ca8dcd5a",
+    "token_audit.csv": "6df9e00e72b35cd38489f2618236bd000b04687269cefba595ed78992a92c1b2",
+    "metrics.csv": "cf7627b585cd7d4e71bc554ab8e48da7716dd875fdc1465b20b1ccd0bba8e059",
+    "training.csv": "eface45757e9dceae5f98b6ca1814811b3cc2d90d2ccfa507d30c150129f1bc3"
+  }
+}

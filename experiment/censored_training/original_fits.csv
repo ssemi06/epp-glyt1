@@ -1,0 +1,3 @@
+split_seed,arm,train,active,below_threshold,train_scaffolds,best_epoch,epochs_run
+20261121,exact_only,213,142,71,79,7,17
+20261121,exact_plus_bounds,218,142,76,81,2,12

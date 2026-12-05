@@ -1,0 +1,9 @@
+{
+  "scope": "ChEMBL 37 human GlyT1 uptake. Classification-only additions to the frozen exact-IC50 split.",
+  "eligible": "Start with uptake records that failed only the relation check. Preserve IC50 in nM and its open inequality. IC50 < b with b <= 10^(9-6.5) is active. IC50 > b with b >= this cutoff is below threshold. Other bounds have unknown class.",
+  "external_holdout": "Reserve the Week 2 two patent documents in full, their assays, source IDs, achiral parent connectivities and scaffolds. Use the source-reviewed 49 labels only to evaluate the two original-split models per arm.",
+  "extras": "Leave existing exact parents unchanged, including ID aliases. Add a determinate parent only once. Reject conflicting stereochemical structures, assay/document contexts or labels for the same connectivity. Preserve every validation/test scaffold. New scaffolds may enter training. Training documents can be shared with exact validation/test in the established scaffold design.",
+  "paired_design": "Exact-only versus exact plus eligible bounds. Primary: original frozen split. Sensitivity: each of the existing ten A-4 partitions with unchanged exact memberships and independently filtered extras. Compare RF and Chemprop separately, keep the validation and test sets paired by ID.",
+  "fit": "Use the A-1 RF and Chemprop classifier hyperparameters, unweighted classes, common seed, two CPU threads for Chemprop, first minimum validation log loss and existing patience for early stopping. No new tuning or candidate reranking.",
+  "metrics": "Primary test AUROC, balanced accuracy at 0.5, specificity and sensitivity. Also report AP, TP/FN/TN/FP and validation scores. A training-prevalence constant controls for class balance. Summaries of changes across repeated splits use their paired differences, without treating overlapping tests as independent."
+}

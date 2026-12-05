@@ -1,0 +1,3 @@
+split,MAE_difference_auxiliary_minus_baseline,scaffold_bootstrap_2.5pct,scaffold_bootstrap_97.5pct,molecules_lower_absolute_error,molecules
+validation,0.03085872745936025,-0.023468178760232973,0.08421659465765706,20,46
+test,0.4215920212706408,-0.012155513413631242,0.7966890783933783,15,46

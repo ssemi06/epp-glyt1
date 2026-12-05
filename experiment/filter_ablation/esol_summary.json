@@ -1,0 +1,13 @@
+{
+  "analysis": "Exploratory omission of ESOL after inspection of excluded known actives",
+  "before": 24962,
+  "after": 41850,
+  "additional_parents": 16888,
+  "scaffolds": 20023,
+  "original_top3_retained": 1,
+  "top_three": [
+    "CHEMBL1314552",
+    "CHEMBL2361029",
+    "CHEMBL2208403"
+  ]
+}

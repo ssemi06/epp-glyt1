@@ -1,0 +1,32 @@
+{
+  "comparison": "Two complete CPU fine-tunes per variant with the same frozen inputs, seed and recipe. Before the repeat, character-coverage reporting was changed from tokenizer offsets to direct SMILES decoding. Compared complete checkpoint bytes, epoch histories and all 92 predicted pIC50 rows.",
+  "protocol_sha256": "ed4c67631de2ec2a78346ce439338aa0f9338e8012ed326ecd27f78d2b7ff426",
+  "variants": {
+    "official": {
+      "first_training_utc": "2026-11-22T12:15:24.499991+00:00",
+      "first_elapsed_seconds": 91.77477799996268,
+      "repeat_training_utc": "2026-11-22T12:20:30.731672+00:00",
+      "repeat_elapsed_seconds": 91.52489800006151,
+      "epoch": 7,
+      "epochs_completed": 12,
+      "identical_in_both_runs": {
+        "predictions_sha256": "205d32698b0d6bc87daeda7d6a746a9491b1421e36c096e09dee65c6e74724d2",
+        "training_sha256": "84df7065693c19cfdcd3c7ae4c70932be68a665dc6543ade249cc1c66b1f1668",
+        "model_sha256": "8d17dd9f2ebd811bea52be0f7c08a08e35c7c580b36d910821e15979dcedb148"
+      }
+    },
+    "atom_aware": {
+      "first_training_utc": "2026-11-22T12:17:41.409383+00:00",
+      "first_elapsed_seconds": 129.7451737000374,
+      "repeat_training_utc": "2026-11-22T12:22:14.965443+00:00",
+      "repeat_elapsed_seconds": 129.38901019992772,
+      "epoch": 12,
+      "epochs_completed": 17,
+      "identical_in_both_runs": {
+        "predictions_sha256": "0f5e2dd0053530ce8114bc7080ee916ba13e65cc4c389c2ca81c1d78ca8dcd5a",
+        "training_sha256": "eface45757e9dceae5f98b6ca1814811b3cc2d90d2ccfa507d30c150129f1bc3",
+        "model_sha256": "1d4ee0a520aea50be90f16eda50a300c13b1e07c68dea973b5824515ddc4969e"
+      }
+    }
+  }
+}

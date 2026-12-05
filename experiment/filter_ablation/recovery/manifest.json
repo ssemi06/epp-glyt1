@@ -1,0 +1,87 @@
+{
+  "upstream": "C-1 positives and sampled unmeasured backgrounds. The active source counts are counts within the same mixed 70-positive panel and its disjoint source groups; there is no resampling by source.",
+  "rank": "RF predicted pIC50 descending, nearest-training similarity descending, numeric ChEMBL ID ascending. Dropping training support removes its threshold; the frozen tie breaker still applies.",
+  "fixed_scope": "The background already excludes known GlyT1 parents. Permit the 70 labeled spikes; exclude exact bitopertin identity and out-of-scope chemistry in all variants.",
+  "stages_after_fixed_scope": {
+    "frozen": [
+      "activity",
+      "reference",
+      "train_support",
+      "properties",
+      "scaffold"
+    ],
+    "no_activity": [
+      "reference",
+      "train_support",
+      "properties",
+      "scaffold"
+    ],
+    "no_reference": [
+      "activity",
+      "train_support",
+      "properties",
+      "scaffold"
+    ],
+    "no_train_support": [
+      "activity",
+      "reference",
+      "properties",
+      "scaffold"
+    ],
+    "no_properties": [
+      "activity",
+      "reference",
+      "train_support",
+      "scaffold"
+    ],
+    "no_scaffold": [
+      "activity",
+      "reference",
+      "train_support",
+      "properties"
+    ],
+    "no_similarity": [
+      "activity",
+      "properties",
+      "scaffold"
+    ],
+    "scaffold_first": [
+      "scaffold",
+      "activity",
+      "reference",
+      "train_support",
+      "properties"
+    ],
+    "scaffold_before_properties": [
+      "activity",
+      "reference",
+      "train_support",
+      "scaffold",
+      "properties"
+    ]
+  },
+  "passing_counts": "passed_* counts retained molecular predicates before scaffold competition, including for the early-scaffold scenarios. eligible_* is the count after the entire ordered scenario before the final cap.",
+  "enrichment": "Top 1% and 5% use the ceiling of the original mixed panel size. The operational selector stops when eligible entries run out; EF_at_budget uses k*A/N, whereas EF_at_selected uses filled slots*A/N. AUROC, BEDROC20 and rank_EF average exact score ties and place every ineligible molecule in one bottom tie, as in C-1.",
+  "gate_patterns": "All 16 independent filter truth combinations within fixed_scope, including zero-count cells, broken down by source in each mixed panel.",
+  "exploratory": "After observing that all 26 positive spikes rejected at the property stage violated predicted ESOL logS >= -5, retain the three other property criteria and evaluate the no_esol sensitivity. The measured-only control analysis compares active and below-threshold parents before competition for scaffold or budget slots. Neither changes the primary nine scenarios.",
+  "checks": "Reproduced the archived C-1 pass and scaffold-representative flags and top-three membership for every molecule. Matched C-1 scaffold_rf and filtered_rf rank metrics, operating hit counts, EF and ordered top-three IDs in both panels.",
+  "input_sha256": {
+    "retrospective_enrichment/replay_scores.csv.gz": "5b220437f3f7a0e8fc042bce033c81422cbb32ff180906d314fde8820c67dcf9",
+    "retrospective_enrichment/background.csv.gz": "31b84bf4be7265911a2f23545d3fc71c50e6fb2d2f44546aa59e911bf902ab45",
+    "retrospective_enrichment/heldout_replay.csv": "4a0b917bd04335a8b904b4b5573896ad99c3115abf74a6886396fb992621942e",
+    "retrospective_enrichment/metrics_summary.csv": "68fdef2fabf0c3d28b7b1d336375bb437dd15428bf2983d87d3ac9d10546e804",
+    "retrospective_enrichment/metrics_operational.csv": "ad28d2da2107bc1c4c86c2c1ae4bf8871d4bedda912f740320ce252a3d51b323",
+    "retrospective_enrichment/metrics_protocol.json": "1a643f95827510555a5b476079c0bf7479d0e9c6ebc2b5555442a3975d4520c6",
+    "screening/reference.csv": "152970aeb1b9b7e8462e21c2d8146b9173944d11da34a3060cfba170a85194f5",
+    "screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29"
+  },
+  "output_sha256": {
+    "summary.csv": "5817a9838d32189f66c760d2a5990d4952a9f51a8613620eb5cbd84fb7dc711d",
+    "operations.csv": "b362671cae04aff621b7fe61e8881cabbfe4d0373a9302d84a3da5cd080c706d",
+    "top_three.csv": "63783d04906479e79f224e8c19ceae269f1cd48640395ef64d3ddb9153fc4bf5",
+    "positive_ranks.csv": "0e9a418e99797542713460f63b3ef12533d7c20f1f783b6d3f1c5e9cd36e7df8",
+    "gate_patterns.csv": "c780a26eaeaf9be7965426132eeeb2e06c463c56c9b4de0055f11507ed172c2c",
+    "esol_sensitivity.csv": "2275bf958f31343f4eb0dcdfb8ab749f27c77e0608c9c3ead73f1063142e72a9",
+    "measured_gate_controls.csv": "bba7aa0ffd2a6a403f6656dc60acd794216128652ac5ad4f06ef8442cc9621ec"
+  }
+}

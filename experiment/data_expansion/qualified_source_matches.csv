@@ -1,0 +1,1 @@
+molecule_id,source,smiles,scaffold,selected_model,predicted_pIC50,bitopertin_similarity,nearest_train_id,nearest_train_similarity,mw_da,logP,tpsa_A2,esol_logS,rings,aromatic_rings,amide_groups,sulfone_groups,fluorine_atoms,rank,qualified_rank,within_scaffold_rank,seen_training_scaffold,representative,limitations

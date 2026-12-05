@@ -1,0 +1,11 @@
+{
+  "population": "All qualified standardized parents from the frozen ChEMBL 37 whole-release screen, before scaffold representatives are selected.",
+  "anchor": "Keep the original RF rank 1 in position 1 in both panels.",
+  "primary_max_predicted_ic50_fold": 2.0,
+  "sensitivity_max_predicted_ic50_folds": [1.5, 3.0],
+  "activity_band": "Use RF pIC50 >= anchor RF pIC50 - log10(fold), inclusive at full precision. The fold is a practical tolerance on predictions, not an equivalence test. Chemprop scores do not enter the selection.",
+  "selection": "Use three positions and at most one standardized Murcko scaffold per panel. For each open position, among all in-band parents with an unused scaffold, minimize maximum Tanimoto to previously selected parents. Break ties by the original qualified_rank. Retain the original panel directly from the frozen screen as the comparator.",
+  "fingerprint": "Same binary achiral radius-2, 2048-bit Morgan fingerprints on standardized parents as the frozen structural diagnostics.",
+  "coverage_min_tanimoto": 0.50,
+  "coverage": "For each panel count all qualified parents with Tanimoto >= the fixed cutoff to any of the three picks (including the picks themselves). Report internally distinct picks and coverage of the whole qualified population as separate measurements."
+}

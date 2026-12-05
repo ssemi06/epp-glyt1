@@ -1,0 +1,13 @@
+model,role_ko,scope_ko,resource_ko,elapsed_s,elapsed_scope_ko,sample_rows,sample_process_cpu_s,source_paths,sample_scope_ko
+RandomForest,후보 순위 결정,"ChEMBL 2,897,798개 ID",CPU 작업 프로세스 9개,16886.466507,표본 실측 행당 CPU × 전체 행 수의 추정값 · 전수 경과시간은 미계측,49152,286.4375,full_library/results/score_manifest.json|full_library/selection/model_coverage.json|feedback/cpu_benchmark.json,"표본 재실행 · 구조 처리 및 주석, RF 예측, 체크포인트 쓰기"
+Chemprop,두 번째 GlyT1 활성 예측,"ChEMBL 2,897,798개 ID",CPU D-MPNN,6338.34744644,표본 실측 행당 CPU × 전체 행 수의 추정값 · 전수 경과시간은 미계측,49152,107.515625,full_library/chemprop_results/chemprop_manifest.json|full_library/selection/model_coverage.json|feedback/cpu_benchmark.json,동일 표본 재실행 · Chemprop 예측 및 체크포인트 쓰기
+ADMET-AI,약물성·독성 비교,"통과 모분자 24,962개 + 비토퍼틴 · 41개 항목",CPU 4스레드,313.953,후보와 기준물질의 ADMET 일괄 예측,,,admet_full/predict_manifest.json,
+GNINA,실측 강·약 대조군 판별,8WFJ 대조군 4개 · 후보 0개 (F-1),QEMU 가상머신 · 리간드당 CPU 2개,3158,가상머신 시각의 대조군 병렬 구간 · 지연 포함,,,docking_8wfj/gnina_runs.json|docking_8wfj/summary.json,
+AutoDock Vina,도킹 엔진 간 순위 비교,8WFJ 기준 리간드 1개 + 대조군 4개 (F-2),Windows · 리간드당 CPU 2개,109.83,5건 병렬 실행 구간,,,docking_engine_comparison/engine_manifest.json|docking_engine_comparison/summary.json,
+REINVENT4,선발 구조 주변 후보 생성,"2,048회 생성 · 고유 연결성 1,490개",CPU 4스레드,260.295161,Mol2Mol 생성 단계,,,generative/generation.json|generative/flow.csv,
+ChemBERTa-2,사전학습 SMILES Transformer로 활성 예측 비교,"원래 골격 분할 305개 학습·평가 · 통과 모분자 24,962개와 외부 특허 49개 적용",CPU 미세조정,91.5248980001,배포 토크나이저 미세조정 1회,,,model_comparison/b2/manifest.json,
+AttentiveFP,그래프 attention 모델로 활성 예측 비교,"원래 골격 분할 305개 학습·평가 · 통과 모분자 24,962개 적용",CPU PyTorch Geometric,18.1867363,학습 1회,,,model_comparison/b3/manifest.json,
+LightGBM,RDKit 기술자 기반 활성 예측 비교,"기술자 38개 · 원래 분할과 통과 모분자 24,962개, 특허 49개 적용",CPU 그래디언트 부스팅,109.219,모델 적합 1회,,,model_comparison/b6/model_manifest.json|model_comparison/b6/evaluation_manifest.json,
+SCScore · RAscore,합성 접근성 평가,"ChEMBL·생성물·외부 라이브러리 25,685행 · 고유 구조 25,637개",CPU · RDKit 2026.03.6,67.82,두 신경망과 SAscore 일괄 채점,,,synthetic_accessibility/score_manifest.json,
+Chemprop 다중작업 (GlyT1+GlyT2),두 표적 동시 학습으로 선택성 예측,"학습 그래프 253개 (GlyT1 213 · GlyT2 40) · 통과 모분자 24,962개 적용",CPU D-MPNN,,경과시간 미기록,,,glyt2_selectivity/multitask_summary.json,
+GlyT2 단일작업 (RandomForest),두 번째 표적의 억제 예측,"사람 GlyT2 흡수 IC50 구조로 학습 · 통과 모분자 24,962개 적용",CPU · torch 스레드 2개,,경과시간 미기록,,,glyt2_selectivity/single_summary.json,

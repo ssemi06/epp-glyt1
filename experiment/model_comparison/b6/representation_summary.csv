@@ -1,0 +1,6 @@
+cohort,molecules,retained_descriptors,distinct_vectors,distinct_scores,molecules_sharing_vector,molecules_sharing_score,max_score_tie,molecules_with_training_vector
+train,213,38,201,162,20,83,6,213
+test,46,38,44,31,4,22,6,0
+validation,46,38,44,35,3,17,4,0
+qualified,24962,38,24962,7207,0,20322,434,0
+patent,49,38,49,31,0,30,4,0

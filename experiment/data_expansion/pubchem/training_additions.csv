@@ -1,0 +1,2 @@
+molecule_id,smiles,scaffold,pIC50,assay_id,document_id,cid,IC50_nM,reported_plus_minus_nM,abstract_nM,deposited_pIC50,primary_url,compound
+PUBCHEM53316381,O=C(N[C@H](c1ccccc1)[C@@H]1CN2CCC1CC2)c1c(Cl)ccc(C(F)(F)F)c1Cl,O=C(NC(c1ccccc1)C1CN2CCC1CC2)c1ccccc1,8.698970004336019,PUBCHEM_AID1346976,PMID18621075,53316381,2,0.4,1.9,8.7,https://www.sciencedirect.com/science/article/abs/pii/S0091305708002268,SSR-103800

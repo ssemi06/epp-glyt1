@@ -1,0 +1,5 @@
+assay_id,target_chembl_id,standard_type,standard_relation,standard_units,records,document_id,measurement_kind
+CHEMBL5731542,CHEMBL2375207,Ki,<,nM,17,CHEMBL5725823,direct_uptake
+CHEMBL5731543,CHEMBL2375207,Ki,<,nM,38,CHEMBL5725824,direct_human_GlyT1_assay
+CHEMBL5731811,CHEMBL2375207,Ki,<,nM,771,CHEMBL5725984,direct_binding
+CHEMBL5731811,CHEMBL2375207,Ki,>,nM,37,CHEMBL5725984,direct_binding

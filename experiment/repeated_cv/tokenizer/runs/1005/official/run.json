@@ -1,0 +1,22 @@
+{
+  "split_seed": 1005,
+  "variant": "official",
+  "fixed_optimization_seed": 20261121,
+  "a4_protocol_sha256": "1675914862003fa27f3b6c912e69cf0253bb48556d84889768fbfa0c18954fb6",
+  "all_splits_sha256": "1e26e826950916df3904771803852de92f0762391a8b63f6c7790cd4cba7f9e3",
+  "b2_protocol_sha256": "ed4c67631de2ec2a78346ce439338aa0f9338e8012ed326ecd27f78d2b7ff426",
+  "b2_implementation_sha256": "5dd6ee42d95e2c40c133ac676e595a9748e7317e1042ec104ce143a48f659a2f",
+  "leads_sha256": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167",
+  "checkpoint_replay_rows": 92,
+  "max_abs_checkpoint_replay_difference": 0.0,
+  "outputs_sha256": {
+    "fit.json": "2155c9fe1e5ffa287aab0bed2befe0f6481efb753827372a4bab46420a71b5bf",
+    "leads.csv": "d9455bdca7a3a986410e0e7cfb7b9c3e215b42fc12877a4bdb97a767d0d0f84a",
+    "metrics.csv": "6663115965daf951dcf37048ee1ec281a1cf070ce605457880cba558deee0225",
+    "model.pt": "6b6eb443cd95c7eb4c064c4120ae82c7c2b3641cad10bf2e4e3a5131bdaf3ccb",
+    "predictions.csv": "3fbf7d5512ffdd3634374b02f9f7fa97117d5bed806f9bf6b0c2dea45a0789c7",
+    "protocol.json": "c67e7090a65100ac831919d0fd8591b8bee81be4c57073aac1f56ff77f705ef8",
+    "token_audit.csv": "0eda0a736580e19368f005b54d722d36fd7b18d7fd7b073ffc22f58f7ed0c8f8",
+    "training.csv": "be29f306b4a441de05a9e4b577b9e21e4a7e9e86aa0a4ec57504705108115670"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "checkpoint_sha256": "6f21b5b53407b27d94b2bfb34024d5b435d337e0a0c6716dec949b76b0c552fc",
+  "representatives_sha256": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167",
+  "atom_order": "Zero-based RDKit atom indices in the saved input SMILES.",
+  "readout_step": 2,
+  "readout_steps": 2,
+  "interpretation": "Single-head normalized incoming coefficients to the molecule node in the final readout iteration. Atom embeddings already encode neighbors. Weights have no sign of effect and are not chemical binding evidence.",
+  "molecules": [
+    {
+      "molecule_id": "CHEMBL1314552",
+      "atoms": 33,
+      "attention_sum": 1.0000000447034836,
+      "uniform_weight": 0.030303030303030304,
+      "min_weight": 0.03029470518231392,
+      "max_weight": 0.030307840555906296,
+      "max_relative_departure_from_uniform": 0.0002747289836406708,
+      "predicted_pIC50": 7.305554505163696
+    },
+    {
+      "molecule_id": "CHEMBL1336897",
+      "atoms": 26,
+      "attention_sum": 1.0000000819563866,
+      "uniform_weight": 0.038461538461538464,
+      "min_weight": 0.038454119116067886,
+      "max_weight": 0.038466304540634155,
+      "max_relative_departure_from_uniform": 0.00019290298223495483,
+      "predicted_pIC50": 7.107348820640424
+    },
+    {
+      "molecule_id": "CHEMBL1317922",
+      "atoms": 26,
+      "attention_sum": 1.0000000223517418,
+      "uniform_weight": 0.038461538461538464,
+      "min_weight": 0.03845418617129326,
+      "max_weight": 0.03846646472811699,
+      "max_relative_departure_from_uniform": 0.00019115954637527466,
+      "predicted_pIC50": 7.107646267597836
+    }
+  ]
+}

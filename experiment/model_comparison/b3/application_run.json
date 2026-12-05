@@ -1,0 +1,12 @@
+{
+  "model": "AttentiveFP",
+  "rows": 25103,
+  "heldout_replay_count": 92,
+  "heldout_replay_max_abs_difference": 6.497755933310145e-08,
+  "elapsed_seconds": 94.50632560008671,
+  "input_csv_sha256": "1523f44e720e219a81265ad07b02a4b614db806018f9da8108464d8efce38ba9",
+  "checkpoint": "checkpoint.pt",
+  "checkpoint_sha256": "6f21b5b53407b27d94b2bfb34024d5b435d337e0a0c6716dec949b76b0c552fc",
+  "predict_script_sha256": "a2437dc87b1bcefbcfd6bbbd3e64ed257dd250001c743a7e249b63bccf059855",
+  "scores_sha256": "32125b080b151c1bc1151ad23b59b42fe5267632320560cc7acc195f945ed204"
+}

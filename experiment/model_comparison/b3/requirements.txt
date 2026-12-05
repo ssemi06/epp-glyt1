@@ -1,0 +1,2 @@
+# Add to the original experiment/requirements.txt environment (Chemprop 2.3.1 and RDKit).
+torch-geometric==2.8.1

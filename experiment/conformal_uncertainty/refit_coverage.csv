@@ -1,0 +1,5 @@
+model,calibration_unit,calibration_units,order_statistic,radius,width,test_molecules,covered_molecules,test_scaffolds,fully_covered_scaffolds
+RandomForest,molecule,72,66,2.231678061928492,4.463356123856984,46,42,17,16
+RandomForest,scaffold_max,20,19,2.7666705088262766,5.533341017652553,46,45,17,16
+Chemprop,molecule,72,66,1.9401503422735082,3.8803006845470165,46,41,17,15
+Chemprop,scaffold_max,20,19,2.333463733629113,4.666927467258226,46,45,17,16

@@ -1,0 +1,117 @@
+{
+  "verified_sha256_counts": {
+    "patent_web_pages": 7,
+    "pubchem_source_responses": 105,
+    "supplement_snapshot": 1,
+    "chembl37_target_snapshot": 4,
+    "chembl37_review_snapshot": 1,
+    "original_weights": 2,
+    "expanded_fit_inputs": 13,
+    "expanded_fit_outputs": 7
+  },
+  "source_and_leakage_checks": {
+    "raw_observations": 218,
+    "source_rows": {
+      "BI_patent": 161,
+      "CHEMBL1211224": 44,
+      "CHEMBL1034791": 12,
+      "PubChem_publication": 1
+    },
+    "retained_by_source": {
+      "BI_patent": 137,
+      "CHEMBL1211224": 38,
+      "CHEMBL1034791": 10,
+      "PubChem_publication": 1
+    },
+    "new_scaffolds": 54,
+    "new_achiral_parents": 184,
+    "external_evaluation_n": 49,
+    "external_patent_target_rows_checked": 672,
+    "external_patent_pubchem_rows_checked": 672,
+    "external_chembl_patent_ids": 482,
+    "external_chembl_patent_parents": 479,
+    "external_chembl_patent_scaffolds": 129,
+    "protected_overlap_count": {
+      "document_id": 0,
+      "assay_id": 0,
+      "molecule_id": 0,
+      "parent_connectivity": 0,
+      "scaffold": 0
+    }
+  },
+  "checkpoint_replay": [
+    {
+      "arm": "baseline",
+      "cohort": "test",
+      "n": 46,
+      "max_abs_pIC50_difference": {
+        "RF": 0.0,
+        "Chemprop": 0.0
+      }
+    },
+    {
+      "arm": "baseline",
+      "cohort": "validation",
+      "n": 46,
+      "max_abs_pIC50_difference": {
+        "RF": 0.0,
+        "Chemprop": 0.0
+      }
+    },
+    {
+      "arm": "baseline",
+      "cohort": "three_candidates",
+      "n": 3,
+      "max_abs_pIC50_difference": {
+        "RF": 0.0,
+        "Chemprop": 8.122195360726892e-09
+      }
+    },
+    {
+      "arm": "baseline",
+      "cohort": "external_patent",
+      "n": 49,
+      "max_abs_pIC50_difference": {
+        "RF": 0.0,
+        "Chemprop": 6.497755933310145e-08
+      }
+    },
+    {
+      "arm": "expanded",
+      "cohort": "test",
+      "n": 46,
+      "max_abs_pIC50_difference": {
+        "RF": 0.0,
+        "Chemprop": 0.0
+      }
+    },
+    {
+      "arm": "expanded",
+      "cohort": "validation",
+      "n": 46,
+      "max_abs_pIC50_difference": {
+        "RF": 0.0,
+        "Chemprop": 0.0
+      }
+    },
+    {
+      "arm": "expanded",
+      "cohort": "three_candidates",
+      "n": 3,
+      "max_abs_pIC50_difference": {
+        "RF": 0.0,
+        "Chemprop": 0.0
+      }
+    },
+    {
+      "arm": "expanded",
+      "cohort": "external_patent",
+      "n": 49,
+      "max_abs_pIC50_difference": {
+        "RF": 0.0,
+        "Chemprop": 0.0
+      }
+    }
+  ],
+  "checkpoint_absolute_tolerance_pIC50": 1e-05
+}

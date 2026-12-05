@@ -1,0 +1,42 @@
+{
+  "model": "AttentiveFP",
+  "started_utc": "2026-11-22T12:14:10.150541+00:00",
+  "finished_utc": "2026-11-22T12:14:28.337270+00:00",
+  "elapsed_seconds": 18.186736300005578,
+  "feature_source": "Chemprop SimpleMoleculeMolGraphFeaturizer default V, E and edge_index",
+  "atom_features": 72,
+  "bond_features": 14,
+  "trainable_parameters": 491009,
+  "parameter_tensors": 37,
+  "parameter_tensors_changed": 37,
+  "best_epoch": 7,
+  "epochs_run": 17,
+  "validation_MAE_at_best_epoch": 0.8220586044031019,
+  "training_pIC50_mean": 7.052797146929578,
+  "training_pIC50_population_sd": 1.090142534423297,
+  "cpu_threads": 4,
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.14.6",
+  "versions": {
+    "torch": "2.15.0",
+    "torch-geometric": "2.8.1",
+    "chemprop": "2.3.1",
+    "rdkit": "2026.3.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "split_counts": {
+    "train": 213,
+    "validation": 46,
+    "test": 46
+  },
+  "protocol_sha256": "820c4aa9302f6419559b8b5b2439677911d44128e8dc4ecfebfae5b92e00fb2c",
+  "split_sha256": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+  "script_sha256": "a2437dc87b1bcefbcfd6bbbd3e64ed257dd250001c743a7e249b63bccf059855",
+  "outputs_sha256": {
+    "checkpoint.pt": "6f21b5b53407b27d94b2bfb34024d5b435d337e0a0c6716dec949b76b0c552fc",
+    "metrics.csv": "0a717a73bb754dd16bd70477b28ddc5fe17c528d9163c0b359b48c53f9934a8a",
+    "predictions.csv": "2bf897deda8df710d5139ddb49807b892c52d7f9b091d5e514a71059a76c691a",
+    "training_history.csv": "b3228cf3b6002900f9fde8ffbb0b1f8e31798b89401637d802ebe99abb2b1177"
+  }
+}

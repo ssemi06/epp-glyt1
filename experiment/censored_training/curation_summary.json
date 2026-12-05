@@ -1,0 +1,25 @@
+{
+  "IC50_cutoff_nM": 316.22776601683796,
+  "input_records": 193,
+  "classes": {
+    "unresolved_at_cutoff": 138,
+    "active_side": 46,
+    "below_active_threshold": 9
+  },
+  "original_split_dispositions": {
+    "unresolved_at_cutoff": 138,
+    "reserved_external_evaluation": 49,
+    "added": 5,
+    "test_scaffold": 1
+  },
+  "all_unresolved_in_external_documents": true,
+  "source_eligible": 6,
+  "external_document_records": 187,
+  "added_parents": 5,
+  "added_active": 0,
+  "added_new_scaffolds": 2,
+  "added_documents": [
+    "CHEMBL1137132",
+    "CHEMBL4219104"
+  ]
+}

@@ -1,0 +1,6 @@
+activity_id,molecule_id,document_id,assay_id,smiles,parent_connectivity,scaffold,IC50_relation,bound_nM,active,exact_scaffold_split
+1439972,CHEMBL180202,CHEMBL1137132,CHEMBL828567,COc1ccc(Sc2ccccc2N2CCN(CC(=O)O)CC2C)cc1,COc1ccc(Sc2ccccc2N2CCN(CC(=O)O)CC2C)cc1,c1ccc(Sc2ccccc2N2CCNCC2)cc1,>,10000.0,0,train
+1440292,CHEMBL184996,CHEMBL1137132,CHEMBL828567,COc1ccc(Sc2ccccc2N2CCN(CC(=O)O)CC2)cc1,COc1ccc(Sc2ccccc2N2CCN(CC(=O)O)CC2)cc1,c1ccc(Sc2ccccc2N2CCNCC2)cc1,>,10000.0,0,train
+1440414,CHEMBL182618,CHEMBL1137132,CHEMBL828567,COc1ccc(Sc2ccc(OC)cc2N2CC(C)N(CC(=O)O)CC2C)cc1,COc1ccc(Sc2ccc(OC)cc2N2CC(C)N(CC(=O)O)CC2C)cc1,c1ccc(Sc2ccccc2N2CCNCC2)cc1,>,50000.0,0,train
+1440426,CHEMBL182015,CHEMBL1137132,CHEMBL828567,CC1CN(c2ccccc2Sc2ccc(-c3ccccc3)cc2)C(C)CN1CC(=O)O,CC1CN(c2ccccc2Sc2ccc(-c3ccccc3)cc2)C(C)CN1CC(=O)O,c1ccc(-c2ccc(Sc3ccccc3N3CCNCC3)cc2)cc1,>,1000.0,0,new
+18573377,CHEMBL4225253,CHEMBL4219104,CHEMBL4221489,Cn1cnc(-c2cscn2)c1,Cn1cnc(-c2cscn2)c1,c1nc(-c2cscn2)c[nH]1,>,20000.0,0,new

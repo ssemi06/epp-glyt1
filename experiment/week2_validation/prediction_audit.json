@@ -1,0 +1,17 @@
+{
+  "rows": 49,
+  "release_ids_found": 49,
+  "same_isomeric_parent": 49,
+  "release_scores_replayed_and_used": 49,
+  "fresh_source_parent_scores_used": 0,
+  "checkpoint_sha256": {
+    "random_forest.joblib": "d4bb59fb4b853d7d3174459b331aac5237ea4a7096c6e55c641682b8d919d5d5",
+    "chemprop.pt": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b"
+  },
+  "model_protocol_sha256": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+  "method": "Verify weights and score shards, replay both models on each source isomeric parent, use stored scores on exact parent matches with finite release scores. Otherwise use replay.",
+  "rf_pic50_max_abs_difference": 0.0,
+  "rf_pic50_tolerance": 1e-09,
+  "chemprop_pic50_max_abs_difference": 6.497755933310145e-08,
+  "chemprop_pic50_tolerance": 0.0001
+}

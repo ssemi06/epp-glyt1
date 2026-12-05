@@ -1,0 +1,48 @@
+{
+  "release_ids": 2921148,
+  "structured_archive_rows": 2897819,
+  "rf_scored": 2897798,
+  "external_parents": 2595427,
+  "external_scaffolds": 843630,
+  "gate_descriptor_errors": 0,
+  "single_gate_pass_parents": {
+    "activity": 2528376,
+    "reference": 2595341,
+    "train_support": 53900,
+    "properties": 1090700
+  },
+  "gate_cache_file": "parent_gates.sqlite",
+  "gate_cache_sha256": "310be84025c81274f41a8cc643c39399a7612c82072354120ff6da77f11d4318",
+  "sources": {
+    "sha256": {
+      "full_library/selection/id_decisions.csv.gz": "6dd702df544f051a115489314bc9ef5aefada7e1a64ebaf713baac7efda9b112",
+      "full_library/selection/selection_audit.json": "7e56b554a38d2de2c09a85f2f426e5ee31be179c2d2748fd433ee0e67026e106",
+      "full_library/results/score_manifest.json": "efa8b52c16dc993998720656fca0a5337c9566938fc6c04e540070ee222e27d8",
+      "screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+      "screening/reference.csv": "152970aeb1b9b7e8462e21c2d8146b9173944d11da34a3060cfba170a85194f5",
+      "screen.py": "1d4266a40d8b3fd06f713155ff1fdc53a9708f5c5f241a9e4c06ee6743ea1950",
+      "filter_ablation/library/gate_cache.py": "80be9950fa596c1faaffaf6a34920b9a3075c105413656ba26f41a790af73643",
+      "filter_ablation/library/library.py": "5455f55fe2f1398578af6f758d54aa524184cc0b3b397d8ca43bd5e452dd22c4",
+      "filter_ablation/protocol.json": "aa2d1457d82ae0a261d8b9b26d1f1de3d890578001e7938048302d9b0592bca8",
+      "data_expansion/uptake_audit.csv": "aa660d3b6a9b1a04bfe8085443246ab84ab792b0537d997149f20a9b32981d1f",
+      "full_library/selection/representatives.csv": "5d212e3028544d2b9526ebd3de848dce4aed109d9221a7d38a3e8b69f1f5d8f3",
+      "full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+      "full_library/source_manifest.json": "8c7098b9bad298544bc748df42240b2f8355ec3fd15c21e704496e2b8c72e3ee",
+      "full_library/missing_smiles_ids.csv.gz": "9b089c7163652fac2ea80be15365f69419a70ea76f9af91b369657094d8e7843"
+    },
+    "rdkit": "2026.03.6"
+  },
+  "outputs_sha256": {
+    "summary.csv": "cd19b90e7e5a6faf27ba57689b49a3cb0b7e1a229abbd6dfcc1c8917e8b19cb2",
+    "top_three.csv": "f790d2b672f63c61944e78a5748a9d85a0e65a9d4a70c69cea7cf56cb8a84e5b",
+    "original_lead_ranks.csv": "a7bb3e418c659c53c99172bdddb4ebe3c29dce8cd9c5116ecc1f114864ebb267",
+    "order_summary.csv": "60ebe4c81cd16d9dc3e08158ffb12927aff39340d0f4a05a37ba9af6b18e3e5b",
+    "order_top_three.csv": "0f8a9f4533dcfee6e535c9bd8b1e80b64ebb608590118f80d81c5908f317c65e",
+    "gate_patterns.csv": "c7043b635568881d30d8a0d158826051f6ab96f875221c22b2a6c5df1b7e281b",
+    "later_measurement_matches.csv": "0f85819fc553d7cb9c15113d003e3eb9e23dbf887634ba9a413c5a10241460b7",
+    "early_lead_decisions.csv": "6664e264ddf6ef51963cc1ea3748985a557a8604c377a26f9e909e0c73fd0736"
+  },
+  "frozen_parent_order_matches_qualified_archive": true,
+  "frozen_top3_matches_archive": true,
+  "note": "Inputs keep original simulated screen exclusions. Later A-5 evidence is annotated by achiral parent for the 161 BI and one independent PubChem uptake rows, including examples excluded from model training, without changing the historical selection. The standard count is before one-per-scaffold or cap. Scaffold-first variants keep the single original score leader at the specified gate and never refill a failed leader."
+}

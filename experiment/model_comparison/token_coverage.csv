@@ -1,0 +1,6 @@
+cohort,n,uncovered_char_rows,roundtrip_changed_rows,unknown_token_rows,truncated_rows,distinct_token_sequences,rows_sharing_sequence_within_cohort,rows_matching_any_train_sequence
+train,213,143,143,0,0,200,21,213
+test,46,28,28,0,0,44,4,0
+validation,46,35,35,0,0,44,3,0
+qualified,24962,9383,9383,0,0,24906,112,0
+patents,49,42,42,0,0,49,0,0

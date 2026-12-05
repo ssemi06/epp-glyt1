@@ -1,0 +1,54 @@
+{
+  "started_utc": "2026-11-30T04:06:09+00:00",
+  "model": "RandomForest",
+  "release": "ChEMBL_37",
+  "rf_run_signature": "f978e4fb2432b4c1724b2289d6571b26965d76984dc1250a5879a5a1ee0a2724",
+  "archive_rf_run_signature": "2f46bbff8433ed43f2a97a18273f5df77cd4299697107f29a6001e85629e4702",
+  "scorer_sha256": "45a0681da08284778aeba14a46eaf571b74bbb29a94cd2690e749f14fbbd52b7",
+  "archive_scorer_sha256": "4296668f3d14dcd91a91a8d05144c7d11de214d3159787e8bf06162848a1ca76",
+  "source_sha256": "ea6181ce8dc7af41974e35b92e1febb0c9dcbe2c62f7ccc4a5d983ac19f696e7",
+  "sample_sha256": "62a1e30af8faaba6dc3553c4f78fd6688dab6cfb5e86bfa54105ea68fbb8ce3f",
+  "predictions_sha256": "27612a7f799e67e91ae70ab1ffff343548ec02676be0562f35bfaed3ef8eaa76",
+  "runs_sha256": "5b4aa745ae99ce2b4785709b3f12b9dbae6ec48fe462f3055d2b3a6a1dc1c3f7",
+  "release_shard_start_offsets": {
+    "5": 0,
+    "6": 3072,
+    "19": 7168,
+    "104": 3072
+  },
+  "block_size": 512,
+  "order": [
+    1,
+    2,
+    2,
+    1,
+    1,
+    2
+  ],
+  "status_counts_per_run": {
+    "scored": 2044,
+    "invalid_smiles": 2,
+    "standardize_error:AtomValenceException": 1,
+    "standardize_error:KekulizeException": 1
+  },
+  "median_by_workers": {
+    "1": {
+      "elapsed_seconds": 16.6799,
+      "peak_tree_rss_mib": 231.234
+    },
+    "2": {
+      "elapsed_seconds": 9.0366,
+      "peak_tree_rss_mib": 422.465
+    }
+  },
+  "serial_over_parallel_median_wall": 1.845815904211761,
+  "rss_sampling_wait_seconds": 0.05,
+  "memory": "largest sampled sum of concurrent RSS for timed coordinator and all its descendants",
+  "python": "3.14.6 | packaged by Anaconda, Inc. | (main, Jul  9 2026, 14:29:05) [MSC v.1942 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "cpu_logical": 18,
+  "physical_memory_bytes": 16671768576,
+  "psutil_version": "7.2.2",
+  "thread_limit_per_worker": 1
+}

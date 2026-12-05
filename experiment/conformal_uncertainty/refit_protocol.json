@@ -1,0 +1,33 @@
+{
+  "design": "Sensitivity analysis refitting both original model classes. No refit prediction is used as a shortlist center.",
+  "seed": 20261121,
+  "calibration_assignment": "Shuffle sorted original training scaffolds with NumPy default_rng(seed). Reserve the first ceil(25% of scaffold count). Assignment uses no activities.",
+  "fitting": "Use original hyperparameters; train on remaining scaffolds. Original validation is used only for Chemprop early stopping. Keep both models.",
+  "evaluation": "All original test molecules, including those used in earlier project evaluations. Coverage in the frozen-model experiment and in this refit is not independent.",
+  "radius": "For calibration size n use ascending order ceil(0.9*(n+1)), with +infinity beyond n. A scaffold score is its maximum absolute residual.",
+  "parts": {
+    "calibration": {
+      "molecules": 72,
+      "scaffolds": 20
+    },
+    "early_stop": {
+      "molecules": 46,
+      "scaffolds": 17
+    },
+    "fit": {
+      "molecules": 141,
+      "scaffolds": 59
+    },
+    "test": {
+      "molecules": 46,
+      "scaffolds": 17
+    }
+  },
+  "chemprop_best_epoch": 20,
+  "chemprop_epochs_run": 30,
+  "inputs_sha256": {
+    "splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "model.py": "9a2dad243816e9b088ec4994a067d08cbc2af9381cb6fb815d2f82b9e3ea6bdf"
+  }
+}

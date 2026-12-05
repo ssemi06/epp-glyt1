@@ -1,0 +1,62 @@
+{
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "fits": 20,
+  "paired_delta_definition": "atom-aware minus official MAE",
+  "units": "pIC50",
+  "fixed_training_seed": 20261121,
+  "max_abs_checkpoint_replay_difference": 0.0,
+  "split_results": {
+    "test": {
+      "n_splits": 10,
+      "mean_delta_MAE": -0.018823899153318502,
+      "mean_official_MAE": 0.8082694838602335,
+      "mean_atom_aware_MAE": 0.7894455847069151,
+      "median_delta_MAE": -0.016527179887380616,
+      "min_delta_MAE": -0.10069552697174577,
+      "max_delta_MAE": 0.009606314745868483,
+      "atom_aware_lower_MAE": 8,
+      "official_lower_MAE": 2,
+      "equal_MAE": 0
+    },
+    "validation": {
+      "n_splits": 10,
+      "mean_delta_MAE": -0.01898597733478142,
+      "mean_official_MAE": 0.7678031076987089,
+      "mean_atom_aware_MAE": 0.7488171303639274,
+      "median_delta_MAE": -0.019518153658787618,
+      "min_delta_MAE": -0.037588475013185185,
+      "max_delta_MAE": 0.01682088375194335,
+      "atom_aware_lower_MAE": 9,
+      "official_lower_MAE": 1,
+      "equal_MAE": 0
+    }
+  },
+  "a4_protocol_sha256": "1675914862003fa27f3b6c912e69cf0253bb48556d84889768fbfa0c18954fb6",
+  "all_splits_sha256": "1e26e826950916df3904771803852de92f0762391a8b63f6c7790cd4cba7f9e3",
+  "runner_sha256": "9175df3a1eafe802603805db045e81233d7be77963c1e1a64c00d3d427db318e",
+  "fit_window_wall_seconds": 1286.776301,
+  "sum_individual_fit_elapsed_seconds": 3298.4105439003324,
+  "peak_concurrent_fits": 3,
+  "historical_delta_MAE": {
+    "test": -0.1869569119476051,
+    "validation": 0.00017597952310510756
+  },
+  "outputs_sha256": {
+    "lead_predictions.csv": "31ec4f8645d050242c372c7bc4aa093de28091568eeedb44fc37332090b44347",
+    "paired_metrics.csv": "9f9b7a34b195bf59a45c0c47438334a13200017a61b36db0ce81f6bc32910357",
+    "predictions.csv": "9a3019c7801548e347a4562cfbccc1c637113c3a68fcbd3a4943cb001e936664",
+    "token_overlap.csv": "af6dd0ada946d3ed03fb2865baa13a68572e2e34c6d26334620dd501ed0aa801",
+    "training_history.csv": "6ee17eca1d2db648178f6accc69ba4b20d3135fcfee475d37f99ece5c87f7000"
+  }
+}

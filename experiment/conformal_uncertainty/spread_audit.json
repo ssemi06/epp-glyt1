@@ -1,0 +1,41 @@
+{
+  "population": "Archived scaffold test and original three ChEMBL representatives",
+  "molecules": 49,
+  "checkpoints_sha256": {
+    "random_forest.joblib": "d4bb59fb4b853d7d3174459b331aac5237ea4a7096c6e55c641682b8d919d5d5",
+    "chemprop.pt": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b"
+  },
+  "model_protocol_sha256": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+  "source_sha256": {
+    "predictions.csv": "ddbf3388e2de2b65ced815182891ca1e6586a7722ef594f5bd0a3ffaf7051531",
+    "representatives_all_models.csv": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167"
+  },
+  "output_sha256": "d2cb996630ad9ddc9f63085a71345b8abf263ccc2e3f1456cd0ec628de09e672",
+  "units": "pIC50",
+  "sample_sd_ddof": 1,
+  "RF": "SD of the individual tree predictions of the archived random forest",
+  "RF_trees": 300,
+  "Chemprop": "SD across independent dropout masks on a frozen D-MPNN. All other layers are in evaluation mode.",
+  "Chemprop_MC_draws": 200,
+  "MC_batch_size": 32,
+  "cpu_threads": 2,
+  "dropout_layers": {
+    "message_passing.dropout": 0.1,
+    "predictor.ffn.1.1": 0.1
+  },
+  "MC_seed": "First 8 big-endian bytes of SHA-256(UTF-8 '20261121/' plus archived SMILES)",
+  "MC_repeat_check": "Exact 200-draw replay on first molecule after computing the entire panel",
+  "MC_first_vs_second_100_SD_difference_divided_by_full_SD_median": 0.07705518557855993,
+  "MC_first_vs_second_100_SD_difference_divided_by_full_SD_max": 0.2602161464007536,
+  "max_abs_deterministic_minus_archived": {
+    "RandomForest": 0.0,
+    "Chemprop": 2.4366584305823835e-08
+  },
+  "conformal_normalization": "Use max(spread, floor) as the scale around the archived deterministic center.",
+  "normalization_floor_pIC50": 0.05,
+  "number_below_floor": {
+    "Chemprop": 21,
+    "RandomForest": 0
+  },
+  "MC_dropout_method_reference": "https://proceedings.mlr.press/v48/gal16.html"
+}

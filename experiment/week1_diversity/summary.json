@@ -1,0 +1,60 @@
+{
+  "qualified_parents": 24962,
+  "qualified_scaffolds": 11891,
+  "rdkit_version": "2026.03.6",
+  "coverage_min_tanimoto": 0.5,
+  "primary_band": {
+    "max_predicted_ic50_fold": 2.0,
+    "rf_pic50_floor": 7.924393400203964,
+    "eligible_parents": 67,
+    "eligible_scaffolds": 24,
+    "eligible_with_local_motif": 67,
+    "eligible_with_original_18_atom_motif": 31
+  },
+  "motif_diagnostics": {
+    "role": "Descriptive readout after selection; neither motif is used to rank or filter candidates.",
+    "local_name": "N-methylimidazole sulfonamide",
+    "local_smarts": "[CH3]n1cnc(S(=O)(=O)N)c1",
+    "local_heavy_atoms": 10,
+    "original_motif_smiles": "Cn1cnc(S(=O)(=O)N2CCC(C(=O)N)CC2)c1",
+    "original_motif_heavy_atoms": 18,
+    "qualified_with_local_motif": 145,
+    "qualified_with_original_18_atom_motif": 67
+  },
+  "original": {
+    "molecule_ids": [
+      "CHEMBL1314552",
+      "CHEMBL1336897",
+      "CHEMBL1317922"
+    ],
+    "distinct_scaffolds": 3,
+    "selected_with_local_motif": 3,
+    "selected_with_original_18_atom_motif": 3,
+    "mean_pair_tanimoto": 0.4803946803946804,
+    "max_pair_tanimoto": 0.5238095238095238,
+    "mean_rf_pic50": 8.176220453081072,
+    "min_rf_pic50": 8.145893055697998,
+    "mean_chemprop_pic50": 7.241049249565935,
+    "min_chemprop_pic50": 7.090885895237024,
+    "covered_qualified_parents": 85,
+    "covered_qualified_fraction": 0.003405175867318324
+  },
+  "diverse": {
+    "molecule_ids": [
+      "CHEMBL1314552",
+      "CHEMBL3438200",
+      "CHEMBL2355069"
+    ],
+    "distinct_scaffolds": 3,
+    "selected_with_local_motif": 3,
+    "selected_with_original_18_atom_motif": 1,
+    "mean_pair_tanimoto": 0.3091928152169116,
+    "max_pair_tanimoto": 0.31868131868131866,
+    "mean_rf_pic50": 8.092489147485999,
+    "min_rf_pic50": 7.951985878980895,
+    "mean_chemprop_pic50": 6.945215601002379,
+    "min_chemprop_pic50": 6.031033031460444,
+    "covered_qualified_parents": 25,
+    "covered_qualified_fraction": 0.0010015223139171541
+  }
+}

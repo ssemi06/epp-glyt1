@@ -1,0 +1,64 @@
+{
+  "model": "ChemBERTa-2",
+  "variant": "official",
+  "utc_start": "2026-11-22T12:45:21.670008+00:00",
+  "utc_finish": "2026-11-22T12:48:02.471219+00:00",
+  "elapsed_seconds": 160.7949730999535,
+  "source_revision": "ed8a5374f2024ec8da53760af91a33fb8f6a15ff",
+  "weights_sha256": "95571af26b61ba8d56b9d61ff108b5c9afe96fd69ea3cbd1901d9421e3d2dd6d",
+  "protocol_sha256": "20e8f564fc6157e86bc6cb42ea3b51657e94a61994dbfb992bdd989b5e06a9fd",
+  "implementation_sha256": "5dd6ee42d95e2c40c133ac676e595a9748e7317e1042ec104ce143a48f659a2f",
+  "splits_sha256": "36d2f63c329d6e501a509e06781ea8cb6cef987776de25482b5016c6d9a7ba9a",
+  "selected_epoch": 20,
+  "epochs_run": 20,
+  "validation_MAE_at_selection": 0.8069089569329778,
+  "train_mean": 6.98057993756338,
+  "train_population_sd": 1.1896248619482759,
+  "cpu_threads": 4,
+  "trainable_parameters": 3279985,
+  "pretrained_encoder_parameters": 3279600,
+  "first_block_query_weight_max_abs_change": 0.005182810127735138,
+  "metrics": [
+    {
+      "split": "test",
+      "n": 46,
+      "MAE": 0.5825469905126343,
+      "RMSE": 0.8388245911837504
+    },
+    {
+      "split": "validation",
+      "n": 46,
+      "MAE": 0.8069089584744379,
+      "RMSE": 1.0106812075045815
+    }
+  ],
+  "unknown_rows": 0,
+  "uncovered_rows": 206,
+  "uncovered_symbols": [
+    "@",
+    "H",
+    "[",
+    "]",
+    "l",
+    "r"
+  ],
+  "truncated_rows": 0,
+  "max_tokens_including_special": 80,
+  "unique_sequences": 288,
+  "rows_with_token_collision": 28,
+  "package_versions": {
+    "torch": "2.15.0",
+    "transformers": "4.57.6",
+    "tokenizers": "0.22.2",
+    "huggingface_hub": "0.36.2",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "outputs_sha256": {
+    "model.pt": "7ec558942795a508488aaa8746b02bfc08bff6b5345ce2b44f3948a9a4407dfe",
+    "predictions.csv": "9b2f6ebcc4e1a359a687c8aba1648543056e1fe744a2f345f58791b8bb349a34",
+    "token_audit.csv": "2c4df56992d9de7a1f6fbcd4c19cd601413b7f1e4fe4909f404654926dd37845",
+    "metrics.csv": "c93511504ff147022e3fea1f2522e9dfe122a9236f1176fc7a176acdf9509d75",
+    "training.csv": "24f06fef4344a485d0a344aa9c3c1bab02f8ee20a00543b16602a45723eba2d7"
+  }
+}

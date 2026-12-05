@@ -1,0 +1,7 @@
+model,kind_ko,status_ko,reason_ko,source_paths
+Uni-Mol,3D 사전학습 분자 표현,기획 단계에서만 검토,CPU 전용 환경에서 3D 좌표 생성과 추론 비용이 전수 점수화 예산을 넘었다. 활성 예측은 RF·Chemprop·ChemBERTa-2·AttentiveFP·LightGBM 다섯 개로 대신했다.,
+Boltz,공동접힘 구조 예측,기획 단계에서만 검토,GPU가 없는 환경에서 복합체 구조 예측은 리간드당 비용이 도킹보다 크다. 실험 공결정 구조 8WFJ·9J8D를 직접 사용했다.,
+AlphaFold3,복합체 구조 예측,기획 단계에서만 검토,공개 가중치 사용 조건과 GPU 요구가 수업 환경에 맞지 않았다. 표적 구조는 PDB 실험 구조로 확보했다.,
+DiffDock,확산모델 도킹,실행하지 않음,"GNINA 대조군 검증이 사전 기준(AUROC 0.75, 짝별 2/2)에 미달해 도킹 단계 자체를 후보 선별 축에서 제외했다. 같은 수용체에서 다른 도킹 모델을 추가해도 판정 기준을 통과할 근거가 없었다.",
+GNINA 기본 CNN 앙상블,CNN 재채점 기본 설정(모델 5개),메모리 부족으로 교체,기본 설정으로 시작한 작업 3건이 게스트 종료코드 137로 끝났다. 자세 하나의 점수화에 352초가 걸린 측정을 근거로 단일 CNN (crossdock_default2018)과 저장 자세 수 축소로 바꿨다.,week3_docking/feasibility/decision.json
+GPU 가속,GNINA CUDA 실행,적용 불가,GNINA의 GPU 가속은 CUDA 11.0 이상을 요구하는 NVIDIA 전용이다. 이 컴퓨터의 그래픽 장치는 Intel Arc이고 NVIDIA GPU가 없어 --no_gpu로 CPU 실행했다.,

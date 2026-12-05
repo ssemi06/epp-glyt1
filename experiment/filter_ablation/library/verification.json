@@ -1,0 +1,53 @@
+{
+  "frozen_first_failure_verified_parents": 2595427,
+  "top_prefix_floor_pIC50": 8.142475160059846,
+  "independently_evaluated_inclusive_prefix_parents": 14,
+  "additional_lower_ranked_gate_checks": 2797,
+  "verified_ordered_top3": {
+    "frozen": [
+      "CHEMBL1314552",
+      "CHEMBL1336897",
+      "CHEMBL1317922"
+    ],
+    "no_activity": [
+      "CHEMBL1314552",
+      "CHEMBL1336897",
+      "CHEMBL1317922"
+    ],
+    "no_reference": [
+      "CHEMBL1314552",
+      "CHEMBL1336897",
+      "CHEMBL1317922"
+    ],
+    "no_train_support": [
+      "CHEMBL1314552",
+      "CHEMBL1336897",
+      "CHEMBL1317922"
+    ],
+    "no_properties": [
+      "CHEMBL450639",
+      "CHEMBL5858828",
+      "CHEMBL1314552"
+    ],
+    "no_scaffold": [
+      "CHEMBL1314552",
+      "CHEMBL1336897",
+      "CHEMBL1317922"
+    ],
+    "no_similarity": [
+      "CHEMBL1314552",
+      "CHEMBL1336897",
+      "CHEMBL1317922"
+    ],
+    "scaffold_first": [
+      "CHEMBL1314552",
+      "CHEMBL1317922",
+      "CHEMBL1808634"
+    ],
+    "scaffold_before_properties": [
+      "CHEMBL1314552",
+      "CHEMBL1317922",
+      "CHEMBL1808634"
+    ]
+  }
+}

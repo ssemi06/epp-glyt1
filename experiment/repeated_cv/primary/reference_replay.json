@@ -1,0 +1,15 @@
+{
+  "heldout_n": 92,
+  "max_abs_difference_pIC50": {
+    "TrainMedian": 0.0,
+    "RandomForest": 0.0,
+    "Chemprop": 0.0
+  },
+  "three_lead_max_abs_difference_pIC50": {
+    "RandomForest": 0.0,
+    "Chemprop": 8.122195360726892e-09
+  },
+  "absolute_tolerance_pIC50": 1e-05,
+  "selected_model": "RandomForest",
+  "chemprop_best_epoch": 26
+}

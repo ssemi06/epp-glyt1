@@ -1,0 +1,74 @@
+{
+  "base_encoder_max_abs_difference_from_official_loader": 0.0,
+  "official_decode_examples": {
+    "CC": "CC",
+    "CCCl": "CCC",
+    "C[C@@H](O)F": "CC(O)F",
+    "c1ccccc1": "c1ccccc1",
+    "O=C(O)CO": "O=C(O)CO"
+  },
+  "variants": {
+    "official": {
+      "checkpoint_replay_rows": 92,
+      "max_abs_prediction_difference": 1.299551177780245e-07,
+      "token_rows_replayed": 305,
+      "splits": [
+        {
+          "split": "test",
+          "rows": 46,
+          "roundtrip_differs": 28,
+          "rows_with_unknowns": 0,
+          "unique_token_sequences": 44,
+          "shared_with_training": 0
+        },
+        {
+          "split": "train",
+          "rows": 213,
+          "roundtrip_differs": 143,
+          "rows_with_unknowns": 0,
+          "unique_token_sequences": 200,
+          "shared_with_training": null
+        },
+        {
+          "split": "validation",
+          "rows": 46,
+          "roundtrip_differs": 35,
+          "rows_with_unknowns": 0,
+          "unique_token_sequences": 44,
+          "shared_with_training": 0
+        }
+      ]
+    },
+    "atom_aware": {
+      "checkpoint_replay_rows": 92,
+      "max_abs_prediction_difference": 2.59910235556049e-07,
+      "token_rows_replayed": 305,
+      "splits": [
+        {
+          "split": "test",
+          "rows": 46,
+          "roundtrip_differs": 0,
+          "rows_with_unknowns": 0,
+          "unique_token_sequences": 46,
+          "shared_with_training": 0
+        },
+        {
+          "split": "train",
+          "rows": 213,
+          "roundtrip_differs": 0,
+          "rows_with_unknowns": 0,
+          "unique_token_sequences": 213,
+          "shared_with_training": null
+        },
+        {
+          "split": "validation",
+          "rows": 46,
+          "roundtrip_differs": 0,
+          "rows_with_unknowns": 0,
+          "unique_token_sequences": 46,
+          "shared_with_training": 0
+        }
+      ]
+    }
+  }
+}

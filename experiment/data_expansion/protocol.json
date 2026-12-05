@@ -1,0 +1,10 @@
+{
+  "question": "Does adding source-verified exact human GlyT1 glycine-uptake IC50 measurements improve prediction on the original scaffold holdout and the ten pre-existing A-4 holdouts?",
+  "inputs": [
+    "Boehringer Ingelheim US9233953B2 / WO2015055698A1 (one family), human SK-N-MC; cross-check every example and published solubility warning with BindingDB 7549.",
+    "Reviewed off-target-mapped ChEMBL 37 assays CHEMBL1034791 and CHEMBL1211224; confirm release, flags, units and original source.",
+    "Independent human uptake observations from the PubChem audit and their primary publications. Count patent redepositions only once."
+  ],
+  "eligibility": "Exclude source-warned results, unverified absolute stereochemistry, mismatched source identifiers and mixed assay/structure records. Use published configurations for BI examples 74 (R) and 75 (S). Keep achiral representations of unspecified structures as reported. Exclude exact cohort parents, prior eligible same-parent human uptake IC50 in a different context, external patent assays, documents, IDs, parents and scaffolds. Exclude validation and test scaffolds independently in each split. Never treat binding, potency bounds or percentage measurements as exact uptake IC50.",
+  "comparison": "Refit RF and Chemprop regressors on original training rows plus eligible exact measurements. Preserve original seed, hyperparameters and train-row order, append extras sorted by SMILES. Restore lowest-validation-MAE Chemprop epoch. Use existing A-4 baseline predictions and validate the original baseline against stored weights. The original split and 10 A-4 splits are distinct reports. Compare paired MAE and AUROC (measured pIC50 >=6.5), validation-selected model and original three candidates. On external patent 49, report AUROC and threshold-specific confusion counts for the original split. These experiments compare training data; no new all-library ranking."
+}

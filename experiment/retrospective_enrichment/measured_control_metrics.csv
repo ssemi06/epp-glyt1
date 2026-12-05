@@ -1,0 +1,7 @@
+source,method,n_active,n_below_threshold,AUROC,balanced_accuracy,true_positives,true_negatives
+all,rf_pic50,70,23,0.7987577639751553,0.7972049689440994,69,14
+all,chemprop_pic50,70,23,0.7732919254658386,0.7981366459627328,60,17
+external_patent,rf_pic50,46,3,0.6014492753623188,0.5,46,0
+external_patent,chemprop_pic50,46,3,0.8840579710144927,0.9021739130434783,37,3
+scaffold_test,rf_pic50,24,20,0.9166666666666667,0.8291666666666666,23,14
+scaffold_test,chemprop_pic50,24,20,0.825,0.8291666666666666,23,14

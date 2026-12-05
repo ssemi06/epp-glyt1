@@ -1,0 +1,527 @@
+{
+  "gene.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/target/geneid/6536/aids/JSON",
+    "utc": "2026-11-22T13:13:42.717399+00:00",
+    "sha256_uncompressed": "1f645ebb8f53d43aa8cd21fcbb90330beff660878b97854651dd6384b0841456"
+  },
+  "protein.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/target/accession/P48067/aids/JSON",
+    "utc": "2026-11-22T13:13:43.393567+00:00",
+    "sha256_uncompressed": "295d3687472bfe400a1112fa2651ec5ca2ba8b816c114ab1c534a140c0f569d6"
+  },
+  "entrez.json": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/elink.fcgi?dbfrom=gene&db=pcassay&id=6536&retmode=json",
+    "utc": "2026-11-22T13:13:44.092364+00:00",
+    "sha256_uncompressed": "b4d13821e3362085f891ecc94e2f65a10d948a7f6b95443c14141062b195fa72"
+  },
+  "summaries_1904.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1904,73801,73802,73803,75590,241454,258230,258749,262007,262008/summary/JSON",
+    "utc": "2026-11-22T13:13:45.403768+00:00",
+    "sha256_uncompressed": "4a59b4d578ab5df4a6fc03b2c19da5eaeb270392366cfe29cb313db0a7aded63"
+  },
+  "summaries_268682.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/268682,268699,268752,269661,276776,305984,306198,308946,348436,353605/summary/JSON",
+    "utc": "2026-11-22T13:13:46.720381+00:00",
+    "sha256_uncompressed": "62f106cd90bba512834ff16ea38c06d09761495953f557c04bcc7aae81ac774c"
+  },
+  "summaries_353606.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/353606,388065,388077,394962,394963,395432,419479,461120,492815,546279/summary/JSON",
+    "utc": "2026-11-22T13:13:48.475950+00:00",
+    "sha256_uncompressed": "e1aa4c076eb5813f51d9eea5940faea589aa08796bb1413c746aba1d1eaa055f"
+  },
+  "summaries_546286.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/546286,622271,624099,639652,639653,639654,639655,651810,651811,688781/summary/JSON",
+    "utc": "2026-11-22T13:13:49.635171+00:00",
+    "sha256_uncompressed": "86b970cdac7d539bc27bfdc5b99471e3dc234daa1a449c9deccde0d45d6abe78"
+  },
+  "summaries_725613.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/725613,743121,743454,768420,774372,1070029,1070046,1070117,1070119,1117281/summary/JSON",
+    "utc": "2026-11-22T13:13:51.054155+00:00",
+    "sha256_uncompressed": "8a9041e32862087d61d72dc054ac5465b724bbdf63bbc3fe0992a215339996be"
+  },
+  "summaries_1117357.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1117357,1137863,1137893,1159506,1159578,1159584,1162230,1224830,1267179,1313294/summary/JSON",
+    "utc": "2026-11-22T13:13:52.195405+00:00",
+    "sha256_uncompressed": "e82290cae4f6eef8cd9d48e624869e5e673d3bd18f66a7c48d05b109a9ac181c"
+  },
+  "summaries_1346976.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1346976,1355822,1355825,1355826,1356787,1356788,1356799,1356800,1356801,1381089/summary/JSON",
+    "utc": "2026-11-22T13:13:54.070561+00:00",
+    "sha256_uncompressed": "e292fe9b448cc171fcb589842d9b427449293b442739da1950a118ec67a43e29"
+  },
+  "summaries_1388339.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1388339,1388343,1388362,1389926,1508588,1559416,1559417,1615625,1629818,1629931/summary/JSON",
+    "utc": "2026-11-22T13:13:55.960056+00:00",
+    "sha256_uncompressed": "1df33b2987a5042087cf5ce834e8ef425f3fea5a1bbfa973c13c058836ebf02b"
+  },
+  "summaries_1629932.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1629932,1634028,1634029,1638477,1638478,1638479,1663619,1794809,1800681,1800805/summary/JSON",
+    "utc": "2026-11-22T13:13:57.392438+00:00",
+    "sha256_uncompressed": "a639390e9ec109ad7648d0fc60c983e341d39929201ff454a531eff96168ddd5"
+  },
+  "summaries_1800806.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1800806,1801271,1801310,1801358,1801359,1802093,1802124,1802132,1912474,2200871/summary/JSON",
+    "utc": "2026-11-22T13:13:58.877034+00:00",
+    "sha256_uncompressed": "277baa5178739eeb5ae1611545f3d1e01c6f6c8338d09491905ee22baa1f334f"
+  },
+  "summaries_2200888.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/2200888,2200891/summary/JSON",
+    "utc": "2026-11-22T13:14:00.115512+00:00",
+    "sha256_uncompressed": "30240e38daf47c58fd7a3673f478da0e2bbb306b112810e8601e55319efd51e9"
+  },
+  "data_73801.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/73801/CSV",
+    "utc": "2026-11-22T13:14:01.222045+00:00",
+    "sha256_uncompressed": "793f3e7a8ac1539ed3c1662091753a8bcf090d8c6b65d2ce367005e020406571"
+  },
+  "data_73802.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/73802/CSV",
+    "utc": "2026-11-22T13:14:02.243029+00:00",
+    "sha256_uncompressed": "ad4b18a6c023895ca4174349a020384ff898c762fbd959c4b4fe70c2f70f9b10"
+  },
+  "data_73803.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/73803/CSV",
+    "utc": "2026-11-22T13:14:02.881608+00:00",
+    "sha256_uncompressed": "a371ab914ff59dbc5af75422d9eb117a25fe0113e2f10e1d2ff03b7fd8c93071"
+  },
+  "data_75590.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/75590/CSV",
+    "utc": "2026-11-22T13:14:03.527995+00:00",
+    "sha256_uncompressed": "e0bc84b2340999e3b773aa0c756f5816be814854d1cee1accd3c1c23798b0dab"
+  },
+  "data_241454.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/241454/CSV",
+    "utc": "2026-11-22T13:14:04.170508+00:00",
+    "sha256_uncompressed": "1f1518ff8f0b9078c94606d8cf0d8ae036fd97a350d4e2865c67ee17058820cc"
+  },
+  "data_258230.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/258230/CSV",
+    "utc": "2026-11-22T13:14:04.787131+00:00",
+    "sha256_uncompressed": "a9d9c8246ee9fb10dd7c85e11973f4e68609ba8697c0158603ab4119a3dc05b5"
+  },
+  "data_258749.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/258749/CSV",
+    "utc": "2026-11-22T13:14:05.921736+00:00",
+    "sha256_uncompressed": "885ffe35e28044b27babe272b29e92146c3c7bf1951989d171f24249258743d3"
+  },
+  "data_262007.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/262007/CSV",
+    "utc": "2026-11-22T13:14:06.963056+00:00",
+    "sha256_uncompressed": "40a7de5a41938b10c23b7cba30769e641555bb1f3c83208225f726ce633bd228"
+  },
+  "data_262008.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/262008/CSV",
+    "utc": "2026-11-22T13:14:07.581319+00:00",
+    "sha256_uncompressed": "02335644e4bf165cc33e46cb8868132058b54418deeadc48aba51b1e6a10106c"
+  },
+  "data_268682.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/268682/CSV",
+    "utc": "2026-11-22T13:14:08.608132+00:00",
+    "sha256_uncompressed": "11b851b952f7a79c47ac8bbf26149311fc6e8a3edb5cc7c3e5d5685e48497511"
+  },
+  "data_268699.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/268699/CSV",
+    "utc": "2026-11-22T13:14:09.264977+00:00",
+    "sha256_uncompressed": "aa490f6446d031b43c6778d901883f8f97cde69ba486385bed125273f2635123"
+  },
+  "data_268752.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/268752/CSV",
+    "utc": "2026-11-22T13:14:09.913669+00:00",
+    "sha256_uncompressed": "e5838acee43e25b3437dcf53d4164637b78669cf4076bd26879f2957e85190eb"
+  },
+  "data_269661.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/269661/CSV",
+    "utc": "2026-11-22T13:14:10.576392+00:00",
+    "sha256_uncompressed": "e1e244a2d3c12b17b9e3de7cd2c9439d62fc2934f1860b3b3693096bfb14d5f0"
+  },
+  "data_276776.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/276776/CSV",
+    "utc": "2026-11-22T13:14:11.214596+00:00",
+    "sha256_uncompressed": "f456c24215bcfb3e31bb2bec8675851ba6abb5b16951719f94317256f2984a48"
+  },
+  "data_305984.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/305984/CSV",
+    "utc": "2026-11-22T13:14:11.854325+00:00",
+    "sha256_uncompressed": "598dac63712f2cb81b10b3363879f16d0a3a3848a4f09862197c2b001b66e4f3"
+  },
+  "data_306198.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/306198/CSV",
+    "utc": "2026-11-22T13:14:12.891990+00:00",
+    "sha256_uncompressed": "57df2ecc3601605cd48d2960681e8ad0792ea69152dd99daf373e6ff477d061b"
+  },
+  "data_308946.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/308946/CSV",
+    "utc": "2026-11-22T13:14:13.905260+00:00",
+    "sha256_uncompressed": "d2bfb330618aa97ca6910078adc792912cf00e007ef39ca4330af48b6fadca4a"
+  },
+  "data_348436.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/348436/CSV",
+    "utc": "2026-11-22T13:14:14.560704+00:00",
+    "sha256_uncompressed": "0576fbb6f967a3345620918b0bb0556134ee1dbf47ff54e380ea5d32438b3bba"
+  },
+  "data_353605.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/353605/CSV",
+    "utc": "2026-11-22T13:14:15.574362+00:00",
+    "sha256_uncompressed": "b0f73f96acd584b5372362b843c3842c7cebde981e02381de2f6a466096c1c49"
+  },
+  "data_353606.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/353606/CSV",
+    "utc": "2026-11-22T13:14:16.235405+00:00",
+    "sha256_uncompressed": "746b42fe4409b2def10010fdde5b4ee5cff0038366d58f41a639728996544bd3"
+  },
+  "data_388065.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/388065/CSV",
+    "utc": "2026-11-22T13:14:16.908458+00:00",
+    "sha256_uncompressed": "ee5741329470cb6e91132f61295e3dc3b0ee355ad1dd3a68e6484bce9760dd16"
+  },
+  "data_388077.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/388077/CSV",
+    "utc": "2026-11-22T13:14:17.544826+00:00",
+    "sha256_uncompressed": "89698989e46d8cdd99cdb200947cf296a8f6e5023259a414f50d79c4d0e063ce"
+  },
+  "data_394962.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/394962/CSV",
+    "utc": "2026-11-22T13:14:18.189829+00:00",
+    "sha256_uncompressed": "fafb686efac010a58e2c072a8c9781980f31aab16a1564fdd89973c8da3dc893"
+  },
+  "data_394963.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/394963/CSV",
+    "utc": "2026-11-22T13:14:18.828785+00:00",
+    "sha256_uncompressed": "fe82e95deb5e4c27d165cc274ed28e2b7fba5a1bbbe3d70cceef6e818d0b9898"
+  },
+  "data_395432.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/395432/CSV",
+    "utc": "2026-11-22T13:14:19.852733+00:00",
+    "sha256_uncompressed": "15c7b5fab313afeb746ca913265e55148b54d4e7fce2c7e4c2835426e963d7b3"
+  },
+  "data_419479.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/419479/CSV",
+    "utc": "2026-11-22T13:14:20.485706+00:00",
+    "sha256_uncompressed": "a0024d197f5e5bc3af90d26e29722aad1b44972ffaef17285f02bae5a30257b3"
+  },
+  "data_461120.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/461120/CSV",
+    "utc": "2026-11-22T13:14:21.162807+00:00",
+    "sha256_uncompressed": "0844f1fa0929445d2a6f0380585cfdbb361a8c77de7b60da4aba9a5de2159642"
+  },
+  "data_492815.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/492815/CSV",
+    "utc": "2026-11-22T13:14:21.826362+00:00",
+    "sha256_uncompressed": "0ae0ec930b8119d2ba497aa52610940c5deab867731872a688eabf07f08638ae"
+  },
+  "data_546279.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/546279/CSV",
+    "utc": "2026-11-22T13:14:22.850755+00:00",
+    "sha256_uncompressed": "64a933063dc59ac7bce8a87f135be1229c40886c633d984a2c03ec7f599b9dbf"
+  },
+  "data_546286.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/546286/CSV",
+    "utc": "2026-11-22T13:14:23.913011+00:00",
+    "sha256_uncompressed": "d3e56f2a5c20be2c8de88b94ae82a9dbfdd27cf5b7fcded53b582898b23d0185"
+  },
+  "data_622271.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/622271/CSV",
+    "utc": "2026-11-22T13:14:24.528535+00:00",
+    "sha256_uncompressed": "52733ee8acaf8e2346ae1b6dada9e2fb5f6fb86e8bcc3685d236c0d0ee5a1322"
+  },
+  "data_639652.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/639652/CSV",
+    "utc": "2026-11-22T13:14:25.172148+00:00",
+    "sha256_uncompressed": "456192912148cb3567ba6b43dc5d0e793ec3e4aa054fbc63e78d252a3f8b9b1c"
+  },
+  "data_639653.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/639653/CSV",
+    "utc": "2026-11-22T13:14:25.807659+00:00",
+    "sha256_uncompressed": "ed7b9b1bf3dea39265f1357eb4cbd3152163a717a28fb581814a1668f8df837a"
+  },
+  "data_639654.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/639654/CSV",
+    "utc": "2026-11-22T13:14:26.449673+00:00",
+    "sha256_uncompressed": "80493394f1061dde943170c21aa92004fae0769c711125125f9dcc3e899a1931"
+  },
+  "data_639655.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/639655/CSV",
+    "utc": "2026-11-22T13:14:27.497421+00:00",
+    "sha256_uncompressed": "584a4f24b583225a44827e436c12a057fc67df78503f6dcec2327eff10c18708"
+  },
+  "data_688781.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/688781/CSV",
+    "utc": "2026-11-22T13:14:28.187367+00:00",
+    "sha256_uncompressed": "4237ffd7d6c191012dfa78898783cc063e1478d36c2f116d99e0246d02f853a5"
+  },
+  "data_725613.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/725613/CSV",
+    "utc": "2026-11-22T13:14:28.815067+00:00",
+    "sha256_uncompressed": "e35b1dcc482d3fe599319b907dfb6a52093ad6e087f0425b6a383c8d08ecdc42"
+  },
+  "data_768420.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/768420/CSV",
+    "utc": "2026-11-22T13:14:29.893776+00:00",
+    "sha256_uncompressed": "ee6592b3a1b87698aafe17cdae639507e55f7fbace07972214a85899b07b7f9c"
+  },
+  "data_774372.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/774372/CSV",
+    "utc": "2026-11-22T13:14:31.003938+00:00",
+    "sha256_uncompressed": "7b45bae4f9541864690e494671880c54da9558fbb8afb94f54369703085b7176"
+  },
+  "data_1070029.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1070029/CSV",
+    "utc": "2026-11-22T13:14:31.663766+00:00",
+    "sha256_uncompressed": "075ae073625e27ecfe4c0af9572bcf72e2125c5a823f9f09f202fe55a4b087db"
+  },
+  "data_1070046.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1070046/CSV",
+    "utc": "2026-11-22T13:14:32.294255+00:00",
+    "sha256_uncompressed": "7837771293d8a6258c2d32691473aa6c430bb295e9f0c388966c0a6038d3ef4a"
+  },
+  "data_1070117.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1070117/CSV",
+    "utc": "2026-11-22T13:14:33.307147+00:00",
+    "sha256_uncompressed": "058407629af1a1f0a5eb63e39ebe04165d9490e1c0d2e3a2935c7abe3049ce91"
+  },
+  "data_1070119.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1070119/CSV",
+    "utc": "2026-11-22T13:14:33.969676+00:00",
+    "sha256_uncompressed": "c47cda09ec575d27305419358c559188971439cb654037dd550b6cc6e5970bf5"
+  },
+  "data_1137863.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1137863/CSV",
+    "utc": "2026-11-22T13:14:35.000706+00:00",
+    "sha256_uncompressed": "bc0f893a31c8fc6d3a163fc03adbe6eeb0b992c3736f7b322cd5409eb9ed0498"
+  },
+  "data_1137893.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1137893/CSV",
+    "utc": "2026-11-22T13:14:35.617300+00:00",
+    "sha256_uncompressed": "3b6f806e1cdcf569e59d588866269736adc793b3db7fdbc33e5cc4ae695850f5"
+  },
+  "data_1162230.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1162230/CSV",
+    "utc": "2026-11-22T13:14:36.730087+00:00",
+    "sha256_uncompressed": "739a4b7c1bbb33d38144c099d51f9f3ef88b10172fc61c7b793111e4379df61c"
+  },
+  "data_1267179.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1267179/CSV",
+    "utc": "2026-11-22T13:14:37.416050+00:00",
+    "sha256_uncompressed": "017754413eb97904d5b1d0cdbd2b2412ff75e921cd78a6240761cd5b4f91fd68"
+  },
+  "data_1313294.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1313294/CSV",
+    "utc": "2026-11-22T13:14:38.195198+00:00",
+    "sha256_uncompressed": "8cd4d85b772dcf2720981ee5ca734b5e75ac8f369f6b44f21da1523818b6d0d3"
+  },
+  "data_1346976.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1346976/CSV",
+    "utc": "2026-11-22T13:14:38.819588+00:00",
+    "sha256_uncompressed": "6af522b3bb1b7265140a1748999261e18c8d7d6d1046a24901a23814596ab3d0"
+  },
+  "data_1355822.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1355822/CSV",
+    "utc": "2026-11-22T13:14:39.453037+00:00",
+    "sha256_uncompressed": "b7c662a8d627558e09f815411c0880855b6357174f1411f9e6a42749d9876bb7"
+  },
+  "data_1355825.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1355825/CSV",
+    "utc": "2026-11-22T13:14:40.084226+00:00",
+    "sha256_uncompressed": "b5d0b76523f3cf5272640779ad88b095b75eec06671cf3495900782b87e4405f"
+  },
+  "data_1355826.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1355826/CSV",
+    "utc": "2026-11-22T13:14:40.714507+00:00",
+    "sha256_uncompressed": "761597c70f977bf85531aaec2dcb10a484e130dc6ab5f92aa55aaa18ae649d73"
+  },
+  "data_1356787.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1356787/CSV",
+    "utc": "2026-11-22T13:14:41.335534+00:00",
+    "sha256_uncompressed": "dfa3c2d866eec03b7fbe8c556bc90a3378ffcc566587cd0284ba6b71aba861f1"
+  },
+  "data_1356788.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1356788/CSV",
+    "utc": "2026-11-22T13:14:42.345970+00:00",
+    "sha256_uncompressed": "03b07df44f60e68a7c806ca2a4896e104b81e392fc3ab13d3f3054dca00d410b"
+  },
+  "data_1356799.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1356799/CSV",
+    "utc": "2026-11-22T13:14:42.997228+00:00",
+    "sha256_uncompressed": "5f94d3d4bfa39a6d8968697f7184332732ae6487bf365b24b72aa78a0c3956e5"
+  },
+  "data_1356800.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1356800/CSV",
+    "utc": "2026-11-22T13:14:43.670826+00:00",
+    "sha256_uncompressed": "462aa81c1b37d3193a0017a0c33bde97d8b774200a7f499c1e631a3eb8232813"
+  },
+  "data_1356801.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1356801/CSV",
+    "utc": "2026-11-22T13:14:44.713168+00:00",
+    "sha256_uncompressed": "7d8fce8b24e2765d3314377247bd80e83d696ac428f2305f7ef5f8f1316c0ea8"
+  },
+  "data_1381089.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1381089/CSV",
+    "utc": "2026-11-22T13:14:45.341720+00:00",
+    "sha256_uncompressed": "771cf9e72660024039c5d7d46f70a3f9e977fead09973c49ce508a91668b6cdc"
+  },
+  "data_1388339.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1388339/CSV",
+    "utc": "2026-11-22T13:14:46.531154+00:00",
+    "sha256_uncompressed": "82e2b16f5253fb77725db9532bb72c5673b405660e87f4cd44daeefe865e3dbe"
+  },
+  "data_1388343.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1388343/CSV",
+    "utc": "2026-11-22T13:14:47.533884+00:00",
+    "sha256_uncompressed": "64c4b1d9ccc8d5db84edf0105f110924bffd2ffa287aafed12bbcd2d9d1b25d9"
+  },
+  "data_1388362.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1388362/CSV",
+    "utc": "2026-11-22T13:14:48.165804+00:00",
+    "sha256_uncompressed": "07707ca3d5b478964ff4c6c40da628cb78a8af9746f82a38a51099b62c7abb34"
+  },
+  "data_1389926.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1389926/CSV",
+    "utc": "2026-11-22T13:14:48.815127+00:00",
+    "sha256_uncompressed": "ad20f8e22dbb38bfc0d1110bad8d8d3f90c79d4a8d1a6d8c3dedb0da52312adb"
+  },
+  "data_1559416.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1559416/CSV",
+    "utc": "2026-11-22T13:14:49.921150+00:00",
+    "sha256_uncompressed": "f308b804791866d7bae7db57505fc1f30a028bb41613541cab5ff6175c6e6420"
+  },
+  "data_1559417.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1559417/CSV",
+    "utc": "2026-11-22T13:14:50.935203+00:00",
+    "sha256_uncompressed": "b8bb5dcd52a0e8c13499fa89cc086f97e36639bb586b872d11044a4fae1081b4"
+  },
+  "data_1615625.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1615625/CSV",
+    "utc": "2026-11-22T13:14:52.131726+00:00",
+    "sha256_uncompressed": "674029be92a115851a6ca4cedf0977daf5e7f9340618fab727e29c05adae280e"
+  },
+  "data_1629818.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1629818/CSV",
+    "utc": "2026-11-22T13:14:52.787415+00:00",
+    "sha256_uncompressed": "4931eb271522af19196ced737efd15b2de14051900c042202e81f0683721c972"
+  },
+  "data_1629931.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1629931/CSV",
+    "utc": "2026-11-22T13:14:53.811902+00:00",
+    "sha256_uncompressed": "4d4a9f6aca6ac025c5996d84757c17e154125542c1230b2a63ce2300768b5855"
+  },
+  "data_1629932.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1629932/CSV",
+    "utc": "2026-11-22T13:14:54.464018+00:00",
+    "sha256_uncompressed": "784c60dcf4760a0ed6f584a57e4101a88a02a640a0e0cfd28fad9232f2fb409e"
+  },
+  "data_1634028.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1634028/CSV",
+    "utc": "2026-11-22T13:14:55.502532+00:00",
+    "sha256_uncompressed": "72e143b3aaada8b46deee07fff95e91de5d17a05dac75394d19ccef577ae4d1d"
+  },
+  "data_1634029.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1634029/CSV",
+    "utc": "2026-11-22T13:14:56.131324+00:00",
+    "sha256_uncompressed": "61c23d48f84a0846999ba5732d0fa031016aa29b71eb608287e2121aa8dd611a"
+  },
+  "data_1638477.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1638477/CSV",
+    "utc": "2026-11-22T13:14:56.806291+00:00",
+    "sha256_uncompressed": "2f3f9d9a8f791084a638dfbdcc5dcb72d71e0cc4f74b4e09e01330b78837caa3"
+  },
+  "data_1638478.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1638478/CSV",
+    "utc": "2026-11-22T13:14:57.527886+00:00",
+    "sha256_uncompressed": "69896bc7ab391f71ac83f57fd8e0dccc68fc21ad456415c8ac4c08f321e36f57"
+  },
+  "data_1638479.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1638479/CSV",
+    "utc": "2026-11-22T13:14:58.176108+00:00",
+    "sha256_uncompressed": "12550d066e9f5b01de70ee880d9dbcd97407bd8dcbcadd665da7d0f128009446"
+  },
+  "data_1663619.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1663619/CSV",
+    "utc": "2026-11-22T13:14:58.820096+00:00",
+    "sha256_uncompressed": "614a94a64519cf291b97b4dacd46aa609583b16d383eca61f4fca928944fdea6"
+  },
+  "data_1794809.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1794809/CSV",
+    "utc": "2026-11-22T13:14:59.432707+00:00",
+    "sha256_uncompressed": "d90f240162b7d1bad66a9b603f8b513354d1aa5378a526331a71b50ccf08cfb7"
+  },
+  "data_1800681.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1800681/CSV",
+    "utc": "2026-11-22T13:15:00.063832+00:00",
+    "sha256_uncompressed": "ecef03c8ed631831663f8ee4238a1026f85775f671f7c69ee775bf8dbed6195a"
+  },
+  "data_1800805.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1800805/CSV",
+    "utc": "2026-11-22T13:15:01.077646+00:00",
+    "sha256_uncompressed": "09e686658229bc9870f0951857da89f10c50fe68210fcc12100f83bb9b93f885"
+  },
+  "data_1800806.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1800806/CSV",
+    "utc": "2026-11-22T13:15:02.186841+00:00",
+    "sha256_uncompressed": "b3975fc9a135cdee292fc0725e801d74f0d2ab6af1a8bfabc16792d43f5449b0"
+  },
+  "data_1801271.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1801271/CSV",
+    "utc": "2026-11-22T13:15:02.894433+00:00",
+    "sha256_uncompressed": "5b842b8d38b8aae497a1508fa6985500b38e5393a1c489fa2ae0813396de44de"
+  },
+  "data_1801310.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1801310/CSV",
+    "utc": "2026-11-22T13:15:03.981173+00:00",
+    "sha256_uncompressed": "a9b52273ce6033fee92a71f592254bf6e6f23a258c424977ef9be0e51d9332df"
+  },
+  "data_1801358.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1801358/CSV",
+    "utc": "2026-11-22T13:15:04.592758+00:00",
+    "sha256_uncompressed": "0a6f932f4d8748522afb892bb9965d410c3f1a108f64a0695629ee6354ee1b33"
+  },
+  "data_1801359.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1801359/CSV",
+    "utc": "2026-11-22T13:15:05.236333+00:00",
+    "sha256_uncompressed": "3bb32dee8f7b8f9aa322bde11e5194864b9dd5c6c3b091e3262147fb472a74d6"
+  },
+  "data_1802093.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1802093/CSV",
+    "utc": "2026-11-22T13:15:05.880886+00:00",
+    "sha256_uncompressed": "5a4aba1e7efdd9461a62329a762c52d782e308c5d7005b4f1f2291a734caaf56"
+  },
+  "data_1802124.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1802124/CSV",
+    "utc": "2026-11-22T13:15:06.510118+00:00",
+    "sha256_uncompressed": "f1c14c4a85606ca2dc385745d454abfabfcf863e90d9f44556264296c221b332"
+  },
+  "data_1802132.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1802132/CSV",
+    "utc": "2026-11-22T13:15:07.130799+00:00",
+    "sha256_uncompressed": "e7258fbbe29bc6ee6e4c97ed761ece44480e60b55ff19d6737b6f0be3fd7be9c"
+  },
+  "data_1912474.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1912474/CSV",
+    "utc": "2026-11-22T13:15:07.759051+00:00",
+    "sha256_uncompressed": "0ccd36d4e7e4c91c37786323286287cd4e2ba39d9ea2ec404d31f87adfc5305f"
+  },
+  "data_2200871.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/2200871/CSV",
+    "utc": "2026-11-22T13:15:08.791748+00:00",
+    "sha256_uncompressed": "2f1649a04934ee41d745bdcde4bbb6a55bf3779900b6b456bba8c17889db18ff"
+  },
+  "data_2200888.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/2200888/CSV",
+    "utc": "2026-11-22T13:15:09.841906+00:00",
+    "sha256_uncompressed": "d9c9e370b4cb1b69ae6e2bb2364bedb8ff6a0123f1f72a214740c60704d0da12"
+  },
+  "data_2200891.csv": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/2200891/CSV",
+    "utc": "2026-11-22T13:15:10.471956+00:00",
+    "sha256_uncompressed": "0e3e2efb81be8d51242b96e3d56d7576483cd743396059bb2e1496df5f94ae16"
+  },
+  "ssr103800_structure.json": {
+    "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/53316381/property/SMILES,InChIKey,Title/JSON",
+    "utc": "2026-11-22T13:18:51.256887+00:00",
+    "sha256_uncompressed": "638e7f303480fc5ea7dcb5600f4f320476b8758ee853a775b061a3089da140ac"
+  },
+  "ssr103800_reference.json": {
+    "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=EXT_ID%3A18621075%20AND%20SRC%3AMED&format=json&resultType=core",
+    "utc": "2026-11-22T13:18:57.443239+00:00",
+    "sha256_uncompressed": "234c490465452553a32d87b8f1ae70b322a3e43b78060ce5e61027929ea1b3ee"
+  }
+}

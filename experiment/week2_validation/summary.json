@@ -1,0 +1,30 @@
+{
+  "release": "ChEMBL_37",
+  "threshold_pic50": 6.5,
+  "cutoff_nM": 316.22776601683796,
+  "bounded_measurements": 193,
+  "class_determinate_measurements": 55,
+  "disposition_counts": {
+    "unresolved_at_cutoff": 138,
+    "included": 49,
+    "document_in_curated": 6
+  },
+  "independent_molecules": 49,
+  "observed_active": 46,
+  "below_threshold": 3,
+  "curated_reference_parents": 305,
+  "train_parents": 213,
+  "train_median_pic50": 7.124938737,
+  "documents": 2,
+  "distinct_scaffolds": 17,
+  "parents_with_scaffold_seen_in_training": 0,
+  "parents_with_scaffold_seen_in_curated": 0,
+  "screening_train_similarity_minimum": 0.3,
+  "parents_passing_train_similarity": 5,
+  "below_threshold_passing_train_similarity": 0,
+  "below_threshold_ids": [
+    "CHEMBL3668263",
+    "CHEMBL3668269",
+    "CHEMBL3668272"
+  ]
+}

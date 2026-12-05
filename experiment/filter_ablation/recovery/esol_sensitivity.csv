@@ -1,0 +1,7 @@
+panel,variant,budget,n_total,n_active,n_background,k_requested,n_selected,n_empty,active_hits,scaffold_test_hits,external_patent_hits,background_selected,recall,expected_random_hits,EF_at_budget,EF_at_selected,analysis,passed_parents,passed_actives,passed_background,eligible_parents,eligible_actives,eligible_background,eligible_scaffold_test,eligible_external_patent,top3_ids
+matched,no_esol,top3,3570,70,3500,3,3,0,3,3,0,0,0.04285714285714286,0.058823529411764705,51.0,51.0,exploratory_ESOL_sensitivity,123,20,103,114,15,99,10,5,CHEMBL483938|CHEMBL4224734|CHEMBL4456392
+matched,no_esol,top_1pct,3570,70,3500,36,36,0,10,9,1,26,0.14285714285714285,0.7058823529411765,14.166666666666666,14.166666666666666,exploratory_ESOL_sensitivity,123,20,103,114,15,99,10,5,
+matched,no_esol,top_5pct,3570,70,3500,179,114,65,15,10,5,99,0.21428571428571427,3.5098039215686274,4.273743016759776,6.7105263157894735,exploratory_ESOL_sensitivity,123,20,103,114,15,99,10,5,
+random,no_esol,top3,30070,70,30000,3,3,0,1,1,0,2,0.014285714285714285,0.006983704689058862,143.1904761904762,143.1904761904762,exploratory_ESOL_sensitivity,544,20,524,499,15,484,10,5,CHEMBL2355108|CHEMBL3501437|CHEMBL483938
+random,no_esol,top_1pct,30070,70,30000,301,301,0,10,9,1,291,0.14285714285714285,0.7006983704689059,14.271476032273373,14.271476032273373,exploratory_ESOL_sensitivity,544,20,524,499,15,484,10,5,
+random,no_esol,top_5pct,30070,70,30000,1504,499,1005,15,10,5,484,0.21428571428571427,3.50116395078151,4.284289513677812,12.91296879473232,exploratory_ESOL_sensitivity,544,20,524,499,15,484,10,5,

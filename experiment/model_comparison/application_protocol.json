@@ -1,0 +1,16 @@
+{
+  "frozen_utc": "2026-11-22T12:12:17+00:00",
+  "purpose": "Apply the validation-selected fixed checkpoints to two previously defined cohorts. Original screening rule, library, candidates and release-level ranks remain the recorded decisions.",
+  "qualified_cohort": "All 24962 original qualified parents; ranks apply only to this previously RF-filtered set. Preserve archived operational qualified_rank for RF; within each other model rank by predicted pIC50 descending with shared minimum rank for ties. Report the three original scaffold representatives.",
+  "external_cohort": "All 49 week-2 source-reviewed patent bounds, in two assays, excluded from supervised training and checkpoint selection. Their labels were already available in prior work. Use fixed original pIC50 >= 6.5 cutoff. Count TP/FN/TN/FP by assay and pooled. No regression error on inequality labels. Label imbalance or a missing class limits interpretation.",
+  "replay": "Also pass the original validation and test structures through the same external predictor; require all 92 scores to agree with the saved held-out scores within 0.0001 pIC50 for both new models. Use the same standardized SMILES; verify unique ID coverage across cohorts.",
+  "sources_sha256": {
+    "full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "feedback/selection_rank_and_cluster_memberships.csv.gz": "163d56461878ce8197fa6e512251b54bdc987421407d101cb44f9fdaed2441a4",
+    "full_library/selection/representatives_all_models.csv": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167",
+    "week2_validation/predictions.csv": "2ae863c6f96ac7eb3cadc119ab455ceb5a2c6e6de8492816d8fdfa2d5dc5c434",
+    "week2_validation/metrics.csv": "93f2212f21e05fd1ae220336c3ead66951ed0246b807aaec4316f127a2d7ac0f",
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29"
+  }
+}

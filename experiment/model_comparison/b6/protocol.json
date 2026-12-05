@@ -1,0 +1,90 @@
+{
+  "created_utc": "2026-11-22T14:14:36Z",
+  "purpose": "Compare CPU gradient boosting on aggregate 2D RDKit descriptors with the archived GlyT1 models. Previous model results and external patent class labels are known. No B-6 model outputs have been seen at protocol freeze.",
+  "sources_sha256": {
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "week2_validation/predictions.csv": "2ae863c6f96ac7eb3cadc119ab455ceb5a2c6e6de8492816d8fdfa2d5dc5c434"
+  },
+  "counts": {
+    "train": 213,
+    "validation": 46,
+    "test": 46,
+    "qualified": 24962,
+    "patent": 49
+  },
+  "representation": "Compute each named rdkit.Chem.Descriptors function on the archived standardized SMILES. Counts, surface areas, polarity, charge, lipophilicity and connectivity indices are chosen before observing outcomes. Treat nonfinite or failed descriptor values as missing, reject an unparseable parent. Use training-set medians for missing values and drop descriptors with fewer than two distinct finite training values. No scaling.",
+  "descriptors": [
+    "MolWt",
+    "HeavyAtomCount",
+    "NumValenceElectrons",
+    "MolLogP",
+    "MolMR",
+    "TPSA",
+    "LabuteASA",
+    "MaxPartialCharge",
+    "MinPartialCharge",
+    "FractionCSP3",
+    "NumHDonors",
+    "NumHAcceptors",
+    "NumHeteroatoms",
+    "NumRotatableBonds",
+    "NumAmideBonds",
+    "RingCount",
+    "NumAromaticRings",
+    "NumAliphaticRings",
+    "NumSaturatedRings",
+    "NumHeterocycles",
+    "NumAromaticCarbocycles",
+    "NumAromaticHeterocycles",
+    "NumAliphaticCarbocycles",
+    "NumAliphaticHeterocycles",
+    "NumSaturatedCarbocycles",
+    "NumSaturatedHeterocycles",
+    "NumBridgeheadAtoms",
+    "NumSpiroAtoms",
+    "NumAtomStereoCenters",
+    "Chi0n",
+    "Chi1n",
+    "Chi2n",
+    "Chi3n",
+    "Chi4n",
+    "HallKierAlpha",
+    "Kappa1",
+    "Kappa2",
+    "Kappa3"
+  ],
+  "parameters": {
+    "objective": "regression",
+    "metric": "l1",
+    "boosting": "gbdt",
+    "learning_rate": 0.05,
+    "min_data_in_leaf": 12,
+    "max_bin": 63,
+    "lambda_l2": 1,
+    "feature_fraction": 1,
+    "bagging_fraction": 1,
+    "bagging_freq": 0,
+    "deterministic": true,
+    "force_col_wise": true,
+    "device_type": "cpu",
+    "num_threads": 1,
+    "seed": 20261121,
+    "verbosity": -1
+  },
+  "num_leaves": [
+    3,
+    7
+  ],
+  "rounds": [
+    25,
+    75,
+    150
+  ],
+  "selection": "Train on exactly the 213 archived training molecules. For the small training set, compare two shallow leaf caps and three boosting budgets. Minimize original-scale validation MAE across the six fixed combinations. Exact ties favor fewer boosting rounds, then fewer leaves. Freeze the selected trained tree prefix without refitting, then compute test, original qualified and external-patent predictions.",
+  "prediction": "Record every eligible molecule by original ID, in archive order, using the serialized booster and training-only preprocessing. Score all 305 split, 24962 originally qualified and 49 independent patent structures. Patents include interval/inequality observations; class evaluation is separate.",
+  "sources": [
+    "https://lightgbm.readthedocs.io/en/stable/Parameters.html",
+    "https://www.rdkit.org/docs/source/rdkit.Chem.Descriptors.html"
+  ]
+}

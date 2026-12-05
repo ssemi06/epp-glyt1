@@ -1,0 +1,24 @@
+{
+  "scope": "Post-hoc evaluation of archived development-set regression scores; one document held out per fold.",
+  "files_sha256": {
+    "feedback/document_predictions.csv": "c87728dfde89c4ac52e1381a368ca053b850feee448e3b012b089c06637dd931",
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "followup/top3_protocol.json": "f9e5b28ff998c306c4f62af37656be4d1b715ae9f1a3286137a8a586862a038c"
+  },
+  "input_molecules": 259,
+  "input_documents": 15,
+  "input_document_assays": 16,
+  "activity_threshold_pIC50": 6.5,
+  "minimum_group_size_for_summary": 10,
+  "spearman": "Average ranks for equal values. Unweighted group mean across evaluable groups meeting minimum size. Small groups with calculable coefficients retained only in ranking_groups.csv. A constant prediction has undefined rho; 0 is the expected rho of a uniformly random ranking with nonconstant observations.",
+  "early_group": "Use the original top-3 minimum size and both-class rules within each document and assay.",
+  "picks_per_assay": 3,
+  "ties": "Average over every possible order of exact score ties for top-k hits and BEDROC. The fully tied training median has random expected early performance.",
+  "aggregate_ef": "Ratio of summed observed top-k hits to summed k times the active fraction across eligible assays.",
+  "bedroc": "Mean of assay-level BEDROC. The weighted active sum (exponential decay with 1-based rank/N) is scaled between worst and best rankings in that assay. The random expected weighted sum is the active fraction times the sum of all rank weights.",
+  "bedroc_alpha": 20,
+  "bedroc_source": "https://doi.org/10.1021/ci600426e",
+  "uncertainty": "Percentile interval for observed minus random expectation, sampling held-out documents with replacement while keeping their assays, labels and model predictions paired. Descriptive variation across documents conditional on the fitted models; no refits, permutation test, or multiplicity correction.",
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 20261122
+}

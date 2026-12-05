@@ -1,0 +1,43 @@
+{
+  "inputs": {
+    "data_expansion/fit_uptake.py": "5a11892e2c89d312f47ea596d163667060e8a767befda4f8614aace7d9e842fe",
+    "data_expansion/protocol.json": "64641d0ad93507d503583321bf069d063b67eef1eb2e6aa8930aa62a35593154",
+    "data_expansion/uptake_audit.csv": "aa660d3b6a9b1a04bfe8085443246ab84ab792b0537d997149f20a9b32981d1f",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "model.py": "9a2dad243816e9b088ec4994a067d08cbc2af9381cb6fb815d2f82b9e3ea6bdf",
+    "repeated_cv/primary/fit.py": "d11a5b2f89bfd141f83736b5d6fbcdfa7ff397e7235496fab736e46fba455925",
+    "repeated_cv/primary/reference/predictions.csv": "eed033fc283572fd70a416d95263a55a0679524f6fc15c146ff531670edc65b6",
+    "repeated_cv/primary/reference/lead_predictions.csv": "abc11f0dbd69058f841b1379e1a243ace9937f79a9857eee442b56541c9f633c",
+    "repeated_cv/primary/reference/decision.csv": "c131ca99295ae5ce2f699cade0492f4565c9d6f0d74be418b93ed621807a689b",
+    "full_library/selection/representatives_all_models.csv": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167",
+    "repeated_cv/splits.csv": "1e26e826950916df3904771803852de92f0762391a8b63f6c7790cd4cba7f9e3",
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "week2_validation/predictions.csv": "2ae863c6f96ac7eb3cadc119ab455ceb5a2c6e6de8492816d8fdfa2d5dc5c434"
+  },
+  "outputs": {
+    "leads.csv": "d423b96053f0e3b7885cb8db809ed411bd78c559f3cf6e79450e90da4b38fb16",
+    "predictions.csv": "ff1d5b8070801978d76d290ea01718426efd133c2b307824bfc97e0a98773a7e",
+    "history.csv": "c2fd362b05b61320ef7598154530fee59570d05a0521274852779ac48f14ed83",
+    "additions.csv": "364d93aabb395dc16daacc591680bfddd891b7dee6feb3f5d07d922b2b3dd5ee",
+    "external.csv": "1e59fdef05ed60e60d2b43e6378f926aa94c4757c244f901caf61e4c4244a534",
+    "random_forest.joblib": "b15fbbc31256cad01ba5d057b702d821de2a714a042f49dfa8aed9e0ba78a578",
+    "chemprop.pt": "57fbed408ed754037c23d0e61817e61e17f8f5f4a4d17712c1646fe5e66e4f9a"
+  },
+  "seed": 20261121,
+  "model_seed": 20261121,
+  "train_n": 399,
+  "scaffolds": 133,
+  "baseline_selection": "RandomForest",
+  "expanded_selection": "Chemprop",
+  "chemprop_best_epoch": 10,
+  "versions": {
+    "chemprop": "2.3.1",
+    "torch": "2.15.0",
+    "rdkit": "2026.3.6",
+    "scikit-learn": "1.9.1",
+    "pandas": "3.1.1",
+    "numpy": "2.5.4",
+    "joblib": "1.6.0"
+  },
+  "seconds": 44.329
+}

@@ -1,0 +1,56 @@
+{
+  "threshold_pIC50": 6.5,
+  "threshold_nM": 316.22776601683796,
+  "inputs_sha256": {
+    "data/curated.csv": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515",
+    "data/measurement_audit.csv": "a96b2453181d6d6bebfc208acacdb08009eb03b61af9a0d861b4cd73cf817293",
+    "data/assay_audit.csv": "40a293775647755387d8e276ad37d5aa6bce98ebd7cbbbdc7f3a32b8e3ada76d",
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "model_results/predictions.csv": "ddbf3388e2de2b65ced815182891ca1e6586a7722ef594f5bd0a3ffaf7051531",
+    "week2_validation/cohort_audit.csv": "465e71f3619d5127d21532ebb320508852932bd00fb5c6f0e81a8b346ccb5c8e",
+    "week2_validation/predictions.csv": "2ae863c6f96ac7eb3cadc119ab455ceb5a2c6e6de8492816d8fdfa2d5dc5c434",
+    "week2_validation/source_review.csv": "6c4c007838781db34fd332c7761741498c4f0cac1c36481b6b61e270a3be6340",
+    "screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29"
+  },
+  "original_split_counts": {
+    "train": 213,
+    "test": 46,
+    "validation": 46
+  },
+  "source_counts": {
+    "external_patent": {
+      "parents": 49,
+      "active": 46,
+      "below_threshold": 3,
+      "documents": 2,
+      "assays": 2,
+      "scaffolds": 17,
+      "parents_from_development_papers": 0
+    },
+    "scaffold_test": {
+      "parents": 44,
+      "active": 24,
+      "below_threshold": 20,
+      "documents": 9,
+      "assays": 9,
+      "scaffolds": 17,
+      "parents_from_development_papers": 44
+    }
+  },
+  "audit_dispositions": {
+    "included": 93,
+    "same_connectivity_higher_id": 2
+  },
+  "upstream_bounds_dispositions": {
+    "unresolved_at_cutoff": 138,
+    "included": 49,
+    "document_in_curated": 6
+  },
+  "rule": "Use original scaffold test and reviewed class-determinate external patents. Exclude development IDs, aliases and connectivity; require no patent-assay or patent-document overlap. Compare frozen assay-parent predictions. Choose smallest numeric ChEMBL ID within class-concordant connectivity; preserve each stereoisomer in audit. Never use a model score for eligibility.",
+  "exact_measurements": "pIC50 from single-assay median of exact measurements; the nM value is back-transformed from the median. Censored pIC50 stays missing.",
+  "patent_sources": [
+    "https://patents.google.com/patent/US8653100B2/en#TABLE-US-00001",
+    "https://patents.google.com/patent/US9067871B2/en#TABLE-US-00001"
+  ],
+  "note": "The two patents share assignees and CHO human GlyT1c uptake protocol."
+}

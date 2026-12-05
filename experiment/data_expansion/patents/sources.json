@@ -1,0 +1,30 @@
+{
+  "US9233953B2": {
+    "url": "https://patents.google.com/patent/US9233953B2/en",
+    "sha256_uncompressed": "c65d4029f946ea6ad2482f564910f955b72d208be4590375426400b9de215d93"
+  },
+  "WO2015055698A1": {
+    "url": "https://patents.google.com/patent/WO2015055698A1/en",
+    "sha256_uncompressed": "3d77de3128c2c506b42d4d0bfea8e95bd633f7271c2bb2bb81dadd54d91bf652"
+  },
+  "entry7549_0": {
+    "url": "https://www.bindingdb.org/rwd/jsp/dbsearch/PrimarySearch_ki.jsp?entryid=7549&tag=entry&startPg=0&Increment=50",
+    "sha256_uncompressed": "6bac9c454c375e08709e1c66c54e2652c9ae102b123087bcf2469bd5a2762bbf"
+  },
+  "entry7549_50": {
+    "url": "https://www.bindingdb.org/rwd/jsp/dbsearch/PrimarySearch_ki.jsp?entryid=7549&tag=entry&startPg=50&Increment=50",
+    "sha256_uncompressed": "416667c4b93c616ac5a864354d378bf468a634d6a3daefd55d371f647307b5e7"
+  },
+  "entry7549_100": {
+    "url": "https://www.bindingdb.org/rwd/jsp/dbsearch/PrimarySearch_ki.jsp?entryid=7549&tag=entry&startPg=100&Increment=50",
+    "sha256_uncompressed": "25134b6eb70c154606cb09395296b309aa9352c040f479a98273f61d3b7d7e58"
+  },
+  "entry7549_150": {
+    "url": "https://www.bindingdb.org/rwd/jsp/dbsearch/PrimarySearch_ki.jsp?entryid=7549&tag=entry&startPg=150&Increment=50",
+    "sha256_uncompressed": "4007f47c3d817c1c0031f3c4f7d49d6d2156ccc154a06691529289304a5c7810"
+  },
+  "EP2470498B1": {
+    "url": "https://patents.google.com/patent/EP2470498B1/en",
+    "sha256_uncompressed": "2a6b3b52b4b049b76c64c648d6c95845a9bcb7880f54a93b32052bed82d8bca2"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "protocol_sha256": "7458ed49890509b43ac377ecc50fcadfe538d49377c3daeef9909ce3925d6fc8",
+  "comparison_code_sha256": "9615cb806aeda32694c0fd6cac26a6df8efe688919b5241a9cdee7a7b4949b7b",
+  "output_counts": {
+    "heldout_predictions.csv": 92,
+    "metrics.csv": 10,
+    "paired_mae.csv": 10,
+    "top3_results.csv": 8,
+    "top3_picks.csv": 24,
+    "tokenizer_sensitivity.csv": 4
+  },
+  "prediction_sha256": {
+    "ChemBERTa-2": "205d32698b0d6bc87daeda7d6a746a9491b1421e36c096e09dee65c6e74724d2",
+    "AttentiveFP": "2bf897deda8df710d5139ddb49807b892c52d7f9b091d5e514a71059a76c691a",
+    "ChemBERTa-2 atom-aware": "0f5e2dd0053530ce8114bc7080ee916ba13e65cc4c389c2ca81c1d78ca8dcd5a"
+  },
+  "tokenizer_protocol_sha256": "ed4c67631de2ec2a78346ce439338aa0f9338e8012ed326ecd27f78d2b7ff426",
+  "table_sha256": {
+    "heldout_predictions.csv": "41ad384d925e5685a9b3a57b336a59e004767f7112f151d922eedaf3acb9e24a",
+    "metrics.csv": "37513a4d4d1b028197a0d9af33f2719f19c0de928702882a25dfa9c788d4537b",
+    "paired_mae.csv": "f07d830bd67b15ec00fe51d3df649752b2405dc5dc3275a5f91a18f141cfd131",
+    "top3_results.csv": "8c8b8b63a84c1f1e708b131006c740732fb4fecdf12fba10214f4fe1f01fbbf3",
+    "top3_picks.csv": "0deb115d8a50c7935defff35f8f687368060933071ca7fa65b6a812d041a7d70",
+    "tokenizer_sensitivity.csv": "9db4bd9c7125cfddc332e1d665cff358b0a1906c45ba5ab530dc933b4dae8ded"
+  }
+}

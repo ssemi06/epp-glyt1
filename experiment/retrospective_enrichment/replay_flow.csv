@@ -1,0 +1,7 @@
+panel,source,input,chemical_scope,activity,bitopertin_dissimilarity,training_support,physicochemical,scaffold_rep,top_three
+matched,background,3500,3489,3426,3426,114,14,14,1
+matched,external_patent,46,46,46,46,5,0,0,0
+matched,scaffold_test,24,24,23,23,23,2,2,2
+random,background,30000,29483,28707,28707,649,316,289,2
+random,external_patent,46,46,46,46,5,0,0,0
+random,scaffold_test,24,24,23,23,23,2,2,1

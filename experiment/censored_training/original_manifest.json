@@ -1,0 +1,45 @@
+{
+  "started_utc": "2026-11-22T13:14:51.585867+00:00",
+  "elapsed_seconds": 26.675074400031008,
+  "fixed_model_seed": 20261121,
+  "cpu_threads": 2,
+  "partitions": 1,
+  "fits": 4,
+  "restored_checkpoints_identical": 4,
+  "versions": {
+    "chemprop": "2.3.1",
+    "torch": "2.15.0",
+    "rdkit": "2026.3.6",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "input_sha256": {
+    "censored_training/protocol.json": "e48464523863c3e961001fdfffce069be3f81e12f214e220d4cf6f78810628c2",
+    "censored_training/classify.py": "6c468fd58a09b625f22f2623c003a3430c02d9974c13d1d2824945c427df6c51",
+    "censored_training/curate.py": "26e8dd9d281a7c7652ec4ea5f2a0f759b6009683d5dacef2e23ab216345bdee3",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "data/curated.csv": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515",
+    "metrics_ranking/classification.py": "c9c65e65afc8d9b9f2716f5f8982a6b16a30a35f4a26506ec69c2aa7cc0ba421",
+    "model.py": "9a2dad243816e9b088ec4994a067d08cbc2af9381cb6fb815d2f82b9e3ea6bdf",
+    "week2_validation/source_review.csv": "6c4c007838781db34fd332c7761741498c4f0cac1c36481b6b61e270a3be6340",
+    "week2_validation/predictions.csv": "2ae863c6f96ac7eb3cadc119ab455ceb5a2c6e6de8492816d8fdfa2d5dc5c434",
+    "feedback/censored_measurements.csv": "38cf7f9fee57676844c0487948ff2f0fc672c3e15f1b49d530c7cb4da91b352c",
+    "data/measurement_audit.csv": "a96b2453181d6d6bebfc208acacdb08009eb03b61af9a0d861b4cd73cf817293",
+    "screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+    "screen.py": "1d4266a40d8b3fd06f713155ff1fdc53a9708f5c5f241a9e4c06ee6743ea1950",
+    "chemistry.py": "2cf6f935588b9aaebc895f0f32b73bb9f0cfd6c1a2a8606b634b8c3ae5945ef3"
+  },
+  "output_sha256": {
+    "original_predictions.csv": "da67701ae4a83ae2dd9d51b0450809b02b6be7bfd7744accf2458b5f61196ff1",
+    "original_fits.csv": "175d3b8e2dc4b48ffb9d1d024be85d6397d1ef94ddd889d62f9b5c02cfb5afa7",
+    "original_metrics.csv": "83e3ad8028ccbf4368b7d96b4d1ec2d9d914ec5837dad132bf571f191e6c571e",
+    "original_deltas.csv": "20da5bc8ee28bd5ba5021098f8b8b5d12597d3b1c0a79456f754167482b9f9e3",
+    "original_eligibility.csv": "d71def65ccd429d9d00e6f88c6f472a30991512dfbcffdd6a38dfd774dedd97f",
+    "exact_only_rf.joblib": "e7be4379d4758a1d3e7221b51568aa0abb7a20f6d2e2c03c91121b378baa3edc",
+    "exact_only_chemprop.pt": "f432cc5a8eb8ace661a69c5030b9623a71daac00655536ba1cb353011862e2d2",
+    "exact_plus_bounds_rf.joblib": "269531e59d0d7de5bbced526124586b713a80c7ae48be3dbc9535f31f0d7ec72",
+    "exact_plus_bounds_chemprop.pt": "1e855be826216fa3bb97c252044c0d86edeaa21a7581faec2f183f07d2152a01"
+  }
+}

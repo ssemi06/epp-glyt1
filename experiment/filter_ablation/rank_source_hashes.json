@@ -1,0 +1,9 @@
+{
+  "full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+  "model_comparison/qualified_predictions.csv.gz": "89e1345925fbc9b2d9a21dbce270f0d6a62d24de1b539df303e8ac6b3d4d88d0",
+  "retrospective_enrichment/replay_scores.csv.gz": "5b220437f3f7a0e8fc042bce033c81422cbb32ff180906d314fde8820c67dcf9",
+  "retrospective_enrichment/top_three.csv": "08ce77d4081d3dc37680547d4a60978f9deeb9d50f7a83e8628f7abd81cddef7",
+  "full_library/selection/selection_audit.json": "7e56b554a38d2de2c09a85f2f426e5ee31be179c2d2748fd433ee0e67026e106",
+  "screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+  "filter_ablation/protocol.json": "aa2d1457d82ae0a261d8b9b26d1f1de3d890578001e7938048302d9b0592bca8"
+}

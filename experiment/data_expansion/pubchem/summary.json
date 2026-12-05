@@ -1,0 +1,35 @@
+{
+  "gene_query_aids": 91,
+  "protein_query_aids": 88,
+  "entrez_alltarget_aids": 102,
+  "union_aids": 102,
+  "category_assays": {
+    "gene_perturbation_screen": 13,
+    "archived_chembl_assay": 77,
+    "curated_literature": 1,
+    "membrane_potential": 1,
+    "patent_radioligand_binding": 5,
+    "holdout_patent": 4,
+    "review_in_patent_expansion": 1
+  },
+  "compound_rows": 2089,
+  "unique_cids": 1765,
+  "distinct_parent_connectivity": 1649,
+  "row_dispositions": {
+    "archived_chembl_assay": 1133,
+    "new_primary_uptake_IC50": 1,
+    "different_literature_endpoint": 6,
+    "glycine_substrate_response": 1,
+    "one_concentration_no_inhibitor_IC50": 1,
+    "patent_radioligand_binding": 114,
+    "holdout_patent": 672,
+    "review_in_patent_expansion": 161
+  },
+  "source_scope": "Human GeneID 6536, UniProt P48067 and NCBI Entrez gene all-target links. Unindexed experiments and different target annotations can be missed.",
+  "assay_scope": "RNA interference screens perturb genes. The 89 remaining tables are deposited compound results, including non-uptake assays.",
+  "overlap_scope": "A shared parent is a connectivity match with a target-linked or previously curated off-target ChEMBL 37 measurement. It does not establish that two experiments are identical.",
+  "patent_handling": "The 161 rows of AID 1802124 are reconciled in the US9233953B2 patent analysis. PubChem outcome labels and rounded values are not used as a second training cohort.",
+  "membrane_assay": "AID 1794809 is also represented by ChEMBL AID 1912474. The two rows concern glycine as substrate and a single-concentration ALX-5407 result.",
+  "independent_nonpatent_uptake_training_rows": 1,
+  "ssr103800_primary": "https://www.sciencedirect.com/science/article/abs/pii/S0091305708002268"
+}

@@ -1,0 +1,10 @@
+analysis,stage,variant,source,n_active,n_below_threshold,passing_active,passing_below_threshold,active_pass_fraction,below_threshold_pass_fraction
+exploratory_ESOL_sensitivity,molecular_gates_before_scaffold,frozen,all,70,23,2,2,0.02857142857142857,0.08695652173913043
+exploratory_ESOL_sensitivity,molecular_gates_before_scaffold,no_esol,all,70,23,20,3,0.2857142857142857,0.13043478260869565
+exploratory_ESOL_sensitivity,molecular_gates_before_scaffold,no_properties,all,70,23,28,5,0.4,0.21739130434782608
+exploratory_ESOL_sensitivity,molecular_gates_before_scaffold,frozen,external_patent,46,3,0,0,0.0,0.0
+exploratory_ESOL_sensitivity,molecular_gates_before_scaffold,no_esol,external_patent,46,3,5,0,0.10869565217391304,0.0
+exploratory_ESOL_sensitivity,molecular_gates_before_scaffold,no_properties,external_patent,46,3,5,0,0.10869565217391304,0.0
+exploratory_ESOL_sensitivity,molecular_gates_before_scaffold,frozen,scaffold_test,24,20,2,2,0.08333333333333333,0.1
+exploratory_ESOL_sensitivity,molecular_gates_before_scaffold,no_esol,scaffold_test,24,20,15,3,0.625,0.15
+exploratory_ESOL_sensitivity,molecular_gates_before_scaffold,no_properties,scaffold_test,24,20,23,5,0.9583333333333334,0.25

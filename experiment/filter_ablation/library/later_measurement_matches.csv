@@ -1,0 +1,2 @@
+molecule_id,parent_connectivity,scaffold,predicted_pIC50,nearest_train_similarity,gate_pattern,qualifying_scenarios,source,source_molecule_id,record,source_exclusion
+CHEMBL3182861,O=C(NC(c1ccccc1)C1CN2CCC1CC2)c1c(Cl)ccc(C(F)(F)F)c1Cl,O=C(NC(c1ccccc1)C1CN2CCC1CC2)c1ccccc1,7.042154045664153,0.3918918918918919,7,no_properties,PubChem_publication,PUBCHEM53316381,PUBCHEM53316381,

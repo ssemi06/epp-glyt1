@@ -1,0 +1,54 @@
+{
+  "created_utc": "2026-11-22T12:11:15+00:00",
+  "known_at_freeze": "The original split, published RF and Chemprop results, assay counts and candidate ranks are known. The two new models' predictions and performance have not yet been observed. This is an exploratory local comparison.",
+  "frozen_files_sha256": {
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "data/curated.csv": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515",
+    "model_results/predictions.csv": "ddbf3388e2de2b65ced815182891ca1e6586a7722ef594f5bd0a3ffaf7051531",
+    "model_results/metrics.csv": "6dfe5a296eb715fb809f6bb517925e759a093e82bcceb37fefc65d88e9efa971",
+    "followup/top3_protocol.json": "f9e5b28ff998c306c4f62af37656be4d1b715ae9f1a3286137a8a586862a038c",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08"
+  },
+  "models": [
+    "TrainMedian",
+    "RandomForest",
+    "Chemprop",
+    "ChemBERTa-2",
+    "AttentiveFP"
+  ],
+  "prediction_files": {
+    "ChemBERTa-2": "b2/predictions.csv",
+    "AttentiveFP": "b3/predictions.csv"
+  },
+  "splits": [
+    "validation",
+    "test"
+  ],
+  "split_counts": {
+    "train": 213,
+    "validation": 46,
+    "test": 46
+  },
+  "original_screening_model": "RandomForest",
+  "primary": "Molecule-weighted validation MAE in pIC50 on the original 46 held-out scaffolding-split molecules; report each comparator. The historical protocol selected the original screening model between RF and Chemprop. This comparison does not change that model or retrospectively promote a model using test performance.",
+  "secondary": "For each split report n, scaffold count, MAE, RMSE, and pooled Spearman rank correlation using average ranks for ties. A constant score has undefined correlation. Pooling mixes assay contexts. Test has been used in earlier analyses and is not a newly blinded external validation.",
+  "paired_uncertainty": {
+    "reference": "RandomForest",
+    "delta": "model absolute error minus RF absolute error, mean over molecules",
+    "resamples": 10000,
+    "seed": 20261122,
+    "group": "original achiral Murcko scaffold within each split",
+    "resampling": "Sort scaffolds; draw as many whole scaffold groups with replacement as observed and pool their molecules (duplicates included). Reuse the exact same draws for every model within split. Percentile 2.5/97.5 interval conditional on the fitted models and this split; no retraining and no model-choice or between-seed uncertainty."
+  },
+  "within_assay_top3": {
+    "unit": "within a split, document and assay",
+    "min_n": 10,
+    "both_classes": true,
+    "threshold_pIC50": 6.5,
+    "k": 3,
+    "tie_order": "descending prediction then ascending numeric ChEMBL ID",
+    "models": "four learned models; random expectation shown separately, no deterministic ID ordering for a constant reference",
+    "enrichment": "hits divided by (3 times measured active fraction) in each eligible group",
+    "scope": "Descriptive only. Assays may recur in training, and few eligible groups and sparse test positives limit comparison."
+  }
+}

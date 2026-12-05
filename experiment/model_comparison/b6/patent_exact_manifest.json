@@ -1,0 +1,33 @@
+{
+  "document": "US9233953B2",
+  "source_sha256": "c3a73b719031b7864f1d11a5e72d67f3c44fc988c9e38555e1dd37959d92bc5e",
+  "counts": 137,
+  "scaffolds": 38,
+  "original_305_shared_parent_keys": 0,
+  "original_213_shared_scaffolds": 0,
+  "published_a5_exclusions": "See data_expansion/uptake_audit.csv. Only the source-audited BI exact panel was used.",
+  "frozen_controls": {
+    "rows": 140,
+    "release_ids_found": 3,
+    "same_isomeric_parent": 3,
+    "release_scores_replayed_and_used": 3,
+    "fresh_source_parent_scores_used": 137,
+    "checkpoint_sha256": {
+      "random_forest.joblib": "d4bb59fb4b853d7d3174459b331aac5237ea4a7096c6e55c641682b8d919d5d5",
+      "chemprop.pt": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b"
+    },
+    "model_protocol_sha256": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "method": "Verify weights and score shards, replay both models on each source isomeric parent, use stored scores on exact parent matches with finite release scores. Otherwise use replay.",
+    "rf_pic50_max_abs_difference": 0.0,
+    "rf_pic50_tolerance": 1e-09,
+    "chemprop_pic50_max_abs_difference": 1.6244389833275363e-08,
+    "chemprop_pic50_tolerance": 0.0001
+  },
+  "original_fit_rows": 213,
+  "b6_checkpoint_sha256": "a4b111b2054b1097d3f64b582d0f58356bfe6dd818a8c7ccc8e7c820478fc26d",
+  "script_sha256": "60b08dc9f4796e1a14be69f7ff47817a690cd5dfd7b467ba89a5a11a7aff5cd5",
+  "outputs_sha256": {
+    "patent_exact_predictions.csv": "49a03d6ae67fd11bfab0818a90e341592ea8db74eb65aca0b6486186732f3616",
+    "patent_exact_metrics.csv": "67e13d885b17a352d32775dfaf2efd2f8860c342c80da5d20b92f2b79348fd80"
+  }
+}

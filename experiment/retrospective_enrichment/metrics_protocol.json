@@ -1,0 +1,18 @@
+{
+  "classes": "Known held-out active versus unknown-activity ChEMBL background. AUROC and EF describe benchmark retrieval.",
+  "budgets": "ceil(1% or 5% of the full evaluation panel); random expected hits=k*actives/N. The 95% null hit ranges use the finite-population hypergeometric distribution for a uniformly random ordering.",
+  "rank_statistics": "Unweighted AUROC with half credit for ties. EF and BEDROC average over uniform orders inside equal score blocks. All ineligible records form a single bottom tie. BEDROC (alpha=20) uses exact normalized exponential weights and a prevalence-specific random mean.",
+  "operational": "Select only passing molecules, then stop at the budget or at exhaustion. Scores descending, then nearest training similarity descending and numeric ChEMBL ID ascending. The scaffold method enforces one passing molecule per scaffold. The actual final screen uses at most three of its representatives.",
+  "methods": {
+    "rf_score": "RF potency score",
+    "chemprop_score": "Chemprop potency score",
+    "filtered_rf": "All frozen property, activity and similarity gates, then RF",
+    "scaffold_rf": "Passing RF group leaders, one per frozen scaffold definition"
+  },
+  "sensitivity": "Delete an active-source publication at a time. Retain the random background; in the matched panel retain only decoys matched to surviving positives. Rebuild scaffold representatives and budgets for every subset. Descriptive range conditional on one background draw and the frozen models.",
+  "subgroups": "Source-specific panels use the same rule for retaining decoys as the document deletions.",
+  "bedroc_alpha": 20,
+  "bedroc_source": "https://doi.org/10.1021/ci600426e",
+  "input": "replay_scores.csv.gz",
+  "input_sha256": "5b220437f3f7a0e8fc042bce033c81422cbb32ff180906d314fde8820c67dcf9"
+}

@@ -1,0 +1,39 @@
+{
+  "protocol_sha256": "1675914862003fa27f3b6c912e69cf0253bb48556d84889768fbfa0c18954fb6",
+  "seeds": [
+    1001,
+    1002,
+    1003,
+    1004,
+    1005,
+    1006,
+    1007,
+    1008,
+    1009,
+    1010
+  ],
+  "accepted_draw_index": {
+    "1001": 2934,
+    "1002": 57,
+    "1003": 254,
+    "1004": 2013,
+    "1005": 838,
+    "1006": 1170,
+    "1007": 354,
+    "1008": 1667,
+    "1009": 2415,
+    "1010": 40
+  },
+  "reference_seed": 20261121,
+  "distinct_molecules": 305,
+  "distinct_scaffolds": 113,
+  "distinct_test_molecules": 256,
+  "distinct_test_scaffolds": 92,
+  "test_molecules_in_every_repeat": 0,
+  "historical_allocator_on_same_seeds": {
+    "distinct_test_molecules": 153,
+    "test_molecules_in_every_repeat": 15,
+    "unique_test_sets": 10
+  },
+  "splits_sha256": "1e26e826950916df3904771803852de92f0762391a8b63f6c7790cd4cba7f9e3"
+}

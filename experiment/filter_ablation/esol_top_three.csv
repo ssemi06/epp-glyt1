@@ -1,0 +1,4 @@
+rank,molecule_id,smiles,scaffold,predicted_pIC50,nearest_train_similarity,esol_logS,passes_original_esol,in_frozen_top3
+1,CHEMBL1314552,Cn1cnc(S(=O)(=O)N2CCC(C(=O)N3CCN(c4cccc(C(F)(F)F)c4)CC3)CC2)c1,O=C(C1CCN(S(=O)(=O)c2c[nH]cn2)CC1)N1CCN(c2ccccc2)CC1,8.225423395867946,0.43529411764705883,-4.701397937157087,True,True
+2,CHEMBL2361029,Cn1cnc(S(=O)(=O)N2CCCCC2c2cc(C(=O)Nc3cccc4c3CCCC4)no2)c1,O=C(Nc1cccc2c1CCCC2)c1cc(C2CCCCN2S(=O)(=O)c2c[nH]cn2)on1,8.196971285794628,0.3191489361702128,-5.5964172081843175,False,False
+3,CHEMBL2208403,Cn1cnc(S(=O)(=O)N2c3ccccc3CCC2C(=O)Nc2cccc(Cl)c2)c1,O=C(Nc1ccccc1)C1CCc2ccccc2N1S(=O)(=O)c1c[nH]cn1,8.166029066333646,0.3448275862068966,-5.214784272397723,False,False

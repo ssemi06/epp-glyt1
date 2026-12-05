@@ -1,0 +1,41 @@
+{
+  "started_utc": "2026-11-22T13:14:51.578287+00:00",
+  "elapsed_seconds": 407.1744277999969,
+  "fixed_model_seed": 20261121,
+  "cpu_threads": 2,
+  "partitions": 10,
+  "fits": 40,
+  "restored_checkpoints_identical": 0,
+  "versions": {
+    "chemprop": "2.3.1",
+    "torch": "2.15.0",
+    "rdkit": "2026.3.6",
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "input_sha256": {
+    "censored_training/protocol.json": "e48464523863c3e961001fdfffce069be3f81e12f214e220d4cf6f78810628c2",
+    "censored_training/classify.py": "6c468fd58a09b625f22f2623c003a3430c02d9974c13d1d2824945c427df6c51",
+    "censored_training/curate.py": "26e8dd9d281a7c7652ec4ea5f2a0f759b6009683d5dacef2e23ab216345bdee3",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "repeated_cv/splits.csv": "1e26e826950916df3904771803852de92f0762391a8b63f6c7790cd4cba7f9e3",
+    "data/curated.csv": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515",
+    "metrics_ranking/classification.py": "c9c65e65afc8d9b9f2716f5f8982a6b16a30a35f4a26506ec69c2aa7cc0ba421",
+    "model.py": "9a2dad243816e9b088ec4994a067d08cbc2af9381cb6fb815d2f82b9e3ea6bdf",
+    "week2_validation/source_review.csv": "6c4c007838781db34fd332c7761741498c4f0cac1c36481b6b61e270a3be6340",
+    "week2_validation/predictions.csv": "2ae863c6f96ac7eb3cadc119ab455ceb5a2c6e6de8492816d8fdfa2d5dc5c434",
+    "feedback/censored_measurements.csv": "38cf7f9fee57676844c0487948ff2f0fc672c3e15f1b49d530c7cb4da91b352c",
+    "data/measurement_audit.csv": "a96b2453181d6d6bebfc208acacdb08009eb03b61af9a0d861b4cd73cf817293",
+    "screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+    "screen.py": "1d4266a40d8b3fd06f713155ff1fdc53a9708f5c5f241a9e4c06ee6743ea1950",
+    "chemistry.py": "2cf6f935588b9aaebc895f0f32b73bb9f0cfd6c1a2a8606b634b8c3ae5945ef3"
+  },
+  "output_sha256": {
+    "repeated_predictions.csv": "b41f4ba544d82f4da790c33875a6caed91f2488341716191e6a51e15300e50cc",
+    "repeated_fits.csv": "a20a95b774e1d34617abcd3f5e397a57fa18a8a9b7bcd7d14efa9ccb35da9289",
+    "repeated_metrics.csv": "0e4f75ca869ac6bcff4106b58244bc1343cc8722d0ac17665eb9eb768f133164",
+    "repeated_deltas.csv": "af67a5be7b376a8665e0812b7101beb7c950540b006b261b660c236cd1a66cbb",
+    "repeated_eligibility.csv": "ce5a3a36013d429027917df078ec660286fd2ebbee5c314bd698a824d8591024"
+  }
+}

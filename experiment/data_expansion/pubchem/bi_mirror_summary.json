@@ -1,0 +1,36 @@
+{
+  "pubchem_aid": 1802124,
+  "exact_ligand_and_native_nM_multiset_matches": 161,
+  "unique_bindingdb_ids": 160,
+  "unique_pubchem_cids": 160,
+  "exact_uM_to_nM_checks": 161,
+  "exact_bindingdb_display_matches": 160,
+  "display_rounded_examples": [
+    15
+  ],
+  "primary_low_solubility_examples": [
+    3,
+    15
+  ],
+  "same_id_multiple_rows": {
+    "BDBM201179": [
+      127,
+      135
+    ]
+  },
+  "standardized_conventional_isomeric_parent_matches": 161,
+  "bindingdb_source_rows_with_relative_stereo_flag": 24,
+  "pubchem_source_rows_with_relative_stereo_flag": 0,
+  "interpretation": "Each PubChem row mirrors one patent value. PubChem omits the two low-solubility qualifiers. Conventional isomeric SMILES agree after normalization; 24 BindingDB CXSMILES additionally flag relative stereochemistry.",
+  "input_hashes": {
+    "bi_examples.csv": "eea394b1947a61b2a44ad0af5756ee2194421f733896a4ee11e5c70d82261c10",
+    "data_1802124.csv.gz": "28d915039288888e34048c222656db41b7de83131a61d44c84ad4734b181abf4"
+  },
+  "sources": [
+    "https://patents.google.com/patent/US9233953B2/en#TABLE-US-00003",
+    "https://patents.google.com/patent/WO2015055698A1/en",
+    "https://www.bindingdb.org/rwd/jsp/dbsearch/PrimarySearch_ki.jsp?entryid=7549&tag=entry",
+    "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1802124/CSV",
+    "https://docs.chemaxon.com/latest/formats_chemaxon-extended-smiles-and-smarts-cxsmiles-and-cxsmarts.html"
+  ]
+}
