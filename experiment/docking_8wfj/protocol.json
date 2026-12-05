@@ -1,0 +1,94 @@
+{
+  "scope": "F-1 exploratory receptor-specific follow-up. 8WFJ was selected after its 1.520 A ALX-5407 redocking success and the 9J8D 3.767 A failure were known. Retain the prior two-structure study as failed. The newly evaluated endpoint is functional ranking on 8WFJ. This is a local dated analysis plan, not a public registration.",
+  "frozen_utc": "2026-11-22T11:05:18+00:00",
+  "release": "GNINA v1.1",
+  "binary_sha256": "cd5f12d88f63bef2f637ef183beb24f1620ba97944d88173b76fbd373e46d84f",
+  "receptor": "8WFJ chain A inward-facing wild-type human GlyT1; reuse archived protein after ALX-5407 removal, along with the archived site and preprocessing",
+  "receptor_sha256": "a7d656033f3b7c3ee83d10086015dc012d828c1c0a609ba74960936b518b0d8e",
+  "flags": [
+    "--center_x",
+    95.907,
+    "--center_y",
+    103.158,
+    "--center_z",
+    103.078,
+    "--size_x",
+    24,
+    "--size_y",
+    24,
+    "--size_z",
+    24,
+    "--seed",
+    20261122,
+    "--exhaustiveness",
+    8,
+    "--num_modes",
+    10,
+    "--cnn_scoring",
+    "rescore",
+    "--cnn",
+    "crossdock_default2018",
+    "--num_mc_saved",
+    12,
+    "--no_gpu",
+    "--cpu",
+    2
+  ],
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "structural_requirement": "Check archived ALX-5407 top CNNscore pose fixed-frame symmetry-corrected heavy-atom RMSD <=2.0 A. This is known evidence used to choose receptor, not a new blind validation.",
+  "top_pose_max_rmsd_A": 2.0,
+  "assay": "CHEMBL2328380 exact human GlyT1a JAR uptake IC50 in nM; panel from prior study, unchanged structure IDs, charge assignments, stereochemistry, input conformers, and pairing.",
+  "controls": [
+    {
+      "molecule_id": "CHEMBL2324158",
+      "pair": 1,
+      "role": "strong",
+      "ic50_nM": 15.1,
+      "sdf_sha256": "2f08a731ca93107e72f8248a55ffe86fa7d778e6367f82ca9b125dbe3db5feae"
+    },
+    {
+      "molecule_id": "CHEMBL2324481",
+      "pair": 1,
+      "role": "weak",
+      "ic50_nM": 2445.0,
+      "sdf_sha256": "e6a6a79714e846ebfbf839622084f64cad2e1b0c1563bb06cbb90c4c8703a10a"
+    },
+    {
+      "molecule_id": "CHEMBL2324167",
+      "pair": 2,
+      "role": "strong",
+      "ic50_nM": 22.7,
+      "sdf_sha256": "b3b1af9d04ade1ff4a6707a564a862c509662b2e7d644ab13e4caabc80fb04ca"
+    },
+    {
+      "molecule_id": "CHEMBL2324484",
+      "pair": 2,
+      "role": "weak",
+      "ic50_nM": 661.0,
+      "sdf_sha256": "32e1962189e1ec4951edce0d4c0e5959092dccd3c43fdf88e2f7d04e1095c761"
+    }
+  ],
+  "minimum_control_auc": 0.75,
+  "required_matched_wins": 2,
+  "score": "Use pose 1 in original CNNscore-ranked output (original order resolves equal CNNscore). Higher CNNaffinity of that pose favors stronger activity; use full SDF precision. All 4 strong-weak comparisons, with 0.5 for ties. Both original matched pairs must have strictly higher CNNaffinity for the stronger molecule. No fixed-pose scoring, reranking, panel replacement or alternative metric for the gate.",
+  "failure_action": "If either AUC or strict matched wins criterion fails, close F-1 with zero candidate docks. Incomplete or invalid computation is unresolved, not a measured gate failure. Retry infrastructure errors with identical inputs/settings.",
+  "candidate_budget": [
+    "CHEMBL1314552",
+    "CHEMBL2355069",
+    "CHEMBL3438200"
+  ],
+  "pass_action": "Only after both functional criteria pass, dock these three already designated comparison compounds on 8WFJ with their archived week-3 input SDFs and identical flags. Interpret exploratory signals without changing efficacy claims.",
+  "sources_sha256": {
+    "docking_validation_followup/protocol.json": "119249d11f287940919dd9fc5fa778a57bb98381dec854fb9a49d4f0c5d3d555",
+    "docking_validation_followup/controls/panel.csv": "bac2b4c7c6c1f3980dba76cd1c6cf0b53ac719e80dc66667fbda0a83c2a9675e",
+    "docking_validation_followup/structural_summary.csv": "d551fc185ab908690cf595ef74f22d613d0c94cef826a451a4974797230cf5d2",
+    "docking_validation_followup/gnina_runs.json": "65834a50fd4ab2ca56cf76c41ea342b30fb3fbd2c113b7d15f551a24cfd0e0b0",
+    "docking_validation_followup/jobs.json": "656463d36c4fce43b84d04a43f0e15804bbeb13e3952cb8b7f9c9511b99bf6f0",
+    "week3_docking/panels/CHEMBL1314552.sdf": "11619cd115e34524eb03ee350c616cf52f51f292aa816bbd6348dfa080112c0b",
+    "week3_docking/panels/CHEMBL2355069.sdf": "3a7614d0713794234c8f2204714b2a8f960b9fbfdadb70db495268351d1a1b0e",
+    "week3_docking/panels/CHEMBL3438200.sdf": "95fa093cf131836fcad7e1a39eafda30cf8311852175daee3141f8403f862f54"
+  }
+}

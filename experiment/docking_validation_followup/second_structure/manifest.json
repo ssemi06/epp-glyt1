@@ -1,0 +1,62 @@
+{
+  "pdb": "8WFJ",
+  "structure_url": "https://www.rcsb.org/structure/8WFJ",
+  "primary_paper": "https://doi.org/10.1016/j.cell.2024.02.026",
+  "experiment": "Single-particle cryo-EM of inward-facing human GlyT1 with ALX-5407, resolution 3.35 angstrom.",
+  "selection_basis": "A separate cognate inhibitor and deposited structure, preserving the inward-facing state; the same transporter with an N-substituted sarcosine ligand is relevant to the earlier functional control series. In contrast, 6ZBV and 6ZPL use an engineered transporter fusion and a crystallization sybody.",
+  "construct": "Deposited 652-residue human GlyT1 sequence (UniProt P48067), zero annotated mutations; only experimentally modeled residues are used.",
+  "protein_atoms": 4119,
+  "modeled_residues": 518,
+  "deposited_hetero_atoms": {
+    "W5F": 29
+  },
+  "receptor": "Use deposited author chain A with all protein atoms; remove the 29 W5F ligand atoms. No Na, Cl, water or lipids are modeled, and no atoms or coordinates from other entries are added. No alternative rotamers or protonation states are generated.",
+  "inhibitor": "ALX-5407, chemical component W5F; label chain B, author chain A residue 701",
+  "ccd_smiles": "CN(CC[C@H](c1ccc(cc1)F)Oc2ccc(cc2)c3ccccc3)CC(=O)O",
+  "inchi_key": "FDORQEIHOKEJNX-HSZRJFAPSA-N",
+  "native_heavy_atoms": 29,
+  "native_heavy_bonds": 31,
+  "native_stereocenters": [
+    [
+      1,
+      "R"
+    ]
+  ],
+  "native_atom_mapping": "Deposited atom order and coordinates, with element and atom-name join to CCD charges and bonds; stereochemistry from coordinates matches the CCD isomeric SMILES.",
+  "native_instance_url": "https://models.rcsb.org/v1/8wfj/ligand?auth_asym_id=A&auth_seq_id=701&encoding=sdf",
+  "selected_zwitterion_smiles": "C[NH+](CC[C@@H](Oc1ccc(-c2ccccc2)cc1)c1ccc(F)cc1)CC(=O)[O-]",
+  "charge_model": "Modeling choice before docking: transfer one acid proton to the tertiary amine, retaining net charge zero. The native ligand SDF uses the deposited coordinates with this graph. The neutral CCD form is archived separately. Cryo-EM heavy-atom positions do not determine this microstate.",
+  "stereo_check": "SDF readers can infer a configuration at the modeled protonated tertiary amine from its 3D arrangement. The deposited CCD assigns one R carbon only. Require that R carbon, molecular connectivity and formal charges to match; disregard only the induced N tag in the graph check. All 29 heavy atoms including N are scored, with conjugated terminal oxygens treated symmetrically, in the receptor coordinate frame.",
+  "starting_pose": "One independent ETKDGv3 embedding of the selected zwitterionic isomeric SMILES, seed 20261122, followed by MMFF94s minimization.",
+  "native_heavy_atom_spans_A": [
+    14.874,
+    8.746,
+    6.542
+  ],
+  "center_angstrom": [
+    95.907,
+    103.158,
+    103.078
+  ],
+  "size_angstrom": [
+    24,
+    24,
+    24
+  ],
+  "source_urls_and_uncompressed_sha256": {
+    "8wfj.cif.gz": [
+      "https://files.rcsb.org/download/8WFJ.cif",
+      "773b0edf1ea3cc80e1e15ab8e777dc60612d79681390e637f22fc45209fc33b4"
+    ],
+    "W5F.cif": [
+      "https://files.rcsb.org/ligands/download/W5F.cif",
+      "097b16aa29be6ce11f7b5ab5b135199c7cc6c4ca4a85f22b2eafff3d3eba1a3d"
+    ]
+  },
+  "outputs_sha256": {
+    "receptor.pdb": "a7d656033f3b7c3ee83d10086015dc012d828c1c0a609ba74960936b518b0d8e",
+    "alx5407_ccd_native.sdf": "670e764f43c02b1301cebc37211e92c8dbe63c51a3633d2f6cb53046d9bf446f",
+    "alx5407_native.sdf": "05fb73b1669e95039c3fba2caf22e569f51c65aa9db72f03fe4caa6b9db84a2d",
+    "alx5407_input.sdf": "bc5bb9ef57f9635ac05b73f0c3b2b0b97a669b4cf8a83d751f35c38bf0aa5c14"
+  }
+}

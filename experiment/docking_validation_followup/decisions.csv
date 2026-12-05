@@ -1,0 +1,8 @@
+molecule_id,role,control_pair,job,docked,CNNscore,CNNaffinity,decision
+CHEMBL2324158,strong,1.0,control_CHEMBL2324158,False,,,gate_not_met
+CHEMBL2324481,weak,1.0,control_CHEMBL2324481,False,,,gate_not_met
+CHEMBL2324167,strong,2.0,control_CHEMBL2324167,False,,,gate_not_met
+CHEMBL2324484,weak,2.0,control_CHEMBL2324484,False,,,gate_not_met
+CHEMBL1314552,candidate,,candidate_CHEMBL1314552,False,,,gate_not_met
+CHEMBL2355069,candidate,,candidate_CHEMBL2355069,False,,,gate_not_met
+CHEMBL3438200,candidate,,candidate_CHEMBL3438200,False,,,gate_not_met

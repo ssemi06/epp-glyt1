@@ -1,0 +1,19 @@
+{
+  "n_total": 3,
+  "n_new": 3,
+  "n_ready": 3,
+  "n_previous": 0,
+  "panel_positions": "Fixed ADMET finalist rank (not a GNINA ranking)",
+  "candidate_csv_sha256": "42ce177abbd45f66a43dea323d3db492803152ecc98d5e2b0ccdc2b4e452179b",
+  "source_decisions": "../selection_audit/finalist_decisions.csv",
+  "source_decisions_sha256": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
+  "finalists_sha256": "2cfcbb9e043c7c4d48de9781c102c2a425d08093dec162812ea179a77d6f4f16",
+  "source_protocol_sha256": "65caa3f525bee5fe47d89915c85d362bddbe3e3dd19cd0d8657543056c5df26a",
+  "rdkit_version": "2026.03.6",
+  "seed": 20261122,
+  "geometry": "One ETKDGv3 conformer per source isomeric SMILES, explicit H, seed 20261122, one thread, MMFF94s optimization to convergence (maxIters=1000). The same function generates iclepertin's starting conformer. Source formal charges retained without pH-dependent protomer enumeration; an unspecified stereogenic element has one seeded spatial realization.",
+  "geometry_methods": {
+    "archived_protocol": 3
+  },
+  "preparation_failures": []
+}

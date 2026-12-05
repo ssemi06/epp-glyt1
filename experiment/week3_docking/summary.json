@@ -1,0 +1,17 @@
+{
+  "molecules_docked": 12,
+  "poses_retained": 55,
+  "poses_outside_box_by_more_than_0_01_A": 0,
+  "redocking_top_pose_rmsd_A": 3.7760404367927687,
+  "redocking_best_rmsd_A": 3.214541598277868,
+  "redocking_best_mode": 4,
+  "redocking_pass": false,
+  "control_auc": 0.6666666666666666,
+  "control_pass": false,
+  "control_pairs": 9,
+  "strong_above_weak": 6,
+  "tied": 0,
+  "strong_below_weak": 3,
+  "structurally_matched_pairs_correct": 1,
+  "both_gates_pass": false
+}

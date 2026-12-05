@@ -1,0 +1,14 @@
+{
+  "host_started_utc": "2026-12-04T05:00:08.683341+00:00",
+  "host_pid": 17052,
+  "workers": 3,
+  "ram_mb": 1792,
+  "scratch": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\admet_finalists_8wfj\\20261204T050008Z-4486d7b3",
+  "candidate_count": 3,
+  "guest_pid": 13976,
+  "updated_utc": "2026-12-04T05:22:52.213989+00:00",
+  "verified": 3,
+  "active": {},
+  "errors": {},
+  "planned": 3
+}

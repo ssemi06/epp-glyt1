@@ -1,0 +1,75 @@
+{
+  "status": "complete",
+  "selection_replay": {
+    "both_models_eligible": 20158,
+    "fixed_admet_pass": 1014,
+    "previously_docked_candidate_ids_checked": 589,
+    "undocked": 991,
+    "previously_docked_scaffolds": 538,
+    "selected_scaffolds": 40,
+    "scaffolds_new_to_previous_candidates": 29,
+    "scaffolds_in_union": 567,
+    "candidate_overlap_with_prior_589": 0,
+    "source_parent_table_sha256": "b09e9bad2171e922efc02bf74e49b7e142dad8e210bc5d7ece87a01befd8d6a5"
+  },
+  "receptor": "8WFJ",
+  "native_contact_count": 17,
+  "verified_poses": 400,
+  "poses_outside_box_tolerance": 0,
+  "groups": [
+    {
+      "group": "all",
+      "planned": 40,
+      "meets": 35,
+      "misses": 5,
+      "unassessable": 0,
+      "meets_fraction_of_planned": 0.875
+    },
+    {
+      "group": "RF",
+      "planned": 29,
+      "meets": 25,
+      "misses": 4,
+      "unassessable": 0,
+      "meets_fraction_of_planned": 0.8620689655172413
+    },
+    {
+      "group": "Chemprop",
+      "planned": 11,
+      "meets": 10,
+      "misses": 1,
+      "unassessable": 0,
+      "meets_fraction_of_planned": 0.9090909090909091
+    }
+  ],
+  "unassessable": {},
+  "geometric_misses": [
+    {
+      "molecule_id": "CHEMBL2179552",
+      "reason": "shared_native_residues_below_minimum"
+    },
+    {
+      "molecule_id": "CHEMBL5005313",
+      "reason": "shared_native_residues_below_minimum"
+    },
+    {
+      "molecule_id": "CHEMBL1884606",
+      "reason": "shared_native_residues_below_minimum"
+    },
+    {
+      "molecule_id": "CHEMBL4577188",
+      "reason": "shared_native_residues_below_minimum"
+    },
+    {
+      "molecule_id": "CHEMBL5486801",
+      "reason": "shared_native_residues_below_minimum"
+    }
+  ],
+  "decision_sha256": "26c5e0fafad1ef91c013002e874b6602a6407abd5749f2b3dc9d83944ce6845a",
+  "source_csv_sha256": "f216a6381b3a367b4cf81453cb57646d7baba611136d69927aebe289f18d307a",
+  "gnina_runs_sha256": "60c91e4de7ca1770fe4886239801f7072a20b31a35ccb0ed0d60f94e35c2cf11",
+  "run_status_sha256": "a75129745b3bc853ad0d1445481c1bc7be1429dd675ee7933bd0353bfcc49a6e",
+  "candidate_scores_sha256": "1068d1559ac1084d6cdc0a27ab1f56fcb2339360c8c84b83243a7bf11615792f",
+  "pose_scores_sha256": "b6a6246c16eb5dbace7248ec2edc1bd016373bd7577db1fc9f9ffb1c66b1b73a",
+  "group_results_sha256": "c3f2049fca1171acbe23ea7301b4ca6f858db21bc4cc185b27b66dbc59f30e44"
+}

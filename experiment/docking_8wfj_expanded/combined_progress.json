@@ -1,0 +1,20 @@
+{
+  "supervisor_pid": 15808,
+  "started_utc": "2026-12-04T04:56:29.017168+00:00",
+  "workers": 1,
+  "ram_mb": 1792,
+  "replacement_id": "CHEMBL1160156",
+  "unavailable_id": "CHEMBL195",
+  "primary_planned": 511,
+  "replacement_planned": 1,
+  "requested_new": 512,
+  "stage": "complete_with_replacement",
+  "sleep_hold": false,
+  "replacement_verified": 1,
+  "updated_utc": "2026-12-05T06:32:44.183229+00:00",
+  "verified_new": 512,
+  "combined_ligands": 579,
+  "audited_ligands": 580,
+  "combined_poses": 5790,
+  "finished_utc": "2026-12-05T06:32:53.413625+00:00"
+}

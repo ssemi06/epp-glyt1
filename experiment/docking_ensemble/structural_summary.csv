@@ -1,0 +1,5 @@
+receptor,ligand,engine,modes,top_rmsd_A,best_mode,best_rmsd_A,modes_within_cutoff,top_pose_pass
+9J8D,iclepertin,vina,10,5.98506082823283,2,1.1653648885775691,2,False
+9J8D,iclepertin,gnina,10,3.766922421006618,2,2.0062327081167943,0,False
+8WFJ,ALX-5407,vina,10,1.4487562323212473,1,1.4487562323212473,1,True
+8WFJ,ALX-5407,gnina,10,1.5195992207566242,2,1.3334761761703113,3,True

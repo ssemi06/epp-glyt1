@@ -1,0 +1,26 @@
+{
+  "status": "complete",
+  "receptor": "8WFJ",
+  "release": "GNINA v1.1",
+  "new_ligands": 7,
+  "reused_ligands": 3,
+  "new_poses": 70,
+  "reused_poses": 30,
+  "unique_scaffolds": 5,
+  "ligands_with_unspecified_source_stereo": [
+    "CHEMBL2356493",
+    "CHEMBL4520803",
+    "CHEMBL4545680"
+  ],
+  "poses_outside_box_by_more_than_0_01_A": 0,
+  "representative_pose": "First pose in original CNNscore order; compare its CNNaffinity.",
+  "functional_reference_AUROC": 0.5,
+  "protocol_sha256": "cbb4298c096fe1d7c7edc1d955a3a932a42f7bf005774a8b31a56ae148f775c6",
+  "ranking_rules_sha256": "4a2aca0c770c71db9c9508ab6740c875462d5845ed18c6998f18eec9b8fbdc85",
+  "membership_sha256": "332bb80483c0365182fa0508c467122f2834f550dc1601f75a02ffac78150cd3",
+  "admet_decisions_sha256": "c4c79c0896126e34ecdd5f4937d85d433906484c4b9da55d82a9df5dbc2fad22",
+  "new_run_manifest_sha256": "dedadd87b7a63d375e0cd2243fad4eb07b7929c96bc3c677019a50817074a189",
+  "reused_run_manifest_sha256": "f1720332866ff50d947c86ab2ea39794c42f5982da8299a57702421851949abc",
+  "candidate_scores_sha256": "175b81aa391b09eea4519cf9f5f7959bc9d20535f14bb054a2501939b6fbd244",
+  "pose_scores_sha256": "a8764fde4993b358ad478de08b8598d7de41d10fb1e256fa9855aa77a1f36ba1"
+}

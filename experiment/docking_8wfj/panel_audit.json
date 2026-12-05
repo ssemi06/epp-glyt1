@@ -1,0 +1,110 @@
+{
+  "assay": "CHEMBL2328380",
+  "document": "CHEMBL2321762",
+  "target": "CHEMBL2337",
+  "organism": "Homo sapiens",
+  "cell": "JAR",
+  "endpoint": "GlyT1a glycine uptake inhibition, IC50 (nM)",
+  "assay_url": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL2328380.json",
+  "publication": "https://doi.org/10.1016/j.bmcl.2013.01.006",
+  "radiolabel_discrepancy": "Primary article reports [14C]glycine; the ChEMBL assay description says [3H]glycine. The human JAR uptake endpoint and all four concentrations were cross-checked against the publication.",
+  "raw_assay_records": 27,
+  "prior_eligibility_counts": {
+    "eligible": 4,
+    "intermediate_IC50": 1,
+    "other_quality_flag": 1,
+    "outside_shared_single_aliphatic_tertiary_amine_model": 1,
+    "prior_train_or_docked_parent": 19,
+    "unspecified_stereochemistry": 1
+  },
+  "controls": [
+    {
+      "molecule_id": "CHEMBL2324158",
+      "pair": 1,
+      "role": "strong",
+      "ic50_nM": 15.1,
+      "activity_id": 12651507,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity/12651507.json",
+      "paper_compound": 7,
+      "paper_locator": "Table 1 and Figure 3",
+      "split_2d": "excluded_from_2d_corpus",
+      "sdf": "docking_validation_followup/controls/CHEMBL2324158.sdf",
+      "sdf_sha256": "2f08a731ca93107e72f8248a55ffe86fa7d778e6367f82ca9b125dbe3db5feae"
+    },
+    {
+      "molecule_id": "CHEMBL2324481",
+      "pair": 1,
+      "role": "weak",
+      "ic50_nM": 2445.0,
+      "activity_id": 12651508,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity/12651508.json",
+      "paper_compound": 30,
+      "paper_locator": "Figure 3",
+      "split_2d": "validation",
+      "sdf": "docking_validation_followup/controls/CHEMBL2324481.sdf",
+      "sdf_sha256": "e6a6a79714e846ebfbf839622084f64cad2e1b0c1563bb06cbb90c4c8703a10a"
+    },
+    {
+      "molecule_id": "CHEMBL2324167",
+      "pair": 2,
+      "role": "strong",
+      "ic50_nM": 22.7,
+      "activity_id": 12651498,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity/12651498.json",
+      "paper_compound": 23,
+      "paper_locator": "Table 1",
+      "split_2d": "excluded_from_2d_corpus",
+      "sdf": "docking_validation_followup/controls/CHEMBL2324167.sdf",
+      "sdf_sha256": "b3b1af9d04ade1ff4a6707a564a862c509662b2e7d644ab13e4caabc80fb04ca"
+    },
+    {
+      "molecule_id": "CHEMBL2324484",
+      "pair": 2,
+      "role": "weak",
+      "ic50_nM": 661.0,
+      "activity_id": 12651489,
+      "source": "https://www.ebi.ac.uk/chembl/api/data/activity/12651489.json",
+      "paper_compound": 33,
+      "paper_locator": "Figure 4",
+      "split_2d": "validation",
+      "sdf": "docking_validation_followup/controls/CHEMBL2324484.sdf",
+      "sdf_sha256": "32e1962189e1ec4951edce0d4c0e5959092dccd3c43fdf88e2f7d04e1095c761"
+    }
+  ],
+  "pairing": "Choose disjoint pairs by descending achiral whole-parent Morgan(radius=2,2048 bits) Tanimoto, then ascending absolute molecular-weight difference and numeric strong/weak ChEMBL IDs. Uses source parents for similarity; all docking inputs use the +1 hypothesis.",
+  "input_microstate": "Common +1 hypothesis on the nonsulfonylated piperazine nitrogen, once per input. Remaining aniline, amide and sulfonamide groups retain the deposited state. No experimental microscopic pKa or bound-state protonation is assigned. A second saturated tertiary amine (e.g., compound 38) fails the one-site comparability rule.",
+  "prior_2d_overlap": "Two strong compounds were excluded from the original 2D corpus solely because their structures occurred in multiple assay contexts. For this single-assay ranking, only the named assay's exact measurement is used once, not an across-context aggregation or corroboration. The two weak parents previously belonged to the 2D validation split; their labels were used in 2D model selection. Related analogs from this paper are present in the 2D corpus. GNINA training overlaps have not been fully audited.",
+  "previous_studies": {
+    "cognate_redocking_top_pose_rmsd_A_known_before_F1": {
+      "9j8d_iclepertin": 3.766922421006618,
+      "8wfj_alx5407": 1.5195992207566242
+    },
+    "reported_control_docking_scores_in_week3_or_followup": 0,
+    "F1_candidates_with_reported_week3_9J8D_scores": {
+      "CHEMBL1314552": {
+        "CNNscore": 0.3202605844,
+        "CNNaffinity": 6.6132135391
+      },
+      "CHEMBL2355069": {
+        "CNNscore": 0.4289674461,
+        "CNNaffinity": 6.2454843521
+      },
+      "CHEMBL3438200": {
+        "CNNscore": 0.5136245489,
+        "CNNaffinity": 5.5547418594
+      }
+    }
+  },
+  "source_sha256_relative_to_experiment": {
+    "docking_8wfj/protocol.json": "cbb4298c096fe1d7c7edc1d955a3a932a42f7bf005774a8b31a56ae148f775c6",
+    "data/raw/glyt1_activities.json.gz": "e36f8c6b779048b3234fa06faeb3e08a05d64275d937b7a62384412e7c3f2935",
+    "data/raw/glyt1_assays.json.gz": "6ff1dc21db0c8efd41567b0ec227fc808cf5ab2bcdb6fd8489982d53fbea7707",
+    "docking_validation_followup/controls/prepare.py": "0261237feb74dfbd44f7c5587f85eec3d1fe80f31145812085589be2599c9687",
+    "docking_validation_followup/controls/panel.csv": "bac2b4c7c6c1f3980dba76cd1c6cf0b53ac719e80dc66667fbda0a83c2a9675e",
+    "docking_validation_followup/controls/manifest.json": "40838d1ccaa99d9d72e473b799f22f0d8290ae7e6bdc3101a0199a86ef8a6c32",
+    "docking_validation_followup/controls/eligibility.csv": "c608d42ce4d4a8b64a1f59b1b6a4005024465912e0c16419d7dc5305e210b53a",
+    "docking_validation_followup/decisions.csv": "f4f9810cfda0f0f7b512d63024c424a70c8830ec0a20cc3907c603014bfa5284",
+    "docking_validation_followup/structural_summary.csv": "d551fc185ab908690cf595ef74f22d613d0c94cef826a451a4974797230cf5d2",
+    "week3_docking/top_poses.csv": "53b15bf4c7ad9ba58807988e465424eedbd44e05a7661499596cbd4b30c5470c"
+  }
+}

@@ -1,0 +1,116 @@
+{
+  "stage": "native",
+  "engine": {
+    "version": "AutoDock Vina v1.2.7",
+    "executable": {
+      "path": "../docking_engine_comparison/bin/vina_1.2.7_win.exe",
+      "sha256": "e0c4b2715e0c1a74f6e92d0f3be0328ac97542eafbc111e6b1efad897a73cce5"
+    },
+    "release_asset_url": "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_win.exe",
+    "platform": "Windows x86-64"
+  },
+  "protocol": {
+    "path": "protocol.json",
+    "sha256": "78a73e3cbd747c0ddaef5ab7abfbbe799410355be432a469f612cafcc9280c89"
+  },
+  "runner": {
+    "path": "run_vina.py",
+    "sha256": "75db82b0645ad4eb30c4b118847c195649c594129ea15fef2801bae1c726f2da"
+  },
+  "shared_runner": {
+    "path": "../docking_engine_comparison/run_vina.py",
+    "sha256": "bdb779e36b5f822eed314b580cbc867ed8f26c619917840d2da9ef0828ea6f9d"
+  },
+  "preparation": {
+    "path": "preparation_manifest.json",
+    "sha256": "2e483a85ac54baeb74b8c64a0a9725ab95686381d44a61daa20203563b19652c"
+  },
+  "parameters": {
+    "scoring": "vina",
+    "center_x": 100.009,
+    "center_y": 110.37,
+    "center_z": 108.0845,
+    "size_x": 24,
+    "size_y": 24,
+    "size_z": 24,
+    "exhaustiveness": 8,
+    "num_modes": 10,
+    "energy_range": 10,
+    "seed": 20261122,
+    "cpu": 2,
+    "spacing": 0.375,
+    "max_evals": 0,
+    "min_rmsd": 1,
+    "verbosity": 1
+  },
+  "native_gate": null,
+  "concurrent_jobs": 1,
+  "started_utc": "2026-11-23T02:59:05.803000+00:00",
+  "elapsed_seconds": 77.596,
+  "jobs": [
+    {
+      "id": "iclepertin",
+      "ligand": {
+        "path": "inputs/iclepertin.pdbqt",
+        "sha256": "19b517f55e8a97d03874bb05957d4e5ff8476b8e895a7505465cabd32438191a"
+      },
+      "receptor": {
+        "path": "inputs/receptor.pdbqt",
+        "sha256": "5ea13752ac2ab7d449014d599e03a0d2779e8b92ba1480e2f88cd2a6a159c10c"
+      },
+      "pose": {
+        "path": "poses/iclepertin.pdbqt",
+        "sha256": "9ed15932612b5d3fed76282994296c8c8f544a0b158ecbb0cd20a412c1841085"
+      },
+      "log": {
+        "path": "logs/iclepertin.log",
+        "sha256": "99130778547d918ce4d52a62c4c581c0d478e4db440087824582b8e9e6675a47"
+      },
+      "command_arguments": [
+        "--receptor",
+        "receptor.pdbqt",
+        "--ligand",
+        "ligand.pdbqt",
+        "--out",
+        "pose.pdbqt",
+        "--scoring",
+        "vina",
+        "--center_x",
+        "100.009",
+        "--center_y",
+        "110.37",
+        "--center_z",
+        "108.0845",
+        "--size_x",
+        "24",
+        "--size_y",
+        "24",
+        "--size_z",
+        "24",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--energy_range",
+        "10",
+        "--seed",
+        "20261122",
+        "--cpu",
+        "2",
+        "--spacing",
+        "0.375",
+        "--max_evals",
+        "0",
+        "--min_rmsd",
+        "1",
+        "--verbosity",
+        "1"
+      ],
+      "started_utc": "2026-11-23T02:59:05.813734+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 77.558,
+      "mode_count": 10,
+      "best_affinity_kcal_mol": -9.741
+    }
+  ]
+}

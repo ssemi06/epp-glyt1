@@ -1,0 +1,15 @@
+{
+  "decision_observed_host_utc": "2026-11-22T07:51:39+00:00",
+  "default_production_pose_files": 0,
+  "default_successful_production_jobs": 0,
+  "unscored_non_swap_attempts_ended_by_guest_137": 3,
+  "nondiagnostic_default_jobs_stopped_on_protocol_change": 6,
+  "diagnostic_scope": "Score-only using the deposited iclepertin pose to measure feasibility; excluded from all docking and gate results.",
+  "native_score_only_guest_seconds": 352,
+  "repeated_native_pose_benchmark": "In a separate capped guest, the first score was observed, and the next score had not appeared at the last pre-stop poll.",
+  "minimum_second_score_wait_seconds": 244,
+  "production_changes": [
+    "--cnn crossdock_default2018",
+    "--num_mc_saved 5"
+  ]
+}

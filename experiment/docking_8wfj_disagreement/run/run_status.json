@@ -1,0 +1,21 @@
+{
+  "started_utc": "2026-12-05T12:20:55.829505+00:00",
+  "session_started_utc": "2026-12-05T12:20:55.829505+00:00",
+  "supervisor_pid": 8460,
+  "workers": 5,
+  "ram_mb": 2816,
+  "source_candidates_sha256": "f216a6381b3a367b4cf81453cb57646d7baba611136d69927aebe289f18d307a",
+  "source_selection_sha256": "2ec1460f9ca8b0d47d9dd1eb9fb2e6bb6c7f2c81494a47cc34d2b20033879db1",
+  "decision_protocol": "decision_protocol.json",
+  "decision_protocol_sha256": "26c5e0fafad1ef91c013002e874b6602a6407abd5749f2b3dc9d83944ce6845a",
+  "prepared_candidates_sha256": "03ca7ce06b80c84232d22095fcca0a0d1753b78dfb250ef5cb68adad29053905",
+  "planned": 40,
+  "stage": "complete",
+  "sleep_hold": false,
+  "attempt": 1,
+  "active_workers": 5,
+  "updated_utc": "2026-12-05T15:01:03.477965+00:00",
+  "verified": 40,
+  "poses": 400,
+  "finished_utc": "2026-12-05T15:01:03.477937+00:00"
+}

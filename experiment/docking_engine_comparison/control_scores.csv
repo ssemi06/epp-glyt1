@@ -1,0 +1,5 @@
+molecule_id,pair,role,ic50_nM,pIC50,vina_modes,vina_affinity_kcal_mol,gnina_modes,gnina_CNNscore,gnina_CNNaffinity,measured_rank,vina_rank,gnina_rank,consensus_mean_rank,consensus_rank
+CHEMBL2324158,1,strong,15.1,7.82102305270683,10,-9.168,10,0.7825395465,7.2035808563,1.0,2.0,2.0,2.0,2.0
+CHEMBL2324481,1,weak,2445.0,5.6117211365403605,10,-8.519,10,0.7317807078,6.771697998,4.0,4.0,4.0,4.0,4.0
+CHEMBL2324167,2,strong,22.7,7.6439741428068775,10,-9.035,10,0.6447155476,7.1188383102,2.0,3.0,3.0,3.0,3.0
+CHEMBL2324484,2,weak,661.0,6.17979854051436,10,-9.22,10,0.6342311502,7.3455533981,3.0,1.0,1.0,1.0,1.0

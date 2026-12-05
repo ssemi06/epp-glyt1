@@ -1,0 +1,363 @@
+{
+  "engine": {
+    "version": "AutoDock Vina v1.2.7",
+    "release_asset_url": "https://github.com/forlilab/AutoDock-Vina/releases/download/v1.2.7/vina_1.2.7_win.exe",
+    "executable": {
+      "path": "bin/vina_1.2.7_win.exe",
+      "sha256": "e0c4b2715e0c1a74f6e92d0f3be0328ac97542eafbc111e6b1efad897a73cce5"
+    },
+    "license": "bin/LICENSE-Vina.txt",
+    "platform": "Windows x86-64"
+  },
+  "protocol": {
+    "path": "protocol.json",
+    "sha256": "6e40ff76a920c065d831a2804ae958d62eef63ee3a897628302e2d0b549f734f"
+  },
+  "runner": {
+    "path": "run_vina.py",
+    "sha256": "bdb779e36b5f822eed314b580cbc867ed8f26c619917840d2da9ef0828ea6f9d"
+  },
+  "parameters": {
+    "scoring": "vina",
+    "center_x": 95.907,
+    "center_y": 103.158,
+    "center_z": 103.078,
+    "size_x": 24,
+    "size_y": 24,
+    "size_z": 24,
+    "exhaustiveness": 8,
+    "num_modes": 10,
+    "energy_range": 10,
+    "seed": 20261122,
+    "cpu": 2,
+    "spacing": 0.375,
+    "max_evals": 0,
+    "min_rmsd": 1,
+    "verbosity": 1
+  },
+  "started_utc": "2026-11-22T14:40:25.348992+00:00",
+  "elapsed_seconds": 109.83,
+  "concurrent_jobs": 5,
+  "jobs": [
+    {
+      "id": "ALX-5407",
+      "ligand": {
+        "path": "inputs/ALX5407.pdbqt",
+        "sha256": "8871d2d0d0958d76f05121c00abf1905950ec3bb17574e7f61e2f0fdc6112ae7"
+      },
+      "receptor": {
+        "path": "inputs/receptor.pdbqt",
+        "sha256": "59d534eefc1cf3698638997253d81b4a1a0bd58b38f68b10f3fa1933fb7abc6d"
+      },
+      "pose": {
+        "path": "poses/ALX-5407.pdbqt",
+        "sha256": "8d11d7f085d98aaede34c7a64438bd58bdbb02e7a450546bb30197d1a3e22286"
+      },
+      "log": {
+        "path": "logs/ALX-5407.log",
+        "sha256": "f17eb5564ceeafa5d1d1ede1af879cc687e455901f6027bdd48ac119831db057"
+      },
+      "command_arguments": [
+        "--receptor",
+        "receptor.pdbqt",
+        "--ligand",
+        "ligand.pdbqt",
+        "--out",
+        "pose.pdbqt",
+        "--scoring",
+        "vina",
+        "--center_x",
+        "95.907",
+        "--center_y",
+        "103.158",
+        "--center_z",
+        "103.078",
+        "--size_x",
+        "24",
+        "--size_y",
+        "24",
+        "--size_z",
+        "24",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--energy_range",
+        "10",
+        "--seed",
+        "20261122",
+        "--cpu",
+        "2",
+        "--spacing",
+        "0.375",
+        "--max_evals",
+        "0",
+        "--min_rmsd",
+        "1",
+        "--verbosity",
+        "1"
+      ],
+      "started_utc": "2026-11-22T14:40:25.364071+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 102.584,
+      "mode_count": 10,
+      "best_affinity_kcal_mol": -9.53
+    },
+    {
+      "id": "CHEMBL2324158",
+      "ligand": {
+        "path": "inputs/CHEMBL2324158.pdbqt",
+        "sha256": "4fb49951b6525d88e7f602904e1fca9740c531a9b21bfc16cca26c6952221e3a"
+      },
+      "receptor": {
+        "path": "inputs/receptor.pdbqt",
+        "sha256": "59d534eefc1cf3698638997253d81b4a1a0bd58b38f68b10f3fa1933fb7abc6d"
+      },
+      "pose": {
+        "path": "poses/CHEMBL2324158.pdbqt",
+        "sha256": "4852a7da13eee6b5bc22326e49e08a8f30696cdea714f11af2239d4eaacf3037"
+      },
+      "log": {
+        "path": "logs/CHEMBL2324158.log",
+        "sha256": "b4e521fd6fd2d85b03928103e67c31a7c24a76d5ed424ba2243c7acf2509ee57"
+      },
+      "command_arguments": [
+        "--receptor",
+        "receptor.pdbqt",
+        "--ligand",
+        "ligand.pdbqt",
+        "--out",
+        "pose.pdbqt",
+        "--scoring",
+        "vina",
+        "--center_x",
+        "95.907",
+        "--center_y",
+        "103.158",
+        "--center_z",
+        "103.078",
+        "--size_x",
+        "24",
+        "--size_y",
+        "24",
+        "--size_z",
+        "24",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--energy_range",
+        "10",
+        "--seed",
+        "20261122",
+        "--cpu",
+        "2",
+        "--spacing",
+        "0.375",
+        "--max_evals",
+        "0",
+        "--min_rmsd",
+        "1",
+        "--verbosity",
+        "1"
+      ],
+      "started_utc": "2026-11-22T14:40:25.365604+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 102.579,
+      "mode_count": 10,
+      "best_affinity_kcal_mol": -9.168
+    },
+    {
+      "id": "CHEMBL2324481",
+      "ligand": {
+        "path": "inputs/CHEMBL2324481.pdbqt",
+        "sha256": "563e8043bb5af88a1b3d0453cea35ad6939942f2d46cf07d2ab9961c04bb36f3"
+      },
+      "receptor": {
+        "path": "inputs/receptor.pdbqt",
+        "sha256": "59d534eefc1cf3698638997253d81b4a1a0bd58b38f68b10f3fa1933fb7abc6d"
+      },
+      "pose": {
+        "path": "poses/CHEMBL2324481.pdbqt",
+        "sha256": "d00a625e9af7f3312bc0c8d3be109de8f1a22cabdbe90eaae845ecf1cbcfeffe"
+      },
+      "log": {
+        "path": "logs/CHEMBL2324481.log",
+        "sha256": "fab1e0c7f86a7105418c25e668a1716f6d73df189cd2bfda3acc16d4d5049b4e"
+      },
+      "command_arguments": [
+        "--receptor",
+        "receptor.pdbqt",
+        "--ligand",
+        "ligand.pdbqt",
+        "--out",
+        "pose.pdbqt",
+        "--scoring",
+        "vina",
+        "--center_x",
+        "95.907",
+        "--center_y",
+        "103.158",
+        "--center_z",
+        "103.078",
+        "--size_x",
+        "24",
+        "--size_y",
+        "24",
+        "--size_z",
+        "24",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--energy_range",
+        "10",
+        "--seed",
+        "20261122",
+        "--cpu",
+        "2",
+        "--spacing",
+        "0.375",
+        "--max_evals",
+        "0",
+        "--min_rmsd",
+        "1",
+        "--verbosity",
+        "1"
+      ],
+      "started_utc": "2026-11-22T14:40:25.364725+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 74.457,
+      "mode_count": 10,
+      "best_affinity_kcal_mol": -8.519
+    },
+    {
+      "id": "CHEMBL2324167",
+      "ligand": {
+        "path": "inputs/CHEMBL2324167.pdbqt",
+        "sha256": "9a0f10247b1d5420ed46b0dde49f0eded255145a29be01c32f208f1dfd8a1f40"
+      },
+      "receptor": {
+        "path": "inputs/receptor.pdbqt",
+        "sha256": "59d534eefc1cf3698638997253d81b4a1a0bd58b38f68b10f3fa1933fb7abc6d"
+      },
+      "pose": {
+        "path": "poses/CHEMBL2324167.pdbqt",
+        "sha256": "cebf2758c5380d9dfdfc95546781755753c0f1878271287ed0c9825d634904ad"
+      },
+      "log": {
+        "path": "logs/CHEMBL2324167.log",
+        "sha256": "6ba005c9c807262803bd37da1ecd447e70e191ee84e65e549ad98cd99167548f"
+      },
+      "command_arguments": [
+        "--receptor",
+        "receptor.pdbqt",
+        "--ligand",
+        "ligand.pdbqt",
+        "--out",
+        "pose.pdbqt",
+        "--scoring",
+        "vina",
+        "--center_x",
+        "95.907",
+        "--center_y",
+        "103.158",
+        "--center_z",
+        "103.078",
+        "--size_x",
+        "24",
+        "--size_y",
+        "24",
+        "--size_z",
+        "24",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--energy_range",
+        "10",
+        "--seed",
+        "20261122",
+        "--cpu",
+        "2",
+        "--spacing",
+        "0.375",
+        "--max_evals",
+        "0",
+        "--min_rmsd",
+        "1",
+        "--verbosity",
+        "1"
+      ],
+      "started_utc": "2026-11-22T14:40:25.365200+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 102.566,
+      "mode_count": 10,
+      "best_affinity_kcal_mol": -9.035
+    },
+    {
+      "id": "CHEMBL2324484",
+      "ligand": {
+        "path": "inputs/CHEMBL2324484.pdbqt",
+        "sha256": "496de91bd8859ef8efd12754b57e139ee9f47330032e5a76f5a9af9478833f79"
+      },
+      "receptor": {
+        "path": "inputs/receptor.pdbqt",
+        "sha256": "59d534eefc1cf3698638997253d81b4a1a0bd58b38f68b10f3fa1933fb7abc6d"
+      },
+      "pose": {
+        "path": "poses/CHEMBL2324484.pdbqt",
+        "sha256": "00430c174325845a7380f3d5451a21afdcad553c21ab6fe979b6ce33dfd9e63e"
+      },
+      "log": {
+        "path": "logs/CHEMBL2324484.log",
+        "sha256": "f340f2c01a1b6a7baafa666fbee079de4268921f2574e2f60743cbde8429fa19"
+      },
+      "command_arguments": [
+        "--receptor",
+        "receptor.pdbqt",
+        "--ligand",
+        "ligand.pdbqt",
+        "--out",
+        "pose.pdbqt",
+        "--scoring",
+        "vina",
+        "--center_x",
+        "95.907",
+        "--center_y",
+        "103.158",
+        "--center_z",
+        "103.078",
+        "--size_x",
+        "24",
+        "--size_y",
+        "24",
+        "--size_z",
+        "24",
+        "--exhaustiveness",
+        "8",
+        "--num_modes",
+        "10",
+        "--energy_range",
+        "10",
+        "--seed",
+        "20261122",
+        "--cpu",
+        "2",
+        "--spacing",
+        "0.375",
+        "--max_evals",
+        "0",
+        "--min_rmsd",
+        "1",
+        "--verbosity",
+        "1"
+      ],
+      "started_utc": "2026-11-22T14:40:25.364216+00:00",
+      "exit_code": 0,
+      "elapsed_seconds": 109.796,
+      "mode_count": 10,
+      "best_affinity_kcal_mol": -9.22
+    }
+  ]
+}

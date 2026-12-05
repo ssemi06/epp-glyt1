@@ -1,0 +1,217 @@
+{
+  "source_root": "experiment/",
+  "versions": {
+    "meeko": "0.7.1",
+    "rdkit": "2025.09.6",
+    "gemmi": "0.7.5"
+  },
+  "receptor": {
+    "source": {
+      "path": "docking_validation_followup/second_structure/receptor.pdb",
+      "sha256": "a7d656033f3b7c3ee83d10086015dc012d828c1c0a609ba74960936b518b0d8e"
+    },
+    "pdbqt": "inputs/receptor.pdbqt",
+    "heavy_atoms": 4119,
+    "modeled_residues": 518,
+    "rigid": true,
+    "polar_hydrogens": 790,
+    "heteroatoms": "Archived 8WFJ chain A contains only modeled protein. The 29 deposited W5F atoms were removed for F-1. No deposited ions, waters, or lipids are present.",
+    "method": "Meeko 0.7.1 residue templates and H positions, Gasteiger partial charges and AD4 atom types. No heavy-atom relaxation. Verified equality of the full multiset of (chain/residue, element, XYZ) with archived F-1 PDB. F-1 GNINA and Vina can differ in typing, polar H and partial charges.",
+    "partial_sidechains": {
+      "A:99": {
+        "deposited_residue": "LEU",
+        "template": "ALA",
+        "closest_deposited_ligand_heavy_atom_A": 10.151
+      },
+      "A:243": {
+        "deposited_residue": "SER",
+        "template": "ALA",
+        "closest_deposited_ligand_heavy_atom_A": 15.075
+      },
+      "A:314": {
+        "deposited_residue": "ILE",
+        "template": "ALA",
+        "closest_deposited_ligand_heavy_atom_A": 8.465
+      },
+      "A:579": {
+        "deposited_residue": "CYS",
+        "template": "ALA",
+        "closest_deposited_ligand_heavy_atom_A": 30.154
+      }
+    },
+    "partial_sidechain_treatment": "All four have exactly N, CA, C, O and CB observed. ALA templates parameterize those atoms and cap the truncated CB; original residue names/coordinates are retained, without adding missing heavy atoms or deleting residues.",
+    "template_counts": {
+      "ALA": 37,
+      "ARG": 16,
+      "ASN": 17,
+      "ASP": 16,
+      "CYS": 14,
+      "CYX": 2,
+      "GLN": 15,
+      "GLU": 11,
+      "GLY": 45,
+      "HIE": 8,
+      "ILE": 38,
+      "LEU": 62,
+      "LYS": 9,
+      "MET": 18,
+      "PHE": 42,
+      "PRO": 23,
+      "SER": 29,
+      "THR": 25,
+      "TRP": 15,
+      "TYR": 33,
+      "VAL": 43
+    },
+    "atom_type_counts": {
+      "A": 594,
+      "C": 2162,
+      "HD": 790,
+      "N": 630,
+      "NA": 8,
+      "OA": 691,
+      "SA": 34
+    }
+  },
+  "ligand_method": "Frozen explicit-H input SDF conformers and ionization states. Meeko default ligand flexibility, Gasteiger charges, AD4 atom types, nonpolar H merged. Verified source SDF coordinates for every written atom (0.000501 A/axis), atom coverage, net charge and isomeric SMILES by PDBQT roundtrip.",
+  "ligands": [
+    {
+      "molecule_id": "ALX-5407",
+      "source_heavy_atoms": 29,
+      "source_atoms": 53,
+      "source_isomeric_smiles": "C[N@H+](CC[C@@H](Oc1ccc(-c2ccccc2)cc1)c1ccc(F)cc1)CC(=O)[O-]",
+      "formal_charge": 0,
+      "charged_atoms_sdf_index": {
+        "1": 1,
+        "28": -1
+      },
+      "pdbqt_atoms": 30,
+      "rounded_partial_charge_sum": 0.002,
+      "torsdof": 9,
+      "source": {
+        "path": "docking_validation_followup/second_structure/alx5407_input.sdf",
+        "sha256": "bc5bb9ef57f9635ac05b73f0c3b2b0b97a669b4cf8a83d751f35c38bf0aa5c14"
+      },
+      "pdbqt": "inputs/ALX5407.pdbqt"
+    },
+    {
+      "molecule_id": "CHEMBL2324158",
+      "source_heavy_atoms": 30,
+      "source_atoms": 64,
+      "source_isomeric_smiles": "CCCS(=O)(=O)N1CC[NH+](C2(CNC(=O)c3c(N)cccc3Cl)CCCCC2)CC1",
+      "formal_charge": 1,
+      "charged_atoms_sdf_index": {
+        "9": 1
+      },
+      "pdbqt_atoms": 34,
+      "rounded_partial_charge_sum": 1.0,
+      "torsdof": 8,
+      "source": {
+        "path": "docking_validation_followup/controls/CHEMBL2324158.sdf",
+        "sha256": "2f08a731ca93107e72f8248a55ffe86fa7d778e6367f82ca9b125dbe3db5feae"
+      },
+      "pdbqt": "inputs/CHEMBL2324158.pdbqt"
+    },
+    {
+      "molecule_id": "CHEMBL2324481",
+      "source_heavy_atoms": 28,
+      "source_atoms": 58,
+      "source_isomeric_smiles": "CCCS(=O)(=O)N1CC[NH+](C2(CNC(=O)c3c(N)cccc3Cl)CCC2)CC1",
+      "formal_charge": 1,
+      "charged_atoms_sdf_index": {
+        "9": 1
+      },
+      "pdbqt_atoms": 32,
+      "rounded_partial_charge_sum": 1.0,
+      "torsdof": 8,
+      "source": {
+        "path": "docking_validation_followup/controls/CHEMBL2324481.sdf",
+        "sha256": "e6a6a79714e846ebfbf839622084f64cad2e1b0c1563bb06cbb90c4c8703a10a"
+      },
+      "pdbqt": "inputs/CHEMBL2324481.pdbqt"
+    },
+    {
+      "molecule_id": "CHEMBL2324167",
+      "source_heavy_atoms": 30,
+      "source_atoms": 62,
+      "source_isomeric_smiles": "CCCS(=O)(=O)N1CC[NH+](C2(CNC(=O)c3ccc(Cl)cc3Cl)CCCCC2)CC1",
+      "formal_charge": 1,
+      "charged_atoms_sdf_index": {
+        "9": 1
+      },
+      "pdbqt_atoms": 32,
+      "rounded_partial_charge_sum": 1.001,
+      "torsdof": 7,
+      "source": {
+        "path": "docking_validation_followup/controls/CHEMBL2324167.sdf",
+        "sha256": "b3b1af9d04ade1ff4a6707a564a862c509662b2e7d644ab13e4caabc80fb04ca"
+      },
+      "pdbqt": "inputs/CHEMBL2324167.pdbqt"
+    },
+    {
+      "molecule_id": "CHEMBL2324484",
+      "source_heavy_atoms": 33,
+      "source_atoms": 65,
+      "source_isomeric_smiles": "CCCS(=O)(=O)N1CC[NH+](C2(CNC(=O)c3c(N)cccc3Cl)Cc3ccccc3C2)CC1",
+      "formal_charge": 1,
+      "charged_atoms_sdf_index": {
+        "9": 1
+      },
+      "pdbqt_atoms": 37,
+      "rounded_partial_charge_sum": 0.998,
+      "torsdof": 8,
+      "source": {
+        "path": "docking_validation_followup/controls/CHEMBL2324484.sdf",
+        "sha256": "32e1962189e1ec4951edce0d4c0e5959092dccd3c43fdf88e2f7d04e1095c761"
+      },
+      "pdbqt": "inputs/CHEMBL2324484.pdbqt"
+    }
+  ],
+  "native_reference": {
+    "path": "docking_validation_followup/second_structure/alx5407_native.sdf",
+    "sha256": "05fb73b1669e95039c3fba2caf22e569f51c65aa9db72f03fe4caa6b9db84a2d",
+    "method": "8WFJ cryo-EM W5F heavy-atom coordinates with archived zwitterionic graph. Independent F-1 redock start from seeded ETKDGv3/MMFF94s. All 29 heavy atoms are in the receptor frame.",
+    "input_to_reference_index": [
+      5,
+      25,
+      2,
+      0,
+      1,
+      26,
+      8,
+      12,
+      17,
+      13,
+      18,
+      20,
+      22,
+      23,
+      21,
+      19,
+      16,
+      11,
+      3,
+      7,
+      10,
+      14,
+      24,
+      9,
+      6,
+      4,
+      15,
+      28,
+      27
+    ],
+    "index_definition": "At each zero-based start heavy-atom SDF index, value gives one matching zero-based reference index. The seed and reference SDFs list all heavy atoms first. Equivalent groups (including carboxylate O atoms) require symmetry-aware RMSD across mappings; do not fit or align poses."
+  },
+  "atom_map": "inputs/atom_map.tsv maps each output serial to the original zero-based, explicit-H source SDF atom index. Includes retained donor hydrogens; filter element != H for heavy RMSD.",
+  "outputs_sha256": {
+    "inputs/receptor.pdbqt": "59d534eefc1cf3698638997253d81b4a1a0bd58b38f68b10f3fa1933fb7abc6d",
+    "inputs/ALX5407.pdbqt": "8871d2d0d0958d76f05121c00abf1905950ec3bb17574e7f61e2f0fdc6112ae7",
+    "inputs/CHEMBL2324158.pdbqt": "4fb49951b6525d88e7f602904e1fca9740c531a9b21bfc16cca26c6952221e3a",
+    "inputs/CHEMBL2324481.pdbqt": "563e8043bb5af88a1b3d0453cea35ad6939942f2d46cf07d2ab9961c04bb36f3",
+    "inputs/CHEMBL2324167.pdbqt": "9a0f10247b1d5420ed46b0dde49f0eded255145a29be01c32f208f1dfd8a1f40",
+    "inputs/CHEMBL2324484.pdbqt": "496de91bd8859ef8efd12754b57e139ee9f47330032e5a76f5a9af9478833f79",
+    "inputs/atom_map.tsv": "c05cc3ff1c2ed3425b929375159a5453201b1408a39b6ca757986e10bb790e1a"
+  }
+}

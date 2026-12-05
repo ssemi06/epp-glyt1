@@ -1,0 +1,165 @@
+{
+  "stage": "F-3",
+  "frozen_utc": "2026-11-23 02:57:22 UTC",
+  "scope": "Single new 9J8D Vina cognate search followed only upon success by four measured controls. No unmeasured candidates.",
+  "question": "Can the observed iclepertin pose be recovered, and if so do 9J8D and 8WFJ Vina ranks jointly predict the measured strong/weak control ordering?",
+  "known_before_search": "The follow-up GNINA top RMSD was 3.766922421006618 A on 9J8D and 1.5195992207566242 A on 8WFJ. F-2 8WFJ Vina top RMSD was 1.4487562323212473 A and Vina controls had AUROC 0.50 and 1/2 matched wins. This is not a blind receptor selection.",
+  "receptor": "9J8D archived rigid chain A, retain all observed protein atoms, 2 sodiums and 1 chloride at deposited coordinates, as in archived follow-up",
+  "native": {
+    "id": "iclepertin",
+    "input": "independent neutral ETKDGv3/MMFF94s conformer, separate from the observed 34-heavy-atom coordinates",
+    "reference": "week3_docking/structure/iclepertin_native.sdf"
+  },
+  "controls": [
+    "CHEMBL2324158",
+    "CHEMBL2324481",
+    "CHEMBL2324167",
+    "CHEMBL2324484"
+  ],
+  "unmeasured_candidates": [],
+  "search": {
+    "engine": "AutoDock Vina 1.2.7 Windows x86-64",
+    "binary_sha256": "e0c4b2715e0c1a74f6e92d0f3be0328ac97542eafbc111e6b1efad897a73cce5",
+    "score": "vina",
+    "center_A": [
+      100.009,
+      110.37,
+      108.0845
+    ],
+    "box_A": [
+      24,
+      24,
+      24
+    ],
+    "exhaustiveness": 8,
+    "num_modes": 10,
+    "energy_range_kcal_mol": 10,
+    "seed": 20261122,
+    "cpu_per_job": 2,
+    "max_evals": 0,
+    "min_rmsd_A": 1,
+    "spacing_A": 0.375
+  },
+  "criteria": {
+    "top_pose_max_rmsd_A": 2,
+    "minimum_control_auc": 0.75,
+    "required_matched_wins": 2,
+    "pairs": [
+      [
+        "CHEMBL2324158",
+        "CHEMBL2324481"
+      ],
+      [
+        "CHEMBL2324167",
+        "CHEMBL2324484"
+      ]
+    ],
+    "structural": "Mode 1 by emitted Vina affinity. Symmetry-aware unaligned ligand heavy-atom RMSD in the receptor frame <=2.0 A. Preserve graph and stereochemistry. The closest lower-ranked pose is diagnostic only.",
+    "functional": "All four strong-weak comparisons, 0.5 credit per tie. Each matched pair requires a strict win. Apply common cutoffs separately to each receptor and the ensemble.",
+    "ensemble": "Use within-receptor ascending midranks of mode-1 Vina energy for the four controls, 1 best. Ensemble = unweighted average of the two ranks; use midranks for ties. 8WFJ uses the archived F-2 Vina runs. No energy pooling across receptors."
+  },
+  "decision": "If the 9J8D native gate passes, run all four prespecified treated-identically F-2 control ligands and compare both receptor rankings. If it fails, end at the structural gate; neither cross-receptor control metrics nor ensemble metrics are estimable. Keep both outcomes, retain original ranking.",
+  "diagnostics": [
+    "Compare per-mode native RMSD and count modes under cutoff for both engines and receptors. Ligands and ion occupancy differ across structures; cross-ligand self-redocking alone cannot isolate a conformational effect.",
+    "In 9J8D compare the native and Vina mode poses by heavy-atom protein contact residues <=4.0 A and distances to the three retained ions without fitting, as descriptive geometry only."
+  ],
+  "sources": [
+    "https://www.rcsb.org/structure/9J8D",
+    "https://www.rcsb.org/structure/8WFJ",
+    "https://github.com/ccsb-scripps/AutoDock-Vina/releases/tag/v1.2.7"
+  ],
+  "prior_inputs": [
+    {
+      "path": "experiment/week3_docking/structure/manifest.json",
+      "sha256": "8dc013694753ce3402afec674438fe2793dfbe53e5c0165da39145df0c475f9b"
+    },
+    {
+      "path": "experiment/week3_docking/structure/receptor.pdb",
+      "sha256": "5af973246b6bd4223585e76d8130e37f367e069aacf928d73fbb271c0fccd570"
+    },
+    {
+      "path": "experiment/week3_docking/structure/iclepertin_native.sdf",
+      "sha256": "55b96866119c1936ac454d2ade00ccf031ae5f9b5133a54811cb6d5db13fbb37"
+    },
+    {
+      "path": "experiment/week3_docking/structure/iclepertin_input.sdf",
+      "sha256": "7c2d49424f7dec46f61e42005a1abe1f985a4bb746689016ed3875a646bd5e67"
+    },
+    {
+      "path": "experiment/week3_docking/structure/A1EBX.cif",
+      "sha256": "ffa177c691b63b8b7206956718e300ec41123093ed0ac8365e68ef0209f29f2f"
+    },
+    {
+      "path": "experiment/week3_docking/structure/9j8d.cif.gz",
+      "sha256": "a896f9bd17ebcfb5185a771cdd4d694b16e054e8201ab93dd7424f4ff82c5929"
+    },
+    {
+      "path": "experiment/docking_validation_followup/protocol.json",
+      "sha256": "119249d11f287940919dd9fc5fa778a57bb98381dec854fb9a49d4f0c5d3d555"
+    },
+    {
+      "path": "experiment/docking_validation_followup/jobs.json",
+      "sha256": "656463d36c4fce43b84d04a43f0e15804bbeb13e3952cb8b7f9c9511b99bf6f0"
+    },
+    {
+      "path": "experiment/docking_validation_followup/gnina_runs.json",
+      "sha256": "65834a50fd4ab2ca56cf76c41ea342b30fb3fbd2c113b7d15f551a24cfd0e0b0"
+    },
+    {
+      "path": "experiment/docking_validation_followup/structural_summary.csv",
+      "sha256": "d551fc185ab908690cf595ef74f22d613d0c94cef826a451a4974797230cf5d2"
+    },
+    {
+      "path": "experiment/docking_validation_followup/poses/9j8d_iclepertin.sdf",
+      "sha256": "510d4a68320ef89697dda0b4f91d23910f539c1dade612aab642a2f275723992"
+    },
+    {
+      "path": "experiment/docking_validation_followup/logs/9j8d_iclepertin.log",
+      "sha256": "dd02ac00b2bcb77f1f92ccb57daa449f8465ca813999a479a64a7a38ee28d3e9"
+    },
+    {
+      "path": "experiment/docking_validation_followup/controls/panel.csv",
+      "sha256": "bac2b4c7c6c1f3980dba76cd1c6cf0b53ac719e80dc66667fbda0a83c2a9675e"
+    },
+    {
+      "path": "experiment/docking_engine_comparison/bin/vina_1.2.7_win.exe",
+      "sha256": "e0c4b2715e0c1a74f6e92d0f3be0328ac97542eafbc111e6b1efad897a73cce5"
+    },
+    {
+      "path": "experiment/docking_engine_comparison/protocol.json",
+      "sha256": "6e40ff76a920c065d831a2804ae958d62eef63ee3a897628302e2d0b549f734f"
+    },
+    {
+      "path": "experiment/docking_engine_comparison/pose_validation.csv",
+      "sha256": "3b2ea2f7512f8164fc382d3c2851240e2166914543db02aceccbd9a8ce9099bf"
+    },
+    {
+      "path": "experiment/docking_engine_comparison/control_scores.csv",
+      "sha256": "644c562ca88984208747d84db2f41e6e2888b6e4dfbe39612195240442ad6861"
+    },
+    {
+      "path": "experiment/docking_engine_comparison/engine_manifest.json",
+      "sha256": "7125961bd9aa29f59585ed99cc5754289022031533406426dac7f4d2f66b5001"
+    },
+    {
+      "path": "experiment/docking_engine_comparison/preparation_manifest.json",
+      "sha256": "e044aad3459f8a449dcbddf97359d1847ad22a2170349b0e1179086af5250ea8"
+    },
+    {
+      "path": "experiment/docking_engine_comparison/inputs/CHEMBL2324158.pdbqt",
+      "sha256": "4fb49951b6525d88e7f602904e1fca9740c531a9b21bfc16cca26c6952221e3a"
+    },
+    {
+      "path": "experiment/docking_engine_comparison/inputs/CHEMBL2324481.pdbqt",
+      "sha256": "563e8043bb5af88a1b3d0453cea35ad6939942f2d46cf07d2ab9961c04bb36f3"
+    },
+    {
+      "path": "experiment/docking_engine_comparison/inputs/CHEMBL2324167.pdbqt",
+      "sha256": "9a0f10247b1d5420ed46b0dde49f0eded255145a29be01c32f208f1dfd8a1f40"
+    },
+    {
+      "path": "experiment/docking_engine_comparison/inputs/CHEMBL2324484.pdbqt",
+      "sha256": "496de91bd8859ef8efd12754b57e139ee9f47330032e5a76f5a9af9478833f79"
+    }
+  ]
+}

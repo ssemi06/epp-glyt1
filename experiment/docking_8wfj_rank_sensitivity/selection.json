@@ -1,0 +1,181 @@
+{
+  "n_total": 7,
+  "n_new": 7,
+  "n_ready": 7,
+  "n_previous": 0,
+  "rank_memberships": 12,
+  "unique_ranked_ids": 10,
+  "reused_prior_8wfj": 3,
+  "selection": "RF activity-gated baseline, nearest training Tanimoto >=0.30; four top-three lists by ADMET rule and final ranking model",
+  "panel_positions": "Lexicographic ID order for new inputs; per-scenario rank is in membership.csv",
+  "candidate_csv_sha256": "c65a1763c8c64e0cb2aaff6e22d4fd31ea6762c786a263f36609b83fbbb4e37b",
+  "membership_csv_sha256": "332bb80483c0365182fa0508c467122f2834f550dc1601f75a02ffac78150cd3",
+  "source_sha256": {
+    "experiment/selection_audit/priority_sensitivity.csv": "4a2aca0c770c71db9c9508ab6740c875462d5845ed18c6998f18eec9b8fbdc85",
+    "experiment/selection_audit/whole_library_model_comparison/parents.csv.gz": "b09e9bad2171e922efc02bf74e49b7e142dad8e210bc5d7ece87a01befd8d6a5",
+    "experiment/full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "experiment/week3_docking/panels/manifest.json": "65caa3f525bee5fe47d89915c85d362bddbe3e3dd19cd0d8657543056c5df26a",
+    "experiment/docking_8wfj/protocol.json": "cbb4298c096fe1d7c7edc1d955a3a932a42f7bf005774a8b31a56ae148f775c6",
+    "experiment/docking_validation_followup/second_structure/receptor.pdb": "a7d656033f3b7c3ee83d10086015dc012d828c1c0a609ba74960936b518b0d8e",
+    "experiment/docking_8wfj_expanded/summary.json": "c271c8b7a83657e870de5561e3edff8e90986998d668a3cacdb3e101b7b51e9d",
+    "experiment/docking_8wfj_expanded/ranking.csv": "e1d22b25ce8f0f8ed1d71660b0aaa076ecd07ddb1a1b98039ef8a5e0e87a9421",
+    "experiment/docking_8wfj_admet_finalists/summary.json": "1f3347eb57421501c72c6ad5d09615457c3beb5923b85fbba9a3192de343a0bb",
+    "experiment/docking_8wfj_admet_finalists/candidate_scores.csv": "25c3f4334c4b82b68da0211ab8faed23fc5c5f6542464025c6268525bfc00866"
+  },
+  "receptor": "8WFJ",
+  "receptor_sha256": "a7d656033f3b7c3ee83d10086015dc012d828c1c0a609ba74960936b518b0d8e",
+  "engine": "GNINA v1.1",
+  "engine_sha256": "cd5f12d88f63bef2f637ef183beb24f1620ba97944d88173b76fbd373e46d84f",
+  "flags": [
+    "--center_x",
+    95.907,
+    "--center_y",
+    103.158,
+    "--center_z",
+    103.078,
+    "--size_x",
+    24,
+    "--size_y",
+    24,
+    "--size_z",
+    24,
+    "--seed",
+    20261122,
+    "--exhaustiveness",
+    8,
+    "--num_modes",
+    10,
+    "--cnn_scoring",
+    "rescore",
+    "--cnn",
+    "crossdock_default2018",
+    "--num_mc_saved",
+    12,
+    "--no_gpu",
+    "--cpu",
+    2
+  ],
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "rdkit_version": "2026.03.6",
+  "seed": 20261122,
+  "geometry": "One ETKDGv3 conformer per source isomeric SMILES, explicit H, seed 20261122, one thread, MMFF94s optimization to convergence (maxIters=1000). The same function generates iclepertin's starting conformer. Source formal charges retained without pH-dependent protomer enumeration; an unspecified stereogenic element has one seeded spatial realization.",
+  "stereo_index": "Zero-based source heavy-atom or bond index; the realized isomer is for this single conformer only.",
+  "stereochemistry": {
+    "CHEMBL151463": {
+      "source_smiles": "C/C(C(N)=O)=C(/C)c1cccc(C(F)(F)F)c1",
+      "realized_isomeric_smiles": "C/C(C(N)=O)=C(/C)c1cccc(C(F)(F)F)c1",
+      "formal_charge": 0,
+      "source_elements": {
+        "Bond_Double:4": {
+          "specified": true,
+          "descriptor": "Bond_Trans",
+          "CIP": "E"
+        }
+      },
+      "realized_elements": {
+        "Bond_Double:4": {
+          "specified": true,
+          "descriptor": "Bond_Trans",
+          "CIP": "E"
+        }
+      }
+    },
+    "CHEMBL2356493": {
+      "source_smiles": "CCCS(=O)(=O)NC(=O)C1(C)CCN(C(=O)c2cccc(C(F)(F)F)c2)C1",
+      "realized_isomeric_smiles": "CCCS(=O)(=O)NC(=O)[C@@]1(C)CCN(C(=O)c2cccc(C(F)(F)F)c2)C1",
+      "formal_charge": 0,
+      "source_elements": {
+        "Atom_Tetrahedral:9": {
+          "specified": false,
+          "descriptor": "NoValue",
+          "CIP": null
+        }
+      },
+      "realized_elements": {
+        "Atom_Tetrahedral:9": {
+          "specified": true,
+          "descriptor": "Tet_CW",
+          "CIP": "S"
+        }
+      }
+    },
+    "CHEMBL4520803": {
+      "source_smiles": "COCC(=O)NC(C)Cc1ccc2c(c1)CCO2",
+      "realized_isomeric_smiles": "COCC(=O)N[C@@H](C)Cc1ccc2c(c1)CCO2",
+      "formal_charge": 0,
+      "source_elements": {
+        "Atom_Tetrahedral:6": {
+          "specified": false,
+          "descriptor": "NoValue",
+          "CIP": null
+        }
+      },
+      "realized_elements": {
+        "Atom_Tetrahedral:6": {
+          "specified": true,
+          "descriptor": "Tet_CW",
+          "CIP": "S"
+        }
+      }
+    },
+    "CHEMBL4545680": {
+      "source_smiles": "OC(c1cccc(C(F)(F)F)c1)C(F)(F)F",
+      "realized_isomeric_smiles": "O[C@H](c1cccc(C(F)(F)F)c1)C(F)(F)F",
+      "formal_charge": 0,
+      "source_elements": {
+        "Atom_Tetrahedral:1": {
+          "specified": false,
+          "descriptor": "NoValue",
+          "CIP": null
+        }
+      },
+      "realized_elements": {
+        "Atom_Tetrahedral:1": {
+          "specified": true,
+          "descriptor": "Tet_CCW",
+          "CIP": "R"
+        }
+      }
+    },
+    "CHEMBL4558027": {
+      "source_smiles": "NC(=O)c1ccccc1C(F)(F)F",
+      "realized_isomeric_smiles": "NC(=O)c1ccccc1C(F)(F)F",
+      "formal_charge": 0,
+      "source_elements": {},
+      "realized_elements": {}
+    },
+    "CHEMBL4991028": {
+      "source_smiles": "N[C@@](C(=O)O)(c1cccc(C(F)(F)F)c1)C(F)(F)F",
+      "realized_isomeric_smiles": "N[C@@](C(=O)O)(c1cccc(C(F)(F)F)c1)C(F)(F)F",
+      "formal_charge": 0,
+      "source_elements": {
+        "Atom_Tetrahedral:1": {
+          "specified": true,
+          "descriptor": "Tet_CW",
+          "CIP": "R"
+        }
+      },
+      "realized_elements": {
+        "Atom_Tetrahedral:1": {
+          "specified": true,
+          "descriptor": "Tet_CW",
+          "CIP": "R"
+        }
+      }
+    },
+    "CHEMBL86546": {
+      "source_smiles": "O=C(c1cccc(C(F)(F)F)c1)C(F)(F)F",
+      "realized_isomeric_smiles": "O=C(c1cccc(C(F)(F)F)c1)C(F)(F)F",
+      "formal_charge": 0,
+      "source_elements": {},
+      "realized_elements": {}
+    }
+  },
+  "geometry_methods": {
+    "archived_protocol": 7
+  },
+  "preparation_failures": []
+}

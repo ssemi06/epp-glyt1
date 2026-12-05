@@ -1,0 +1,16 @@
+{
+  "purpose": "Measure whether a higher sampling budget transfers across two experimentally resolved human GlyT1 inhibitors before spending compute on candidate ranking. This is a follow-up after the known week-3 failure.",
+  "structural_controls": {
+    "9j8d_iclepertin": "Development redock. Same deposited receptor, input SMILES-derived conformer, charge state, search box and seed as week 3. Increase search exhaustiveness from 4 to 8 and saved minima from 5 to 12. Retain up to 10 output modes instead of 5.",
+    "8wfj_alx5407": "Second ligand/receptor, not used to choose the earlier iclepertin setup. Wild-type human GlyT1 with bound ALX-5407. Use independent input geometry and a single predetermined ammonium/carboxylate zwitterion; the deposited heavy atoms provide the reference, not an experimental assignment of protonation.",
+    "shared_settings": "GNINA v1.1, crossdock_default2018, CNN rescore, global search, 24 Å cube fixed at each native ligand bounding-box midpoint, seed 20261122, CPU 2, exhaustiveness 8, num_mc_saved 12, num_modes 10. No native coordinates in starting conformers. No reranking by experimental RMSD."
+  },
+  "top_pose_max_rmsd_A": 2.0,
+  "structural_gate": "For cross-scaffold candidate use, require each ligand's top CNNscore pose to have fixed-receptor-frame, symmetry-corrected heavy-atom RMSD <= 2.0 angstrom. Report the best returned pose and its rank separately, but never promote it to primary.",
+  "fixed_geometry_diagnostic": "On 9J8D, score the native iclepertin and the five frozen week-3 poses with the same single CNN and score-only mode. Compare the native's CNNscore rank and verify recovery of the archived scores. These six evaluations contain no conformational search and do not enter either gate.",
+  "functional_gate": "Only if both structural controls pass, dock four previously undocked controls in one new human JAR uptake assay (CHEMBL2328380) on the 9J8D production receptor. Include two strong and two weak structures disjoint from the original 213 training parents, matched as two prespecified pairs by structure. Require AUROC >=0.75 over four strong-versus-weak comparisons (ties count one half) and strictly higher top-pose CNNaffinity for the strong member of each matched pair. Four structures constitute a small decision panel, not a population estimate. The control assay was chosen from the available measured labels and sources before viewing any new docking output.",
+  "minimum_control_auc": 0.75,
+  "required_matched_wins": 2,
+  "candidate_budget": ["CHEMBL1314552", "CHEMBL2355069", "CHEMBL3438200"],
+  "candidate_rule": "Only if both gates pass, dock one shared anchor, one diversity candidate supported by both 2D models, and one diversity candidate with discordant 2D models, on 9J8D. Otherwise spend zero new candidate dockings. Previous five candidate results remain archived. A failed gate will not be retuned on these ligand outcomes."
+}

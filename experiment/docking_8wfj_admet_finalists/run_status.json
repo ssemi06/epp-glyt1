@@ -1,0 +1,19 @@
+{
+  "started_utc": "2026-12-04T05:00:08.425360+00:00",
+  "supervisor_pid": 17052,
+  "log": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\admet_finalists_8wfj\\supervisor-3c3688183cd5.log",
+  "molecules": [
+    "CHEMBL4931612",
+    "CHEMBL4575765",
+    "CHEMBL3717903"
+  ],
+  "workers": 3,
+  "ram_mb": 1792,
+  "stage": "complete",
+  "sleep_hold": false,
+  "attempt": 1,
+  "active_workers": 3,
+  "verified": 3,
+  "poses": 30,
+  "finished_utc": "2026-12-04T05:22:52.266639+00:00"
+}

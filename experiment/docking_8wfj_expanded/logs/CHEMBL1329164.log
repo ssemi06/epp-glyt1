@@ -1,0 +1,42 @@
+==============================
+*** Open Babel Warning  in PerceiveBondOrders
+  Failed to kekulize aromatic bonds in OBMol::PerceiveBondOrders
+
+              _             
+             (_)            
+   __ _ _ __  _ _ __   __ _ 
+  / _` | '_ \| | '_ \ / _` |
+ | (_| | | | | | | | | (_| |
+  \__, |_| |_|_|_| |_|\__,_|
+   __/ |                    
+  |___/                     
+
+gnina v1.1 master:e4cb380+   Built Dec 18 2023.
+gnina is based on smina and AutoDock Vina.
+Please cite appropriately.
+
+WARNING: No GPU detected. CNN scoring will be slow.
+Recommend running with single model (--cnn crossdock_default2018)
+or without cnn scoring (--cnn_scoring=none).
+
+Commandline: /mntbin/gnina -r /queue/receptor.pdb -l /queue/CHEMBL1329164.sdf --center_x 95.907 --center_y 103.158 --center_z 103.078 --size_x 24 --size_y 24 --size_z 24 --seed 20261122 --exhaustiveness 8 --num_modes 10 --cnn_scoring rescore --cnn crossdock_default2018 --num_mc_saved 12 --no_gpu --cpu 2 -o /tmp/CHEMBL1329164.sdf
+Using random seed: 20261122
+
+0%   10   20   30   40   50   60   70   80   90   100%
+|----|----|----|----|----|----|----|----|----|----|
+***************************************************
+CHEMBL1329164 | pose 0 | initial pose not within box
+
+mode |  affinity  |  intramol  |    CNN     |   CNN
+     | (kcal/mol) | (kcal/mol) | pose score | affinity
+-----+------------+------------+------------+----------
+    1      -10.36        0.96       0.7295      7.024
+    2       -9.92        0.58       0.6361      7.100
+    3       -9.68        1.18       0.3819      6.621
+    4       -8.96       -0.62       0.3463      6.676
+    5      -10.20        1.98       0.3371      6.751
+    6       -9.88       -0.42       0.3301      6.669
+    7       -9.03       -0.53       0.2483      6.329
+    8       -9.03        1.80       0.2271      6.496
+    9       -9.76       -0.39       0.1200      6.344
+   10       -9.24        1.86       0.1000      6.232

@@ -1,0 +1,33 @@
+{
+  "rdkit_version": "2026.03.6",
+  "pool": 24962,
+  "pool_scaffolds": 11891,
+  "starting_panel": 67,
+  "starting_scaffolds": 24,
+  "qualified_csv_sha256": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+  "docked_candidates_csv_sha256": "18434ec5744f3c50cfbb5ac0d18817a3a8805f15262bda6ad8adaea5e7498a74",
+  "fingerprint": "Binary achiral Morgan, radius 2, 2048 bits; Tanimoto.",
+  "budgets_total_including_original": [
+    67,
+    134,
+    200,
+    300,
+    500,
+    1000
+  ],
+  "coverage_thresholds": [
+    0.4,
+    0.5,
+    0.6
+  ],
+  "coverage": "Fraction whose maximum Tanimoto to a panel member meets the threshold. All-parent and remaining-undocked-parent denominators are reported separately. Reference 0.50 is the previously used week1_diversity structural diagnostic; 0.40 and 0.60 test sensitivity. None is an activity threshold.",
+  "policy_definitions": {
+    "rf_rank": "Pick the next unused parent by frozen RF qualified_rank.",
+    "new_scaffold_rf": "Pick the first unused parent by qualified_rank whose Murcko scaffold is absent.",
+    "maxmin": "Pick the unused parent with lowest maximum Tanimoto to the entire accumulated panel.",
+    "alternating_new_scaffold": "Exclude all Murcko scaffolds already present, then alternate picking by best qualified_rank (first) and lowest maximum Tanimoto (second).",
+    "max_coverage_new_scaffold": "Pick a molecule from an unused Murcko scaffold that covers the most as-yet-uncovered qualified parents at Tanimoto >= 0.50. Ties use the best qualified_rank. All 24,962 parents can be covered by more than one scaffold; coverage is the set union."
+  },
+  "tie_break": "Frozen qualified_rank ascending at every step. Panel size N is the prefix of the same policy run through the largest budget.",
+  "scope": "Computational selection comparison. Fingerprint coverage describes structural proximity, not biological activity, pose quality, or docking-score recovery."
+}

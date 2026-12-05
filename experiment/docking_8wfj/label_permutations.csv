@@ -1,0 +1,7 @@
+assigned_strong_1,assigned_strong_2,observed_labels,preserves_pairs,auc,matched_wins,functional_gate_passed
+CHEMBL2324158,CHEMBL2324481,False,False,0.25,0,False
+CHEMBL2324158,CHEMBL2324167,True,True,0.5,1,False
+CHEMBL2324158,CHEMBL2324484,False,True,1.0,2,True
+CHEMBL2324481,CHEMBL2324167,False,True,0.0,0,False
+CHEMBL2324481,CHEMBL2324484,False,True,0.5,1,False
+CHEMBL2324167,CHEMBL2324484,False,False,0.75,0,False

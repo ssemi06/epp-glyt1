@@ -1,0 +1,25 @@
+{
+  "recorded_utc": "2026-12-05T12:19:37Z",
+  "status": "frozen_before_docking",
+  "question": "Can the GNINA first pose of each of the 40 RF/Chemprop disagreement candidates occupy the observed ALX-5407 pocket of 8WFJ?",
+  "ordered_csv": "candidates.csv",
+  "csv_sha256": "f216a6381b3a367b4cf81453cb57646d7baba611136d69927aebe289f18d307a",
+  "selection_sha256": "2ec1460f9ca8b0d47d9dd1eb9fb2e6bb6c7f2c81494a47cc34d2b20033879db1",
+  "protocol_sha256": "cbb4298c096fe1d7c7edc1d955a3a932a42f7bf005774a8b31a56ae148f775c6",
+  "native_sdf": "experiment/docking_validation_followup/second_structure/alx5407_native.sdf",
+  "native_sha256": "05fb73b1669e95039c3fba2caf22e569f51c65aa9db72f03fe4caa6b9db84a2d",
+  "planned_candidates": 40,
+  "representative_pose": "GNINA output mode 1 in original CNNscore order; do not choose a different pose if this mode misses.",
+  "denominator": "All 40 original CSV rows. Report meets, misses, and unassessable separately. Preserve CSV order.",
+  "pocket_rule": {
+    "heavy_atom_contact_max_A": 4,
+    "native_contact_residues_expected": 17,
+    "min_shared_native_residues": 9,
+    "min_protein_ligand_heavy_distance_A": 2,
+    "max_box_overrun_A": 0.01
+  },
+  "rationale": "At least half of the 17 observed ALX-5407 contact residues (ceil(17/2)=9) places the pose in the observed pocket; the closest heavy-atom separation screens gross overlaps; the overrun tolerance matches the archived box audit. All thresholds are operational geometric criteria, not calibrated predictors of binding.",
+  "readouts": "For mode 1 compute shared 8WFJ native residue count and IDs, shortest ligand-protein heavy-atom distance, displacement of heavy-atom centroid from native, box overrun. A pose meets the rule only if all three geometric tests pass (>=9 residues, >=2.0 A, <=0.01 A). Geometry applies to the input stereochemical/protonation state.",
+  "groups": "Report per-group numerators and denominators descriptively by rank_rf < rank_cp versus rank_cp < rank_rf. No hypothesis test, score threshold, cohort-wide success cutoff or candidate reranking; CNNaffinity and CNNscore are descriptive only.",
+  "failure_handling": "Record input or engine failures as unassessable, distinct from a valid pose missing a geometry criterion. Retry identical inputs/settings where possible; do not substitute IDs. Keep archive quality-check failures visible."
+}

@@ -1,0 +1,14 @@
+{
+  "structural_pass": false,
+  "functional_status": "not_run_structural_gate_failed",
+  "control_auc": null,
+  "matched_pairs_correct": null,
+  "new_control_dockings": 0,
+  "new_candidate_dockings": 0,
+  "structural_redockings": 2,
+  "fixed_geometry_evaluations": 6,
+  "new_global_dockings": 2,
+  "native_9J8D_fixed_score_rank": 3,
+  "max_abs_archived_CNNscore_difference": 1.5914499999936105e-05,
+  "max_abs_archived_CNNaffinity_difference": 1.9073499999855414e-05
+}

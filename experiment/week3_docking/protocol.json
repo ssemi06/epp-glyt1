@@ -1,0 +1,20 @@
+{
+  "design": "Retrospective structure-based check of the archived week-1 candidate panels, with settings fixed before docking. Experimental uptake controls and iclepertin redocking answer separate questions.",
+  "target": "Human GlyT1 in the inward-facing iclepertin-bound 9J8D conformation. Rigid receptor, remove iclepertin before search. Use a single fixed pocket for every ligand.",
+  "center_angstrom": [100.009, 110.370, 108.0845],
+  "size_angstrom": [24, 24, 24],
+  "seed": 20261122,
+  "exhaustiveness": 4,
+  "num_modes": 5,
+  "cnn_scoring": "rescore",
+  "cnn": "crossdock_default2018",
+  "num_mc_saved": 5,
+  "runtime_amendment": "Before any retained redocked or panel pose was available, the initial v1.1 default (three CNNs, 50 saved MC minima) exhausted memory in the first unswapped guests. A score-only timing run on the deposited reference under a swap-backed VM showed that the default ensemble also took multiple minutes for repeated scoring even after initialization. Run all 12 production dockings with the program's CPU-suggested single crossdock_default2018 CNN and a five-minimum search retention setting. Same inputs, common seed, search exhaustiveness, output count, pose ordering and gates. The native score-only diagnostic does not contribute to either gate.",
+  "pose_ranking": "CNNscore descending in native GNINA pose order; pose 1 is primary. No selection of a lower-ranked mode using the known native pose or control labels.",
+  "redocking": "Start from a seeded conformer generated independently of the native ligand coordinates. Top-mode symmetry-corrected heavy-atom RMSD in the fixed receptor coordinate frame must be <= 2.0 angstrom. Report best retained mode separately.",
+  "max_top_pose_rmsd_angstrom": 2.0,
+  "controls": "Six measured, stereochemically resolved molecules outside the original training split from one human GlyT1 uptake assay. Three with IC50 <=100 nM and three with IC50 >=500 nM, matched by structure. Use frozen panel membership established by prepare_ligands.py before docking.",
+  "control_ranking": "Compare the top-CNNscore pose's CNNaffinity between each strong and each weak control. Report all nine comparisons as better, tied or worse and AUROC counting each tie as one half. Measured uptake IC50 defines group labels only.",
+  "min_control_auc": 0.75,
+  "application": "Both the redocking and control-ranking gates must pass before docking contributes to candidate prioritization. Otherwise any computed candidate results are exploratory and cannot change the week-1 order. The candidate union contains five distinct molecules across two panels of three."
+}

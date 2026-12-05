@@ -1,0 +1,3 @@
+job,n_modes,top_rmsd_A,best_rmsd_A,best_mode,modes_within_2A,top_pose_pass
+9j8d_iclepertin,10,3.766922421006618,2.0062327081167943,2,0,False
+8wfj_alx5407,10,1.5195992207566242,1.3334761761703113,2,3,True

@@ -1,0 +1,7 @@
+[ 2541.486086] watchdog: BUG: soft lockup - CPU#1 stuck for 1017s! [gnina:648]
+[ 2541.493814] watchdog: BUG: soft lockup - CPU#2 stuck for 1017s! [gnina:651]
+[ 2541.494556] watchdog: BUG: soft lockup - CPU#5 stuck for 1017s! [gnina:640]
+[ 2541.502446] watchdog: BUG: soft lockup - CPU#7 stuck for 1017s! [gnina:647]
+[ 2541.505055] watchdog: BUG: soft lockup - CPU#4 stuck for 1017s! [gnina:639]
+[ 2541.506360] watchdog: BUG: soft lockup - CPU#6 stuck for 1017s! [gnina:562]
+[ 2541.508208] watchdog: BUG: soft lockup - CPU#3 stuck for 1017s! [gnina:652]

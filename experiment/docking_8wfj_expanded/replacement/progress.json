@@ -1,0 +1,14 @@
+{
+  "host_started_utc": "2026-12-04T03:43:50.944460+00:00",
+  "host_pid": 10680,
+  "workers": 1,
+  "ram_mb": 1792,
+  "scratch": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\exploratory_expanded_replacement\\20261204T034350Z-7ccf9bc2",
+  "candidate_count": 1,
+  "guest_pid": 6460,
+  "updated_utc": "2026-12-04T04:04:08.918976+00:00",
+  "verified": 1,
+  "active": {},
+  "errors": {},
+  "planned": 1
+}

@@ -1,0 +1,56 @@
+{
+  "candidate_csv_sha256": "29b2024cb2d024af4e298e84786a3fd747fc4b731a4eae612db191c5686ba7b3",
+  "binary_release": "GNINA v1.1",
+  "binary_sha256": "cd5f12d88f63bef2f637ef183beb24f1620ba97944d88173b76fbd373e46d84f",
+  "archive_protocol_sha256": "cbb4298c096fe1d7c7edc1d955a3a932a42f7bf005774a8b31a56ae148f775c6",
+  "thread_env": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "runtime": "Linux x86_64 QEMU TCG, two guest CPUs per ligand",
+  "jobs": [
+    {
+      "id": "CHEMBL1160156",
+      "type": "search",
+      "settings": [
+        "--center_x",
+        95.907,
+        "--center_y",
+        103.158,
+        "--center_z",
+        103.078,
+        "--size_x",
+        24,
+        "--size_y",
+        24,
+        "--size_z",
+        24,
+        "--seed",
+        20261122,
+        "--exhaustiveness",
+        8,
+        "--num_modes",
+        10,
+        "--cnn_scoring",
+        "rescore",
+        "--cnn",
+        "crossdock_default2018",
+        "--num_mc_saved",
+        12,
+        "--no_gpu",
+        "--cpu",
+        2
+      ],
+      "sdf_records": 10,
+      "receptor_sha256": "a7d656033f3b7c3ee83d10086015dc012d828c1c0a609ba74960936b518b0d8e",
+      "ligand_sha256": "34f6ddb3f2852300ab78eb0de9cd20c349e44ed29e141afc3c2fffe6a667c5cc",
+      "pose_sha256": "15bc52751277319a20e1a6fcb19388ff72a04f1251e11b3c4b4ae233099bb810",
+      "log_sha256": "174f06759a76d34c804c724fd8b688a120cd6ed5d48005435717d2963edcd281",
+      "exit_code": 0,
+      "guest_start_unix": 1796355836,
+      "guest_finish_unix": 1796357046,
+      "elapsed_guest_seconds": 1210,
+      "host_verified_utc": "2026-12-04T04:04:08.852727+00:00"
+    }
+  ]
+}

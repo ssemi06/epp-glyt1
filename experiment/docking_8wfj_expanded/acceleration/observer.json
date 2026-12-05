@@ -1,0 +1,13 @@
+{
+  "pid": 18976,
+  "started_utc": "2026-12-04T06:07:10.036539+00:00",
+  "poll_seconds": 20,
+  "pdh_counters": [
+    "pages_in_sec",
+    "pages_out_sec",
+    "paging_file_percent"
+  ],
+  "stage": "sampling_complete",
+  "finished_utc": "2026-12-04T08:11:04.621273+00:00",
+  "four_worker_trial": true
+}

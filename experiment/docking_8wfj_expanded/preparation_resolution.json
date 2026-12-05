@@ -1,0 +1,104 @@
+{
+  "final": true,
+  "unavailable_ids": [
+    "CHEMBL195"
+  ],
+  "n_requested_new": 512,
+  "n_prepared_new": 511,
+  "rdkit_version": "2026.03.6",
+  "input_smiles": "CN1[C@@H]2CC[C@@H]1CC(OC(=O)C(CO)c1ccccc1)C2",
+  "source_inchikey": "RKUNBYITZUJHSG-UIDSBSESSA-N",
+  "stereocenters_zero_based": [
+    [
+      2,
+      "R"
+    ],
+    [
+      5,
+      "R"
+    ],
+    [
+      11,
+      "?"
+    ]
+  ],
+  "reason": "The unchanged source's two specified bridge stereocenters could not be embedded. Both archived-seed initializations and three additional diagnostic ETKDGv3 trials failed. Altering one specified center produced a distinct stereoisomer that embedded in all three tests and was excluded.",
+  "original_diagnostics": [
+    {
+      "seed": 42,
+      "random_start": false,
+      "max_iterations": 250,
+      "embed_status": -1,
+      "counts": {
+        "INITIAL_COORDS": 109,
+        "FINAL_CHIRAL_BOUNDS": 138,
+        "CHECK_CHIRAL_CENTERS2": 3
+      }
+    },
+    {
+      "seed": 1,
+      "random_start": true,
+      "max_iterations": 250,
+      "embed_status": -1,
+      "counts": {
+        "FINAL_CHIRAL_BOUNDS": 237,
+        "CHECK_CHIRAL_CENTERS2": 13
+      }
+    },
+    {
+      "seed": 20261122,
+      "random_start": false,
+      "max_iterations": 250,
+      "embed_status": -1,
+      "counts": {
+        "INITIAL_COORDS": 110,
+        "FINAL_CHIRAL_BOUNDS": 135,
+        "CHECK_CHIRAL_CENTERS2": 5
+      }
+    }
+  ],
+  "bridge_stereoinversion_diagnostic_only": [
+    {
+      "seed": 42,
+      "random_start": false,
+      "max_iterations": 250,
+      "embed_status": 0,
+      "counts": {
+        "FINAL_CHIRAL_BOUNDS": 2
+      }
+    },
+    {
+      "seed": 1,
+      "random_start": true,
+      "max_iterations": 250,
+      "embed_status": 0,
+      "counts": {
+        "FINAL_CHIRAL_BOUNDS": 1
+      }
+    },
+    {
+      "seed": 20261122,
+      "random_start": false,
+      "max_iterations": 250,
+      "embed_status": 0,
+      "counts": {
+        "FINAL_CHIRAL_BOUNDS": 1
+      }
+    }
+  ],
+  "source_urls": {
+    "chembl": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL195.json",
+    "pubchem": "https://pubchem.ncbi.nlm.nih.gov/compound/6321299",
+    "pubchem_3d": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/6321299/SDF?record_type=3d"
+  },
+  "source_check": "Exact canonical ChEMBL structure and PubChem CID 6321299 match the archived InChIKey. PubChem returned HTTP 404 for the exact CID's 3D record on 2026-12-04.",
+  "coverage_of_prepared_panel": {
+    "prepared_total_including_previous": 578,
+    "scaffolds": 535,
+    "undocked_outside_prepared_panel": 24384,
+    "covered_outside_prepared_panel": 12188,
+    "coverage_pct_outside_prepared_panel": 49.98359580052493,
+    "threshold_tanimoto": 0.5,
+    "planned_579_coverage_pct_outside_panel": 50.0225566993397
+  }
+}

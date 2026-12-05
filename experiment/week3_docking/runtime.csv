@@ -1,0 +1,13 @@
+ligand_id,guest_start_utc,guest_finish_utc,elapsed_guest_seconds,execution_context
+iclepertin,2026-11-22T07:51:59Z,2026-11-22T08:15:05Z,1386,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"
+CHEMBL404856,2026-11-22T07:51:59Z,2026-11-22T08:12:55Z,1256,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"
+CHEMBL399144,2026-11-22T07:51:59Z,2026-11-22T08:14:17Z,1338,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"
+CHEMBL248920,2026-11-22T07:51:59Z,2026-11-22T08:14:46Z,1367,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"
+CHEMBL250784,2026-11-22T07:51:59Z,2026-11-22T08:13:01Z,1262,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"
+CHEMBL251775,2026-11-22T07:51:59Z,2026-11-22T08:18:35Z,1596,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"
+CHEMBL401195,2026-11-22T08:12:57Z,2026-11-22T08:36:21Z,1404,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"
+CHEMBL1314552,2026-11-22T08:13:04Z,2026-11-22T08:31:33Z,1109,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"
+CHEMBL1336897,2026-11-22T08:14:19Z,2026-11-22T08:28:09Z,830,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"
+CHEMBL1317922,2026-11-22T08:14:48Z,2026-11-22T08:28:42Z,834,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"
+CHEMBL3438200,2026-11-22T08:15:08Z,2026-11-22T08:26:45Z,697,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"
+CHEMBL2355069,2026-11-22T08:18:39Z,2026-11-22T08:37:23Z,1124,"Concurrent GNINA v1.1 CPU jobs on QEMU TCG; per-ligand wall time, including contention"

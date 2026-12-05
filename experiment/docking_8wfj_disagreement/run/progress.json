@@ -1,0 +1,14 @@
+{
+  "host_started_utc": "2026-12-05T12:20:56.560492+00:00",
+  "host_pid": 8460,
+  "workers": 5,
+  "ram_mb": 2816,
+  "scratch": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\disagreement_8wfj\\20261205T122056Z-d29b6af5",
+  "candidate_count": 40,
+  "guest_pid": 2752,
+  "updated_utc": "2026-12-05T15:01:03.085611+00:00",
+  "verified": 40,
+  "active": {},
+  "errors": {},
+  "planned": 40
+}

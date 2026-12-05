@@ -1,0 +1,10 @@
+{
+ "purpose": "Check whether ligands where the two activity models disagree can be posed in the 8WFJ pocket. This is a structural plausibility check, not a re-ranking: the 8WFJ control gate (AUROC 0.50 < 0.75) was not met, so docking scores stay out of the candidate ranking as the frozen protocol requires.",
+ "pool": 20158,
+ "admet_passed": 1014,
+ "undocked": 991,
+ "selected": 40,
+ "per_scaffold_cap": 1,
+ "rule": "Rank both models over the qualified pool, take the largest absolute rank gap, keep at most one molecule per Murcko scaffold.",
+ "already_docked_excluded": 592
+}

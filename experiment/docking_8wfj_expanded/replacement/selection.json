@@ -1,0 +1,40 @@
+{
+  "n_new": 1,
+  "n_ready": 1,
+  "n_total": 579,
+  "n_previous": 67,
+  "n_main_ready": 511,
+  "n_distinct_considered": 580,
+  "n_originally_considered": 579,
+  "candidate_csv_sha256": "29b2024cb2d024af4e298e84786a3fd747fc4b731a4eae612db191c5686ba7b3",
+  "main_candidates_sha256": "9625e9736ebb65e4b7fbb1ff5984288b53f457bb87c228583efe76460a64611e",
+  "recommended_panel_sha256": "f507f54c3f728558c2cc2a6f59f847c49ad8a2fc7ae6ba6328960e0078f9615b",
+  "replacement": {
+    "unavailable_id": "CHEMBL195",
+    "replacement_id": "CHEMBL1160156",
+    "panel_position": 469,
+    "assessed_after_retaining": 578,
+    "newly_covered_all_parents": 9,
+    "reason": "Highest incremental coverage among eligible prepared replacements for the failed candidate's otherwise absent scaffold."
+  },
+  "proposal_file": "../backup_proposal.json",
+  "proposal_sha256": "e26c5b6bf9eabeb673e72e15e0a451f2f516b2bbfe785b2ba01703ea8635f237",
+  "failure_file": "../preparation_resolution.json",
+  "failure_sha256": "1d386b2efc19b63ab773f1b1fe655444164ab5551b686055df79b53889754a07",
+  "preparation_failures": [],
+  "rdkit_version": "2026.03.6",
+  "seed": 20261122,
+  "geometry": "One ETKDGv3 conformer per source isomeric SMILES, explicit H, seed 20261122, one thread, MMFF94s optimization to convergence (maxIters=1000). The same function generates iclepertin's starting conformer. Source formal charges retained without pH-dependent protomer enumeration; an unspecified stereogenic element has one seeded spatial realization.",
+  "geometry_methods": {
+    "archived_protocol": 1
+  },
+  "realized_panel_coverage": {
+    "panel": 579,
+    "scaffolds": 536,
+    "covered_all": 12775,
+    "covered_unselected": 12196,
+    "unselected": 24383,
+    "percent_covered_unselected": 50.01845548127794,
+    "half_target_met": true
+  }
+}

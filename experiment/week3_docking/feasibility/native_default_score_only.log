@@ -1,0 +1,30 @@
+==============================
+*** Open Babel Warning  in PerceiveBondOrders
+  Failed to kekulize aromatic bonds in OBMol::PerceiveBondOrders
+
+              _             
+             (_)            
+   __ _ _ __  _ _ __   __ _ 
+  / _` | '_ \| | '_ \ / _` |
+ | (_| | | | | | | | | (_| |
+  \__, |_| |_|_|_| |_|\__,_|
+   __/ |                    
+  |___/                     
+
+gnina v1.1 master:e4cb380+   Built Dec 18 2023.
+gnina is based on smina and AutoDock Vina.
+Please cite appropriately.
+
+WARNING: No GPU detected. CNN scoring will be slow.
+Recommend running with single model (--cnn crossdock_default2018)
+or without cnn scoring (--cnn_scoring=none).
+
+Commandline: /mntbin/gnina -r /work/receptor.pdb -l /work/native.sdf --center_x 100.009 --center_y 110.370 --center_z 108.0845 --size_x 24 --size_y 24 --size_z 24 --seed 20261122 --exhaustiveness 4 --num_modes 5 --cnn_scoring rescore --no_gpu --cpu 2 --score_only
+## Name gauss(o=0,_w=0.5,_c=8) gauss(o=3,_w=2,_c=8) repulsion(o=0,_c=8) hydrophobic(g=0.5,_b=1.5,_c=8) non_dir_h_bond(g=-0.7,_b=0,_c=8) num_tors_div
+Affinity: -9.18603 (kcal/mol)
+CNNscore: 0.49048 
+CNNaffinity: 6.91685
+CNNvariance: 0.30917
+Intramolecular energy: -1.02484
+Term values, before weighting:
+## 9J8D_A1EBX_A_701_experimental_pose 83.21918 1850.15955 1.48292 42.90145 0.31726 0.00000

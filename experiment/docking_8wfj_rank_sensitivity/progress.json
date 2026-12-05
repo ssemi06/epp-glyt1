@@ -1,0 +1,14 @@
+{
+  "host_started_utc": "2026-12-05T10:46:31.840546+00:00",
+  "host_pid": 8924,
+  "workers": 4,
+  "ram_mb": 2304,
+  "scratch": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\rank_sensitivity_8wfj\\20261205T104631Z-435a69c7",
+  "candidate_count": 7,
+  "guest_pid": 12792,
+  "updated_utc": "2026-12-05T11:14:30.956329+00:00",
+  "verified": 7,
+  "active": {},
+  "errors": {},
+  "planned": 7
+}

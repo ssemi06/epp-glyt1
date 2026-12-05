@@ -1,0 +1,34 @@
+{
+  "jobs": [
+    {
+      "id": "9j8d_iclepertin",
+      "type": "redock",
+      "receptor": "../week3_docking/structure/receptor.pdb",
+      "ligand": "../week3_docking/structure/iclepertin_input.sdf",
+      "flags": ["--center_x", 100.009, "--center_y", 110.370, "--center_z", 108.0845,
+                "--size_x", 24, "--size_y", 24, "--size_z", 24, "--seed", 20261122,
+                "--exhaustiveness", 8, "--num_modes", 10, "--cnn_scoring", "rescore",
+                "--cnn", "crossdock_default2018", "--num_mc_saved", 12, "--no_gpu", "--cpu", 2]
+    },
+    {
+      "id": "8wfj_alx5407",
+      "type": "redock",
+      "receptor": "second_structure/receptor.pdb",
+      "ligand": "second_structure/alx5407_input.sdf",
+      "flags": ["--center_x", 95.907, "--center_y", 103.158, "--center_z", 103.078,
+                "--size_x", 24, "--size_y", 24, "--size_z", 24, "--seed", 20261122,
+                "--exhaustiveness", 8, "--num_modes", 10, "--cnn_scoring", "rescore",
+                "--cnn", "crossdock_default2018", "--num_mc_saved", 12, "--no_gpu", "--cpu", 2]
+    },
+    {
+      "id": "9j8d_fixed_scores",
+      "type": "fixed_pose_diagnostic",
+      "receptor": "../week3_docking/structure/receptor.pdb",
+      "ligand": "diagnostics/native_plus_archived.sdf",
+      "flags": ["--center_x", 100.009, "--center_y", 110.370, "--center_z", 108.0845,
+                "--size_x", 24, "--size_y", 24, "--size_z", 24, "--seed", 20261122,
+                "--cnn_scoring", "rescore", "--cnn", "crossdock_default2018",
+                "--no_gpu", "--cpu", 2, "--score_only"]
+    }
+  ]
+}

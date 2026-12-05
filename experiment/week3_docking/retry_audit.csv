@@ -1,0 +1,15 @@
+ligand_id,guest_ram_MiB,guest_swap_MiB,attempt_status,exit_code,elapsed_guest_seconds,disposition,configuration
+iclepertin,1600,0,exit_137_no_pose,137,1411,No scored pose retained. This attempt is excluded from production scoring.,default_ensemble_default_mc_minima
+CHEMBL404856,1600,0,exit_137_no_pose,137,1376,No scored pose retained. This attempt is excluded from production scoring.,default_ensemble_default_mc_minima
+CHEMBL399144,1600,0,stopped_to_move_to_swap_backed_guest,,,No scored pose retained. This attempt is excluded from production scoring.,default_ensemble_default_mc_minima
+CHEMBL1314552,1050,0,stopped_to_move_to_swap_backed_guest,,,No scored pose retained. This attempt is excluded from production scoring.,default_ensemble_default_mc_minima
+CHEMBL1336897,1050,0,exit_137_no_pose,137,1098,No scored pose retained. This attempt is excluded from production scoring.,default_ensemble_default_mc_minima
+CHEMBL1317922,1050,0,stopped_to_move_to_swap_backed_guest,,,No scored pose retained. This attempt is excluded from production scoring.,default_ensemble_default_mc_minima
+CHEMBL399144,1050,0,stopped_to_move_to_swap_backed_guest,,,No scored pose retained. This attempt is excluded from production scoring.,default_ensemble_default_mc_minima
+CHEMBL248920,1050,0,stopped_to_move_to_swap_backed_guest,,,No scored pose retained. This attempt is excluded from production scoring.,default_ensemble_default_mc_minima
+iclepertin,3600,10240,stopped_before_retained_pose_for_uniform_cpu_protocol,,,No retained pose or candidate/control score was inspected before the uniform CNN and MC-budget revision.,default_ensemble_default_mc_minima
+CHEMBL404856,3600,10240,stopped_before_retained_pose_for_uniform_cpu_protocol,,,No retained pose or candidate/control score was inspected before the uniform CNN and MC-budget revision.,default_ensemble_default_mc_minima
+CHEMBL399144,3600,10240,stopped_before_retained_pose_for_uniform_cpu_protocol,,,No retained pose or candidate/control score was inspected before the uniform CNN and MC-budget revision.,default_ensemble_default_mc_minima
+CHEMBL248920,3600,10240,stopped_before_retained_pose_for_uniform_cpu_protocol,,,No retained pose or candidate/control score was inspected before the uniform CNN and MC-budget revision.,default_ensemble_default_mc_minima
+CHEMBL1336897,3600,10240,stopped_before_retained_pose_for_uniform_cpu_protocol,,,No retained pose or candidate/control score was inspected before the uniform CNN and MC-budget revision.,default_ensemble_default_mc_minima
+CHEMBL250784,3600,10240,stopped_before_retained_pose_for_uniform_cpu_protocol,,,No retained pose or candidate/control score was inspected before the uniform CNN and MC-budget revision.,default_ensemble_default_mc_minima

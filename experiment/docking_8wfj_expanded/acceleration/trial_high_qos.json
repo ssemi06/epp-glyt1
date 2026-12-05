@@ -1,0 +1,22 @@
+{
+  "observer_pid": 988,
+  "source": "Windows GetProcessInformation ProcessPowerThrottling readback, verified per-QEMU executable and initrd; AC via GetSystemPowerStatus.",
+  "verified_utc": "2026-12-04T06:19:20.824161+00:00",
+  "full_pool_observations": 288,
+  "unhealthy_full_pool_observations": 0,
+  "main_pid": 3776,
+  "side_pid": 6328,
+  "main_readback": {
+    "control": 1,
+    "state": 0,
+    "high": true,
+    "scratch": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\exploratory_expanded\\20261204T045629Z-c6b1810f\\queue.cpio"
+  },
+  "side_readback": {
+    "control": 1,
+    "state": 0,
+    "high": true,
+    "scratch": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\sidecar_8wfj\\tranche_0002\\20261204T061918Z-92c209af\\queue.cpio"
+  },
+  "last_readback_utc": "2026-12-04T08:10:30.923692+00:00"
+}

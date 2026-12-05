@@ -1,0 +1,21 @@
+{
+  "host_started_utc": "2026-12-05T03:31:29.472824+00:00",
+  "host_pid": 21916,
+  "workers": 8,
+  "ram_mb": 5120,
+  "scratch": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\exploratory_expanded\\20261205T033129Z-76540703",
+  "candidate_count": 46,
+  "guest_pid": 2116,
+  "updated_utc": "2026-12-05T06:32:28.155613+00:00",
+  "verified": 511,
+  "active": {},
+  "errors": {},
+  "planned": 511,
+  "stage": "complete_with_input_failure",
+  "planned_new": 512,
+  "verified_new": 511,
+  "unavailable_ids": [
+    "CHEMBL195"
+  ],
+  "combined_poses": 5780
+}

@@ -1,0 +1,4 @@
+molecule_id,panel_position,qualified_rank,rf_pic50,smiles,scaffold,newly_represented_at_0_50,week1_positions,input_source,geometry_method,formal_charge,unspecified_stereo_count,sdf_file,sdf_sha256
+CHEMBL1706999,425,5118,7.251244225402282,CCS(=O)(=O)N1CC(=O)N(c2ccc(Cl)cc2)C(C)(C(=O)NC2CCCCC2)C1,O=C(NC1CCCCC1)C1CNCC(=O)N1c1ccccc1,11,,generated,archived_protocol,0,1,inputs/CHEMBL1706999.sdf,87f052125db98392750b0dccca96d8a03ec243b7bcac27e9dad2e14f4959b5a6
+CHEMBL3460203,424,4299,7.284790870424936,COCC(NC(=O)c1cccnc1)c1cccc(C(F)(F)F)c1,O=C(NCc1ccccc1)c1cccnc1,11,,generated,archived_protocol,0,1,inputs/CHEMBL3460203.sdf,ee9fba0f99211094e741308b7afb9a3ed9bbbbac022f956bd52cceff00d5970c
+CHEMBL1370322,423,4243,7.287963800755906,CCC1CCCCN1S(=O)(=O)c1ccc(S(=O)(=O)N2CCN(S(=O)(=O)CC)CC2)cc1,O=S(=O)(c1ccc(S(=O)(=O)N2CCNCC2)cc1)N1CCCCC1,11,,generated,archived_protocol,0,1,inputs/CHEMBL1370322.sdf,eb24f13573e5e0815dd1240ad51be27290fd6b646c16c82db1b50a961ab37e2c

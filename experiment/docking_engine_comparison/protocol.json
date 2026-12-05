@@ -1,0 +1,142 @@
+{
+  "stage": "F-2",
+  "frozen_utc": "2026-11-22 14:36:56 UTC",
+  "scope": "8WFJ control validation only",
+  "question": "Does a separate AutoDock Vina search reproduce the bound ALX-5407 pose and order the four F-1 measured GlyT1 controls?",
+  "receptor": "8WFJ rigid protein, same coordinates as F-1",
+  "native": {
+    "id": "ALX-5407",
+    "input": "independent conformer; measured reference coordinates used for assessment only",
+    "output": "poses/ALX-5407.pdbqt"
+  },
+  "controls": [
+    "CHEMBL2324158",
+    "CHEMBL2324481",
+    "CHEMBL2324167",
+    "CHEMBL2324484"
+  ],
+  "unmeasured_candidates": [],
+  "search": {
+    "engine": "AutoDock Vina 1.2.7",
+    "binary_sha256": "e0c4b2715e0c1a74f6e92d0f3be0328ac97542eafbc111e6b1efad897a73cce5",
+    "score": "vina",
+    "center_A": [
+      95.907,
+      103.158,
+      103.078
+    ],
+    "box_A": [
+      24,
+      24,
+      24
+    ],
+    "exhaustiveness": 8,
+    "num_modes": 10,
+    "energy_range_kcal_mol": 10,
+    "seed": 20261122,
+    "cpu_per_job": 2,
+    "max_evals": 0,
+    "min_rmsd_A": 1,
+    "spacing_A": 0.375
+  },
+  "ranking": {
+    "vina": "Mode 1, most favorable affinity, ascending kcal/mol",
+    "gnina": "F-1 first emitted CNNscore-ranked pose, descending CNNaffinity",
+    "consensus": "Mean of two within-panel ranks, rank 1 best; average ranks for ties",
+    "methods": [
+      "vina",
+      "gnina",
+      "consensus"
+    ]
+  },
+  "criteria": {
+    "structural": "ALX-5407 first emitted pose, symmetry-aware heavy-atom RMSD in fixed receptor frame <=2.0 Angstrom; best RMSD among all emitted modes is diagnostic only",
+    "functional": "Four strong-weak pair comparisons AUROC >=0.75 and both prespecified matched strong/weak pairs must be strict wins. All-pair ties contribute 0.5. Matched ties fail.",
+    "joint": "Vina requires its native gate and functional gate. Consensus requires both engines' native gates and its own functional gate.",
+    "pairs": [
+      [
+        "CHEMBL2324158",
+        "CHEMBL2324481"
+      ],
+      [
+        "CHEMBL2324167",
+        "CHEMBL2324484"
+      ]
+    ]
+  },
+  "diagnostics": [
+    "Spearman correlations on four controls are descriptive; in-panel evaluation only.",
+    "Compare top-pose residue contacts using the same receptor heavy atoms within 4.0 Angstrom, plus empirical minimizedAffinity at the unchanged F-1 top pose. The four GNINA empirical values are known before this run. These descriptive checks cannot replace the frozen endpoints."
+  ],
+  "decision": "Run all five controls regardless of redocking, retain all outcomes, and keep unmeasured nominees outside this comparison.",
+  "sources": [
+    "https://github.com/forlilab/AutoDock-Vina/releases/tag/v1.2.7",
+    "https://www.rcsb.org/structure/8WFJ"
+  ],
+  "prior_inputs": [
+    {
+      "path": "experiment/docking_8wfj/protocol.json",
+      "sha256": "cbb4298c096fe1d7c7edc1d955a3a932a42f7bf005774a8b31a56ae148f775c6"
+    },
+    {
+      "path": "experiment/docking_8wfj/control_top_poses.csv",
+      "sha256": "ab4e0fd9302a04dfd1bb757c0b283647c3e030640604244fa0d5bf47aaf03477"
+    },
+    {
+      "path": "experiment/docking_8wfj/pose_scores.csv",
+      "sha256": "f2119e16ebf7a481439d41067462d838f085ba0d4d3839ee5302eeb39d29275e"
+    },
+    {
+      "path": "experiment/docking_8wfj/poses/CHEMBL2324158.sdf",
+      "sha256": "eda7d49535e19fe152636bea58b34f9d2ddd70d0b41069f59080e3f5e8242560"
+    },
+    {
+      "path": "experiment/docking_8wfj/poses/CHEMBL2324167.sdf",
+      "sha256": "a3cce1acdc04419ba13fbe81581335a93eff70b67478df2fee43d828da6f026f"
+    },
+    {
+      "path": "experiment/docking_8wfj/poses/CHEMBL2324481.sdf",
+      "sha256": "00384ff206caa5df70df5022e00b390d6820d83dc180604087c41e91663f440e"
+    },
+    {
+      "path": "experiment/docking_8wfj/poses/CHEMBL2324484.sdf",
+      "sha256": "3914ddd633bdd145dcb80023e0dda0acda89c943f77d886bee0ccdba911a1f65"
+    },
+    {
+      "path": "experiment/docking_validation_followup/controls/panel.csv",
+      "sha256": "bac2b4c7c6c1f3980dba76cd1c6cf0b53ac719e80dc66667fbda0a83c2a9675e"
+    },
+    {
+      "path": "experiment/docking_validation_followup/controls/CHEMBL2324158.sdf",
+      "sha256": "2f08a731ca93107e72f8248a55ffe86fa7d778e6367f82ca9b125dbe3db5feae"
+    },
+    {
+      "path": "experiment/docking_validation_followup/controls/CHEMBL2324167.sdf",
+      "sha256": "b3b1af9d04ade1ff4a6707a564a862c509662b2e7d644ab13e4caabc80fb04ca"
+    },
+    {
+      "path": "experiment/docking_validation_followup/controls/CHEMBL2324481.sdf",
+      "sha256": "e6a6a79714e846ebfbf839622084f64cad2e1b0c1563bb06cbb90c4c8703a10a"
+    },
+    {
+      "path": "experiment/docking_validation_followup/controls/CHEMBL2324484.sdf",
+      "sha256": "32e1962189e1ec4951edce0d4c0e5959092dccd3c43fdf88e2f7d04e1095c761"
+    },
+    {
+      "path": "experiment/docking_validation_followup/second_structure/receptor.pdb",
+      "sha256": "a7d656033f3b7c3ee83d10086015dc012d828c1c0a609ba74960936b518b0d8e"
+    },
+    {
+      "path": "experiment/docking_validation_followup/second_structure/alx5407_native.sdf",
+      "sha256": "05fb73b1669e95039c3fba2caf22e569f51c65aa9db72f03fe4caa6b9db84a2d"
+    },
+    {
+      "path": "experiment/docking_validation_followup/second_structure/alx5407_input.sdf",
+      "sha256": "bc5bb9ef57f9635ac05b73f0c3b2b0b97a669b4cf8a83d751f35c38bf0aa5c14"
+    },
+    {
+      "path": "experiment/docking_validation_followup/structural_summary.csv",
+      "sha256": "d551fc185ab908690cf595ef74f22d613d0c94cef826a451a4974797230cf5d2"
+    }
+  ]
+}

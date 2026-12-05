@@ -1,0 +1,20 @@
+{
+  "control_source": "All curated ChEMBL 37 human GlyT1 uptake structures, retaining original validation/test split, one exact nM IC50 measurement and fully specified RDKit potential stereochemistry.",
+  "thresholds_nM": {
+    "strong_at_or_below": 100,
+    "weak_at_or_above": 500
+  },
+  "assay_selection": "Select one assay with the greatest smaller-class count, ties by assay ID. Require at least three parents per class.",
+  "control_pairing": "Greedy matching of three disjoint strong/weak pairs by highest whole-parent achiral Morgan r2/2048 Tanimoto, then smallest absolute RDKit MolWt difference, then ascending numerical strong and weak ChEMBL ID.",
+  "assay_id": "CHEMBL924334",
+  "document_id": "CHEMBL1139759",
+  "published_assay": "Walter et al., same human BE(2)-C cell [14C]glycine reuptake protocol; the weak group is relatively weaker in that functional assay.",
+  "source_article": "https://doi.org/10.1016/j.bmcl.2007.06.074",
+  "source_assay": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL924334.json",
+  "separation": "The frozen 2D models did not train on these control structures; their validation/test split labels are preserved. Derivation of GNINA training data was not audited for overlaps.",
+  "candidate_source": "Union of all positions in both primary Week-1 panels, with shared IDs prepared and scored once.",
+  "geometry": "One ETKDGv3 conformer per source isomeric SMILES, explicit H, seed 20261122, one thread, MMFF94s optimization to convergence (maxIters=1000). The same function generates iclepertin's starting conformer. Source formal charges retained without pH-dependent protomer enumeration; an unspecified stereogenic element has one seeded spatial realization.",
+  "rdkit_version": "2026.03.6",
+  "control_parents": 6,
+  "candidate_parents": 5
+}

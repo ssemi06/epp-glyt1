@@ -1,0 +1,28 @@
+{
+  "n_new": 512,
+  "n_ready": 511,
+  "n_total": 579,
+  "n_previous": 67,
+  "preparation_failures": [
+    {
+      "molecule_id": "CHEMBL195",
+      "panel_position": "469",
+      "qualified_rank": "12261",
+      "smiles": "CN1[C@@H]2CC[C@@H]1CC(OC(=O)C(CO)c1ccccc1)C2",
+      "error": "Both ETKDGv3 starting methods failed for CHEMBL195"
+    }
+  ],
+  "n_total_scaffolds": 536,
+  "n_new_scaffolds": 512,
+  "candidate_csv_sha256": "9625e9736ebb65e4b7fbb1ff5984288b53f457bb87c228583efe76460a64611e",
+  "recommended_panel_sha256": "f507f54c3f728558c2cc2a6f59f847c49ad8a2fc7ae6ba6328960e0078f9615b",
+  "previous_candidates_sha256": "18434ec5744f3c50cfbb5ac0d18817a3a8805f15262bda6ad8adaea5e7498a74",
+  "rdkit_version": "2026.03.6",
+  "geometry": "One ETKDGv3 conformer per source isomeric SMILES, explicit H, seed 20261122, one thread, MMFF94s optimization to convergence (maxIters=1000). The same function generates iclepertin's starting conformer. Source formal charges retained without pH-dependent protomer enumeration; an unspecified stereogenic element has one seeded spatial realization.",
+  "seed": 20261122,
+  "geometry_retry": "After an embedding failure, retry ETKDGv3 with Cartesian random coordinates and the same seed. After MMFF94s failure, reproduce the same embed. Retry MMFF94s with a 5000-iteration limit. All retries require convergence and stereochemical readback checking.",
+  "geometry_methods": {
+    "archived_protocol": 511
+  },
+  "parents_with_unspecified_stereo": 130
+}

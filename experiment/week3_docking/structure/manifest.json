@@ -1,0 +1,57 @@
+{
+  "pdb": "9J8D",
+  "structure_url": "https://www.rcsb.org/structure/9J8D",
+  "primary_paper": "https://doi.org/10.1038/s41467-025-57613-z",
+  "experiment": "Single-particle cryo-EM, human GlyT1 inward-facing iclepertin-bound state; 3.0 angstrom resolution.",
+  "source_urls_and_uncompressed_sha256": {
+    "9j8d.cif.gz": [
+      "https://files.rcsb.org/download/9J8D.cif",
+      "18702e96f137c01023c34303868005a60ceef7e84ba7a207d7a9c42ebdb5f6c9"
+    ],
+    "A1EBX.cif": [
+      "https://files.rcsb.org/ligands/download/A1EBX.cif",
+      "ffa177c691b63b8b7206956718e300ec41123093ed0ac8365e68ef0209f29f2f"
+    ]
+  },
+  "protein_atoms": 4224,
+  "modeled_residues": 530,
+  "kept_ions": {
+    "CL": 1,
+    "NA": 2
+  },
+  "receptor": "Rigid deposited author chain A plus both sodium ions and chloride with their ionic charges. The ligand, three non-pocket cholesterols and four waters are removed. No missing residues or side chains are rebuilt. The deposited receptor PDB has no added H; GNINA handles receptor hydrogens on reading.",
+  "hetero_component_min_native_ligand_distance_A": {
+    "CL A 702": 6.87,
+    "CLR A 703": 21.139,
+    "CLR A 704": 17.898,
+    "CLR A 705": 19.088,
+    "NA A 706": 4.577,
+    "NA A 707": 3.538,
+    "HOH A 801": 7.577,
+    "HOH A 802": 21.571,
+    "HOH A 803": 15.782,
+    "HOH A 804": 18.508
+  },
+  "ligand": "Iclepertin, A1EBX, label chain B, author chain A residue 701",
+  "iclepertin_ccd_stereo_smiles": "C[C@H](C(F)(F)F)Oc1ccc(cc1C(=O)N2C[C@@H]3C[C@@]3(C2)c4cc(on4)C(F)(F)F)S(=O)(=O)C",
+  "inchi_key": "MYHDQTVHHMSLEF-DDBGAENHSA-N",
+  "native_heavy_atoms": 34,
+  "native_heavy_bonds": 37,
+  "native_atom_mapping": "Use deposited atom order and coordinates. Join CCD elements, charges and bond orders by atom names. The coordinate-derived isomeric molecular graph and stereo agree with CCD SMILES and InChIKey.",
+  "starting_pose": "Independent CCD stereochemical SMILES input to ETKDGv3, seed 20261122, one MMFF94s-minimized conformer.",
+  "native_heavy_atom_spans_A": [
+    12.132,
+    9.116,
+    10.527
+  ],
+  "native_box_midpoint_A": [
+    100.009,
+    110.37,
+    108.0845
+  ],
+  "outputs_sha256": {
+    "receptor.pdb": "5af973246b6bd4223585e76d8130e37f367e069aacf928d73fbb271c0fccd570",
+    "iclepertin_native.sdf": "55b96866119c1936ac454d2ade00ccf031ae5f9b5133a54811cb6d5db13fbb37",
+    "iclepertin_input.sdf": "7c2d49424f7dec46f61e42005a1abe1f985a4bb746689016ed3875a646bd5e67"
+  }
+}

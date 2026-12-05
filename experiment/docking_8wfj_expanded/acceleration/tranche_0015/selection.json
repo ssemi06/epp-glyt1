@@ -1,0 +1,12 @@
+{
+  "n_total": 3,
+  "n_ready": 3,
+  "n_new": 3,
+  "candidate_csv_sha256": "fd7d79711e28b254c8ff1931049e1202f0664bf2e89ec1d96e8f257a8a7a6c67",
+  "source_candidate_csv_sha256": "9625e9736ebb65e4b7fbb1ff5984288b53f457bb87c228583efe76460a64611e",
+  "positions_1based": [
+    361,
+    360,
+    359
+  ]
+}

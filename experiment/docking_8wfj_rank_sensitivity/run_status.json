@@ -1,0 +1,24 @@
+{
+  "started_utc": "2026-12-05T10:46:31.139659+00:00",
+  "supervisor_pid": 8924,
+  "log": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\rank_sensitivity_8wfj\\supervisor-76fb4468a027.log",
+  "molecules": [
+    "CHEMBL151463",
+    "CHEMBL2356493",
+    "CHEMBL4520803",
+    "CHEMBL4545680",
+    "CHEMBL4558027",
+    "CHEMBL4991028",
+    "CHEMBL86546"
+  ],
+  "workers": 4,
+  "ram_mb": 2304,
+  "stage": "complete",
+  "sleep_hold": false,
+  "attempt": 1,
+  "active_workers": 4,
+  "updated_utc": "2026-12-05T10:46:31.139861+00:00",
+  "verified": 7,
+  "poses": 70,
+  "finished_utc": "2026-12-05T11:14:31.039315+00:00"
+}

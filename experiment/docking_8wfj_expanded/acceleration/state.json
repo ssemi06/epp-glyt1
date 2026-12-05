@@ -1,0 +1,12 @@
+{
+  "host_pid": 20992,
+  "started_utc": "2026-12-04T06:19:16.627028+00:00",
+  "workers": 3,
+  "ram_mb": 1792,
+  "stage": "drained",
+  "current_tranche": null,
+  "four_worker_trial": false,
+  "updated_utc": "2026-12-05T03:00:14.727542+00:00",
+  "verified": 159,
+  "reason": "coordinator_drain"
+}

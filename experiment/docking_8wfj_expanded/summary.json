@@ -1,0 +1,26 @@
+{
+  "receptor": "8WFJ",
+  "engine": "GNINA v1.1",
+  "ligands": 579,
+  "status": "complete_with_replacement",
+  "planned_ligands": 579,
+  "audit_ligands": 580,
+  "original_ligands": 67,
+  "new_requested": 512,
+  "new_ligands": 512,
+  "unavailable_ids": [
+    "CHEMBL195"
+  ],
+  "replacement_ids": [
+    "CHEMBL1160156"
+  ],
+  "scaffolds": 536,
+  "poses": 5790,
+  "rank_by": "Full-precision CNNaffinity of the first pose in GNINA CNNscore order, descending.",
+  "poses_outside_box_by_more_than_0_01_A": 0,
+  "top_poses_outside_box_by_more_than_0_01_A": 0,
+  "reference_control_AUROC": 0.5,
+  "reference_matched_wins_out_of_2": 1,
+  "panel_sha256": "f507f54c3f728558c2cc2a6f59f847c49ad8a2fc7ae6ba6328960e0078f9615b",
+  "ranking_sha256": "e1d22b25ce8f0f8ed1d71660b0aaa076ecd07ddb1a1b98039ef8a5e0e87a9421"
+}

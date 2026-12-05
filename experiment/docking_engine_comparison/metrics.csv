@@ -1,0 +1,4 @@
+method,auc,matched_wins,matched_pairs,score_ties,spearman_pIC50,functional_pass
+vina,0.5,1,2,0,0.39999999999999997,False
+gnina,0.5,1,2,0,0.39999999999999997,False
+consensus,0.5,1,2,0,0.39999999999999997,False

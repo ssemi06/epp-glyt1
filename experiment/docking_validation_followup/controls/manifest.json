@@ -1,0 +1,17 @@
+{
+  "training_rows_checked": 213,
+  "distinct_training_stereo_blind_parents": 201,
+  "scope": "Four previously undocked parents from one N-propylsulfonylpiperazine-benzamide series. One exact human GlyT1a/JAR-cell uptake assay in Cioffi et al. (2013). This series and publication differ from the week-3 Walter et al. controls. Labels select measured controls; no GNINA predictions enter selection.",
+  "assay": "https://www.ebi.ac.uk/chembl/api/data/assay/CHEMBL2328380.json",
+  "paper": "https://doi.org/10.1016/j.bmcl.2013.01.006",
+  "pubmed": "https://pubmed.ncbi.nlm.nih.gov/23380375/",
+  "provenance_discrepancy": "Primary article reports [14C]glycine; the ChEMBL assay description says [3H]glycine. The human JAR uptake endpoint and all four concentrations were cross-checked against the publication.",
+  "exclusion": "Drop stereo-blind connectivity matches to all 213 parameter-training structures and all 11 prior candidate/control parents, unresolved stereo, other ChEMBL quality flags, non-exact values, intermediate values, and parents without the specified single aliphatic tertiary-amine site. All four chemical structures have records in the same assay.",
+  "curation_exception": "Two strong compounds were excluded from the original 2D corpus solely because their structures occurred in multiple assay contexts. For this single-assay ranking, only the named assay's exact measurement is used once, not an across-context aggregation or corroboration. The two weak parents previously belonged to the 2D validation split; their labels were used in 2D model selection. Related analogs from this paper are present in the 2D corpus. GNINA training overlaps have not been fully audited.",
+  "microstate_model": "Common +1 hypothesis on the nonsulfonylated piperazine nitrogen, once per input. Remaining aniline, amide and sulfonamide groups retain the deposited state. No experimental microscopic pKa or bound-state protonation is assigned. A second saturated tertiary amine (e.g., compound 38) fails the one-site comparability rule.",
+  "pairing": "Choose disjoint pairs by descending achiral whole-parent Morgan(radius=2,2048 bits) Tanimoto, then ascending absolute molecular-weight difference and numeric strong/weak ChEMBL IDs. Uses source parents for similarity; all docking inputs use the +1 hypothesis.",
+  "challenge": "Top CNNscore pose per ligand, compare its CNNaffinity. At least 3/4 cross-class concordance with half credit for ties and both prespecified matched pairs strictly strong > weak. Only run if parent validation gates permit. Two matched pairs are a small chemical-series challenge, not a population estimate.",
+  "geometry": "Same archived ligand_from_smiles helper. Generate one ETKDGv3 conformer from the charged SMILES at a common fixed seed and minimize with MMFF94s.",
+  "seed": 20261122,
+  "rdkit": "2026.03.6"
+}

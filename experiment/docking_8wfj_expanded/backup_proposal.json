@@ -1,0 +1,44 @@
+{
+  "status": "proposed only",
+  "unusable_id": "CHEMBL195",
+  "rdkit": "2026.03.6",
+  "threshold": 0.5,
+  "source_panel_size": 579,
+  "existing_docked": 67,
+  "backup_id": "CHEMBL1160156",
+  "qualified_rank": 9463,
+  "rf_pic50": 7.117262460916048,
+  "smiles": "CC(C(=O)OC1CC2CCC(C1)N2C)c1ccc(Cl)cc1",
+  "scaffold": "O=C(Cc1ccccc1)OC1CC2CCC(C1)N2",
+  "newly_covered_parents": 9,
+  "eligible_ties_at_max_gain": 1,
+  "etkdg_seed": 20261122,
+  "original_3d_protocol_passed": true,
+  "retained_only": {
+    "panel": 578,
+    "scaffolds": 535,
+    "covered_all": 12766,
+    "covered_unselected": 12188,
+    "unselected": 24384,
+    "percent_covered_unselected": 49.98359580052493,
+    "half_target_met": false
+  },
+  "original_panel": {
+    "panel": 579,
+    "scaffolds": 536,
+    "covered_all": 12776,
+    "covered_unselected": 12197,
+    "unselected": 24383,
+    "percent_covered_unselected": 50.0225566993397,
+    "half_target_met": true
+  },
+  "proposed_panel": {
+    "panel": 579,
+    "scaffolds": 536,
+    "covered_all": 12775,
+    "covered_unselected": 12196,
+    "unselected": 24383,
+    "percent_covered_unselected": 50.01845548127794,
+    "half_target_met": true
+  }
+}

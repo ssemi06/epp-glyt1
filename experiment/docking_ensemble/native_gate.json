@@ -1,0 +1,11 @@
+{
+  "structural_pass": false,
+  "top_rmsd_A": 5.98506082823283,
+  "cutoff_A": 2,
+  "best_mode": 2,
+  "best_rmsd_A": 1.1653648885775691,
+  "modes": 10,
+  "modes_within_cutoff": 2,
+  "native_pose_sha256": "9ed15932612b5d3fed76282994296c8c8f544a0b158ecbb0cd20a412c1841085",
+  "protocol_sha256": "78a73e3cbd747c0ddaef5ab7abfbbe799410355be432a469f612cafcc9280c89"
+}

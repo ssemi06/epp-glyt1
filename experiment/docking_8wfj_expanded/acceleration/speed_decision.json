@@ -1,0 +1,167 @@
+{
+  "updated_utc": "2026-12-04T08:10:48.374225+00:00",
+  "selected_steady_side_workers": 3,
+  "default": 3,
+  "pilot": "tranche_0001",
+  "trial": "tranche_0002",
+  "method": "Use fully occupied, post-HighQoS 20-second intervals. Sum fitted reference seconds divided by actual ligand elapsed seconds for all live validated searches. Aggregate main and side work rates assume uniform work within each ligand; separate molecule cohorts and one three-ligand pilot limit causal interpretation.",
+  "reference_model": {
+    "trained_n": 67,
+    "features": [
+      "intercept",
+      "heavy_atoms",
+      "rotatable_bonds"
+    ],
+    "coefficients": [
+      -688.736183565275,
+      54.21010118386732,
+      133.65189644348186
+    ],
+    "leave_one_out_pearson": 0.8114,
+    "leave_one_out_mae_seconds": 188.2
+  },
+  "pilot_metrics": {
+    "full_pool_window_utc": [
+      "2026-12-04T05:58:37.685000+00:00",
+      "2026-12-04T06:09:14+00:00"
+    ],
+    "high_qos_verified_utc": "2026-12-04T05:58:37.685+00:00",
+    "full_pool_minutes": 10.61,
+    "observed_side_wall_minutes": 26.05,
+    "side_jobs": 3,
+    "reference_predicted_side_wall_minutes": 22.73,
+    "predicted_side_reference_job_minutes": 44.34,
+    "observed_side_jobs_per_hour": 6.91,
+    "side_guest_seconds": 3603,
+    "unique_validated_jobs_contributing": 11,
+    "validated_coverage": 1.0,
+    "normalized_reference_seconds_per_host_second": 6.2472,
+    "half_rates": [
+      6.3149,
+      6.1795
+    ],
+    "main_and_side_reference_rates": [
+      4.097,
+      2.1502
+    ],
+    "resources": {
+      "samples": 14,
+      "observer_samples": 7,
+      "independent_30s_samples": 7,
+      "ac_observations": 7,
+      "all_on_ac": true,
+      "host_cpu_percent": {
+        "n": 14,
+        "min": 65.2,
+        "max": 88.8,
+        "p90": 88.42,
+        "median": 79.55
+      },
+      "available_gib": {
+        "n": 14,
+        "min": 3.08,
+        "max": 3.47,
+        "p90": 3.333,
+        "median": 3.206
+      },
+      "pages_in_sec": {
+        "n": 14,
+        "min": 3.4,
+        "max": 230.9,
+        "p90": 134.322,
+        "median": 76.404
+      },
+      "pages_out_sec": {
+        "n": 14,
+        "min": 0.0,
+        "max": 493.577,
+        "p90": 26.17,
+        "median": 0.0
+      },
+      "paging_file_percent": {
+        "n": 7,
+        "min": 1.418,
+        "max": 1.651,
+        "p90": 1.651,
+        "median": 1.651
+      }
+    }
+  },
+  "trial_metrics": {
+    "full_pool_window_utc": [
+      "2026-12-04T06:19:35+00:00",
+      "2026-12-04T07:55:28+00:00"
+    ],
+    "high_qos_verified_utc": "2026-12-04T06:19:20.824161+00:00",
+    "full_pool_minutes": 95.88,
+    "observed_side_wall_minutes": 111.15,
+    "side_jobs": 15,
+    "reference_predicted_side_wall_minutes": 83.63,
+    "predicted_side_reference_job_minutes": 321.65,
+    "observed_side_jobs_per_hour": 8.1,
+    "side_guest_seconds": 25438,
+    "unique_validated_jobs_contributing": 36,
+    "validated_coverage": 0.8993,
+    "normalized_reference_seconds_per_host_second": 6.7083,
+    "half_rates": [
+      6.8739,
+      6.5074
+    ],
+    "main_and_side_reference_rates": [
+      3.6097,
+      3.0986
+    ],
+    "resources": {
+      "samples": 287,
+      "observer_samples": 287,
+      "independent_30s_samples": 0,
+      "ac_observations": 287,
+      "all_on_ac": true,
+      "host_cpu_percent": {
+        "n": 287,
+        "min": 46.0,
+        "max": 88.3,
+        "p90": 87.1,
+        "median": 77.3
+      },
+      "available_gib": {
+        "n": 287,
+        "min": 2.682,
+        "max": 4.053,
+        "p90": 3.963,
+        "median": 3.737
+      },
+      "pages_in_sec": {
+        "n": 287,
+        "min": 0.0,
+        "max": 6681.329,
+        "p90": 212.089,
+        "median": 1.747
+      },
+      "pages_out_sec": {
+        "n": 287,
+        "min": 0.0,
+        "max": 597.125,
+        "p90": 2.446,
+        "median": 0.0
+      },
+      "paging_file_percent": {
+        "n": 287,
+        "min": 4.587,
+        "max": 6.31,
+        "p90": 5.889,
+        "median": 5.604
+      }
+    }
+  },
+  "aggregate_gain_percent": 7.38,
+  "half_gains_percent": [
+    8.85,
+    5.31
+  ],
+  "reasons": [
+    "The estimated aggregate gain is below 8% or either half gains less than 3%.",
+    "Trial page-input traffic rose above the comparison bound.",
+    "Trial paging-file usage grew over one percentage point."
+  ]
+}

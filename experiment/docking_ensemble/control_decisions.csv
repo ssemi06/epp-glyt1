@@ -1,0 +1,5 @@
+molecule_id,pair,role,ic50_nM,docked_9j8d,status
+CHEMBL2324158,1,strong,15.1,False,not_run_structural_gate_failed
+CHEMBL2324481,1,weak,2445.0,False,not_run_structural_gate_failed
+CHEMBL2324167,2,strong,22.7,False,not_run_structural_gate_failed
+CHEMBL2324484,2,weak,661.0,False,not_run_structural_gate_failed

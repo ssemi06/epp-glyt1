@@ -1,0 +1,14 @@
+{
+  "host_started_utc": "2026-12-04T10:05:38.533634+00:00",
+  "host_pid": 20992,
+  "workers": 3,
+  "ram_mb": 1792,
+  "scratch": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\sidecar_8wfj\\tranche_0004\\20261204T100538Z-44cb31e2",
+  "candidate_count": 15,
+  "guest_pid": 5336,
+  "updated_utc": "2026-12-04T12:07:24.964230+00:00",
+  "verified": 15,
+  "active": {},
+  "errors": {},
+  "planned": 15
+}

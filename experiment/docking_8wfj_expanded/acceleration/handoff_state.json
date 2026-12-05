@@ -1,0 +1,56 @@
+{
+  "phase": "complete",
+  "updated_utc": "2026-12-05T06:32:43.364104+00:00",
+  "watcher_pid": 15592,
+  "watcher_created": 1796364293.3232188,
+  "paused_by_user": false,
+  "last_error": "PermissionError(13, 'Permission denied')",
+  "last_error_utc": "2026-12-05T05:33:53.222529+00:00",
+  "reason": "frontier guard",
+  "drain_started_at": 1796437935.399648,
+  "last_side_watch_launch": 1796437946.856681,
+  "retiring": {
+    "host": [
+      13752,
+      1796360188.3746428
+    ],
+    "guest": [
+      3776,
+      1796360189.6787467
+    ]
+  },
+  "retiring_scratch": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\exploratory_expanded\\20261204T045629Z-c6b1810f",
+  "retired_utc": "2026-12-05T03:30:33.327720+00:00",
+  "retired_partial_jobs": {
+    "CHEMBL3218882": {
+      "started_utc": "2026-12-05T03:10:42.585094+00:00",
+      "progress_stars": 51
+    },
+    "CHEMBL197403": {
+      "started_utc": "2026-12-05T03:14:01.959463+00:00",
+      "progress_stars": 51
+    },
+    "CHEMBL1423212": {
+      "started_utc": "2026-12-05T03:23:36.985737+00:00",
+      "progress_stars": 21
+    },
+    "CHEMBL1371130": {
+      "started_utc": "2026-12-05T03:27:36.805201+00:00",
+      "progress_stars": 4
+    },
+    "CHEMBL3492457": {
+      "started_utc": "2026-12-05T03:30:31.521164+00:00",
+      "progress_stars": 0
+    }
+  },
+  "retirement_note": "Only incomplete GNINA jobs resume from input; each verified result remains checked.",
+  "merged_utc": "2026-12-05T03:31:06.751914+00:00",
+  "recovered_scratch": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\exploratory_expanded\\20261204T045629Z-c6b1810f",
+  "managed_pid": 21916,
+  "managed_log": "C:\\Users\\DS\\AppData\\Local\\GlyT1Dock\\exploratory_expanded\\supervisor-managed-20261205T033123179573Z.log",
+  "last_launch": 1796441483.196123,
+  "managed_workers": 8,
+  "managed_ram_mb": 5120,
+  "poses": 5790,
+  "finished_utc": "2026-12-05T06:32:43.364039+00:00"
+}

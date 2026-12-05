@@ -1,0 +1,48 @@
+{
+  "receptor": "8WFJ",
+  "native_id": "ALX-5407",
+  "control_count": 4,
+  "candidate_docked": 0,
+  "control_pose_count": 40,
+  "native_pose_count": 10,
+  "minimum_control_auc": 0.75,
+  "required_matched_wins": 2,
+  "structural": {
+    "cutoff_A": 2.0,
+    "vina_top_rmsd_A": 1.4487562323212473,
+    "vina_best_rmsd_A": 1.4487562323212473,
+    "vina_best_mode": 1,
+    "vina_pass": true,
+    "gnina_top_rmsd_A": 1.5195992207566242,
+    "gnina_pass": true
+  },
+  "methods": {
+    "vina": {
+      "auc": 0.5,
+      "matched_wins": 1,
+      "matched_pairs": 2,
+      "score_ties": 0,
+      "spearman_pIC50": 0.39999999999999997,
+      "functional_pass": false
+    },
+    "gnina": {
+      "auc": 0.5,
+      "matched_wins": 1,
+      "matched_pairs": 2,
+      "score_ties": 0,
+      "spearman_pIC50": 0.39999999999999997,
+      "functional_pass": false
+    },
+    "consensus": {
+      "auc": 0.5,
+      "matched_wins": 1,
+      "matched_pairs": 2,
+      "score_ties": 0,
+      "spearman_pIC50": 0.39999999999999997,
+      "functional_pass": false
+    }
+  },
+  "between_engine_spearman": 1.0,
+  "vina_joint_pass": false,
+  "consensus_joint_pass": false
+}

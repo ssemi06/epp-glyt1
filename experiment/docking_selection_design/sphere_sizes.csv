@@ -1,0 +1,4 @@
+tanimoto_cutoff,total_pool,total_panel,additional_dockings,excluded_with_representative,scaffolds_in_panel,min_assignment_tanimoto_among_excluded,median_assignment_tanimoto_among_excluded
+0.4,24962,4443,4376,20519,3709,0.4,0.4888888888888889
+0.5,24962,8752,8685,16210,6600,0.5,0.5892857142857143
+0.6,24962,13299,13232,11663,8993,0.6,0.6818181818181818

@@ -1,0 +1,33 @@
+{
+  "auc": 0.5,
+  "matched_wins": 1,
+  "functional_gate_passed": false,
+  "receptor": "8WFJ",
+  "archived_structural_top_rmsd_A": 1.5195992207566242,
+  "control_docked": 4,
+  "control_pose_count": 40,
+  "strong_weak_comparisons": 4,
+  "score_ties": 0,
+  "minimum_control_auc": 0.75,
+  "required_matched_wins": 2,
+  "permutations": {
+    "unrestricted": {
+      "assignments": 6,
+      "auc_at_least_observed": 4,
+      "auc_one_sided_fraction": 0.6666666666666666,
+      "auc_at_least_cutoff": 2,
+      "joint_pass_assignments": 1
+    },
+    "within_pairs": {
+      "assignments": 4,
+      "auc_at_least_observed": 3,
+      "auc_one_sided_fraction": 0.75,
+      "auc_at_least_cutoff": 1,
+      "joint_pass_assignments": 1
+    }
+  },
+  "candidate_stage": "stopped_by_functional_gate",
+  "candidate_docked": 0,
+  "candidate_pose_count": 0,
+  "candidate_ids_docked": []
+}

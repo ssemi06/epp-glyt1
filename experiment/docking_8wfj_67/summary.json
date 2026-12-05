@@ -1,0 +1,13 @@
+{
+  "receptor": "8WFJ",
+  "engine": "GNINA v1.1",
+  "ligands": 67,
+  "scaffolds": 24,
+  "poses": 670,
+  "rank_by": "Descending CNNaffinity of the first pose in GNINA's CNNscore-ranked output.",
+  "poses_outside_box_by_more_than_0_01_A": 0,
+  "top_poses_outside_box_by_more_than_0_01_A": 0,
+  "reference_control_AUROC": 0.5,
+  "reference_matched_wins_out_of_2": 1,
+  "ranking_sha256": "9f70a1b76ffc82289775e8b8519184511f80607fea36f48336df83d77e396e4a"
+}
