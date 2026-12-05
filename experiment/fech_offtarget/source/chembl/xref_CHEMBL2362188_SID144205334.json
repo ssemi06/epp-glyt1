@@ -1,0 +1,6 @@
+{
+  "Fault": {
+    "Code": "PUGREST.NotFound",
+    "Message": "No CIDs found for the given SID(s)"
+  }
+}

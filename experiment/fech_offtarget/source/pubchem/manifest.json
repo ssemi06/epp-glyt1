@@ -1,0 +1,142 @@
+{
+  "status": "complete",
+  "aid": 1671448,
+  "protocol_sha256": "ff05b58bceebf2ecf8a2c2d24f253d63fb173db873329586c5381ce1606b5570",
+  "files": [
+    {
+      "path": "description.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1671448/description/JSON",
+      "method": "GET",
+      "sha256": "e5d0d18d66447347ecb12120b17da347d1830356f905ca5e4d8187069b415496",
+      "bytes": 3880,
+      "retrieved_utc": "2026-12-05T22:39:05.159896+00:00",
+      "content_encoding": "identity"
+    },
+    {
+      "path": "summary.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1671448/summary/JSON",
+      "method": "GET",
+      "sha256": "05fc7647f54e402deb44e948bc1639d7ba152b3cff5ca6ea34850cce2714cc22",
+      "bytes": 3559,
+      "retrieved_utc": "2026-12-05T22:39:06.110777+00:00",
+      "content_encoding": "identity"
+    },
+    {
+      "path": "tested_sids.txt",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1671448/sids/TXT",
+      "method": "GET",
+      "sha256": "2a3e4f20467ec89d9ae5e3f87e7d04949736c558bad5baf0599ce185fe0594a0",
+      "bytes": 202310,
+      "retrieved_utc": "2026-12-05T22:39:07.632167+00:00",
+      "content_encoding": "identity"
+    },
+    {
+      "path": "assay_rows_00001_05000.csv",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1671448/CSV",
+      "method": "POST",
+      "sha256": "ff1cc90154a2df5f3b4dcf29d26ea56b93a7717817e76f8e2f274a7164ff2a63",
+      "bytes": 499281,
+      "retrieved_utc": "2026-12-05T22:39:09.646980+00:00",
+      "content_encoding": "identity",
+      "form_field": "sid",
+      "request_body_sha256": "88cd89af7fabecbc34da838be330c6f9d78c7f9749e4866d4209e4e1cd595a9c",
+      "request_reconstruction": {
+        "input": "tested_sids.txt",
+        "index_range_0based_halfopen": [
+          0,
+          5000
+        ],
+        "encoding": "application/x-www-form-urlencoded; comma-separated SID list"
+      }
+    },
+    {
+      "path": "assay_rows_05001_10000.csv",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1671448/CSV",
+      "method": "POST",
+      "sha256": "b9390be6ed9b25ef29e1bfdebeca38857efec76dc07020c6de5d49e396e304ff",
+      "bytes": 500586,
+      "retrieved_utc": "2026-12-05T22:39:11.333239+00:00",
+      "content_encoding": "identity",
+      "form_field": "sid",
+      "request_body_sha256": "5dcbce98ac7a8053fad0899d5967a25f364fdfafdc6486a234d660e17d23a1d6",
+      "request_reconstruction": {
+        "input": "tested_sids.txt",
+        "index_range_0based_halfopen": [
+          5000,
+          10000
+        ],
+        "encoding": "application/x-www-form-urlencoded; comma-separated SID list"
+      }
+    },
+    {
+      "path": "assay_rows_10001_15000.csv",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1671448/CSV",
+      "method": "POST",
+      "sha256": "ff8a0509a3657f33e465ad03d24b78c034ef579028e8a518c340a62980b2d725",
+      "bytes": 446003,
+      "retrieved_utc": "2026-12-05T22:39:13.264761+00:00",
+      "content_encoding": "identity",
+      "form_field": "sid",
+      "request_body_sha256": "95202addfbdcb310ba19284eeb40cc9f8411487e7d078525d522f9c5056bcae8",
+      "request_reconstruction": {
+        "input": "tested_sids.txt",
+        "index_range_0based_halfopen": [
+          10000,
+          15000
+        ],
+        "encoding": "application/x-www-form-urlencoded; comma-separated SID list"
+      }
+    },
+    {
+      "path": "assay_rows_15001_20000.csv",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1671448/CSV",
+      "method": "POST",
+      "sha256": "005a836279ea8e0d99e868e2e37b7dfd0a404a9ae0c1b4023d4f5aea9ceb9474",
+      "bytes": 447316,
+      "retrieved_utc": "2026-12-05T22:39:15.297463+00:00",
+      "content_encoding": "identity",
+      "form_field": "sid",
+      "request_body_sha256": "eb56be8ae3275c92e1c7cea50db6dde98a89b3e4bb77e6fcaec39954abbc92b9",
+      "request_reconstruction": {
+        "input": "tested_sids.txt",
+        "index_range_0based_halfopen": [
+          15000,
+          20000
+        ],
+        "encoding": "application/x-www-form-urlencoded; comma-separated SID list"
+      }
+    },
+    {
+      "path": "assay_rows_20001_20231.csv",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1671448/CSV",
+      "method": "POST",
+      "sha256": "f6bfbd864872474392ceced959694058b1f2eb2e3e0f42bf70652c248f109f7a",
+      "bytes": 21093,
+      "retrieved_utc": "2026-12-05T22:39:16.012450+00:00",
+      "content_encoding": "identity",
+      "form_field": "sid",
+      "request_body_sha256": "bf9ca56981bd64933d0910cf714e3b76298c510bfb59b5fc962a48814ff3e58d",
+      "request_reconstruction": {
+        "input": "tested_sids.txt",
+        "index_range_0based_halfopen": [
+          20000,
+          20231
+        ],
+        "encoding": "application/x-www-form-urlencoded; comma-separated SID list"
+      }
+    }
+  ],
+  "normalized_sha256": "682802558b06825aeb0e8929b6fd87cbce0c7886725c6fbf96dab39b11d0a44c",
+  "normalized_rows": 20231,
+  "outcome_counts": {
+    "Active": 662,
+    "Inactive": 19569
+  },
+  "unique_sids": 20231,
+  "unique_cids": 20231,
+  "unresolved_structure_sids": [],
+  "fallback_structure_sids": [],
+  "source_structure_field": "PUBCHEM_EXT_DATASOURCE_SMILES from the measured/deposited substance. Use the matched PubChem CID structure only if that field cannot be parsed.",
+  "test_concentration_uM": 10,
+  "endpoint_value": "Deposited TRUE/FALSE primary inhibition hit flag; no concentration-response potency in this AID."
+}

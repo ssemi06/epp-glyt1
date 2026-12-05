@@ -1,0 +1,161 @@
+{
+  "status": "complete",
+  "protocol_frozen_utc": "2026-12-05T22:36:06Z",
+  "decision_protocol_sha256": "ff05b58bceebf2ecf8a2c2d24f253d63fb173db873329586c5381ce1606b5570",
+  "rdkit_version": "2026.03.6",
+  "local_input_sha256": {
+    "experiment/selection_audit/finalist_decisions.csv": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
+    "experiment/full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "experiment/selection_audit/whole_library_model_comparison/parents.csv.gz": "b09e9bad2171e922efc02bf74e49b7e142dad8e210bc5d7ece87a01befd8d6a5",
+    "experiment/screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+    "experiment/full_library/select_features.py": "0b4ac3761e68a65d2a0cb7ed776cba0dacdfe5552fa884cdebc1000664e86816"
+  },
+  "docking_manifest_sha256": {
+    "experiment/docking_8wfj/gnina_runs.json": "ebd679d5241e3cc24c6a06d24cfcdc7a8ad973f447400cd21d007ce27d11620b",
+    "experiment/docking_8wfj_67/gnina_runs.json": "3ad18578a2af9876ac8816b2c6a845b34955175f22ea9424f001b3750bfb0463",
+    "experiment/docking_8wfj_admet_finalists/gnina_runs.json": "f1720332866ff50d947c86ab2ea39794c42f5982da8299a57702421851949abc",
+    "experiment/docking_8wfj_disagreement/run/gnina_runs.json": "60c91e4de7ca1770fe4886239801f7072a20b31a35ccb0ed0d60f94e35c2cf11",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0001/gnina_runs.json": "26c23e6167500a8185f228ada65f5b6fd8676565e4db829ff939e969ae75bce5",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0002/gnina_runs.json": "46af66d12331dbb555f8cbd3dc9d5214772b7848ee93de2f7cdde7dfea9911f6",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0003/gnina_runs.json": "25852c8a461ddd14283798437c3e429db48f67c0bbb522defdfed6fce1f1fbab",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0004/gnina_runs.json": "cb074f3d33cfa48bcc30fa5cfd05dd885103c13e766b1562e97b7b0a58316284",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0005/gnina_runs.json": "e4a614ee6457db671e797354b1ebfab41ac8fbfc8ffdec78ab439a72cbb38d41",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0006/gnina_runs.json": "0566df19b9fdb31be492355f5cab87532068a0d7b639ac12ccb125e83ca5e0ed",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0007/gnina_runs.json": "f2338ef5b43f45fede35b06774d4ee50f1b3bc9ced7ee603ee24fbdfee519ab3",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0008/gnina_runs.json": "7aba63d65bf382f028a3fc57b61dbcac9e6aff5e73e63279af96e8690319e89b",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0009/gnina_runs.json": "87f3ac0690f292b8c8bbe639d5332971e752328bec8c499c9fb077d703e14097",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0010/gnina_runs.json": "e52d9f01e079439233040433b3a55039467e8408ab6c7f67e385e8883333136d",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0011/gnina_runs.json": "2d7984ee84b09f16915dc840a48760fe45ed5d4759bd2eb217cd0b890907031b",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0012/gnina_runs.json": "3b932c2d08f67e375a2d2a3a6a41ae8cdc65b08dab1505c64c6d8c03181293b5",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0013/gnina_runs.json": "82a2c4daf6f016288ffcfc631b6db2af954fe4a0e36fc70efdab2ad3cf4fd588",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0014/gnina_runs.json": "f9ca8666ebae50a71f04c3c9555851a6a51bd4f01e5b3579283f51656ebf7680",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0015/gnina_runs.json": "adf3ce57d1aa9ebf53a700a4791fcbc7191ac6455f6c26e4b7beba1e7b702d96",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0016/gnina_runs.json": "afa509f3f32ba5aa8364aa23d1deb79cad85cdc665952af347fe4b31a496df57",
+    "experiment/docking_8wfj_expanded/acceleration/tranche_0017/gnina_runs.json": "379d06bf77be787ad98baeefb8835e23622bcd910c9d022a25b03afb6e1009dc",
+    "experiment/docking_8wfj_expanded/gnina_runs.json": "bdf5703e970437bdb5d5226a3603b007351ba10105b7773857e9200fbd7ae031",
+    "experiment/docking_8wfj_expanded/replacement/gnina_runs.json": "f625b544f7c586e6289ba344bf43d80c17647c2629a7b98b592bfd1fb6754cdb",
+    "experiment/docking_8wfj_rank_sensitivity/gnina_runs.json": "dedadd87b7a63d375e0cd2243fad4eb07b7929c96bc3c677019a50817074a189"
+  },
+  "provider_sources": {
+    "pubchem": {
+      "manifest_sha256": "db8a3eeec0b5077fd590b7739aa8ef1e363118403f01be2ad372792b0100d973",
+      "raw_file_sha256": {
+        "experiment/fech_offtarget/source/pubchem/description.json": "e5d0d18d66447347ecb12120b17da347d1830356f905ca5e4d8187069b415496",
+        "experiment/fech_offtarget/source/pubchem/summary.json": "05fc7647f54e402deb44e948bc1639d7ba152b3cff5ca6ea34850cce2714cc22",
+        "experiment/fech_offtarget/source/pubchem/tested_sids.txt": "2a3e4f20467ec89d9ae5e3f87e7d04949736c558bad5baf0599ce185fe0594a0",
+        "experiment/fech_offtarget/source/pubchem/assay_rows_00001_05000.csv": "ff1cc90154a2df5f3b4dcf29d26ea56b93a7717817e76f8e2f274a7164ff2a63",
+        "experiment/fech_offtarget/source/pubchem/assay_rows_05001_10000.csv": "b9390be6ed9b25ef29e1bfdebeca38857efec76dc07020c6de5d49e396e304ff",
+        "experiment/fech_offtarget/source/pubchem/assay_rows_10001_15000.csv": "ff8a0509a3657f33e465ad03d24b78c034ef579028e8a518c340a62980b2d725",
+        "experiment/fech_offtarget/source/pubchem/assay_rows_15001_20000.csv": "005a836279ea8e0d99e868e2e37b7dfd0a404a9ae0c1b4023d4f5aea9ceb9474",
+        "experiment/fech_offtarget/source/pubchem/assay_rows_20001_20231.csv": "f6bfbd864872474392ceced959694058b1f2eb2e3e0f42bf70652c248f109f7a"
+      },
+      "normalized_sha256": "682802558b06825aeb0e8929b6fd87cbce0c7886725c6fbf96dab39b11d0a44c",
+      "normalized_rows": 20231,
+      "direct_record_counts": {
+        "A": 0,
+        "B": 662,
+        "C": 19569,
+        "U": 0
+      },
+      "matchable_structure_rows": 20231,
+      "unmatchable_structure_rows": 0,
+      "unmatchable_structure_record_ids": []
+    },
+    "chembl": {
+      "manifest_sha256": "1be4a669e059d3c4a7b796b5f6958c58e070e9de98ed12ad66c286680a46b029",
+      "raw_file_sha256": {
+        "experiment/fech_offtarget/source/chembl/target.json": "a2a16d0e504786c6aed835ebf5dd857042905e5bcab062566bf261e9794266e5",
+        "experiment/fech_offtarget/source/chembl/activity_000.json": "eae897cb643f8835600849b00a237002eeb980ae736ac33335cdcb46f2708c63",
+        "experiment/fech_offtarget/source/chembl/assay_000.json": "1a948699ca0a27cba90172eaa33b99186efa13bd2b92de7a5edebd2ab9441d63",
+        "experiment/fech_offtarget/source/chembl/molecule_CHEMBL2362188.json": "1294ab86b294ee6d7642611e304efb505661ed91b10b62f94cee3c49644a3222",
+        "experiment/fech_offtarget/source/chembl/molecule_CHEMBL4084193.json": "23a33758dd6d32dda767f2e53c802a7c73f3e041b4ad8405b446c83ea2d30f8f",
+        "experiment/fech_offtarget/source/chembl/records_CHEMBL2362188_000.json": "a17b60c774022b6e3ef9783e9820f0f71844df830ea449112b9aa365efa919cf",
+        "experiment/fech_offtarget/source/chembl/records_CHEMBL4084193_000.json": "753f32eab577f2189ae4e5922d5abe3ffd180eeeaef0bed6da6f4f07b0939c68",
+        "experiment/fech_offtarget/source/chembl/api_status.json": "29dc1fb09487a8d2962253a4d0d92c4ded0aa0d831effab42445d0c3483d4740",
+        "experiment/fech_offtarget/source/chembl/xref_CHEMBL2362188_MMV688978.json": "2b28a32fe290b60d89cb4a031479b3bc88bd933d09d6eb09233dca19f6b1c699",
+        "experiment/fech_offtarget/source/chembl/xref_CHEMBL2362188_SID144205334.json": "0d68d5210a41745faca6d26f9878adae44ccc8ee8a0e777388cf7da0917b251c",
+        "experiment/fech_offtarget/source/chembl/xref_CHEMBL4084193_RDEA-436.json": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+        "experiment/fech_offtarget/source/chembl/xref_CHEMBL2362188_structures_24199313,70788951.json": "49e15951466d381c497730c8b478ecf936a5b23090577890e233e429406a79a5"
+      },
+      "normalized_sha256": "c57b746f617cad7dd9361c4906f2e9c95270e47aea2273d9c9854ae6da960514",
+      "normalized_rows": 657,
+      "direct_record_counts": {
+        "A": 0,
+        "B": 1,
+        "C": 399,
+        "U": 257
+      },
+      "matchable_structure_rows": 656,
+      "unmatchable_structure_rows": 1,
+      "unmatchable_structure_record_ids": [
+        "ChEMBL:activity:17902544"
+      ]
+    }
+  },
+  "unique_fech_parent_count": 20872,
+  "unique_FECH_parent_counts_by_representative_direct_grade": {
+    "A": 0,
+    "B": 663,
+    "C": 19966,
+    "U": 243
+  },
+  "sets": {
+    "finalist": {
+      "denominator": 3,
+      "grades": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 3
+      },
+      "match_type": {
+        "exact": 0,
+        "analog": 0,
+        "none": 3
+      },
+      "exact_indeterminate": 0,
+      "reference_only_band_present": 0,
+      "id_sha256": "a93b6dbe6596ac8d84fedd6a80241e5c2575f8d61379210c8b07b8e4cf933529"
+    },
+    "docked": {
+      "denominator": 629,
+      "grades": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 629
+      },
+      "match_type": {
+        "exact": 0,
+        "analog": 0,
+        "none": 629
+      },
+      "exact_indeterminate": 0,
+      "reference_only_band_present": 7,
+      "id_sha256": "7e8d1f7509f41b064582345988bca7196e372616b8a3b545de3c24635605392c"
+    },
+    "qualified": {
+      "denominator": 25407,
+      "grades": {
+        "A": 0,
+        "B": 1,
+        "C": 31,
+        "D": 3,
+        "E": 25372
+      },
+      "match_type": {
+        "exact": 32,
+        "analog": 3,
+        "none": 25372
+      },
+      "exact_indeterminate": 0,
+      "reference_only_band_present": 144,
+      "id_sha256": "6e99fb9b39c3d3f8e99a791eb6128ad3f445bbf765660673d6cfa8e529be3c04"
+    }
+  },
+  "candidate_evidence_rows": 26039,
+  "unique_candidate_ids": 25407,
+  "candidate_fech_evidence_sha256": "0cbe2990a994f482235160d777a4792fbaf762f8af774a9ce6c825e333ca59db"
+}

@@ -1,0 +1,166 @@
+{
+  "status": "complete",
+  "provider": "ChEMBL",
+  "target": "CHEMBL3879831",
+  "decision_sha256": "ff05b58bceebf2ecf8a2c2d24f253d63fb173db873329586c5381ce1606b5570",
+  "target_identity": {
+    "name": "Ferrochelatase, mitochondrial",
+    "tax_id": 9606,
+    "uniprot": "P22830"
+  },
+  "normalized_rows": 657,
+  "normalized_sha256": "c57b746f617cad7dd9361c4906f2e9c95270e47aea2273d9c9854ae6da960514",
+  "normalized_compounds": 645,
+  "assays_returned": 9,
+  "assays_with_activity": 8,
+  "source_grade_counts": {
+    "B": 1,
+    "C": 399,
+    "U": 257
+  },
+  "structure_resolution": {
+    "CHEMBL2362188": {
+      "via": "ChEMBL compound records and PubChem identity/structure lookup",
+      "aliases": [
+        "MMV688978",
+        "SID144205334"
+      ],
+      "cids": [
+        24199313,
+        70788951
+      ],
+      "equivalent_achiral_parents": [
+        "CC(=O)OCC1OC(S)C(OC(C)=O)C(OC(C)=O)C1OC(C)=O"
+      ],
+      "resolved": true
+    },
+    "CHEMBL4084193": {
+      "via": "ChEMBL compound records and PubChem identity/structure lookup",
+      "aliases": [
+        "RDEA-436"
+      ],
+      "cids": [],
+      "equivalent_achiral_parents": [],
+      "resolved": false
+    }
+  },
+  "unmapped_record_ids": [
+    "ChEMBL:activity:17902544"
+  ],
+  "normalized_path": ".work/fech_offtarget/chembl.csv",
+  "files": [
+    {
+      "path": "target.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL3879831.json",
+      "response_url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL3879831.json",
+      "sha256": "a2a16d0e504786c6aed835ebf5dd857042905e5bcab062566bf261e9794266e5",
+      "bytes": 7948,
+      "retrieved_utc": "2026-12-05T22:37:26.197114+00:00",
+      "content_encoding": "identity"
+    },
+    {
+      "path": "activity_000.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL3879831&limit=1000",
+      "response_url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL3879831&limit=1000",
+      "sha256": "eae897cb643f8835600849b00a237002eeb980ae736ac33335cdcb46f2708c63",
+      "bytes": 1003972,
+      "retrieved_utc": "2026-12-05T22:37:34.494838+00:00",
+      "content_encoding": "identity"
+    },
+    {
+      "path": "assay_000.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/assay.json?target_chembl_id=CHEMBL3879831&limit=1000",
+      "response_url": "https://www.ebi.ac.uk/chembl/api/data/assay.json?target_chembl_id=CHEMBL3879831&limit=1000",
+      "sha256": "1a948699ca0a27cba90172eaa33b99186efa13bd2b92de7a5edebd2ab9441d63",
+      "bytes": 10895,
+      "retrieved_utc": "2026-12-05T22:37:36.584867+00:00",
+      "content_encoding": "identity"
+    },
+    {
+      "path": "molecule_CHEMBL2362188.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL2362188.json",
+      "response_url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL2362188.json",
+      "sha256": "1294ab86b294ee6d7642611e304efb505661ed91b10b62f94cee3c49644a3222",
+      "bytes": 1207,
+      "retrieved_utc": "2026-12-05T22:38:35.319953+00:00",
+      "content_encoding": "identity"
+    },
+    {
+      "path": "molecule_CHEMBL4084193.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL4084193.json",
+      "response_url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL4084193.json",
+      "sha256": "23a33758dd6d32dda767f2e53c802a7c73f3e041b4ad8405b446c83ea2d30f8f",
+      "bytes": 915,
+      "retrieved_utc": "2026-12-05T22:38:35.624018+00:00",
+      "content_encoding": "identity"
+    },
+    {
+      "path": "records_CHEMBL2362188_000.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/compound_record.json?molecule_chembl_id=CHEMBL2362188&limit=1000",
+      "response_url": "https://www.ebi.ac.uk/chembl/api/data/compound_record.json?molecule_chembl_id=CHEMBL2362188&limit=1000",
+      "sha256": "a17b60c774022b6e3ef9783e9820f0f71844df830ea449112b9aa365efa919cf",
+      "bytes": 987,
+      "retrieved_utc": "2026-12-05T22:38:49.752890+00:00",
+      "content_encoding": "identity"
+    },
+    {
+      "path": "records_CHEMBL4084193_000.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/compound_record.json?molecule_chembl_id=CHEMBL4084193&limit=1000",
+      "response_url": "https://www.ebi.ac.uk/chembl/api/data/compound_record.json?molecule_chembl_id=CHEMBL4084193&limit=1000",
+      "sha256": "753f32eab577f2189ae4e5922d5abe3ffd180eeeaef0bed6da6f4f07b0939c68",
+      "bytes": 288,
+      "retrieved_utc": "2026-12-05T22:38:51.248046+00:00",
+      "content_encoding": "identity"
+    },
+    {
+      "path": "api_status.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/status.json",
+      "response_url": "https://www.ebi.ac.uk/chembl/api/data/status.json",
+      "sha256": "29dc1fb09487a8d2962253a4d0d92c4ded0aa0d831effab42445d0c3483d4740",
+      "bytes": 212,
+      "retrieved_utc": "2026-12-05T22:39:19.800499+00:00",
+      "http_status": 200,
+      "content_encoding": "identity"
+    },
+    {
+      "path": "xref_CHEMBL2362188_MMV688978.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/MMV688978/cids/JSON",
+      "response_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/MMV688978/cids/JSON",
+      "sha256": "2b28a32fe290b60d89cb4a031479b3bc88bd933d09d6eb09233dca19f6b1c699",
+      "bytes": 80,
+      "retrieved_utc": "2026-12-05T22:39:20.518835+00:00",
+      "http_status": 200,
+      "content_encoding": "identity"
+    },
+    {
+      "path": "xref_CHEMBL2362188_SID144205334.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/sid/144205334/cids/JSON",
+      "response_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/substance/sid/144205334/cids/JSON",
+      "sha256": "0d68d5210a41745faca6d26f9878adae44ccc8ee8a0e777388cf7da0917b251c",
+      "bytes": 105,
+      "retrieved_utc": "2026-12-05T22:39:21.123847+00:00",
+      "http_status": 404,
+      "content_encoding": "identity"
+    },
+    {
+      "path": "xref_CHEMBL4084193_RDEA-436.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/RDEA-436/cids/JSON",
+      "response_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/RDEA-436/cids/JSON",
+      "sha256": "fbfc1748cfbb386bfb21964a4b487153d17c908ce3bd58db1ff68f55de4dd691",
+      "bytes": 156,
+      "retrieved_utc": "2026-12-05T22:39:21.697243+00:00",
+      "http_status": 404,
+      "content_encoding": "identity"
+    },
+    {
+      "path": "xref_CHEMBL2362188_structures_24199313,70788951.json",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/24199313,70788951/property/CanonicalSMILES,IsomericSMILES,Title/JSON",
+      "response_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/24199313,70788951/property/CanonicalSMILES,IsomericSMILES,Title/JSON",
+      "sha256": "49e15951466d381c497730c8b478ecf936a5b23090577890e233e429406a79a5",
+      "bytes": 668,
+      "retrieved_utc": "2026-12-05T22:39:33.291656+00:00",
+      "http_status": 200,
+      "content_encoding": "identity"
+    }
+  ]
+}

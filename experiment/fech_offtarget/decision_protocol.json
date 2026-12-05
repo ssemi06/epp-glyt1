@@ -1,0 +1,72 @@
+{
+  "recorded_utc": "2026-12-05T22:36:06Z",
+  "status": "frozen_before_retrieving_or_inspecting_FECH_assay_records",
+  "question": "Do previously selected human GlyT1 candidates have direct or indirect evidence of unintended human ferrochelatase inhibition relevant to FECH-deficient EPP?",
+  "prior_knowledge": "The supplied brief and earlier published study descriptions were known. No records from either specified FECH dataset were retrieved or inspected for this analysis before this file and its SHA-256 were recorded.",
+  "sources": [
+    {
+      "provider": "PubChem",
+      "aid": 1671448,
+      "target": "human FECH",
+      "scope": "Acquire all deposited rows, official assay description and the structures/identifiers needed to resolve substances. Published screen size 20231 is contextual, not an assumption about the count deposited."
+    },
+    {
+      "provider": "ChEMBL",
+      "target_chembl_id": "CHEMBL3879831",
+      "target": "Ferrochelatase, mitochondrial (Homo sapiens; FECH)",
+      "scope": "Acquire target metadata, all paginated activity records for this exact target and official assay/molecule metadata as needed. Check target identity and species before interpretation."
+    }
+  ],
+  "preservation": "Record UTC retrieval time, exact request URL, SHA-256 and size for every retained source response; keep its bytes as received, without text re-encoding or table rewriting. Transparently identify incomplete acquisitions and unmapped structures. Do not present unavailable data as negative evidence.",
+  "sets": {
+    "finalist": {
+      "n": 3,
+      "source": "experiment/selection_audit/finalist_decisions.csv",
+      "selector": "scenario == fixed; preserve panel_rank",
+      "ids": [
+        "CHEMBL4575765",
+        "CHEMBL4931612",
+        "CHEMBL3717903"
+      ],
+      "ids_sha256": "a93b6dbe6596ac8d84fedd6a80241e5c2575f8d61379210c8b07b8e4cf933529"
+    },
+    "docked": {
+      "n": 629,
+      "selector": "Union jobs[].id from experiment/docking_8wfj*/**/gnina_runs.json intersect molecule_id in experiment/full_library/selection/qualified.csv.gz",
+      "ids_sha256": "7e8d1f7509f41b064582345988bca7196e372616b8a3b545de3c24635605392c"
+    },
+    "qualified": {
+      "n": 25407,
+      "source": "experiment/selection_audit/whole_library_model_comparison/parents.csv.gz",
+      "selector": "all unique molecule_id in this parent table",
+      "ids_sha256": "6e99fb9b39c3d3f8e99a791eb6128ad3f445bbf765660673d6cfa8e529be3c04"
+    }
+  },
+  "id_hash_format": "UTF-8, lexicographically sorted IDs, LF-delimited, trailing LF. Sets overlap; output one row per (set,molecule_id), never sum sets as distinct compounds.",
+  "inputs_sha256": {
+    "experiment/selection_audit/finalist_decisions.csv": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
+    "experiment/full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "experiment/selection_audit/whole_library_model_comparison/parents.csv.gz": "b09e9bad2171e922efc02bf74e49b7e142dad8e210bc5d7ece87a01befd8d6a5",
+    "experiment/screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+    "experiment/full_library/select_features.py": "0b4ac3761e68a65d2a0cb7ed776cba0dacdfe5552fa884cdebc1000664e86816"
+  },
+  "structure": {
+    "rdkit_version": "2026.03.6",
+    "exact": "Sanitize, RDKit FragmentParent and Uncharger as in project, remove stereo, canonical MolToSmiles(isomericSmiles=False) on both sides. No tautomer enumeration. This is parent connectivity including salt/stereo collapse, not proof about a specific isomer.",
+    "fingerprint": "Morgan radius=2, fpSize=2048, includeChirality=False on the same standardized connectivity.",
+    "similarity": "Tanimoto, unrounded for decisions. Only grade A/B positive reference parents serve as analog evidence.",
+    "D_min_inclusive": 0.7,
+    "reference_only_min_inclusive": 0.5,
+    "reference_only_max_exclusive": 0.7
+  },
+  "grades": {
+    "A": "Exact parent with confirmed inhibitory concentration-response in a direct human FECH enzyme assay. Accept a positive finite functional inhibitory IC50 (or functional inhibitory Ki) '=' or bounded above, or explicitly documented positive dose-response confirmation. Binding/occupancy Kd, binding EC50, general phenotypes and single-concentration signals do not qualify.",
+    "B": "Exact parent with a positive single-concentration primary human FECH inhibition screen only. Use deposited active/hit or a documented primary-hit rule applied to the required raw inputs; no invented numerical cutoff.",
+    "C": "Exact parent explicitly tested and inactive for FECH inhibition in that assay (including explicit negative follow-up). No safety claim. Do not infer inactivity from absent measurements, inconclusive outcomes or uncited thresholds.",
+    "D": "No exact tested FECH parent; nearest graded A or B reference parent has Tanimoto >= 0.70. Indirect only; retain reference evidence grade A/B.",
+    "E": "None of A-D. Insufficient evidence; FECH measurement needed. Report tested-but-indeterminate exact records separately from no exact tested record."
+  },
+  "resolution": "For each parent, confirmed positive A prevails; otherwise an explicit confirmatory inactivity supersedes an unconfirmed primary hit and remains flagged as conflicting, then B, then explicit C, else E. Retain all rows and conflicts. Tested exact parents (including unresolved binding-only/inconclusive) preclude D. If multiple positive neighbors tie use higher direct grade (A before B), then lexical parent key/record ID. Within grade use stable source/record ID. No auto-conversion of single-point inhibition, missing values or generic binding to confirmation. Keep reported value, relation and units with endpoint and source identifiers.",
+  "reporting": "Always output A/B/C/D/E counts separately per set including zeros. Report 0.50 <= Tc < 0.70 positive analogs in separate reference-only fields (at least best such hit); never promote them to D. Preserve source fixed ranks next to evidence. A annotation 'FECH 위험 — 보류 권고'; C '시험 조건에서 비활성'; E '근거 부족 · 측정 필요'. No re-ranking, no set expansion, no threshold changes. Explicitly distinguish exact and analog source coverage. Results may include zero intersections.",
+  "failure_handling": "Resolve missing structures for the same source IDs through authoritative cross-references and record failures. If a source cannot be reconciled or downloaded, record that limitation rather than alter source scope, definitions or thresholds."
+}

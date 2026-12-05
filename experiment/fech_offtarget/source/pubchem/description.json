@@ -1,0 +1,67 @@
+{
+  "PC_AssayContainer": [
+    {
+      "assay": {
+        "descr": {
+          "aid": {
+            "id": 1671448,
+            "version": 1
+          },
+          "aid_source": {
+            "db": {
+              "name": "24913",
+              "source_id": {
+                "str": "FECH 20K screen"
+              },
+              "date": {
+                "std": {
+                  "year": 2022,
+                  "month": 1,
+                  "day": 31
+                }
+              }
+            }
+          },
+          "name": "Heme synthesis enzyme ferrochelatase (FECH) inhibition: small molecule primary screen",
+          "description": [
+            "Purified human FECH will insert Ni2+ from NiCl into a mesoporphyrinIX ring. The Ni-mesoporphyrin product formation (OD 550nm) is tracked over 20 min. This slope represents FECH activity and inhibitors reduced activity 3 standard deviations below DMSO.",
+            "",
+            "This assay will be published in Cell Chemical Biology.  Abstract below",
+            "",
+            "Activity of the heme synthesis enzyme ferrochelatase (FECH) is implicated in multiple diseases. In particular, it is a mediator of neovascularization in the eye and thus an appealing therapeutic target for preventing blindness. However, no drug-like direct FECH inhibitors are known. Here, we set out to identify small molecule inhibitors of FECH as potential therapeutic leads using a high throughput screening approach to identify potent inhibitors of FECH activity. A structure-activity relationship study of a class of triazolopyrimidinone hits yielded novel FECH inhibitors. These compounds inhibit FECH in cells, bind the active site in cocrystal structures, and are anti-angiogenic in multiple in vitro assays. One of these promising compounds was anti-angiogenic in vivo in a mouse model of choroidal neovascularization. This foundational work may be the basis for new therapeutic agents to combat not only ocular neovascularization, but also other diseases characterized by FECH activity."
+          ],
+          "protocol": [
+            "We screened 20,231 compounds from two small molecule libraries as ferrochelatase inhibitors. Screening was done at 1 concentration (10microM) for this primary screen.",
+            "`",
+            "Assay components:",
+            "Buffer: 166.7mM Tris-HCl pH 8.0 with 0.05% octyl glucoside (final concentrations)",
+            "",
+            "FECH/NiCl solution: 3.33mM NiCl solution (final concentration in assay is 100microM) with 5microM FECH enzyme (final concentration in assay is 0.75 microM) in buffer.",
+            "",
+            "Mesoporphyrin solution: 333microM Mesoporphyrin (final concentration in assay is 100microM), diluted from 1mM stock in buffer",
+            "",
+            "Added compounds or DMSO dilutions to plate first, then added FECH/NiCl solution to wells. Finally, added the mesoporphyrin solution to start the reaction, mixed by tapping, spun plate and read absorbance at 550nm after 20 minutes. Ni2+ insertion into mesoporphyrin IX by ferrochelatase can be monitored as an increase in absorbance at 550nm. ",
+            "",
+            "Hits were scored as compounds that reduced the slope by more than 3 SD from DMSO controls on each plate."
+          ],
+          "comment": [
+            ""
+          ],
+          "results": [
+            {
+              "tid": 1,
+              "name": "slope with compound< 3 standard deviations of slope with DMSO",
+              "description": [
+                "inhibitors are compounds that reduced slope of the FECH activity reaction by 3 SD below the slope when DMSO (vehicle) was added to the reaction"
+              ],
+              "type": 4
+            }
+          ],
+          "revision": 1,
+          "activity_outcome_method": 0,
+          "project_category": 255
+        }
+      }
+    }
+  ]
+}
