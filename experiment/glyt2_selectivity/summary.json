@@ -1,0 +1,72 @@
+{
+  "qualified": 24962,
+  "representatives": [
+    "CHEMBL1314552",
+    "CHEMBL1336897",
+    "CHEMBL1317922"
+  ],
+  "all_three_deltas_positive": 20473,
+  "all_three_deltas_negative": 1,
+  "delta_spearman": {
+    "delta_rf": {
+      "delta_rf": 1.0,
+      "delta_chemprop": 0.1591581900306769,
+      "delta_multitask": 0.046266786547269574
+    },
+    "delta_chemprop": {
+      "delta_rf": 0.1591581900306769,
+      "delta_chemprop": 1.0,
+      "delta_multitask": 0.6816193766462693
+    },
+    "delta_multitask": {
+      "delta_rf": 0.046266786547269574,
+      "delta_chemprop": 0.6816193766462693,
+      "delta_multitask": 1.0
+    }
+  },
+  "axis_models": {
+    "GlyT1": "RandomForest",
+    "GlyT2": "RandomForest"
+  },
+  "delta_definition": "pIC50(GlyT1) minus pIC50(GlyT2), log10[IC50(GlyT2)/IC50(GlyT1)].",
+  "pair_checks": {
+    "all": {
+      "pairs": 74,
+      "documents": 4,
+      "exact_pairs": 1,
+      "direction_known": 74,
+      "direction_agrees": 70,
+      "bounded_pairs": 73,
+      "within_bound": 0,
+      "per_direction": {
+        "GlyT1": {
+          "measured": 69,
+          "agrees": 68
+        },
+        "GlyT2": {
+          "measured": 5,
+          "agrees": 2
+        }
+      }
+    },
+    "outside_both_development_sets": {
+      "pairs": 0,
+      "documents": 0,
+      "exact_pairs": 0,
+      "direction_known": 0,
+      "direction_agrees": 0,
+      "bounded_pairs": 0,
+      "within_bound": 0,
+      "per_direction": {
+        "GlyT1": {
+          "measured": 0,
+          "agrees": 0
+        },
+        "GlyT2": {
+          "measured": 0,
+          "agrees": 0
+        }
+      }
+    }
+  }
+}

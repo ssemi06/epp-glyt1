@@ -1,0 +1,14 @@
+{
+  "design": "Post-hoc simulated screen of archived leave-one-document-out development predictions.",
+  "group_keys": ["document_id", "assay_id"],
+  "min_unique_molecules": 10,
+  "active_at_or_above_pIC50": 6.5,
+  "require_both_activity_classes": true,
+  "picks_per_group": 3,
+  "models": ["RandomForest", "Chemprop"],
+  "individual_order": "Descending held-out prediction, then ascending numeric ChEMBL molecule ID.",
+  "consensus_order": "Ascending unweighted mean of the two within-assay ordinal ranks, then ascending numeric ChEMBL molecule ID.",
+  "random_baseline": "Each group independently samples 3 distinct molecules uniformly without replacement. Expected hits are 3 times the measured active fraction.",
+  "aggregation": "Same budget per eligible assay. Sum the number of hits and expected hits across assays. Report the exact central 95 percent integer interval for the total random hit count from independent hypergeometric draws.",
+  "scope": "Original train and validation documents with out-of-document predictions only. The external candidates and the original test split are outside this simulation."
+}

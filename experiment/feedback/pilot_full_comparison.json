@@ -1,0 +1,39 @@
+{
+  "pilot_scored_parents": 2165,
+  "full_scored_ids": 2897798,
+  "pilot_qualifying_parents": 38,
+  "full_qualifying_parents": 24962,
+  "pilot_qualifying_scaffolds": 24,
+  "full_qualifying_scaffolds": 11891,
+  "shared_qualifying_achiral_parents": 38,
+  "shared_qualifying_murcko_scaffolds": 24,
+  "full_qualifying_scaffolds_absent_from_pilot_qualified": 11867,
+  "top3_murcko_scaffolds_shared_between_runs": 0,
+  "pilot_top3_ids": [
+    "CHEMBL1719",
+    "CHEMBL4522455",
+    "CHEMBL201960"
+  ],
+  "full_top3_ids": [
+    "CHEMBL1314552",
+    "CHEMBL1336897",
+    "CHEMBL1317922"
+  ],
+  "pilot_score_table_bytes": 95754,
+  "full_compressed_score_table_bytes": 257510234,
+  "file_bytes_by_path_pattern": {
+    "pilot": {
+      "*.csv": 2585624,
+      "*.json": 8795
+    },
+    "full": {
+      "chembl_37_chemreps.txt.gz": 292540141,
+      "missing_smiles_ids.csv.gz": 62814,
+      "results/*.csv.gz": 220176634,
+      "chemprop_results/*.csv.gz": 37333600,
+      "selection/*.csv*": 10882789,
+      "selection/*.json": 12605
+    }
+  },
+  "storage_definition": "Logical file bytes, not allocated disk space. Both primary score tables and additional input/derived products itemized. Raw pilot CSV carries ID and RF score; full gzipped shards also carry standardized structures, eligibility/similarity annotations and Chemprop predictions."
+}

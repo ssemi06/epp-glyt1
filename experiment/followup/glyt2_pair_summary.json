@@ -1,0 +1,78 @@
+{
+  "release": "ChEMBL_37",
+  "ratio_definition": "GlyT2 concentration / GlyT1 concentration; >1 favors GlyT1.",
+  "coverage": {
+    "EC50": {
+      "all_pairs": {
+        "rows": 118,
+        "structures": 118,
+        "scaffolds": 39,
+        "documents": 4
+      },
+      "exact_pairs": {
+        "rows": 39,
+        "structures": 39,
+        "scaffolds": 11,
+        "documents": 4
+      },
+      "one_sided": {
+        "rows": 74,
+        "structures": 74,
+        "scaffolds": 32,
+        "documents": 4
+      },
+      "ratio_undetermined": {
+        "rows": 5,
+        "structures": 5,
+        "scaffolds": 3,
+        "documents": 2
+      }
+    },
+    "IC50": {
+      "all_pairs": {
+        "rows": 74,
+        "structures": 74,
+        "scaffolds": 37,
+        "documents": 4
+      },
+      "exact_pairs": {
+        "rows": 1,
+        "structures": 1,
+        "scaffolds": 1,
+        "documents": 1
+      },
+      "one_sided": {
+        "rows": 73,
+        "structures": 73,
+        "scaffolds": 36,
+        "documents": 3
+      },
+      "ratio_undetermined": {
+        "rows": 0,
+        "structures": 0,
+        "scaffolds": 0,
+        "documents": 0
+      }
+    }
+  },
+  "candidate_count": 3,
+  "all_endpoints_unique_structures": 192,
+  "deduplication": "Exact standardized isomeric FragmentParent + Uncharger, median log concentration for within-assay exact replicates. Each distinct document and assay pair kept separate; scaffold = project achiral Bemis-Murcko (acyclic pooled).",
+  "quality": "Finite positive standardized nM, no interval/validity/variant/duplicate flags. Like-for-like IC50 or inhibitory EC50; documented common host and glycine-uptake format. Unknown target isoform/species, generic inhibition, host/readout mismatches and fixed-concentration data excluded.",
+  "santora_supplement_label_sensitivity": {
+    "rows": 44,
+    "structures": 44,
+    "scaffolds": 25,
+    "documents": 3
+  },
+  "source_unit_corrections": 4,
+  "unpooled_replicate_conflicts": [
+    {
+      "assay": "CHEMBL995041",
+      "smiles": "O=C(CNC(=O)c1ccc(Cl)cc1)NC(c1ccccc1)c1ccc(Cl)cc1",
+      "activity_ids": "2484113|2484126|2484127",
+      "reason": "Mixed exact and inequality records for one stereochemical representation; no single paired value assigned."
+    }
+  ],
+  "limits": "Release- and source-bound audit. Different substrate concentration or timing can influence apparent selectivity; exact scores are not transferable across assays. Source-confirmed protocol comparisons do not establish efficacy or selectivity in untested candidates."
+}

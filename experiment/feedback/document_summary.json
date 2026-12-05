@@ -1,0 +1,43 @@
+{
+  "evaluation": "Leave one development document out in turn. Molecule-weighted MAE scores each unique structure once; macro MAE weights the documents equally.",
+  "development_membership": {
+    "train": 213,
+    "validation": 46
+  },
+  "evaluated_documents": 15,
+  "evaluated_molecules": 259,
+  "evaluated_scaffolds": 96,
+  "excluded_original_test_molecules": 46,
+  "fit": "Each fold reserves one of six size-balanced groups of remaining documents for Chemprop early stopping. In lexicographic outer document order, inner fold i modulo 6 is reserved, without labels. RF, Chemprop and median share the remaining fit data. Scaffold overlap between publications is permitted and reported.",
+  "molecules_on_scaffolds_seen_in_corresponding_fit": 25,
+  "leakage": "Disjoint documents, assays, IDs, standardized isomeric SMILES and achiral parent connectivity between fit, early stopping and held-out sets. Purge outer/inner held-out parents using all audited activities for the corresponding documents, including excluded records.",
+  "outer_parent_purges": 0,
+  "inner_parent_purges": 0,
+  "seed": 20261121,
+  "model_protocol_sha256": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+  "source_sha256": {
+    "curated.csv": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515",
+    "splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "measurement_audit.csv": "a96b2453181d6d6bebfc208acacdb08009eb03b61af9a0d861b4cd73cf817293"
+  },
+  "models": {
+    "TrainMedian": {
+      "molecule_weighted_MAE": 0.906601629965251,
+      "equal_document_weighted_MAE": 0.9885372041603298,
+      "min_document_MAE": 0.43810826736111114,
+      "max_document_MAE": 1.8777841210000004
+    },
+    "RandomForest": {
+      "molecule_weighted_MAE": 0.9317282130626816,
+      "equal_document_weighted_MAE": 0.9959772070651397,
+      "min_document_MAE": 0.2469180865757865,
+      "max_document_MAE": 1.8755480290586934
+    },
+    "Chemprop": {
+      "molecule_weighted_MAE": 1.0089336336401964,
+      "equal_document_weighted_MAE": 1.0252143568146885,
+      "min_document_MAE": 0.42743454550133464,
+      "max_document_MAE": 2.1957465891110974
+    }
+  }
+}

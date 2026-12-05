@@ -1,0 +1,14 @@
+stage,count,unit
+sampled,2048,draw
+RDKit_valid,1986,draw
+standardized,1986,draw
+unique_isomeric_parents,1514,structure
+unique_connectivities_scored,1490,connectivity
+external,1490,connectivity
+chemical_scope,1490,connectivity
+predicted_activity,1490,connectivity
+bitopertin_dissimilarity,1490,connectivity
+nearest_train_support,959,connectivity
+physicochemical,482,connectivity
+scaffold_representative,231,scaffold
+top_representatives,3,connectivity

@@ -1,0 +1,82 @@
+{
+  "input_sha256": "c87728dfde89c4ac52e1381a368ca053b850feee448e3b012b089c06637dd931",
+  "protocol_sha256": "f9e5b28ff998c306c4f62af37656be4d1b715ae9f1a3286137a8a586862a038c",
+  "input_groups": 16,
+  "input_molecules": 259,
+  "eligible_groups": 11,
+  "eligible_molecules": 248,
+  "eligible_active_molecules": 165,
+  "random_total_expected_hits": 21.056157242829578,
+  "random_central_95_percent_integer_interval": [
+    17,
+    25
+  ],
+  "random_total_pmf_starting_at_zero": [
+    0.0,
+    0.0,
+    1.0862570320013935e-19,
+    2.2501038520028862e-17,
+    2.022843621583221e-15,
+    1.0731135512922861e-13,
+    3.817114550992413e-12,
+    9.76083652979139e-11,
+    1.873522710856783e-09,
+    2.7782031698098072e-08,
+    3.247307161744473e-07,
+    3.0350001781331775e-06,
+    2.2915347209630557e-05,
+    0.00014078387000877442,
+    0.0007071232736566552,
+    0.0029113318272024433,
+    0.009831928387507129,
+    0.027202522792658675,
+    0.06146446226354801,
+    0.11281711188706008,
+    0.16691386098918282,
+    0.19694610739085638,
+    0.18271203928986332,
+    0.13080996886367893,
+    0.07053310634822364,
+    0.02775377726559639,
+    0.007653241802171563,
+    0.0014049094964028726,
+    0.00016066940781024443,
+    1.041910633556834e-05,
+    3.2718851355629885e-07,
+    3.7145294915657433e-09,
+    0.0,
+    0.0
+  ],
+  "models": [
+    {
+      "method": "RandomForest",
+      "selected": 33,
+      "total_hits": 22,
+      "total_excess_hits": 0.94384275717042,
+      "mean_excess_hits_per_assay": 0.08580388701549273,
+      "above_random_expectation": 6,
+      "at_random_expectation": 0,
+      "below_random_expectation": 5
+    },
+    {
+      "method": "Chemprop",
+      "selected": 33,
+      "total_hits": 25,
+      "total_excess_hits": 3.94384275717042,
+      "mean_excess_hits_per_assay": 0.35853115974276545,
+      "above_random_expectation": 8,
+      "at_random_expectation": 0,
+      "below_random_expectation": 3
+    },
+    {
+      "method": "Consensus",
+      "selected": 33,
+      "total_hits": 24,
+      "total_excess_hits": 2.94384275717042,
+      "mean_excess_hits_per_assay": 0.26762206883367456,
+      "above_random_expectation": 6,
+      "at_random_expectation": 0,
+      "below_random_expectation": 5
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "generated_parents": 1490,
+  "admet_endpoints": 41,
+  "archived_three_controls": [
+    "CHEMBL1314552",
+    "CHEMBL1336897",
+    "CHEMBL1317922"
+  ],
+  "max_absolute_replay_difference": {
+    "selectivity": 6.940759522677808e-08,
+    "admet": 4.641296387219995e-06
+  },
+  "selectivity": "Predicted human GlyT1 minus GlyT2 pIC50 within matching model family. Test estimates from original GlyT2 split apply to eight observations.",
+  "admet": "ADMET-AI 2.0.1 native scale; 31 classification and 10 regression tasks. Profiles are evaluated after sampling and do not affect RF selection.",
+  "input_sha256": {
+    "generative/scores.csv": "0d7ee52aeffbb315e3aba4ebcea7ab43c53ad74b412fabe679dc71b8cf2851f9",
+    "glyt2_selectivity/single_summary.json": "00a4e1d5d372650dc075850639765c37497bb7362834f25e06b60fb1051141ce",
+    "glyt2_selectivity/multitask_summary.json": "b08a6aa6f2be166072afe69303f4613df65750b8768f1bec75d8c9f6deaa4aa8",
+    "admet_full/predict_manifest.json": "fef435e72f26cc3ba0249e077fdcdfc0597a091783743a36d2ca65d94ade1d71"
+  },
+  "output_sha256": "14417f5ef29efa9f00159e434f0edf408a9a4638dd252fb32b7948adc2145dbb"
+}

@@ -1,0 +1,24 @@
+{
+  "design": "Post-hoc sensitivity: once per development document, hold it out and purge fit/early-stop structures sharing any audited parent from that paper. Reserve a group of other complete documents for early stopping; purge their parents from fit. All models have identical fit rows. Original GlyT2 scaffold test molecules are excluded.",
+  "inner_validation": "Up to six GroupKFold partitions of remaining publication IDs; choose outer-index modulo fold count, sorted outer document IDs. Folds without two remaining documents or two distinct fit labels are reported as unevaluable.",
+  "development_documents": 5,
+  "development_structures": 48,
+  "original_test_structures_excluded": 8,
+  "evaluated_documents": 5,
+  "evaluated_structures": 48,
+  "input_sha256": {
+    "single_splits.csv": "82d74f3524c8bb3d9d662ad4c698b8a77ddd07895f3ee9e654227590ac5402ae",
+    "curat_measurements.csv": "5672c16783de43464bdd724e7c55fb1de8e58863fe8f8ffae44d5799ebc5b333",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08"
+  },
+  "pooled_MAE": {
+    "TrainMedian": 0.7150563502083335,
+    "RandomForest": 0.6338495308339712,
+    "Chemprop": 0.72070678070477
+  },
+  "unweighted_document_MAE": {
+    "Chemprop": 0.7016402696063831,
+    "RandomForest": 0.5907828538269615,
+    "TrainMedian": 0.6234514441495651
+  }
+}

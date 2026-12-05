@@ -1,0 +1,11 @@
+model,document_id,pairs,direction_known,direction_agrees,inequalities,within_bound,glyt1_favored_n,glyt1_favored_correct,glyt2_favored_n,glyt2_favored_correct
+rf,all,74,74,69,73,1,69,69,5,0
+rf,CHEMBL1134557,4,4,0,4,0,0,0,4,0
+rf,CHEMBL1139759,39,39,39,39,0,39,39,0,0
+rf,CHEMBL4190397,30,30,30,30,1,30,30,0,0
+rf,CHEMBL4219040,1,1,0,0,0,0,0,1,0
+median,all,74,74,69,73,0,69,69,5,0
+median,CHEMBL1134557,4,4,0,4,0,0,0,4,0
+median,CHEMBL1139759,39,39,39,39,0,39,39,0,0
+median,CHEMBL4190397,30,30,30,30,0,30,30,0,0
+median,CHEMBL4219040,1,1,0,0,0,0,0,1,0

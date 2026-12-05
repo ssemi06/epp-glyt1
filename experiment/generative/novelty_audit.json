@@ -1,0 +1,28 @@
+{
+  "release": "ChEMBL_37",
+  "total_release_ids": 2921148,
+  "canonical_smiles_ids": 2897819,
+  "comparable_ids": 2897798,
+  "missing_smiles_ids": 23329,
+  "processing_failures": 21,
+  "shards_verified_by_sha256": 354,
+  "positive_control_ids": [
+    "CHEMBL1314552",
+    "CHEMBL1317922",
+    "CHEMBL1336897"
+  ],
+  "score_manifest_sha256": "efa8b52c16dc993998720656fca0a5337c9566938fc6c04e540070ee222e27d8",
+  "archive_sha256": "ea6181ce8dc7af41974e35b92e1febb0c9dcbe2c62f7ccc4a5d983ac19f696e7",
+  "rdkit_version": "2026.03.6",
+  "source_url": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/chembl_37_chemreps.txt.gz",
+  "draws_sha256": "ebf36b2c2294522b715190a6afb32448f0407b5bbf39b2d18539853686ae0f50",
+  "draw_audit_sha256": "12d2b0333d665feeb6781600d0b64b10f61aac612aedaac34af47d045a0bccd8",
+  "match_rule": "Compare every generated standardized isomeric parent, stereo/isotope-blind connectivity, and achiral Murcko scaffold to the corresponding fields of every comparable ChEMBL 37 ID, including known actives and structures excluded by screening filters. Acyclic parents share ACYCLIC. Matching IDs count ChEMBL records before deduplication. Example is the lowest numeric ChEMBL ID.",
+  "nearest_qualified_definition": "Exact maximum achiral binary Morgan radius-2/2048-bit Tanimoto over the 24962 qualified ChEMBL parents. Equal maxima use the smallest qualified_rank. These are not nearest neighbors over the full release.",
+  "generated_isomeric_parents": 1514,
+  "isomeric_parents_absent_from_release": 1506,
+  "generated_connectivities": 1490,
+  "connectivities_absent_from_release": 1482,
+  "qualified_panel_sha256": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+  "training_splits_sha256": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b"
+}

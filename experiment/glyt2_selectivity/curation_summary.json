@@ -1,0 +1,44 @@
+{
+  "release": "ChEMBL_37",
+  "source": "experiment/followup/glyt2_snapshot.json.gz",
+  "snapshot_sha256": "a7053828574f252ea3a947e5173b56c1a55c432a7bc08e3d25734eb8f7b80df5",
+  "target": "CHEMBL3060",
+  "uniprot": "Q9Y345",
+  "scope": "Frozen target-mapped IC50/EC50 plus saved supplementary assays from the GlyT1 document search. Reconciles the full frozen snapshot.",
+  "all_snapshot_rows": 1871,
+  "target_mapped_IC50_rows": 437,
+  "target_mapped_IC50_relation_counts": {
+    ">": 266,
+    "=": 153,
+    "missing": 17,
+    "~": 1
+  },
+  "target_mapped_IC50_first_exclusions": {
+    "not_exact": 135,
+    "uptake_not_verified": 71,
+    "uncertain_species": 66,
+    "included": 56,
+    "indirect_uptake_evidence": 46,
+    "current_or_membrane_potential": 42,
+    "binding_displacement": 13,
+    "secondary_reference": 6,
+    "cross_assay_parent": 2
+  },
+  "exact_uptake_rows_before_context_check": 58,
+  "cross_assay_parents_omitted": 1,
+  "included_activity_rows": 56,
+  "unique_structures": 56,
+  "scaffolds": 28,
+  "documents": 5,
+  "assays": 5,
+  "document_structure_counts": {
+    "CHEMBL3352367": 25,
+    "CHEMBL1134557": 11,
+    "CHEMBL1159083": 10,
+    "CHEMBL1139118": 6,
+    "CHEMBL4433245": 4
+  },
+  "sensitivity_only_exact_structures": 38,
+  "IC50_nM_to_pIC50": "9 - log10(IC50 in nM). Median within a single isomeric parent and assay. Omit structures with multiple qualifying assay contexts.",
+  "bounds": "Inequality records remain in the audit. EC50 and fixed-dose, potential and current readouts supply no regression targets."
+}

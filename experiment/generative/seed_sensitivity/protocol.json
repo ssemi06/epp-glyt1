@@ -1,0 +1,32 @@
+{
+  "seeds": {
+    "CHEMBL1314552": "Cn1cnc(S(=O)(=O)N2CCC(C(=O)N3CCN(c4cccc(C(F)(F)F)c4)CC3)CC2)c1",
+    "CHEMBL4931612": "CC(=O)N1CC[C@]2(CO)CN(C(=O)c3cccc(C(F)(F)F)c3)C[C@@H]2C1",
+    "CHEMBL4575765": "CN1CCC(N(C)C(=O)c2ccc3c(c2)CCO3)CC1",
+    "CHEMBL3717903": "CCCC(CCC)NC(=O)c1ccc2c(c1)CCO2"
+  },
+  "draws_per_seed": 256,
+  "batch_size": 64,
+  "random_seed_first_batch": 20261121,
+  "mol2mol_weights_sha256": "3bdf03adb4e77f21a1d344adcb8b2e18f06004cf9b9f276e412c5a7c4468ea31",
+  "control": "Original 256 outputs compared with the stored draw order and NLL",
+  "rule": "First standardized connectivity per seed (or across the pooled draws); frozen ChEMBL RF gates before scaffold cap; novelty against all comparable release IDs and all original 2,048 draws",
+  "release_check": {
+    "release": "ChEMBL_37",
+    "total_release_ids": 2921148,
+    "canonical_smiles_ids": 2897819,
+    "comparable_ids": 2897798,
+    "missing_smiles_ids": 23329,
+    "processing_failures": 21,
+    "shards_verified_by_sha256": 354,
+    "positive_control_ids": [
+      "CHEMBL1314552",
+      "CHEMBL1317922",
+      "CHEMBL1336897"
+    ],
+    "score_manifest_sha256": "efa8b52c16dc993998720656fca0a5337c9566938fc6c04e540070ee222e27d8",
+    "archive_sha256": "ea6181ce8dc7af41974e35b92e1febb0c9dcbe2c62f7ccc4a5d983ac19f696e7",
+    "rdkit_version": "2026.03.6",
+    "source_url": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/chembl_37_chemreps.txt.gz"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "definition": "Additional post-hoc shortlist. Only generated connectivities absent from the archived structurally comparable ChEMBL release and passing the original filters are eligible. Apply the same ranking, scaffold budget, and generation-order tie rule.",
+  "generated_release_unmatched": 1482,
+  "qualified_release_unmatched": 476,
+  "qualified_unmatched_scaffolds": 231,
+  "qualified_unmatched_also_release_unmatched_scaffold": 298,
+  "selected": [
+    "GEN001336",
+    "GEN000014",
+    "GEN000254"
+  ],
+  "comparison_to_seed": {
+    "generated_qualified": {
+      "n": 482,
+      "RF_above_seed": 46,
+      "Chemprop_above_seed": 151,
+      "both_above_seed": 21
+    },
+    "qualified_release_unmatched": {
+      "n": 476,
+      "RF_above_seed": 46,
+      "Chemprop_above_seed": 150,
+      "both_above_seed": 21
+    }
+  },
+  "comparison_tolerances_pIC50": {
+    "RF": 1e-09,
+    "Chemprop": 0.0001
+  },
+  "SA_source": "https://pubmed.ncbi.nlm.nih.gov/20298526/",
+  "scores_sha256": "0d7ee52aeffbb315e3aba4ebcea7ab43c53ad74b412fabe679dc71b8cf2851f9",
+  "novelty_sha256": "9fdfebb18ffd46a6f48e3a637c7e72b6edec3e1f1cfed08194779e859ef857f7"
+}

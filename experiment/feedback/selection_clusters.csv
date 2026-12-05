@@ -1,0 +1,4 @@
+leader_similarity_minimum,primary_comparison,qualified_parents,clusters,singleton_clusters,largest_cluster,top_three,overlap_original_top3,top_three_cluster_sizes
+0.4,False,24962,4430,1411,310,CHEMBL1314552|CHEMBL1808634|CHEMBL3503745,1,129|2|20
+0.5,True,24962,8718,4229,115,CHEMBL1314552|CHEMBL1336897|CHEMBL1808634,2,17|21|2
+0.6,False,24962,13266,8241,83,CHEMBL1314552|CHEMBL1336897|CHEMBL1317922,3,12|4|23

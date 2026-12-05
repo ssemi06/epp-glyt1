@@ -1,0 +1,47 @@
+{
+  "method": "REINVENT4 pretrained Mol2Mol, multinomial sampling conditioned on the original rank-one canonical SMILES. All outputs retained before RDKit parsing and deduplication.",
+  "seed_id": "CHEMBL1314552",
+  "seed_smiles": "Cn1cnc(S(=O)(=O)N2CCC(C(=O)N3CCN(c4cccc(C(F)(F)F)c4)CC3)CC2)c1",
+  "input_sha256": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167",
+  "source_commit": "0f075b349ed22015e0406350c6f426701bb0815d",
+  "source_url": "https://codeload.github.com/MolecularAI/REINVENT4/zip/0f075b349ed22015e0406350c6f426701bb0815d",
+  "source_archive_sha256": "9495408042089a3c3b0af1e05f026c943de937c57171b99c9a2e77d0b3060018",
+  "release": "4.9",
+  "model_url": "https://zenodo.org/api/records/20701824/files/pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior/content",
+  "model_sha256": "3bdf03adb4e77f21a1d344adcb8b2e18f06004cf9b9f276e412c5a7c4468ea31",
+  "zenodo_md5": "97a16081c3b5897b9e900d2f448e0bf6",
+  "num_draws": 2048,
+  "seed": 20261121,
+  "batch_size": 64,
+  "batch_seed": "seed + zero-based batch index",
+  "sampling": "multinomial",
+  "temperature": 1.0,
+  "randomize_seed_smiles": false,
+  "network_parameters": {
+    "vocabulary_size": 455,
+    "num_layers": 6,
+    "num_heads": 8,
+    "model_dimension": 256,
+    "feedforward_dimension": 2048,
+    "dropout": 0.1
+  },
+  "max_sequence_length": 128,
+  "weight_parameters": 17713863,
+  "sampling_compute": "Official Mol2MolModel.sample controls probabilities, property-token masking, multinomial RNG, end tokens and likelihood. Decoder caches previously computed causal key/value tensors.",
+  "check": {
+    "n_official_sampler_replays": 4,
+    "identical_token_strings": true,
+    "max_abs_last_hidden_vs_official_at_each_step": 1.2874603271484375e-05,
+    "max_abs_nll_vs_official": 6.67572021484375e-06
+  },
+  "cpu_threads": 4,
+  "sampling_wall_seconds": 260.2951610001037,
+  "python": "3.14.6",
+  "versions": {
+    "torch": "2.15.0",
+    "numpy": "2.5.4",
+    "rdkit": "2026.3.6",
+    "xxhash": "3.6.0"
+  },
+  "draws_sha256": "ebf36b2c2294522b715190a6afb32448f0407b5bbf39b2d18539853686ae0f50"
+}

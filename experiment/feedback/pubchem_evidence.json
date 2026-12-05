@@ -1,0 +1,336 @@
+{
+  "scope": "Source-bound retrospective identifier and assay review of the three nominated compounds.",
+  "searched_assay_fields": [
+    "assay name, description, protocol, endpoint names and target names from PubChem AID description",
+    "target GeneID and accession from CID assay summary and protein accession from AID description"
+  ],
+  "assay_term_patterns": {
+    "glycine_transporter": "\\b(?:gly[ -]?t[ -]?[12][abc]?|slc6a[59]|glycine\\s+(?:(?:re)?uptake|transport(?:er)?s?|symport(?:er)?)|glycinergic|glycine\\s+re-?uptake)\\b|\\btransport\\s+of\\s+glycine\\b",
+    "porphyrin_or_erythroid": "\\b(?:(?:proto)?porphyri[an]\\w*|pp[ -]?ix|epp|erythro(?:poietic|poiesis|blasts?|cytes?)|erythroid|ferrochelatase|fech|alas2|reticulocytes?)\\b",
+    "photosensitivity": "\\b(?:photo(?:sensitivity|sensitive|toxicity)|light[- ]induced\\s+pain)\\b",
+    "broad_context": "\\b(?:glycine|red blood cells?|k-?562|heme biosynth\\w*)\\b"
+  },
+  "target_gene_ids": {
+    "6536": "SLC6A9",
+    "9152": "SLC6A5"
+  },
+  "protein_accession_sets": {
+    "SLC6A9": [
+      "A6NDH1",
+      "A6NII2",
+      "A6NNZ8",
+      "AAB30784",
+      "AAB30785",
+      "EAX07056",
+      "EAX07057",
+      "NP_001020016",
+      "NP_001315558",
+      "NP_008865",
+      "NP_964012",
+      "P48067",
+      "Q5TAB8",
+      "Q5TAB9",
+      "Q5TAC0",
+      "XP_047284696",
+      "XP_054194413"
+    ],
+    "SLC6A5": [
+      "AAC95145",
+      "AAD27892",
+      "AAH96319",
+      "AAK12641",
+      "AAK29670",
+      "NP_001305298",
+      "NP_004202",
+      "O95288",
+      "Q4VAM7",
+      "Q9BX77",
+      "Q9Y345"
+    ]
+  },
+  "unique_assays_all_compounds": 114,
+  "total_compound_assay_summary_rows": 407,
+  "distinct_flagged_assays": 5,
+  "unreviewed_flagged_assays": [],
+  "scope_limit": "Compound CID-linked public assay rows and the recorded registry query. Other synonyms, patents, unpublished measurements, adverse effects and clinical outcomes are outside these results.",
+  "candidates": [
+    {
+      "molecule_id": "CHEMBL1314552",
+      "pubchem_cid": 16027997,
+      "standard_inchikey": "UDILVQQKAVSXMW-UHFFFAOYSA-N",
+      "standard_inchi": "InChI=1S/C21H26F3N5O3S/c1-26-14-19(25-15-26)33(31,32)29-7-5-16(6-8-29)20(30)28-11-9-27(10-12-28)18-4-2-3-17(13-18)21(22,23)24/h2-4,13-16H,5-12H2,1H3",
+      "pubchem_smiles": "CN1C=C(N=C1)S(=O)(=O)N2CCC(CC2)C(=O)N3CCN(CC3)C4=CC=CC(=C4)C(F)(F)F",
+      "chembl_smiles": "Cn1cnc(S(=O)(=O)N2CCC(C(=O)N3CCN(c4cccc(C(F)(F)F)c4)CC3)CC2)c1",
+      "exact_standard_inchi_match": true,
+      "iupac_name": "[1-(1-methylimidazol-4-yl)sulfonylpiperidin-4-yl]-[4-[3-(trifluoromethyl)phenyl]piperazin-1-yl]methanone",
+      "pubchem_synonyms": [
+        "CHEMBL1314552",
+        "HMS1888P17",
+        "AKOS021865395",
+        "NCGC00131099-01",
+        "G404-1295",
+        "[1-(1-methyl-1H-imidazole-4-sulfonyl)piperidin-4-yl]{4-[3-(trifluoromethyl)phenyl]piperazin-1-yl}methanone",
+        "1-{1-[(1-METHYL-1H-IMIDAZOL-4-YL)SULFONYL]PIPERIDINE-4-CARBONYL}-4-[3-(TRIFLUOROMETHYL)PHENYL]PIPERAZINE"
+      ],
+      "chembl_molecule_url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1314552.json",
+      "pubchem_properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/inchikey/UDILVQQKAVSXMW-UHFFFAOYSA-N/property/InChIKey,InChI,SMILES,IUPACName/JSON",
+      "pubchem_assay_summary_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16027997/assaysummary/CSV",
+      "pubchem_synonyms_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16027997/synonyms/JSON",
+      "clinicaltrials_query_terms": [
+        "AKOS021865395",
+        "CHEMBL1314552",
+        "G404-1295",
+        "HMS1888P17",
+        "NCGC00131099-01",
+        "UDILVQQKAVSXMW-UHFFFAOYSA-N"
+      ],
+      "clinicaltrials_study_count": 0,
+      "clinicaltrials_matches": [],
+      "clinicaltrials_query_urls": [
+        "https://clinicaltrials.gov/api/v2/studies?query.term=%22AKOS021865395%22+OR+%22CHEMBL1314552%22+OR+%22G404-1295%22+OR+%22HMS1888P17%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName",
+        "https://clinicaltrials.gov/api/v2/studies?query.term=%22NCGC00131099-01%22+OR+%22UDILVQQKAVSXMW-UHFFFAOYSA-N%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName"
+      ],
+      "assay_summary_rows": 131,
+      "unique_assays": 112,
+      "rows_with_target_gene_id": 94,
+      "rows_with_target_accession": 95,
+      "flagged_assays": 5
+    },
+    {
+      "molecule_id": "CHEMBL1336897",
+      "pubchem_cid": 16028043,
+      "standard_inchikey": "OWDDZOVHINQPDF-UHFFFAOYSA-N",
+      "standard_inchi": "InChI=1S/C18H24N4O3S/c1-14-4-6-16(7-5-14)21(3)18(23)15-8-10-22(11-9-15)26(24,25)17-12-20(2)13-19-17/h4-7,12-13,15H,8-11H2,1-3H3",
+      "pubchem_smiles": "CC1=CC=C(C=C1)N(C)C(=O)C2CCN(CC2)S(=O)(=O)C3=CN(C=N3)C",
+      "chembl_smiles": "Cc1ccc(N(C)C(=O)C2CCN(S(=O)(=O)c3cn(C)cn3)CC2)cc1",
+      "exact_standard_inchi_match": true,
+      "iupac_name": "N-methyl-1-(1-methylimidazol-4-yl)sulfonyl-N-(4-methylphenyl)piperidine-4-carboxamide",
+      "pubchem_synonyms": [
+        "CHEMBL1336897",
+        "HMS1888B21",
+        "AKOS002033039",
+        "NCGC00131149-01",
+        "G404-1357"
+      ],
+      "chembl_molecule_url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1336897.json",
+      "pubchem_properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/inchikey/OWDDZOVHINQPDF-UHFFFAOYSA-N/property/InChIKey,InChI,SMILES,IUPACName/JSON",
+      "pubchem_assay_summary_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16028043/assaysummary/CSV",
+      "pubchem_synonyms_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16028043/synonyms/JSON",
+      "clinicaltrials_query_terms": [
+        "AKOS002033039",
+        "CHEMBL1336897",
+        "G404-1357",
+        "HMS1888B21",
+        "NCGC00131149-01",
+        "OWDDZOVHINQPDF-UHFFFAOYSA-N"
+      ],
+      "clinicaltrials_study_count": 0,
+      "clinicaltrials_matches": [],
+      "clinicaltrials_query_urls": [
+        "https://clinicaltrials.gov/api/v2/studies?query.term=%22AKOS002033039%22+OR+%22CHEMBL1336897%22+OR+%22G404-1357%22+OR+%22HMS1888B21%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName",
+        "https://clinicaltrials.gov/api/v2/studies?query.term=%22NCGC00131149-01%22+OR+%22OWDDZOVHINQPDF-UHFFFAOYSA-N%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName"
+      ],
+      "assay_summary_rows": 131,
+      "unique_assays": 112,
+      "rows_with_target_gene_id": 94,
+      "rows_with_target_accession": 95,
+      "flagged_assays": 5
+    },
+    {
+      "molecule_id": "CHEMBL1317922",
+      "pubchem_cid": 16027951,
+      "standard_inchikey": "PAUKBFWGLCVCOG-UHFFFAOYSA-N",
+      "standard_inchi": "InChI=1S/C17H21ClN4O3S/c1-21-11-16(20-12-21)26(24,25)22-8-6-14(7-9-22)17(23)19-10-13-2-4-15(18)5-3-13/h2-5,11-12,14H,6-10H2,1H3,(H,19,23)",
+      "pubchem_smiles": "CN1C=C(N=C1)S(=O)(=O)N2CCC(CC2)C(=O)NCC3=CC=C(C=C3)Cl",
+      "chembl_smiles": "Cn1cnc(S(=O)(=O)N2CCC(C(=O)NCc3ccc(Cl)cc3)CC2)c1",
+      "exact_standard_inchi_match": true,
+      "iupac_name": "N-[(4-chlorophenyl)methyl]-1-(1-methylimidazol-4-yl)sulfonylpiperidine-4-carboxamide",
+      "pubchem_synonyms": [
+        "CHEMBL1317922",
+        "HMS1888B15",
+        "HMS3509A11",
+        "AKOS002032478",
+        "NCGC00131053-01",
+        "NCGC00131053-02",
+        "AB01293452-01",
+        "G404-1199",
+        "N-[(4-chlorophenyl)methyl]-1-(1-methyl-1H-imidazole-4-sulfonyl)piperidine-4-carboxamide",
+        "N-[(4-CHLOROPHENYL)METHYL]-1-[(1-METHYL-1H-IMIDAZOL-4-YL)SULFONYL]PIPERIDINE-4-CARBOXAMIDE"
+      ],
+      "chembl_molecule_url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1317922.json",
+      "pubchem_properties_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/inchikey/PAUKBFWGLCVCOG-UHFFFAOYSA-N/property/InChIKey,InChI,SMILES,IUPACName/JSON",
+      "pubchem_assay_summary_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16027951/assaysummary/CSV",
+      "pubchem_synonyms_url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16027951/synonyms/JSON",
+      "clinicaltrials_query_terms": [
+        "AB01293452-01",
+        "AKOS002032478",
+        "CHEMBL1317922",
+        "G404-1199",
+        "HMS1888B15",
+        "HMS3509A11",
+        "NCGC00131053-01",
+        "NCGC00131053-02",
+        "PAUKBFWGLCVCOG-UHFFFAOYSA-N"
+      ],
+      "clinicaltrials_study_count": 0,
+      "clinicaltrials_matches": [],
+      "clinicaltrials_query_urls": [
+        "https://clinicaltrials.gov/api/v2/studies?query.term=%22AB01293452-01%22+OR+%22AKOS002032478%22+OR+%22CHEMBL1317922%22+OR+%22G404-1199%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName",
+        "https://clinicaltrials.gov/api/v2/studies?query.term=%22HMS1888B15%22+OR+%22HMS3509A11%22+OR+%22NCGC00131053-01%22+OR+%22NCGC00131053-02%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName",
+        "https://clinicaltrials.gov/api/v2/studies?query.term=%22PAUKBFWGLCVCOG-UHFFFAOYSA-N%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName"
+      ],
+      "assay_summary_rows": 145,
+      "unique_assays": 114,
+      "rows_with_target_gene_id": 103,
+      "rows_with_target_accession": 100,
+      "flagged_assays": 5
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/P48067.json",
+      "retrieved_utc": "2026-11-22T04:54:39.183598+00:00",
+      "sha256": "1f4879189c2c72d44ac139336ec8625e70d2e0cfa61c69a3a38397b8020d6598"
+    },
+    {
+      "url": "https://rest.uniprot.org/uniprotkb/Q9Y345.json",
+      "retrieved_utc": "2026-11-22T04:54:40.796363+00:00",
+      "sha256": "8764dbd1ddc70f7a408afbe7d4c8738c1e64542e516c3cbe1bad1ef16a26d6ab"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1314552.json",
+      "retrieved_utc": "2026-11-22T04:54:41.959415+00:00",
+      "sha256": "3dbb1a774a67c7bcc66141beb75a7cc7c1234e1c8b48a7698f68a0c8b0238453"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/inchikey/UDILVQQKAVSXMW-UHFFFAOYSA-N/property/InChIKey,InChI,SMILES,IUPACName/JSON",
+      "retrieved_utc": "2026-11-22T04:54:43.956862+00:00",
+      "sha256": "428317a4aa26977c6f797f99e02f1376bd7db90c477f61093cd214ca6821cb43"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16027997/assaysummary/CSV",
+      "retrieved_utc": "2026-11-22T04:54:44.601439+00:00",
+      "sha256": "f5962695d380fd7aefc2c7e890004ada177028ddcd36f3e930cf3e1383a5b952"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16027997/synonyms/JSON",
+      "retrieved_utc": "2026-11-22T04:54:45.300068+00:00",
+      "sha256": "115a88091eab19f8198bafadf497c7fe1d81f4c93404a380370a6e5163fd49ab"
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=%22AKOS021865395%22+OR+%22CHEMBL1314552%22+OR+%22G404-1295%22+OR+%22HMS1888P17%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName",
+      "retrieved_utc": "2026-11-22T04:54:45.556216+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=%22NCGC00131099-01%22+OR+%22UDILVQQKAVSXMW-UHFFFAOYSA-N%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName",
+      "retrieved_utc": "2026-11-22T04:54:45.793716+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1336897.json",
+      "retrieved_utc": "2026-11-22T04:54:46.912981+00:00",
+      "sha256": "173f3a6e43f7fb1d81def1687aa6e2f8732075b4d4b454eff618c9725a91d7cf"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/inchikey/OWDDZOVHINQPDF-UHFFFAOYSA-N/property/InChIKey,InChI,SMILES,IUPACName/JSON",
+      "retrieved_utc": "2026-11-22T04:54:47.283030+00:00",
+      "sha256": "c88a0729df202c36d33300aeec1439fd890c8dc14cbd11d71780a987acf37022"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16028043/assaysummary/CSV",
+      "retrieved_utc": "2026-11-22T04:54:48.245258+00:00",
+      "sha256": "5b5348b11697388daf3e4df6217d797dc829f9c42bdf8b1947e49888675421c7"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16028043/synonyms/JSON",
+      "retrieved_utc": "2026-11-22T04:54:48.527492+00:00",
+      "sha256": "e92cd47c3e9d7f84a77ceaf0514a885b7a49516788b183115e421862437cb798"
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=%22AKOS002033039%22+OR+%22CHEMBL1336897%22+OR+%22G404-1357%22+OR+%22HMS1888B21%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName",
+      "retrieved_utc": "2026-11-22T04:54:48.821422+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=%22NCGC00131149-01%22+OR+%22OWDDZOVHINQPDF-UHFFFAOYSA-N%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName",
+      "retrieved_utc": "2026-11-22T04:54:49.061188+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "url": "https://www.ebi.ac.uk/chembl/api/data/molecule/CHEMBL1317922.json",
+      "retrieved_utc": "2026-11-22T04:54:50.200337+00:00",
+      "sha256": "557fd852a2c2f7ec39bfe9476a853df4c922cc3a6f565499c88ad6cb6c73c354"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/inchikey/PAUKBFWGLCVCOG-UHFFFAOYSA-N/property/InChIKey,InChI,SMILES,IUPACName/JSON",
+      "retrieved_utc": "2026-11-22T04:54:50.946318+00:00",
+      "sha256": "cb7e4588075ca6ba65e7cc6a3cfdfa919e7aa371e9d110e20472a06ad4092636"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16027951/assaysummary/CSV",
+      "retrieved_utc": "2026-11-22T04:54:51.742530+00:00",
+      "sha256": "9975b4aefcb981213ccb875a3aa58dc7ec7786411f5c6af345c8150a4c67003a"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/16027951/synonyms/JSON",
+      "retrieved_utc": "2026-11-22T04:54:52.030736+00:00",
+      "sha256": "92af200b2b14103b0147468b6bb56824cc9990073530b9dd3df506b5ea9b7ac6"
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=%22AB01293452-01%22+OR+%22AKOS002032478%22+OR+%22CHEMBL1317922%22+OR+%22G404-1199%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName",
+      "retrieved_utc": "2026-11-22T04:54:52.270428+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=%22HMS1888B15%22+OR+%22HMS3509A11%22+OR+%22NCGC00131053-01%22+OR+%22NCGC00131053-02%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName",
+      "retrieved_utc": "2026-11-22T04:54:52.498773+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "url": "https://clinicaltrials.gov/api/v2/studies?query.term=%22PAUKBFWGLCVCOG-UHFFFAOYSA-N%22&countTotal=true&pageSize=100&fields=NCTId%2CBriefTitle%2CInterventionName",
+      "retrieved_utc": "2026-11-22T04:54:52.752303+00:00",
+      "sha256": "b54968c05ff881a1ef7ce604b6a340248f8e2aee8637bef06da0f5693f520df8"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/445,902,903,904,924,1460,1463,1468,1469,1476,1478,1479,1487,1865,1948/description/JSON",
+      "retrieved_utc": "2026-11-22T04:54:54.279876+00:00",
+      "sha256": "f9c27c07641f897cb0cb64ac9d7cc85c2a174b801cfafc219687e45ce4ee05e3"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/2288,2289,2528,2676,463173,485281,485290,485294,485314,485344,485347,485358,485364,493056,493084/description/JSON",
+      "retrieved_utc": "2026-11-22T04:54:55.200345+00:00",
+      "sha256": "d952399e4f6f58385f115234261cd6d502dddc668411589eac22595e42e00c79"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/493208,504327,504332,504333,504339,504648,504651,504652,504660,504845,504847,504891,540256,540317,588342/description/JSON",
+      "retrieved_utc": "2026-11-22T04:54:56.258180+00:00",
+      "sha256": "cb218f18763c763b424ec2da552fb3a5df4a749941a75e18aaf75b0d81bc9dec"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/588453,588456,588519,588579,588590,588591,588795,588855,588856,602179,602233,602310,602313,602332,624170/description/JSON",
+      "retrieved_utc": "2026-11-22T04:54:57.516870+00:00",
+      "sha256": "729fed54c027dce0d2bbf65c3d654a05fe2febea383a714ae1eba0b6ff85a707"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/624171,624173,624246,624263,624414,624415,624417,624418,651965,652048,652051,652104,686978,686979,720579/description/JSON",
+      "retrieved_utc": "2026-11-22T04:54:58.655310+00:00",
+      "sha256": "1d07f8ba583785a762aeb146cc8caf49af7fa63f4ff36b42791ba2bba0857921"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/720580,720641,743255,743266,1159524,1159614,1224905,1259400,1259415,1346378,1346428,1347041,1347055,1347069,1347070/description/JSON",
+      "retrieved_utc": "2026-11-22T04:54:59.695767+00:00",
+      "sha256": "f0afb6ef3af265a243ddffb858079cc151371b536f57e0bf35d55b246a502f8c"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1347071,1347072,1347077,1347120,1347131,1347165,1347404,1347417,1347428,1347430,1508623,1508624,1508642,1508649,1645851/description/JSON",
+      "retrieved_utc": "2026-11-22T04:55:01.071750+00:00",
+      "sha256": "3c9bab27e1c0e244ec201d5db20da4503e1c942700e1e74b4454ec62b0be03ea"
+    },
+    {
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/assay/aid/1645870,1671190,1671193,1671194,1745856,1745857,1918969,1963576,1963822/description/JSON",
+      "retrieved_utc": "2026-11-22T04:55:02.534081+00:00",
+      "sha256": "bf1169c833ee8c180244fcdeef01122e4a139e50429ffe5f13efd74c78bad314"
+    }
+  ]
+}

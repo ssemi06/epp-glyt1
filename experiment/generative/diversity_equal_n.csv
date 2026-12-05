@@ -1,0 +1,3 @@
+generated_stage,sampled_parents_per_group,generated_scaffolds,reference,reference_population,repeats,seed,reference_scaffolds_min,reference_scaffolds_p025,reference_scaffolds_median,reference_scaffolds_p975,reference_scaffolds_max
+unique_generated_parents,1490,782,ChEMBL37 qualified parents sampled uniformly without replacement,24962,200,20261121,1157,1162.95,1192.5,1219.025,1234
+qualified,482,231,ChEMBL37 qualified parents sampled uniformly without replacement,24962,200,20261121,401,407.95,423.5,436.0,448

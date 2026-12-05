@@ -1,0 +1,4 @@
+nearest_train_minimum,qualified_parents,scaffold_count,top_three,overlap_original_top3,overlap_original_top3_scaffolds
+0.3,24962,11891,CHEMBL1314552|CHEMBL1336897|CHEMBL1317922,3,3
+0.4,779,398,CHEMBL1314552|CHEMBL1317922|CHEMBL1866612,2,2
+0.5,94,26,CHEMBL2313411|CHEMBL1881335|CHEMBL1550211,0,0

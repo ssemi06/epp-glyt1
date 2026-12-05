@@ -1,0 +1,20 @@
+{
+  "cohort_rows": {
+    "qualified": 24962,
+    "generated": 1490,
+    "train": 213
+  },
+  "distinct_isomeric_smiles_embedded": 26659,
+  "features": "Binary achiral Morgan radius 2, 2048 bits. One point per distinct canonical isomeric parent SMILES. Overlapping cohorts share coordinates.",
+  "svd_components": 50,
+  "svd_explained_variance": 0.4818388819694519,
+  "method": "Joint Barnes-Hut t-SNE, Euclidean distance on truncated SVD features",
+  "perplexity": 30,
+  "max_iter": 750,
+  "iterations_attribute": 749,
+  "seed": 20261121,
+  "threads": 4,
+  "kl_divergence": 2.022186756134033,
+  "interpretation": "Descriptive local layout. Exact graph and scaffold matching to ChEMBL 37 establish database novelty.",
+  "source": "https://scikit-learn.org/stable/modules/generated/sklearn.manifold.TSNE.html"
+}

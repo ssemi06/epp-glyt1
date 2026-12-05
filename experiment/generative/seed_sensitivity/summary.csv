@@ -1,0 +1,6 @@
+seed_id,draws,standardized_draws,unique_parents,qualified_parents,qualified_scaffolds,absent_from_chembl37,absent_from_chembl37_and_original_all_generated
+CHEMBL1314552,256,246,222,80,45,39,0
+CHEMBL4931612,256,256,143,75,21,13,13
+CHEMBL4575765,256,232,189,54,32,29,29
+CHEMBL3717903,256,241,157,21,1,0,0
+deduplicated_union,1024,975,711,230,99,81,42

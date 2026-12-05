@@ -1,0 +1,29 @@
+{
+  "design": "Exploratory sensitivity analysis; retain original primary train/validation/test assignments, RF features and hyperparameters. Add only the secondary publication's training-eligible structures after excluding primary held-out scaffolds, locked parent structures, and parents already in the primary fit. Score primary GlyT2 validation/test and original three GlyT1 candidates. Secondary fit not used to select or score the library.",
+  "source": "curation_sensitivity.csv",
+  "source_sha256": "1450225f208f7b4d3879516d416a4d67920d6005d2ca0e88f95ba23c6dc0c07d",
+  "strict_model_sha256": "40fa42048b0f65eb96a4fa65e4eb84c976a3409556f11305b826129872f04acd",
+  "split_sha256": "82d74f3524c8bb3d9d662ad4c698b8a77ddd07895f3ee9e654227590ac5402ae",
+  "strict_train_structures": 40,
+  "secondary_available": 38,
+  "secondary_eligible": 38,
+  "secondary_dispositions": {
+    "used": 38
+  },
+  "augmented_train_structures": 78,
+  "source_documents": [
+    "CHEMBL1147413"
+  ],
+  "held_metrics": {
+    "validation": {
+      "n": 8,
+      "strict_RF_MAE": 0.4597720337358929,
+      "augmented_RF_MAE": 0.41392695325841733
+    },
+    "test": {
+      "n": 8,
+      "strict_RF_MAE": 0.8345605734426709,
+      "augmented_RF_MAE": 0.6807057517306051
+    }
+  }
+}

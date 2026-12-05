@@ -1,0 +1,8 @@
+{
+  "method": "Original full-sequence Mol2MolModel.likelihood with the frozen seed and every saved raw SMILES",
+  "num_replayed": 2048,
+  "length_limited_sequences": 0,
+  "max_abs_nll_difference": 2.288818359375e-05,
+  "tolerance": 0.002,
+  "draws_sha256": "ebf36b2c2294522b715190a6afb32448f0407b5bbf39b2d18539853686ae0f50"
+}

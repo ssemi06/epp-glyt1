@@ -1,0 +1,107 @@
+{
+  "seed": 20261122,
+  "processor": "Intel64 Family 6 Model 170 Stepping 4, GenuineIntel",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "timer": "time.process_time (all threads in this process); seconds",
+  "historical_cpu_recorded": false,
+  "pilot_replay": {
+    "prepare": {
+      "cpu_s": 32.609375,
+      "wall_s": 32.95435170002747
+    },
+    "rf_predict": {
+      "cpu_s": 1.625,
+      "wall_s": 1.6236312999390066
+    },
+    "select": {
+      "cpu_s": 3.34375,
+      "wall_s": 3.422870000009425
+    }
+  },
+  "sampled_shards": [
+    {
+      "shard": 36,
+      "sample_rows": 8192,
+      "stratum_rows": 483328,
+      "rf_and_structure": {
+        "cpu_s": 47.296875,
+        "wall_s": 48.03545620001387
+      },
+      "chemprop": {
+        "cpu_s": 17.453125,
+        "wall_s": 8.975394999957643
+      }
+    },
+    {
+      "shard": 91,
+      "sample_rows": 8192,
+      "stratum_rows": 483328,
+      "rf_and_structure": {
+        "cpu_s": 54.796875,
+        "wall_s": 55.429327900055796
+      },
+      "chemprop": {
+        "cpu_s": 20.21875,
+        "wall_s": 10.40483180002775
+      }
+    },
+    {
+      "shard": 133,
+      "sample_rows": 8192,
+      "stratum_rows": 483328,
+      "rf_and_structure": {
+        "cpu_s": 41.265625,
+        "wall_s": 41.85241019993555
+      },
+      "chemprop": {
+        "cpu_s": 14.421875,
+        "wall_s": 7.435069900006056
+      }
+    },
+    {
+      "shard": 217,
+      "sample_rows": 8192,
+      "stratum_rows": 483328,
+      "rf_and_structure": {
+        "cpu_s": 49.078125,
+        "wall_s": 49.71934160008095
+      },
+      "chemprop": {
+        "cpu_s": 19.453125,
+        "wall_s": 10.137177599943243
+      }
+    },
+    {
+      "shard": 260,
+      "sample_rows": 8192,
+      "stratum_rows": 483328,
+      "rf_and_structure": {
+        "cpu_s": 43.125,
+        "wall_s": 44.54868330003228
+      },
+      "chemprop": {
+        "cpu_s": 16.625,
+        "wall_s": 8.705747499945574
+      }
+    },
+    {
+      "shard": 337,
+      "sample_rows": 8192,
+      "stratum_rows": 481179,
+      "rf_and_structure": {
+        "cpu_s": 50.875,
+        "wall_s": 52.324551700032316
+      },
+      "chemprop": {
+        "cpu_s": 19.34375,
+        "wall_s": 10.16033950005658
+      }
+    }
+  ],
+  "pilot_replay_rows": 2165,
+  "full_estimated_cpu_s": {
+    "rf_and_structure": 16886.466506958008,
+    "chemprop": 6338.34744644165
+  },
+  "scope": "Pilot replay prepares local inputs, predicts with RF and selects. Full projection sums stratum row counts times measured CPU per row for structure processing, RF with annotations and Chemprop, including checkpoint writes. Excludes download, sampling archive I/O, worker/model startup, final selection, ADMET and figures. Historical CPU and end-to-end wall time were not instrumented."
+}

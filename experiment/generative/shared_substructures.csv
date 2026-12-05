@@ -1,0 +1,5 @@
+molecule_id,heavy_atoms,mapped_atoms_shared_with_seed,search_timed_out
+CHEMBL1314552,33,33,False
+GEN001336,35,18,False
+GEN000014,36,33,False
+GEN000254,34,18,False

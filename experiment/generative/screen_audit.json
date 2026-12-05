@@ -1,0 +1,32 @@
+{
+  "seed": "CHEMBL1314552",
+  "selection": "Original assay exclusions, chemistry, activity, neighbor and property gates. Resolve tied RF scores by nearest-training similarity then first draw ID. Select at most three distinct scaffolds.",
+  "duplicates": "First sampled standardized isomer per stereo/isotope-blind parent connectivity.",
+  "scored": 1490,
+  "qualified": 482,
+  "qualified_scaffolds": 231,
+  "all_generated_scaffolds": 782,
+  "generated_selected": [
+    "GEN001336",
+    "GEN000014",
+    "GEN000254"
+  ],
+  "release_benchmark_n": 24962,
+  "known_human_GlyT1_keys": 2486,
+  "SA_score": "RDKit Contrib Ertl\u2013Schuffenhauer synthetic accessibility estimate, 1 easier to 10 harder. Used descriptively.",
+  "SA_source": "https://pubmed.ncbi.nlm.nih.gov/20298526/",
+  "control_replay_max_abs_difference": {
+    "RF": 0.0,
+    "Chemprop": 2.4366585194002255e-08
+  },
+  "model_sha256": {
+    "random_forest.joblib": "d4bb59fb4b853d7d3174459b331aac5237ea4a7096c6e55c641682b8d919d5d5",
+    "chemprop.pt": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b"
+  },
+  "draws_sha256": "ebf36b2c2294522b715190a6afb32448f0407b5bbf39b2d18539853686ae0f50",
+  "SA_fragment_weights_sha256": "10dcef9340c873e7b987924461b0af5365eb8dd96be607203debe8ddf80c1e73",
+  "benchmark_sha256": "5c9d583181b9d74c7975e2a1e816f9be849ed8a9429767a360355c3d74df0d6b",
+  "screening_protocol_sha256": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+  "rdkit_version": "2026.03.6",
+  "scores_sha256": "0d7ee52aeffbb315e3aba4ebcea7ab43c53ad74b412fabe679dc71b8cf2851f9"
+}

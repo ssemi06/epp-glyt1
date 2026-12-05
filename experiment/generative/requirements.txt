@@ -1,0 +1,2 @@
+# Install in the experiment/requirements.txt environment for Mol2Mol model metadata.
+xxhash==3.6.0

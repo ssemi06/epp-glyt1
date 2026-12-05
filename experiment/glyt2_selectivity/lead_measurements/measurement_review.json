@@ -1,0 +1,158 @@
+{
+  "candidate": "CHEMBL4575765",
+  "pubchem_cid": "53523837",
+  "standard_parent_inchikey": "NNMIBMDLKZZXBB-UHFFFAOYSA-N",
+  "local": [
+    {
+      "label": "ChEMBL 사람 GlyT1 표적",
+      "source": "data/raw/glyt1_activities.json.gz",
+      "total": 2134,
+      "structure_readable": 2134,
+      "exact_parent": 0,
+      "same_connectivity": 0,
+      "id_match": 0,
+      "sha256": "e36f8c6b779048b3234fa06faeb3e08a05d64275d937b7a62384412e7c3f2935"
+    },
+    {
+      "label": "GlyT2 조회 및 같은 문헌의 비교 표적",
+      "source": "followup/glyt2_snapshot.json.gz",
+      "total": 1871,
+      "structure_readable": 1871,
+      "exact_parent": 0,
+      "same_connectivity": 0,
+      "id_match": 0,
+      "sha256": "a7053828574f252ea3a947e5173b56c1a55c432a7bc08e3d25734eb8f7b80df5",
+      "rows_annotated_human_glyt2": 651
+    },
+    {
+      "label": "표적 주석을 교차 점검한 GlyT1 실험",
+      "source": "full_library/assay_review/extra_glyt1_activities.csv.gz",
+      "total": 2685,
+      "structure_readable": 2685,
+      "exact_parent": 0,
+      "same_connectivity": 0,
+      "id_match": 0,
+      "sha256": "f64115b33638b8d7eec0b6366dc3320e4fe4afcf03ac876593c5ad5f0c4e918b"
+    },
+    {
+      "label": "글리신 흡수 추가 검색",
+      "source": "data_expansion/uptake_activities.json.gz",
+      "total": 56,
+      "structure_readable": 56,
+      "exact_parent": 0,
+      "same_connectivity": 0,
+      "id_match": 0,
+      "sha256": "0f5e93e1f26f71faa1cc94ed6926f941eb414ef7f3d11edd820762347cc51d6b"
+    },
+    {
+      "label": "ChEMBL 보완 측정 기록",
+      "source": "data_expansion/chembl/measurement_audit.csv",
+      "total": 1117,
+      "structure_readable": 1117,
+      "exact_parent": 0,
+      "same_connectivity": 0,
+      "id_match": 0,
+      "sha256": "44dd353c103b971fe23a69ed383f7b6843a936c201655ac56832c8a4ba26ebf4"
+    },
+    {
+      "label": "PubChem 보완 측정 기록",
+      "source": "data_expansion/pubchem/measurement_audit.csv.gz",
+      "total": 2089,
+      "structure_readable": 2089,
+      "exact_parent": 0,
+      "same_connectivity": 0,
+      "id_match": 0,
+      "sha256": "6826d2ebf65111479419eb7504c1d7e721f53bdafba7f3df4f50acbf3328b1c3"
+    },
+    {
+      "label": "과제에서 검토한 특허 실시예",
+      "source": "data_expansion/patents/bi_examples.csv",
+      "total": 161,
+      "structure_readable": 161,
+      "exact_parent": 0,
+      "same_connectivity": 0,
+      "id_match": 0,
+      "sha256": "eea394b1947a61b2a44ad0af5756ee2194421f733896a4ee11e5c70d82261c10"
+    },
+    {
+      "label": "사람 두 수송체의 문헌 측정쌍",
+      "source": "glyt2_selectivity/pair_checks.csv",
+      "total": 74,
+      "structure_readable": 74,
+      "exact_parent": 0,
+      "same_connectivity": 0,
+      "id_match": 0,
+      "sha256": "f44aea13dbfe81ea0f945044935aef14285a2046bb4cb05edf14ba44df5e16c9"
+    }
+  ],
+  "chembl_activity_ids": [
+    20208826,
+    20208827,
+    20208828,
+    22996644,
+    23000345,
+    23015720
+  ],
+  "chembl_target_ic50_rows": 0,
+  "pubchem_assay_ids": [
+    "1409568",
+    "1409569",
+    "1409577",
+    "1671161",
+    "1671162",
+    "1671168"
+  ],
+  "assays_matched_by_title": [
+    {
+      "activity_id": 20208826,
+      "aid": "1409568"
+    },
+    {
+      "activity_id": 20208827,
+      "aid": "1409569"
+    },
+    {
+      "activity_id": 20208828,
+      "aid": "1409577"
+    },
+    {
+      "activity_id": 22996644,
+      "aid": "1671161"
+    },
+    {
+      "activity_id": 23000345,
+      "aid": "1671168"
+    },
+    {
+      "activity_id": 23015720,
+      "aid": "1671162"
+    }
+  ],
+  "bindingdb": {
+    "Sodium- and chloride-dependent glycine transporter 1": {
+      "total": 1987,
+      "structure_readable": 1987,
+      "exact_parent": 0,
+      "same_connectivity": 0,
+      "id_match": 0
+    },
+    "Sodium- and chloride-dependent glycine transporter 2": {
+      "total": 606,
+      "structure_readable": 606,
+      "exact_parent": 0,
+      "same_connectivity": 0,
+      "id_match": 0
+    }
+  },
+  "bindingdb_compound_hits": 0,
+  "europe_pmc_hits": 0,
+  "measurement_control": {
+    "glyt1_molecule_ids": "CHEMBL475562",
+    "glyt1_nM": "4000.0",
+    "glyt2_nM": "100.0",
+    "glyt1_assay": "CHEMBL4219902",
+    "glyt2_assay": "CHEMBL4219901",
+    "source_doi": "10.1111/bph.12343"
+  },
+  "measurement_control_t2_over_t1": 0.025
+}

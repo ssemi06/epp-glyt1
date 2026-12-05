@@ -1,0 +1,61 @@
+{
+  "selected_model": "RandomForest",
+  "validation_MAE": {
+    "RandomForest": 0.4597720337358929,
+    "Chemprop": 1.0401552447086435
+  },
+  "split_counts": {
+    "test": {
+      "molecules": 8,
+      "scaffolds": 4,
+      "documents": 3,
+      "assays": 3,
+      "documents_also_in_train": 3,
+      "scaffolds_also_in_train": 0
+    },
+    "train": {
+      "molecules": 40,
+      "scaffolds": 22,
+      "documents": 5,
+      "assays": 5,
+      "documents_also_in_train": 5,
+      "scaffolds_also_in_train": 22
+    },
+    "validation": {
+      "molecules": 8,
+      "scaffolds": 2,
+      "documents": 2,
+      "assays": 2,
+      "documents_also_in_train": 2,
+      "scaffolds_also_in_train": 0
+    }
+  },
+  "rule": "Frozen original GlyT1 scaffold allocation and RF/Chemprop settings. Select by lower validation MAE before test; exact tie favors RF. No refitting.",
+  "test_comparator": "Median pIC50 of the GlyT2 training structures. All labels are source-curated exact IC50 in human GlyT2 uptake assays.",
+  "train_pIC50_min": 5.411168274,
+  "train_pIC50_max": 7.815308569,
+  "train_pIC50_median": 6.427316322499999,
+  "seed": 20261121,
+  "chemprop_best_epoch": 1,
+  "chemprop_epochs_run": 11,
+  "device": "CPU",
+  "torch_threads": 2,
+  "sha256": {
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "curated.csv": "cf53e50d7d6c424ed327dbc03fd8822725f843ff1a67062949d185b4b86303bf",
+    "single_splits.csv": "82d74f3524c8bb3d9d662ad4c698b8a77ddd07895f3ee9e654227590ac5402ae",
+    "single_forest.joblib": "40fa42048b0f65eb96a4fa65e4eb84c976a3409556f11305b826129872f04acd",
+    "single_chemprop.pt": "5ba3e72d99ab5495c4d0e2967fcb58759fbe40bc7a901cf2d4c3736959a8f215"
+  },
+  "qualified_molecules": 24962,
+  "paired_reference_rows": 74,
+  "qualified_on_glyt2_train_scaffolds": 1142,
+  "qualified_with_glyt2_train_parent": 0,
+  "similarity": "Maximum Morgan radius 2, 2048 bits, achiral Tanimoto to a fitted GlyT2 training structure; ties select the lowest numeric ChEMBL ID.",
+  "scoring_sha256": {
+    "qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "glyt2_pairs.csv": "7bd74031b7e2498c3af44b6b9953824a0e1938a4934bca8b66b52309d5a9c431",
+    "single_candidates.csv.gz": "2eb1344899c8efb808334c49e72948918cb8f212302f4446de379e12864d39cc",
+    "single_pairs.csv": "dda880c8b852e527db2e18289b26776173cae8da9ebbe3deead0620d75293b7b"
+  }
+}

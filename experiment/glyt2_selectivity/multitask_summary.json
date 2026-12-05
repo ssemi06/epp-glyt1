@@ -1,0 +1,42 @@
+{
+  "training_graphs": 253,
+  "glyt1_training_labels": 213,
+  "glyt2_training_labels": 40,
+  "graphs_with_both_labels": 0,
+  "original_glyt1_training_labels": 213,
+  "glyt1_auxiliary_dispositions": {
+    "used": 213
+  },
+  "glyt1_original_test_and_week2_parent_overlaps_in_training": 0,
+  "glyt2_heldout_parent_and_scaffold_overlaps_in_training": 0,
+  "seed": 20261121,
+  "epochs_run": 40,
+  "selected_epoch": 40,
+  "train_label_order": [
+    "glyt1_pIC50",
+    "glyt2_pIC50"
+  ],
+  "training_target_means": [
+    7.052797146929578,
+    6.49666435675
+  ],
+  "training_target_sds": [
+    1.090142534423297,
+    0.5822331051316322
+  ],
+  "training": "Shared Chemprop D-MPNN, two regression outputs. Merge exact standardized isomeric SMILES. Each target is scaled on fit labels. Missing labels are masked, and observed labels are inversely weighted by the training count of their target. Fixed single-task optimizer, seed and maximum epochs. Choose the earliest minimum GlyT2 validation MAE under the original patience rule.",
+  "comparison": "Single-task and multitask use identical GlyT2 train, validation and test IDs and labels. The original GlyT1 training partition supplies auxiliary labels after removing GlyT2 validation/test scaffolds and reserved parent connectivities. The GlyT1 output is exploratory and was not used for checkpoint selection.",
+  "input_sha256": {
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "glyt2_selectivity/single_splits.csv": "82d74f3524c8bb3d9d662ad4c698b8a77ddd07895f3ee9e654227590ac5402ae",
+    "week2_validation/predictions.csv": "2ae863c6f96ac7eb3cadc119ab455ceb5a2c6e6de8492816d8fdfa2d5dc5c434",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08"
+  },
+  "checkpoint_sha256": "fa9e9b5fe6ae24de776a8e119157f7b5136b52ed1423fc0e8b5f729a6be66144",
+  "candidate_scoring": {
+    "qualified_input_sha256": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "scored": 24962,
+    "reference_replay_n": 64,
+    "reference_replay_max_abs_error": 2.5991023377969213e-07
+  }
+}
