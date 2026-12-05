@@ -1,0 +1,341 @@
+"""Cross-check the report's claims against archived decisions and individual predictions."""
+import argparse
+import csv
+import gzip
+import json
+import math
+import sys
+from collections import Counter
+from pathlib import Path
+from statistics import mean
+
+
+def require(ok, context):
+    if not ok:
+        raise ValueError(context)
+
+
+def match(source, field, recorded, observed):
+    if isinstance(observed, float):
+        same = math.isclose(float(recorded), observed, rel_tol=1e-8, abs_tol=1e-10)
+    else:
+        same = recorded == observed
+    require(same, f"{source} [{field}] 기록 {recorded!r} / 재계산 {observed!r}")
+
+
+def rows(path, *fields):
+    opener = gzip.open if path.suffix == ".gz" else open
+    with opener(path, "rt", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        missing = set(fields).difference(reader.fieldnames or ())
+        require(not missing, f"{path}: 열 누락 {sorted(missing)}")
+        for row in reader:
+            yield row
+
+
+def indexed(path, key, *fields):
+    result = {}
+    for row in rows(path, key, *fields):
+        value = row[key]
+        require(value and value not in result, f"{path}: 중복되거나 빈 {key} {value!r}")
+        result[value] = row
+    return result
+
+
+def record(path):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise ValueError(f"{path}: {error}") from error
+
+
+def selection(exp):
+    folder = exp / "scaffold_quota"
+    funnel_path = folder / "screening_funnel.csv"
+    funnel = indexed(funnel_path, "stage", "unit", "count", "scaffold_groups",
+                     "scaffold_groups_absent_from_train")
+    decisions_path = folder / "id_decisions.csv.gz"
+    decisions, chosen = Counter(), set()
+    # Shards need not be ordered by numeric ID. Allocate only the occupied blocks.
+    seen_ids = {}
+    for row in rows(decisions_path, "molecule_id", "decision"):
+        ident, status = row["molecule_id"], row["decision"]
+        suffix = ident.removeprefix("CHEMBL")
+        if suffix == ident or not suffix.isdecimal() or suffix.startswith("0"):
+            raise ValueError(f"{decisions_path}: 잘못된 ChEMBL ID {ident!r}")
+        block_id, offset = divmod(int(suffix), 65536)
+        block = seen_ids.get(block_id)
+        if block is None:
+            block = seen_ids[block_id] = bytearray(65536)
+        if block[offset]:
+            raise ValueError(f"{decisions_path}: 중복 ID {ident}")
+        block[offset] = 1
+        decisions[status] += 1
+        if status == "selected":
+            chosen.add(ident)
+    counts_path = folder / "decision_counts.csv"
+    decisions_table = indexed(counts_path, "decision", "id_count")
+    match(counts_path, decisions_path.name, {k: int(v["id_count"]) for k, v in decisions_table.items()},
+          dict(decisions))
+    total = sum(decisions.values())
+    structured = total - decisions["missing_canonical_smiles"]
+    scored = structured - sum(n for key, n in decisions.items() if key.startswith("unscorable_"))
+    coverage_path = exp / "full_library/selection/model_coverage.json"
+    coverage = record(coverage_path)
+    for field in ("rf_scored_ids", "chemprop_scored_ids", "both_scored_ids"):
+        match(coverage_path, field, coverage[field], scored)
+    audit = record(exp / "full_library/selection/selection_audit.json")
+    parents = indexed(folder / "parent_decisions.csv.gz", "molecule_id", "qualified_rank", "scaffold",
+                      "ro5_status", "primary_cap3_status", "seen_training_scaffold")
+    passed = [r for r in parents.values() if r["ro5_status"] == "pass"]
+    cap = [r for r in passed if r["primary_cap3_status"] in ("selected", "retained")]
+    primary = [r["molecule_id"] for r in sorted(cap, key=lambda r: int(r["qualified_rank"]))
+               if r["primary_cap3_status"] == "selected"]
+    match(decisions_path, "selected", chosen, set(primary))
+    primary_path = exp / "candidate_comparison/candidates.csv"
+    ordered = sorted(rows(primary_path, "rank", "molecule_id"), key=lambda r: int(r["rank"]))
+    match(primary_path, "rank", [r["molecule_id"] for r in ordered], primary)
+    stages = [("all_release_ids", total, "molecule_id"), ("with_canonical_smiles", structured, "molecule_id"),
+              ("both_models_scored", scored, "molecule_id"),
+              ("unique_external_parents", audit["unique_external_parents"], "unique_parent"),
+              ("physicochemical", len(parents), "unique_parent"), ("ro5_pass", len(passed), "unique_parent"),
+              ("ro5_cap3", len(cap), "unique_parent"), ("top_representatives", len(primary), "unique_parent")]
+    for stage, count, unit in stages:
+        match(funnel_path, stage, (int(funnel[stage]["count"]), funnel[stage]["unit"]), (count, unit))
+    groups = len({r["scaffold"] for r in passed})
+    new = len({r["scaffold"] for r in passed if r["seen_training_scaffold"] == "False"})
+    match(funnel_path, "ro5_pass/scaffold_groups", int(funnel["ro5_pass"]["scaffold_groups"]), groups)
+    match(funnel_path, "ro5_pass/absent_from_train",
+          int(funnel["ro5_pass"]["scaffold_groups_absent_from_train"]), new)
+    scored_groups = int(funnel["both_models_scored"]["scaffold_groups"])
+    match(funnel_path, "both_models_scored/scaffold_groups", scored_groups, audit["unique_scored_scaffold_groups"])
+    return parents, [
+        f"ChEMBL 등록 {total:,} ID → 구조 보유 {structured:,} ID → 두 모델 점수 {scored:,} ID ({scored_groups:,} 골격)",
+        f"외부 고유 모분자 {audit['unique_external_parents']:,} → 물성·Ro5 통과 {len(passed):,} 모분자 "
+        f"({groups:,} 골격, 학습 대비 신규 {new:,})",
+        f"활성 우선 · W13 골격당 최대 3개 적용 후 {len(cap):,} 모분자 · 순위 {' / '.join(primary)}",
+    ]
+
+
+def admet(exp, parents):
+    folder = exp / "selection_audit"
+    path = folder / "admet_scenario_decisions.csv.gz"
+    gate_path = folder / "admet_gate.json"
+    gate = record(gate_path)
+    endpoints = [rule["endpoint"] for rule in gate["thresholds"]]
+    data = indexed(path, "molecule_id", "primary_cap3_status", "qualified_rank", "ro5_status",
+                   "fixed_decision", "median_decision", "fixed_failed_endpoints", "median_failed_endpoints", *endpoints)
+    require(data.keys() == parents.keys(), f"{path}: 원실험 모분자 ID 범위 불일치")
+    for ident, row in data.items():
+        for key in ("qualified_rank", "ro5_status", "primary_cap3_status"):
+            match(path, f"{ident}/{key}", row[key], parents[ident][key])
+    count_path = folder / "admet_scenario_counts.csv"
+    counts = indexed(count_path, "scenario", "qualified_parents", "admet_pass", "after_scaffold_cap",
+                     "scaffolds_retained", "final_candidates", "admet_and_ro5_pass", "original_finalists_passing_admet")
+    panel_path = folder / "admet_scenario_candidates.csv"
+    panels = list(rows(panel_path, "molecule_id", "scenario", "panel_rank"))
+    figure_path = folder / "admet_finalists.csv"
+    figure = sorted(rows(figure_path, "molecule_id", "scenario", "panel_rank", "qualified_rank", *endpoints),
+                    key=lambda row: int(row["panel_rank"]))
+    match(gate_path, "input_parents", gate["input_parents"], len(parents))
+    messages = []
+    for scenario, label in (("fixed", "고정"), ("median", "중앙값")):
+        retained, selected, pass_count, with_ro5, original = [], [], 0, 0, 0
+        for ident, row in data.items():
+            passed = not row[f"{scenario}_failed_endpoints"]
+            pass_count += passed
+            with_ro5 += passed and row["ro5_status"] == "pass"
+            original += passed and row["primary_cap3_status"] == "selected"
+            status = row[f"{scenario}_decision"]
+            if status in ("retained_below_final_three", "selected"):
+                retained.append(ident)
+            if status == "selected":
+                selected.append(ident)
+        selected.sort(key=lambda k: int(data[k]["qualified_rank"]))
+        reported = sorted((r for r in panels if r["scenario"] == scenario), key=lambda r: int(r["panel_rank"]))
+        match(panel_path, scenario, [r["molecule_id"] for r in reported], selected)
+        spec = gate if scenario == "fixed" else gate["relative_gate"]
+        match(gate_path, f"{scenario}/passed_all", spec["passed_all"], pass_count)
+        if scenario == "fixed":
+            match(figure_path, "panel_rank/ID",
+                  [(r["scenario"], int(r["panel_rank"]), r["molecule_id"]) for r in figure],
+                  [(scenario, rank, ident) for rank, ident in enumerate(selected, 1)])
+            for row in figure:
+                source = data[row["molecule_id"]]
+                match(figure_path, "qualified_rank", row["qualified_rank"], source["qualified_rank"])
+                for name in endpoints:
+                    match(figure_path, name, row[name], float(source[name]))
+        groups = len({parents[k]["scaffold"] for k in retained})
+        results = dict(qualified_parents=len(parents), admet_pass=pass_count, after_scaffold_cap=len(retained),
+                       scaffolds_retained=groups, final_candidates=len(selected), admet_and_ro5_pass=with_ro5,
+                       original_finalists_passing_admet=original)
+        for field, value in results.items():
+            match(count_path, f"{scenario}/{field}", int(counts[scenario][field]), value)
+        messages.append(f"사후 ADMET {label} · {len(parents):,} 중 {pass_count:,} 통과 → "
+                        f"골격 상한 후 {len(retained):,} 모분자/{groups:,} 골격 · {' / '.join(selected)}")
+    return messages
+
+
+def models(exp):
+    path = exp / "model_selection_summary/performance.csv"
+    performance = indexed(path, "model", "validation_mae", "test_mae", "document_pooled_mae",
+                          "train_n", "validation_n", "test_n", "documents_n", "document_molecules_n", "selected_for_ranking")
+    keys = ("TrainMedian", "RandomForest", "Chemprop")
+    docs = list(rows(exp / "feedback/document_predictions.csv", "document_id", "pIC50", *keys))
+    held = list(rows(exp / "model_results/predictions.csv", "split", "pIC50", *keys))
+    split = Counter(r["split"] for r in rows(exp / "model_results/splits.csv", "split"))
+    n_docs = len({r["document_id"] for r in docs})
+    by_split = {"validation": [r for r in held if r["split"] == "validation"],
+                "test": [r for r in held if r["split"] == "test"], "document_pooled": docs}
+    for model in keys:
+        for label, samples in by_split.items():
+            mae = mean(abs(float(r[model]) - float(r["pIC50"])) for r in samples)
+            match(path, f"{model}/{label}", performance[model][label + "_mae"], mae)
+        for field, n in {**dict(split), "documents": n_docs, "document_molecules": len(docs)}.items():
+            match(path, f"{model}/{field}_n", int(performance[model][field + "_n"]), n)
+    frozen = record(exp / "model_results/selection.json")["selected_model"]
+    match(path, "selected_for_ranking", [k for k in performance if performance[k]["selected_for_ranking"] == "True"], [frozen])
+    output = []
+    for label, field in (("검증", "validation_mae"), ("시험", "test_mae"), ("문헌 pooled", "document_pooled_mae")):
+        values = "/".join(f"{float(performance[k][field]):.3f}" for k in keys)
+        output.append(f"{label} {values}")
+    return [f"골격 분할 {split['train']}/{split['validation']}/{split['test']} · 문헌 보류 {n_docs}편/{len(docs)}분자 "
+            f"· 순위 모델 {frozen}", f"MAE (pIC50, 중앙값/RF/Chemprop) · {' · '.join(output)}"]
+
+
+def docking(exp):
+    week, follow = exp / "week3_docking", exp / "docking_8wfj"
+    old_path, new_path = week / "summary.json", follow / "summary.json"
+    old, new = record(old_path), record(new_path)
+    first = list(rows(week / "pose_scores.csv", "molecule_id", "mode", "native_rmsd_A"))
+    native = [r for r in first if r["native_rmsd_A"] and r["mode"] == "1"]
+    require(len(native) == 1, f"{week / 'pose_scores.csv'}: 기준 리간드의 1위 자세 수")
+    rmsd_9 = float(native[0]["native_rmsd_A"])
+    controls = list(rows(week / "control_pairs.csv", "concordance"))
+    auc_9 = mean(float(r["concordance"]) for r in controls)
+    old_candidates = sum(r["role"] == "candidate" for r in rows(week / "top_poses.csv", "role"))
+    match(old_path, "redocking_top_pose_rmsd_A", old["redocking_top_pose_rmsd_A"], rmsd_9)
+    match(old_path, "control_auc", old["control_auc"], auc_9)
+    old_rule = record(week / "protocol.json")
+    old_pass = rmsd_9 <= old_rule["max_top_pose_rmsd_angstrom"] and auc_9 >= old_rule["min_control_auc"]
+    match(old_path, "both_gates_pass", old["both_gates_pass"], old_pass)
+    archive = indexed(exp / "docking_validation_followup/structural_summary.csv", "job", "top_rmsd_A")
+    rmsd_8 = float(archive["8wfj_alx5407"]["top_rmsd_A"])
+    pairs = list(rows(follow / "control_comparisons.csv", "matched_pair", "auc_credit"))
+    auc_8 = mean(float(r["auc_credit"]) for r in pairs)
+    wins = sum(r["matched_pair"] == "True" and float(r["auc_credit"]) == 1 for r in pairs)
+    new_rule = record(follow / "protocol.json")
+    new_pass = auc_8 >= new_rule["minimum_control_auc"] and wins >= new_rule["required_matched_wins"]
+    poses = {r["molecule_id"] for r in rows(follow / "pose_scores.csv", "molecule_id")}
+    control_ids = {r["molecule_id"] for r in new_rule["controls"]}
+    match(new_path, "archived_structural_top_rmsd_A", new["archived_structural_top_rmsd_A"], rmsd_8)
+    match(new_path, "auc", new["auc"], auc_8)
+    match(new_path, "matched_wins", new["matched_wins"], wins)
+    match(new_path, "functional_gate_passed", new["functional_gate_passed"], new_pass)
+    match(new_path, "candidate_ids_docked", sorted(new["candidate_ids_docked"]), sorted(poses - control_ids))
+    match(new_path, "control_docked", new["control_docked"], len(poses & control_ids))
+    match(new_path, "candidate_docked", new["candidate_docked"], len(poses - control_ids))
+    return [f"9J8D 예비 · RMSD {rmsd_9:.3f} 옹스트롬, 대조 AUC {auc_9:.3f}, 종합 기준 "
+            f"{'통과' if old_pass else '미달'}, 후보 {old_candidates}개 도킹",
+            f"8WFJ 대조군 검증(F-1) · RMSD {rmsd_8:.3f} 옹스트롬, 대조 AUC {auc_8:.3f}, 짝 비교 {wins}/"
+            f"{sum(r['matched_pair'] == 'True' for r in pairs)}, 기능 기준 {'통과' if new_pass else '미달'}, "
+            f"후보 추가 도킹 {new['candidate_docked']}개"]
+
+
+def expansion(exp):
+    scores = indexed(exp / "generative/scores.csv", "molecule_id", "qualified", "scaffold", "chemical_scope",
+                     "is_reference", "known_glyt1_parent")
+    novelty = indexed(exp / "generative/novelty.csv", "molecule_id", "release_scaffold_id_count", "scaffold")
+    require(scores.keys() == novelty.keys(), "generative/scores.csv ↔ generative/novelty.csv: ID 불일치")
+    generated = {r["scaffold"] for r in scores.values() if r["chemical_scope"] == "in_scope"
+                 and r["is_reference"] == "False" and r["known_glyt1_parent"] == "False"}
+    passed = [k for k in scores if scores[k]["qualified"] == "True"]
+    groups = {scores[k]["scaffold"] for k in passed}
+    new_gen = {scores[k]["scaffold"] for k in passed if int(novelty[k]["release_scaffold_id_count"]) == 0}
+    stage_path = exp / "generative/novelty_by_stage.csv"
+    stage = indexed(stage_path, "stage", "parents", "scaffolds", "scaffolds_absent_from_release")
+    match(stage_path, "unique_generated_parents", int(stage["unique_generated_parents"]["parents"]), len(scores))
+    for field, value in (("parents", len(passed)), ("scaffolds", len(groups)), ("scaffolds_absent_from_release", len(new_gen))):
+        match(stage_path, f"qualified/{field}", int(stage["qualified"][field]), value)
+    parents, ext_groups, ext_new = set(), set(), set()
+    for cohort in ("drugbank", "coconut", "enamine", "zinc"):
+        source = exp / f"external_libraries/scored/{cohort}/parents.csv.gz"
+        for row in rows(source, "qualified", "connectivity", "scaffold", "release_scaffold_id_count"):
+            if row["qualified"] == "True":
+                parents.add(row["connectivity"])
+                ext_groups.add(row["scaffold"])
+                if int(row["release_scaffold_id_count"]) == 0:
+                    ext_new.add(row["scaffold"])
+    added_path = exp / "external_libraries/added_coverage.csv"
+    fields = ("unique_parents", "unique_scaffolds", "new_scaffolds_vs_chembl_and_reinvent")
+    union = [r for r in rows(added_path, "cohort", "stage", *fields)
+             if r["cohort"] == "external_union" and r["stage"] == "qualified"]
+    require(len(union) == 1, f"{added_path}: external_union/qualified 행 수")
+    added = len(ext_new - generated)
+    match(added_path, "external_union/qualified", tuple(int(union[0][f]) for f in fields),
+          (len(parents), len(ext_groups), added))
+    return [f"REINVENT4 고유 {len(scores):,} → 통과 {len(passed)} 모분자/{len(groups)} 골격 "
+            f"(ChEMBL 대비 신규 {len(new_gen)})",
+            f"외부 4개 라이브러리 통과 합집합 {len(parents)} 모분자/{len(ext_groups)} 골격 "
+            f"(ChEMBL·생성물 대비 추가 {added})"]
+
+
+def seed_comparison(exp):
+    folder = exp / "generative/seed_sensitivity"
+    protocol = record(folder / "protocol.json")
+    source = folder / "summary.csv"
+    summary = indexed(source, "seed_id", "draws", "qualified_parents", "qualified_scaffolds")
+    raw = list(rows(folder / "draws.csv.gz", "seed_id", "draw_id", "smiles", "connectivity",
+                    "scaffold", "first_failure", "release_scaffold_id_count"))
+    seeds = list(protocol["seeds"])
+    require(set(seeds) == {r["seed_id"] for r in raw} and len(seeds) == 4, "출발 분자 불일치")
+    require(set(summary) == set(seeds) | {"deduplicated_union"}, "출발 분자별 요약 누락")
+    original = {r["scaffold"] for r in rows(exp / "generative/scores.csv", "scaffold")}
+    for key, expected in summary.items():
+        group = raw if key == "deduplicated_union" else [r for r in raw if r["seed_id"] == key]
+        if key != "deduplicated_union":
+            match(source, key, [int(r["draw_id"]) for r in group], list(range(1, protocol["draws_per_seed"] + 1)))
+        first = {}
+        for r in group:
+            if r["connectivity"]:
+                first.setdefault(r["connectivity"], r)
+        passed = [r for r in first.values() if r["first_failure"] == "passed"]
+        novel = {r["scaffold"] for r in passed if float(r["release_scaffold_id_count"]) == 0}
+        values = {"draws": len(group), "standardized_draws": sum(bool(r["smiles"]) for r in group),
+                  "unique_parents": len(first), "qualified_parents": len(passed),
+                  "qualified_scaffolds": len({r["scaffold"] for r in passed}),
+                  "absent_from_chembl37": len(novel),
+                  "absent_from_chembl37_and_original_all_generated": len(novel - original)}
+        for column, value in values.items():
+            match(source, f"{key}/{column}", int(expected[column]), value)
+    additional = summary["deduplicated_union"]["absent_from_chembl37_and_original_all_generated"]
+    return [f"출발 분자 {len(seeds)}종 · {len(raw):,}회 생성, 단일 출발점 전체 및 ChEMBL 밖 추가 통과 골격 {additional}개"]
+
+
+
+def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--root", type=Path, help="다른 EPP_GlyT1 프로젝트의 루트")
+    root = cli.parse_args().root
+    if root is None:
+        root = next((p for p in Path(__file__).resolve().parents if (p / "experiment").is_dir()), None)
+    if root is None or not (root / "experiment").is_dir():
+        cli.error("프로젝트의 experiment/ 폴더를 찾을 수 없습니다. --root 경로를 확인하세요.")
+    exp = root / "experiment"
+    try:
+        parents, output = selection(exp)
+        output += admet(exp, parents)
+        output += models(exp)
+        output += expansion(exp)
+        output += seed_comparison(exp)
+        output += docking(exp)
+    except (OSError, ValueError, KeyError, csv.Error, ArithmeticError, EOFError) as error:
+        print(f"검산 실패: {error}", file=sys.stderr)
+        return 1
+    print("\n".join(output))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
+
