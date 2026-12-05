@@ -1,0 +1,6 @@
+stage,molecule_ids,scaffold_groups,removed_from_ro5_pass
+all_release_ids,2921148,,
+ro5_evaluated,2897798,,
+ro5_pass,2507931,736546,0
+ro5_pass_cap2,1004825,736546,1503106
+ro5_pass_cap3,1160257,736546,1347674

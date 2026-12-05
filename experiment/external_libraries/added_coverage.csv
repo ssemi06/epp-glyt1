@@ -1,0 +1,11 @@
+cohort,stage,unique_parents,unique_scaffolds,new_parents_vs_chembl,new_scaffolds_vs_chembl,new_parents_vs_chembl_and_reinvent,new_scaffolds_vs_chembl_and_reinvent
+drugbank,eligible,2428,1345,92,12,92,12
+coconut,eligible,9558,6023,7588,2894,7588,2894
+enamine,eligible,10000,9467,10000,8259,10000,8259
+zinc,eligible,9783,5140,8800,2932,8800,2932
+external_union,eligible,31678,21373,26467,14076,26467,14076
+drugbank,qualified,33,20,0,0,0,0
+coconut,qualified,24,20,16,8,16,8
+enamine,qualified,85,85,85,67,85,67
+zinc,qualified,98,84,85,27,85,27
+external_union,qualified,238,202,186,102,186,102

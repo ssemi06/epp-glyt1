@@ -1,0 +1,16 @@
+{
+  "reference_implementation": "scscore/standalone_model_numpy.py",
+  "upstream_commit": "37090a6aa8220408f572de20224c33c221312d16",
+  "reference_numpy": "2.3.5",
+  "batched_numpy": "2.5.4",
+  "rdkit": "2026.03.6",
+  "python": "3.14.6",
+  "control_count": 57,
+  "legacy_vs_current_fingerprint_mismatches": 0,
+  "absolute_tolerance": 1e-10,
+  "max_abs_error": 8.881784197001252e-16,
+  "batch_boundary_controls": 513,
+  "reference_scores_sha256": "106ec5634a15f95eeaff775d4e77b6c386970e4b14061926d5970e449d56a931",
+  "batched_scorer_sha256": "4cf120fc6eefe5ad12c1e0830451422aa1f242f5085ec859fc51eddad81307f9",
+  "weights_sha256": "fa90bd552307b2efd05eb1e53033bc9eadadfd5bdca682e541040982af99536b"
+}

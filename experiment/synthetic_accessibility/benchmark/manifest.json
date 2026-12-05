@@ -1,0 +1,41 @@
+{
+  "source_zip": "https://github.com/reymond-group/RAscore/blob/cb77db503ee5cbf0e8bb8963df6e5b76b3a94f06/data/data.zip",
+  "source_sha256": "f73b3028592ff95feeeb2f4e0285005d956976c810a3818fc399c20480979ef3",
+  "author_reference_metrics_url": "https://github.com/reymond-group/RAscore/blob/cb77db503ee5cbf0e8bb8963df6e5b76b3a94f06/RAscore/models/DNN_chembl_fcfp_counts/metrics.json",
+  "author_reference_metrics_sha256": "e51920c71580aeec49b0bc46fd4a1d508de5466a216f0acde3db23502489cb2f",
+  "paper": "https://doi.org/10.1039/D0SC05401A",
+  "local_rdkit": "2026.03.6",
+  "trained_model": "Published ChEMBL USPTO FCFP6-count DNN in all three panels",
+  "label": "A route was found by the authors' AiZynthFinder setup for this target (binary activity in source CSV).",
+  "evaluation": "Entire author-designated test file per panel. No tuning or standardization. Compare the fixed ChEMBL network on GDB as domain transfer. Raw stored SMILES overlap is counted exactly as written. Source IDs are original file indices.",
+  "threshold": "RAscore > 0.5 for comparison with the authors' TensorFlow binary metrics. Equal-score counts documented separately.",
+  "ranking": "Higher RAscore, lower SCScore and lower Ertl SA are treated as evidence for a solved label. AUROC uses the unrounded continuous scores.",
+  "chembl_train_count": 179413,
+  "author_chembl_rounded_auc": 0.93,
+  "author_chembl_rounded_binary_accuracy": 0.9,
+  "observed_minus_published_confusion": {
+    "tp": 0,
+    "fp": 0,
+    "tn": 0,
+    "fn": 0
+  },
+  "reproduced_binned_auc_to_published_precision": true,
+  "published_auc_method": "https://github.com/reymond-group/RAscore/blob/cb77db503ee5cbf0e8bb8963df6e5b76b3a94f06/model_building/builder_dnn.py invokes tf.keras.metrics.AUC() with 200 uniformly distributed thresholds. The comparison uses the 200-threshold result (auroc_ra_keras_200). auroc_ra uses the ranking of all continuous scores.",
+  "external_weights_sha256": {
+    "ra": "f5dad77189c71676891d55e3d430413d45c6cd97bd36c5853fcc25c55fe0ee3d",
+    "sc": "fa90bd552307b2efd05eb1e53033bc9eadadfd5bdca682e541040982af99536b",
+    "sa": "10dcef9340c873e7b987924461b0af5365eb8dd96be607203debe8ddf80c1e73"
+  },
+  "source_digests": {
+    "benchmark.py": "8a36897282386aa1d077920130b975fda7b1db2a5102742b1844e3235333b994",
+    "upstream_license.txt": "aea46b4b814ae55673994b8e4754ffbc25a2716e9c60abe4198b2b7258fbe41b"
+  },
+  "scorer_code_sha256": {
+    "rascore\\rascore_model.py": "3a0b7ce4509f5fda431d213efe8b4b42637ffada119f9941cd051cfd9bae3aaf",
+    "scscore\\scscore_model.py": "4cf120fc6eefe5ad12c1e0830451422aa1f242f5085ec859fc51eddad81307f9"
+  },
+  "output_sha256": {
+    "test_predictions.csv.gz": "2873dc02977498d1801a03f340457bb6b0bff86b18e4bb500ecd635ec6b32944",
+    "metrics.csv": "fec975c26d5708248bb4ed5c84cddfe03872ace673edd799ea36a7557ec0f3a9"
+  }
+}

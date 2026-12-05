@@ -8,9 +8,11 @@ rdkit==2026.3.6
 scikit-learn==1.9.1
 numpy==2.5.4
 pandas==3.1.1
+XlsxWriter==3.3.1
 scipy==1.18.1
 joblib==1.6.0
 matplotlib==3.11.2
 pillow==13.0.0
 ipykernel
 notebook
+beautifulsoup4==4.15.0

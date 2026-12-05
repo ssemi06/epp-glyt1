@@ -1,0 +1,90 @@
+{
+  "cohort": "enamine",
+  "input_path": "experiment/external_libraries/sources/enamine.csv.gz",
+  "input_sha256": "dad787154b6ab87cbd59b48a73be05b42dec0fe3f8a93b7ff64060f0fa23b1d6",
+  "input_records": 10000,
+  "counts": {
+    "source_records": 10000,
+    "with_standardized_parent": 10000,
+    "unique_parents": 10000,
+    "eligible": 10000,
+    "passed_activity": 9896,
+    "passed_reference": 9896,
+    "passed_training_support": 105,
+    "qualified": 85,
+    "qualifying_scaffolds": 85,
+    "representatives": 3
+  },
+  "score_sources": {
+    "frozen_checkpoint_inference": 10000
+  },
+  "control_check": {
+    "checkpoint_sha256": {
+      "random_forest.joblib": "d4bb59fb4b853d7d3174459b331aac5237ea4a7096c6e55c641682b8d919d5d5",
+      "chemprop.pt": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b"
+    },
+    "model_protocol_sha256": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "control_ids": [
+      "CHEMBL1314552",
+      "CHEMBL1336897",
+      "CHEMBL1317922"
+    ],
+    "max_control_rf_error": 0.0,
+    "max_control_chemprop_error": 1.6244389833275363e-08,
+    "rf_tolerance": 1e-09,
+    "chemprop_tolerance": 0.0001
+  },
+  "chembl37_novelty_reconciliation": {
+    "release": "ChEMBL_37",
+    "total_release_ids": 2921148,
+    "canonical_smiles_ids": 2897819,
+    "comparable_ids": 2897798,
+    "missing_smiles_ids": 23329,
+    "processing_failures": 21,
+    "shards_verified_by_sha256": 354,
+    "positive_control_ids": [
+      "CHEMBL1314552",
+      "CHEMBL1317922",
+      "CHEMBL1336897"
+    ],
+    "score_manifest_sha256": "efa8b52c16dc993998720656fca0a5337c9566938fc6c04e540070ee222e27d8",
+    "archive_sha256": "ea6181ce8dc7af41974e35b92e1febb0c9dcbe2c62f7ccc4a5d983ac19f696e7",
+    "rdkit_version": "2026.03.6",
+    "source_url": "https://ftp.ebi.ac.uk/pub/databases/chembl/ChEMBLdb/releases/chembl_37/chembl_37_chemreps.txt.gz"
+  },
+  "first_failure_counts": {
+    "failed_nearest_train_support": 9791,
+    "failed_predicted_activity": 104,
+    "passed": 85,
+    "failed_physicochemical": 20
+  },
+  "known_a5_note": "Any connectivity in the A5 uptake source-row audit, including records unsuitable for quantitative modeling. Annotation only; historical gate decisions are frozen.",
+  "source_parent_choice": "Lowest source identifier in natural numeric order irrespective of score; one canonical isomeric form scored per unique achiral connectivity.",
+  "qualifying_scaffold_ranking": "RF descending, nearest-train similarity descending, natural source ID ascending; first parent per scaffold, at most three.",
+  "support_files_sha256": {
+    "experiment/external_libraries/comparison_protocol.json": "ccdf8cd6a2e00ca850e6ddab8527ed6fe2fd0ec6efbf0928ac7ffa1df6321726",
+    "experiment/screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+    "experiment/full_library/selection_protocol.json": "d0f7cb84f91e6deb923f4c341b92791498e0e9e813733fd8ae5544f375c54d51",
+    "experiment/data_expansion/uptake_audit.csv": "aa660d3b6a9b1a04bfe8085443246ab84ab792b0537d997149f20a9b32981d1f",
+    "experiment/full_library/selection/representatives_all_models.csv": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167",
+    "experiment/model_results/selection.json": "e0efebbb70ec97930b7a04f49d54500b1ef1171c7d2eccca1d8d0e258178a025",
+    "experiment/external_libraries/screen.py": "351e4f8003a0fcc59292223037344a750cae981ad6149f9e09fd11ad4fcd9231",
+    "experiment/chemistry.py": "2cf6f935588b9aaebc895f0f32b73bb9f0cfd6c1a2a8606b634b8c3ae5945ef3",
+    "experiment/model.py": "9a2dad243816e9b088ec4994a067d08cbc2af9381cb6fb815d2f82b9e3ea6bdf",
+    "experiment/screen.py": "1d4266a40d8b3fd06f713155ff1fdc53a9708f5c5f241a9e4c06ee6743ea1950",
+    "experiment/generative/novelty.py": "4d653100f1ecad164dee05e38679477474978cd7defc7c1274d8c34698a01846",
+    "experiment/generative/score.py": "271a0f5572262e7c351ea0b324c2e8fdbe56d819fb0b8ab02fee6ef9b72d8bf8",
+    "experiment/week2_validation/predict.py": "616c55a17363b7d37c95fbb9416b71105461888b2e045c26f3cc831191223468",
+    "experiment/retrospective_enrichment/replay.py": "84088fae161fd5e31c7bb5750d37580aa4a1cebf9938400795f4ee391f4aff40",
+    "experiment/full_library/select_features.py": "0b4ac3761e68a65d2a0cb7ed776cba0dacdfe5552fa884cdebc1000664e86816",
+    "experiment/full_library/select_full.py": "d88c373069ebf1fbad61c9e2eed1abdb41f5298b8d6d6b7ba0a0bcc66069c7fa",
+    "experiment/full_library/results/score_manifest.json": "efa8b52c16dc993998720656fca0a5337c9566938fc6c04e540070ee222e27d8",
+    "experiment/full_library/chemprop_results/chemprop_manifest.json": "133992f273bd78aaf73a801e0697249ad05fa4a040eb15b571a73c13fcf7d7b4"
+  },
+  "output_sha256": {
+    "parents.csv.gz": "c90240807cf8aea599ca573ff72255a105c044236edb74119827c9bef16110e3",
+    "source_audit.csv.gz": "69dc8766431c378a52616c564a1f0602c464fafc92494a3d7ef2f76cfc6b5cad",
+    "representatives.csv": "62a9b73fadd5f2f5a33b8b1ded4a981de5af7a82cfaa4ca6fd3c1b1f18e36758",
+    "flow.csv": "6443fe452e434bd71b20642b51490848f1b3bfb235b41311c473a38b71c49174"
+  }
+}

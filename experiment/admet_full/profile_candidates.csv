@@ -1,0 +1,165 @@
+molecule_id,role,endpoint,category,task_type,unit,target_minimum,target_maximum,prediction,below_count,equal_count,qualified_percentile,bitopertin_prediction,difference_vs_bitopertin
+CHEMBL1314552,representative,AMES,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.23544686,13307,1,53.31103276981011,0.003460462,0.231986398
+CHEMBL1336897,representative,AMES,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.2728834,14964,1,59.94912266645301,0.003460462,0.269422938
+CHEMBL1317922,representative,AMES,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.43025818,19901,1,79.72718532168896,0.003460462,0.426797718
+CHEMBL1171829,bitopertin,AMES,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.003460462,29,0,0.11617658841438987,0.003460462,0.0
+CHEMBL1314552,representative,BBB_Martins,Distribution,classification,positive-class score (0–1),0.0,1.0,0.8828247,10584,1,42.40245172662447,0.80080926,0.08201544000000005
+CHEMBL1336897,representative,BBB_Martins,Distribution,classification,positive-class score (0–1),0.0,1.0,0.84610975,8650,1,34.65467510616136,0.80080926,0.04530049000000003
+CHEMBL1317922,representative,BBB_Martins,Distribution,classification,positive-class score (0–1),0.0,1.0,0.89947623,11745,1,47.05352135245573,0.80080926,0.09866697000000002
+CHEMBL1171829,bitopertin,BBB_Martins,Distribution,classification,positive-class score (0–1),0.0,1.0,0.80080926,6930,1,27.764201586411346,0.80080926,0.0
+CHEMBL1314552,representative,Bioavailability_Ma,Absorption,classification,positive-class score (0–1),0.0,1.0,0.8473729,13230,1,53.00256389712363,0.9338063,-0.0864334
+CHEMBL1336897,representative,Bioavailability_Ma,Absorption,classification,positive-class score (0–1),0.0,1.0,0.89632577,18954,1,75.93341879657079,0.9338063,-0.037480529999999956
+CHEMBL1317922,representative,Bioavailability_Ma,Absorption,classification,positive-class score (0–1),0.0,1.0,0.88228065,17241,1,69.07098790161045,0.9338063,-0.05152564999999998
+CHEMBL1171829,bitopertin,Bioavailability_Ma,Absorption,classification,positive-class score (0–1),0.0,1.0,0.9338063,23027,0,92.24821729028123,0.9338063,0.0
+CHEMBL1314552,representative,CYP1A2_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.04370466,5098,1,20.42504607002644,0.031997465,0.011707194999999997
+CHEMBL1336897,representative,CYP1A2_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.046614822,5330,1,21.35445877734156,0.031997465,0.014617356999999997
+CHEMBL1317922,representative,CYP1A2_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.11669425,8906,1,35.68023395561253,0.031997465,0.084696785
+CHEMBL1171829,bitopertin,CYP1A2_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.031997465,4149,0,16.62126432176909,0.031997465,0.0
+CHEMBL1314552,representative,CYP2C19_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.726401,17078,1,68.41799535293646,0.5060736,0.22032739999999995
+CHEMBL1336897,representative,CYP2C19_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.545382,13592,1,54.45276820767567,0.5060736,0.03930840000000002
+CHEMBL1317922,representative,CYP2C19_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.5242931,13250,1,53.082685682237,0.5060736,0.018219499999999944
+CHEMBL1171829,bitopertin,CYP2C19_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.5060736,12933,0,51.810752343562214,0.5060736,0.0
+CHEMBL1314552,representative,CYP2C9_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.21383691,10606,1,42.490585690249176,0.32807732,-0.11424041000000001
+CHEMBL1336897,representative,CYP2C9_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.31443328,19291,1,77.28347087573111,0.32807732,-0.013644040000000024
+CHEMBL1317922,representative,CYP2C9_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.30868906,18922,1,75.8052239403894,0.32807732,-0.01938825999999999
+CHEMBL1171829,bitopertin,CYP2C9_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.32807732,20051,0,80.32609566541143,0.32807732,0.0
+CHEMBL1314552,representative,CYP2C9_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.6049479,19654,1,78.73768127553882,0.6364775,-0.031529600000000046
+CHEMBL1336897,representative,CYP2C9_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.32432097,14277,1,57.196939347808666,0.6364775,-0.31215653000000004
+CHEMBL1317922,representative,CYP2C9_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.21300252,11587,1,46.420559250060094,0.6364775,-0.42347498000000006
+CHEMBL1171829,bitopertin,CYP2C9_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.6364775,20229,0,81.03917955292044,0.6364775,0.0
+CHEMBL1314552,representative,CYP2D6_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.11508683,7091,1,28.409181956573992,0.1013412,0.013745629999999995
+CHEMBL1336897,representative,CYP2D6_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.09974609,5614,1,22.492188125951447,0.1013412,-0.0015951100000000107
+CHEMBL1317922,representative,CYP2D6_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.14510353,9861,1,39.50604919477606,0.1013412,0.04376233
+CHEMBL1171829,bitopertin,CYP2D6_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.1013412,5752,0,23.04302539860588,0.1013412,0.0
+CHEMBL1314552,representative,CYP2D6_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.04570865,6683,1,26.774697540261197,0.0057398374,0.0399688126
+CHEMBL1336897,representative,CYP2D6_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.017446939,2951,1,11.82397243810592,0.0057398374,0.011707101600000002
+CHEMBL1317922,representative,CYP2D6_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.12233981,11917,1,47.74256870443074,0.0057398374,0.11659997259999999
+CHEMBL1171829,bitopertin,CYP2D6_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.0057398374,741,0,2.9685121384504445,0.0057398374,0.0
+CHEMBL1314552,representative,CYP3A4_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.81581485,24622,1,98.6399326977005,0.77735054,0.038464309999999946
+CHEMBL1336897,representative,CYP3A4_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.68659866,18434,1,73.8502523836231,0.77735054,-0.09075188000000001
+CHEMBL1317922,representative,CYP3A4_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.69409907,18989,1,76.07363192051919,0.77735054,-0.08325147
+CHEMBL1171829,bitopertin,CYP3A4_Substrate_CarbonMangels,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.77735054,23738,0,95.09654675106161,0.77735054,0.0
+CHEMBL1314552,representative,CYP3A4_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.80752724,21607,1,86.56157359185963,0.49845833,0.30906891
+CHEMBL1336897,representative,CYP3A4_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.40715203,14425,1,57.78984055764762,0.49845833,-0.0913063
+CHEMBL1317922,representative,CYP3A4_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.41045326,14502,1,58.098309430334105,0.49845833,-0.08800507000000002
+CHEMBL1171829,bitopertin,CYP3A4_Veith,Metabolism,classification,positive-class score (0–1),0.0,1.0,0.49845833,16126,0,64.6021953369121,0.49845833,0.0
+CHEMBL1314552,representative,Carcinogens_Lagunin,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.17210275,11972,1,47.96290361349251,0.111977115,0.060125635
+CHEMBL1336897,representative,Carcinogens_Lagunin,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.2379617,17163,1,68.7585129396683,0.111977115,0.12598458499999998
+CHEMBL1317922,representative,Carcinogens_Lagunin,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.3848384,22845,1,91.52111209037737,0.111977115,0.272861285
+CHEMBL1171829,bitopertin,Carcinogens_Lagunin,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.111977115,5859,0,23.471676948962422,0.111977115,0.0
+CHEMBL1314552,representative,ClinTox,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.07535881,6728,1,26.954971556766285,0.022990989,0.052367820999999995
+CHEMBL1336897,representative,ClinTox,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.052614987,4025,1,16.126512298694013,0.022990989,0.029623998000000002
+CHEMBL1317922,representative,ClinTox,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.15254638,13812,1,55.334107843922766,0.022990989,0.12955539100000002
+CHEMBL1171829,bitopertin,ClinTox,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.022990989,626,0,2.5078118740485538,0.022990989,0.0
+CHEMBL1314552,representative,DILI,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.9105462,21040,1,84.29012098389552,0.9632805,-0.05273430000000001
+CHEMBL1336897,representative,DILI,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.90474355,20724,1,83.02419677910424,0.9632805,-0.05853695000000003
+CHEMBL1317922,representative,DILI,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.80783015,16251,1,65.10495953849852,0.9632805,-0.15545034999999996
+CHEMBL1171829,bitopertin,DILI,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.9632805,23720,0,95.02443714445958,0.9632805,0.0
+CHEMBL1314552,representative,HIA_Hou,Absorption,classification,positive-class score (0–1),0.0,1.0,0.99994147,15267,7,61.17498597868761,0.9999918,-5.032999999998733e-05
+CHEMBL1336897,representative,HIA_Hou,Absorption,classification,positive-class score (0–1),0.0,1.0,0.9998662,12381,4,49.60740325294447,0.9999918,-0.00012559999999994798
+CHEMBL1317922,representative,HIA_Hou,Absorption,classification,positive-class score (0–1),0.0,1.0,0.999842,11807,3,47.305904975562854,0.9999918,-0.00014979999999997773
+CHEMBL1171829,bitopertin,HIA_Hou,Absorption,classification,positive-class score (0–1),0.0,1.0,0.9999918,21282,32,85.32168896723019,0.9999918,0.0
+CHEMBL1314552,representative,NR-AR-LBD,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.0074535673,10597,1,42.45453088694816,0.002142548,0.0053110193
+CHEMBL1336897,representative,NR-AR-LBD,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.005891567,8487,1,34.00168255748738,0.002142548,0.003749019
+CHEMBL1317922,representative,NR-AR-LBD,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.00797095,11250,1,45.070507170899766,0.002142548,0.005828401999999999
+CHEMBL1171829,bitopertin,NR-AR-LBD,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.002142548,2260,0,9.053761717811073,0.002142548,0.0
+CHEMBL1314552,representative,NR-AR,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.014185378,5171,1,20.71749058569025,0.01774931,-0.0035639320000000006
+CHEMBL1336897,representative,NR-AR,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.01073492,2503,1,10.029244451566381,0.01774931,-0.0070143900000000006
+CHEMBL1317922,representative,NR-AR,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.0086077,1303,1,5.221937344764041,0.01774931,-0.009141610000000001
+CHEMBL1171829,bitopertin,NR-AR,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.01774931,8298,0,33.24252864353818,0.01774931,0.0
+CHEMBL1314552,representative,NR-AhR,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.02501227,6713,1,26.894880217931256,0.008002364,0.017009905999999998
+CHEMBL1336897,representative,NR-AhR,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.02453886,6621,1,26.526320006409744,0.008002364,0.016536495999999998
+CHEMBL1317922,representative,NR-AhR,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.028634038,7439,1,29.80330101754667,0.008002364,0.020631674000000003
+CHEMBL1171829,bitopertin,NR-AhR,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.008002364,2284,0,9.14990785994712,0.008002364,0.0
+CHEMBL1314552,representative,NR-Aromatase,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.13232605,19073,1,76.41014341799536,0.03074809,0.10157796
+CHEMBL1336897,representative,NR-Aromatase,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.07321058,14785,1,59.232032689688324,0.03074809,0.04246249
+CHEMBL1317922,representative,NR-Aromatase,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.058512896,13267,1,53.150789199583365,0.03074809,0.027764806000000003
+CHEMBL1171829,bitopertin,NR-Aromatase,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.03074809,9204,0,36.872045509173944,0.03074809,0.0
+CHEMBL1314552,representative,NR-ER-LBD,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.012810269,10691,1,42.83110327698101,0.0026911795,0.010119089500000001
+CHEMBL1336897,representative,NR-ER-LBD,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.01021082,8490,1,34.01370082525439,0.0026911795,0.007519640500000001
+CHEMBL1317922,representative,NR-ER-LBD,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.009910544,8234,1,32.988141975803224,0.0026911795,0.0072193645
+CHEMBL1171829,bitopertin,NR-ER-LBD,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.0026911795,1018,0,4.078198862270652,0.0026911795,0.0
+CHEMBL1314552,representative,NR-ER,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.059624355,4916,1,19.695937825494752,0.021694694,0.037929660999999996
+CHEMBL1336897,representative,NR-ER,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.060844183,5199,1,20.829661084848972,0.021694694,0.039149489
+CHEMBL1317922,representative,NR-ER,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.07465414,8397,1,33.6411345244772,0.021694694,0.05295944599999999
+CHEMBL1171829,bitopertin,NR-ER,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.021694694,187,0,0.7491386908100313,0.021694694,0.0
+CHEMBL1314552,representative,NR-PPAR-gamma,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.022975694,15929,1,63.81499879817322,0.0068747574,0.0161009366
+CHEMBL1336897,representative,NR-PPAR-gamma,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.015950698,13556,1,54.3085489944716,0.0068747574,0.009075940599999999
+CHEMBL1317922,representative,NR-PPAR-gamma,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.01095597,11209,1,44.90625751141735,0.0068747574,0.004081212600000001
+CHEMBL1171829,bitopertin,NR-PPAR-gamma,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.0068747574,8475,0,33.951606441791526,0.0068747574,0.0
+CHEMBL1314552,representative,PAMPA_NCATS,Absorption,classification,positive-class score (0–1),0.0,1.0,0.9752776,21764,2,87.19253264962744,0.98434484,-0.009067240000000032
+CHEMBL1336897,representative,PAMPA_NCATS,Absorption,classification,positive-class score (0–1),0.0,1.0,0.9526005,16044,1,64.27569906257511,0.98434484,-0.03174434000000004
+CHEMBL1317922,representative,PAMPA_NCATS,Absorption,classification,positive-class score (0–1),0.0,1.0,0.9413887,13942,1,55.85489944715968,0.98434484,-0.04295614000000003
+CHEMBL1171829,bitopertin,PAMPA_NCATS,Absorption,classification,positive-class score (0–1),0.0,1.0,0.98434484,23792,0,95.31287557086772,0.98434484,0.0
+CHEMBL1314552,representative,Pgp_Broccatelli,Absorption,classification,positive-class score (0–1),0.0,1.0,0.73141,22746,1,91.12450925406618,0.5389149,0.19249510000000003
+CHEMBL1336897,representative,Pgp_Broccatelli,Absorption,classification,positive-class score (0–1),0.0,1.0,0.25465873,11650,1,46.672942873167216,0.5389149,-0.28425617
+CHEMBL1317922,representative,Pgp_Broccatelli,Absorption,classification,positive-class score (0–1),0.0,1.0,0.19849774,9874,1,39.558128355099754,0.5389149,-0.34041716
+CHEMBL1171829,bitopertin,Pgp_Broccatelli,Absorption,classification,positive-class score (0–1),0.0,1.0,0.5389149,18836,0,75.45869721977405,0.5389149,0.0
+CHEMBL1314552,representative,SR-ARE,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.46330303,23021,1,92.22618379937505,0.14147246,0.32183057000000004
+CHEMBL1336897,representative,SR-ARE,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.23501606,15924,1,63.79496835189488,0.14147246,0.0935436
+CHEMBL1317922,representative,SR-ARE,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.24098296,16203,1,64.91266725422642,0.14147246,0.0995105
+CHEMBL1171829,bitopertin,SR-ARE,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.14147246,10559,0,42.30029645060492,0.14147246,0.0
+CHEMBL1314552,representative,SR-ATAD5,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.010358126,10368,1,41.53713644740005,0.0025901264,0.0077679996000000005
+CHEMBL1336897,representative,SR-ATAD5,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.008729507,9271,1,37.14245653393158,0.0025901264,0.006139380599999999
+CHEMBL1317922,representative,SR-ATAD5,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.0074808113,8369,1,33.52896402531849,0.0025901264,0.0048906849
+CHEMBL1171829,bitopertin,SR-ATAD5,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.0025901264,3860,0,15.46350452688086,0.0025901264,0.0
+CHEMBL1314552,representative,SR-HSE,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.0206423,10987,1,44.016905696658924,0.0020138652,0.0186284348
+CHEMBL1336897,representative,SR-HSE,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.016673101,9114,1,36.5135005207916,0.0020138652,0.0146592358
+CHEMBL1317922,representative,SR-HSE,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.019910391,10675,1,42.767005848890314,0.0020138652,0.0178965258
+CHEMBL1171829,bitopertin,SR-HSE,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.0020138652,671,0,2.6880858905536416,0.0020138652,0.0
+CHEMBL1314552,representative,SR-MMP,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.1723667,17388,1,69.65988302219374,0.06994186,0.10242484000000002
+CHEMBL1336897,representative,SR-MMP,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.07525707,12556,1,50.30245973880298,0.06994186,0.005315210000000001
+CHEMBL1317922,representative,SR-MMP,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.042480595,9457,1,37.88758913548594,0.06994186,-0.02746126499999999
+CHEMBL1171829,bitopertin,SR-MMP,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.06994186,12154,0,48.69000881339636,0.06994186,0.0
+CHEMBL1314552,representative,SR-p53,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.036905892,14710,1,58.93157599551318,0.006073015,0.030832877
+CHEMBL1336897,representative,SR-p53,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.024550717,11700,1,46.873247335950644,0.006073015,0.018477702
+CHEMBL1317922,representative,SR-p53,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.0328929,13825,1,55.38618700424645,0.006073015,0.026819885
+CHEMBL1171829,bitopertin,SR-p53,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.006073015,3632,0,14.550116176588414,0.006073015,0.0
+CHEMBL1314552,representative,Skin_Reaction,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.27030295,3027,1,12.128435221536735,0.09486392,0.17543903
+CHEMBL1336897,representative,Skin_Reaction,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.35643536,6367,1,25.508773335469915,0.09486392,0.26157144
+CHEMBL1317922,representative,Skin_Reaction,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.5091074,14250,1,57.08877493790562,0.09486392,0.41424348
+CHEMBL1171829,bitopertin,Skin_Reaction,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.09486392,130,0,0.5207916032369201,0.09486392,0.0
+CHEMBL1314552,representative,hERG,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.6377158,14935,1,59.83294607803862,0.35337895,0.28433685000000003
+CHEMBL1336897,representative,hERG,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.29993388,6085,1,24.379056165371363,0.35337895,-0.05344507000000004
+CHEMBL1317922,representative,hERG,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.5124666,11515,1,46.13212082365195,0.35337895,0.15908764999999997
+CHEMBL1171829,bitopertin,hERG,Toxicity,classification,positive-class score (0–1),0.0,1.0,0.35337895,7382,0,29.572950885345726,0.35337895,0.0
+CHEMBL1314552,representative,Caco2_Wang,Absorption,regression,log(10^-6 cm/s),-inf,inf,-4.9482985,5208,1,20.86571588814999,-4.5906854,-0.3576131
+CHEMBL1336897,representative,Caco2_Wang,Absorption,regression,log(10^-6 cm/s),-inf,inf,-4.817197,8426,1,33.75731111289159,-4.5906854,-0.22651160000000026
+CHEMBL1317922,representative,Caco2_Wang,Absorption,regression,log(10^-6 cm/s),-inf,inf,-4.946164,5255,1,21.054002083166413,-4.5906854,-0.35547859999999964
+CHEMBL1171829,bitopertin,Caco2_Wang,Absorption,regression,log(10^-6 cm/s),-inf,inf,-4.5906854,16509,0,66.13652752183319,-4.5906854,0.0
+CHEMBL1314552,representative,Clearance_Hepatocyte_AZ,Excretion,regression,uL/min/10^6 cells,0.0,inf,35.938885,6794,1,27.219373447640415,13.727292,22.211593
+CHEMBL1336897,representative,Clearance_Hepatocyte_AZ,Excretion,regression,uL/min/10^6 cells,0.0,inf,51.950787,10573,1,42.35838474481211,13.727292,38.223495
+CHEMBL1317922,representative,Clearance_Hepatocyte_AZ,Excretion,regression,uL/min/10^6 cells,0.0,inf,52.5131,10700,2,42.869161124909866,13.727292,38.785808
+CHEMBL1171829,bitopertin,Clearance_Hepatocyte_AZ,Excretion,regression,uL/min/10^6 cells,0.0,inf,13.727292,1891,0,7.575514782469353,13.727292,0.0
+CHEMBL1314552,representative,Clearance_Microsome_AZ,Excretion,regression,uL/min/mg,0.0,inf,46.505257,13659,1,54.72117618780546,37.816,8.689256999999998
+CHEMBL1336897,representative,Clearance_Microsome_AZ,Excretion,regression,uL/min/mg,0.0,inf,44.123222,13084,1,52.41767486579601,37.816,6.307221999999996
+CHEMBL1317922,representative,Clearance_Microsome_AZ,Excretion,regression,uL/min/mg,0.0,inf,40.966175,12296,1,49.26087653232914,37.816,3.1501749999999973
+CHEMBL1171829,bitopertin,Clearance_Microsome_AZ,Excretion,regression,uL/min/mg,0.0,inf,37.816,11507,0,46.098069064978766,37.816,0.0
+CHEMBL1314552,representative,Half_Life_Obach,Excretion,regression,hr,0.0,inf,6.7623076,11967,1,47.94287316721417,54.831806,-48.0694984
+CHEMBL1336897,representative,Half_Life_Obach,Excretion,regression,hr,0.0,inf,-8.4197645,4281,1,17.15207114814518,54.831806,-63.2515705
+CHEMBL1317922,representative,Half_Life_Obach,Excretion,regression,hr,0.0,inf,12.925398,15008,1,60.12539059370243,54.831806,-41.906408
+CHEMBL1171829,bitopertin,Half_Life_Obach,Excretion,regression,hr,0.0,inf,54.831806,24268,0,97.21977405656598,54.831806,0.0
+CHEMBL1314552,representative,HydrationFreeEnergy_FreeSolv,Absorption,regression,kcal/mol,-inf,inf,-12.777886,7319,1,29.32257030686644,-9.269252,-3.5086340000000007
+CHEMBL1336897,representative,HydrationFreeEnergy_FreeSolv,Absorption,regression,kcal/mol,-inf,inf,-12.479124,8223,1,32.94407499399087,-9.269252,-3.2098720000000007
+CHEMBL1317922,representative,HydrationFreeEnergy_FreeSolv,Absorption,regression,kcal/mol,-inf,inf,-13.554957,5289,1,21.190209117859148,-9.269252,-4.285705
+CHEMBL1171829,bitopertin,HydrationFreeEnergy_FreeSolv,Absorption,regression,kcal/mol,-inf,inf,-9.269252,19697,0,78.90794006890474,-9.269252,0.0
+CHEMBL1314552,representative,LD50_Zhu,Toxicity,regression,log(1/(mol/kg)),-inf,inf,2.9744506,23170,1,92.82309109846967,3.680718,-0.7062674000000002
+CHEMBL1336897,representative,LD50_Zhu,Toxicity,regression,log(1/(mol/kg)),-inf,inf,2.6511016,18299,1,73.30943033410784,3.680718,-1.0296164
+CHEMBL1317922,representative,LD50_Zhu,Toxicity,regression,log(1/(mol/kg)),-inf,inf,2.5236094,15425,1,61.79592981331624,3.680718,-1.1571086000000004
+CHEMBL1171829,bitopertin,LD50_Zhu,Toxicity,regression,log(1/(mol/kg)),-inf,inf,3.680718,24934,0,99.88782950084128,3.680718,0.0
+CHEMBL1314552,representative,Lipophilicity_AstraZeneca,Absorption,regression,log-ratio,-inf,inf,2.4215007,15282,1,61.223059049755626,3.3732903,-0.9517895999999997
+CHEMBL1336897,representative,Lipophilicity_AstraZeneca,Absorption,regression,log-ratio,-inf,inf,1.3840647,7455,1,29.86739844563737,3.3732903,-1.9892256
+CHEMBL1317922,representative,Lipophilicity_AstraZeneca,Absorption,regression,log-ratio,-inf,inf,2.1859767,13171,1,52.76620463103918,3.3732903,-1.1873136
+CHEMBL1171829,bitopertin,Lipophilicity_AstraZeneca,Absorption,regression,log-ratio,-inf,inf,3.3732903,23326,0,93.44603797772615,3.3732903,0.0
+CHEMBL1314552,representative,PPBR_AZ,Distribution,regression,%,0.0,100.0,80.2998,11694,1,46.849210800416635,94.23879,-13.93898999999999
+CHEMBL1336897,representative,PPBR_AZ,Distribution,regression,%,0.0,100.0,60.706593,4657,1,18.65836070827658,94.23879,-33.532197
+CHEMBL1317922,representative,PPBR_AZ,Distribution,regression,%,0.0,100.0,78.859184,10996,1,44.05296049995994,94.23879,-15.379605999999995
+CHEMBL1171829,bitopertin,PPBR_AZ,Distribution,regression,%,0.0,100.0,94.23879,20400,0,81.72422081563977,94.23879,0.0
+CHEMBL1314552,representative,Solubility_AqSolDB,Absorption,regression,log(mol/L),-inf,inf,-3.3913898,13304,1,53.29901450204311,-4.852191,1.4608012000000006
+CHEMBL1336897,representative,Solubility_AqSolDB,Absorption,regression,log(mol/L),-inf,inf,-2.5213344,19755,1,79.14229629036134,-4.852191,2.3308566
+CHEMBL1317922,representative,Solubility_AqSolDB,Absorption,regression,log(mol/L),-inf,inf,-3.0948303,15629,2,62.61517506610047,-4.852191,1.7573607000000004
+CHEMBL1171829,bitopertin,Solubility_AqSolDB,Absorption,regression,log(mol/L),-inf,inf,-4.852191,2133,0,8.544988382341158,-4.852191,0.0
+CHEMBL1314552,representative,VDss_Lombardo,Distribution,regression,L/kg,0.0,inf,0.811975,14566,1,58.3546991426969,2.1684275,-1.3564525
+CHEMBL1336897,representative,VDss_Lombardo,Distribution,regression,L/kg,0.0,inf,-3.8291142,3440,1,13.782950084127874,2.1684275,-5.997541699999999
+CHEMBL1317922,representative,VDss_Lombardo,Distribution,regression,L/kg,0.0,inf,1.8054985,16658,1,66.73543786555564,2.1684275,-0.36292900000000006
+CHEMBL1171829,bitopertin,VDss_Lombardo,Distribution,regression,L/kg,0.0,inf,2.1684275,17315,0,69.3654354619021,2.1684275,0.0

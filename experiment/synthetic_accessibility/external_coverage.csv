@@ -1,0 +1,5 @@
+scenario,source_memberships,external_distinct_connectivities,external_distinct_scaffolds,original_new_leaders_retained,new_scaffolds_still_represented
+baseline,240,238,202,102,102
+ra_050,226,224,192,97,97
+ra_090,214,212,180,86,86
+ra_050_sc_q75,151,149,117,40,40

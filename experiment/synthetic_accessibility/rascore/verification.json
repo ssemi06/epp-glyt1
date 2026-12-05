@@ -1,0 +1,33 @@
+{
+  "reference": "https://raw.githubusercontent.com/reymond-group/RAscore/cb77db503ee5cbf0e8bb8963df6e5b76b3a94f06/README.md",
+  "checkpoint_sha256": "f5dad77189c71676891d55e3d430413d45c6cd97bd36c5853fcc25c55fe0ee3d",
+  "rdkit": "2026.03.6",
+  "numpy": "2.5.4",
+  "scorer_sha256": "3a0b7ce4509f5fda431d213efe8b4b42637ffada119f9941cd051cfd9bae3aaf",
+  "controls": [
+    {
+      "compound": "imatinib_mesylate",
+      "smiles": "CC1=C(C=C(C=C1)NC(=O)C2=CC=C(C=C2)CN3CCN(CC3)C)NC4=NC=CC(=N4)C5=CN=CC=C5.CS(=O)(=O)O",
+      "published_nn_score": 0.99522984,
+      "local_nn_score": 0.9952298402786255
+    },
+    {
+      "compound": "omeprazole",
+      "smiles": "CC1=CN=C(C(=C1OC)C)CS(=O)C2=NC3=C(N2)C=C(C=C3)OC",
+      "published_nn_score": 0.99999106,
+      "local_nn_score": 0.9999910593032837
+    },
+    {
+      "compound": "morphine",
+      "smiles": "CN1CC[C@]23c4c5ccc(O)c4O[C@H]2[C@@H](O)C=C[C@H]3[C@H]1C5",
+      "published_nn_score": 8.316945e-07,
+      "local_nn_score": 8.316953312714759e-07
+    }
+  ],
+  "max_abs_delta_from_published": 6.967163512783259e-10,
+  "max_relative_delta_from_published": 9.99491370821103e-07,
+  "legacy_fingerprint_vectors_matched": 7,
+  "cross_batch_replay_rows": 258,
+  "atol": 1e-12,
+  "rtol": 3e-05
+}

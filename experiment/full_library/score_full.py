@@ -27,6 +27,12 @@ RESULTS = HERE / "results"
 MODEL = EXPERIMENT / "model_results" / "random_forest.joblib"
 SELECTION = EXPERIMENT / "model_results" / "selection.json"
 RELEASE_SHA256 = "ea6181ce8dc7af41974e35b92e1febb0c9dcbe2c62f7ccc4a5d983ac19f696e7"
+# 수업에서 배포한 chembl_37_id_smiles.txt는 위 아카이브에서 chembl_id와 canonical_smiles
+# 두 열만 뽑은 파일이다. 전체 2,897,819행이 바이트 단위로 같음을 확인했다. 아래 값은 이
+# 스크립트가 실제로 읽는 두 열만 이어 붙인 스트림의 SHA-256이다.
+ID_SMILES_STREAM_SHA256 = "e746043f44a982dd44ee994f521f8ca4232ccc0d6f076b08630b187faf52194e"
+# 입력 파싱을 두 열 파일까지 넓히기 전의 이 스크립트 해시. 점수 계산 로직은 바뀌지 않았다.
+PREVIOUS_SCRIPT_SHA256 = "4296668f3d14dcd91a91a8d05144c7d11de214d3159787e8bf06162848a1ca76"
 SHARD_ROWS = 8192
 MODEL_BATCH = 512
 FIELDS = ("molecule_id", "smiles", "connectivity", "scaffold", "predicted_pIC50",
@@ -64,7 +70,11 @@ def signature(source):
         "reference_sha256": sha_file(EXPERIMENT / "screening" / "reference.csv"),
     }
     if files["chemreps_sha256"] != RELEASE_SHA256:
-        raise ValueError("ChEMBL release 37 structure archive checksum mismatch")
+        files["source_stream_sha256"] = stream_digest(source)
+        if files["source_stream_sha256"] != ID_SMILES_STREAM_SHA256:
+            raise ValueError("Structure source is neither the ChEMBL 37 archive nor the distributed ID/SMILES file")
+        files["source_note"] = ("Scored from the distributed two-column chembl_id/SMILES file. Its chembl_id "
+                                "and SMILES stream is identical to the ChEMBL 37 archive.")
     if files["rf_sha256"] != selection["artifact_sha256"][MODEL.name]:
         raise ValueError("Random forest checkpoint checksum mismatch")
     if files["rf_protocol_sha256"] != selection["protocol_sha256"]:
@@ -72,18 +82,32 @@ def signature(source):
     return files
 
 
+def open_source(path):
+    """EBI 배포 아카이브(.gz)와 수업 배포 두 열 파일(.txt)을 모두 연다."""
+    return gzip.open(path, "rb") if Path(path).suffix == ".gz" else open(path, "rb")
+
+
+def stream_digest(source):
+    """이 스크립트가 읽는 두 열만 이어 붙인 SHA-256. 파일 형식이 달라도 내용이 같으면 일치한다."""
+    digest = hashlib.sha256()
+    for rows, _ in chunks(source):
+        for mol_id, smiles in rows:
+            digest.update(mol_id.encode("ascii") + b"\t" + smiles.encode("ascii") + b"\n")
+    return digest.hexdigest()
+
+
 def chunks(source):
-    with gzip.open(source, "rb") as handle:
-        headers = handle.readline().rstrip().split(b"\t")
-        if headers[:2] != [b"chembl_id", b"canonical_smiles"]:
-            raise ValueError("Unexpected chemreps columns")
+    with open_source(source) as handle:
+        headers = handle.readline().rstrip(b"\r\n").split(b"\t")
+        if headers[:2] not in ([b"chembl_id", b"canonical_smiles"], [b"chembl_id", b"smiles"]):
+            raise ValueError("Unexpected structure source columns")
         rows = []
         digest = hashlib.sha256()
         for line in handle:
-            fields = line.split(b"\t", 2)
-            if len(fields) != 3:
+            fields = line.rstrip(b"\r\n").split(b"\t")
+            if len(fields) < 2 or not fields[0] or not fields[1]:
                 raise ValueError("Malformed chemical representation row")
-            mol_id, smiles = fields[:2]
+            mol_id, smiles = fields[0], fields[1]
             rows.append((mol_id.decode("ascii"), smiles.decode("ascii")))
             digest.update(mol_id + b"\t" + smiles + b"\n")
             if len(rows) == SHARD_ROWS:

@@ -1,0 +1,23 @@
+{
+  "graph_matching": "Canonical isomeric RDKit SMILES of the full supplied graphs, preserving disconnected components, charge, isotope and encoded stereochemistry. No neutralization, tautomer or salt normalization. A structure with a different representation of these attributes may remain unmatched. Match is per cohort member; a matched training label means prior computational evidence.",
+  "rdkit_version": "2026.03.6",
+  "author_chEMBL_splits": {
+    "train": {
+      "rows": 179413,
+      "unparseable": 0,
+      "distinct_canonical_graphs": 179410
+    },
+    "test": {
+      "rows": 19935,
+      "unparseable": 0,
+      "distinct_canonical_graphs": 19935
+    }
+  },
+  "distinct_canonical_graphs_in_both_author_splits": 0,
+  "matched_rows": 1828,
+  "project_scores_protocol_sha256": "16a77ce9df9a14706918c402f328a5f829458ff0630e23c9d9e1f46336e992c6",
+  "output_sha256": {
+    "project_label_matches.csv": "4f5b63e9fbeccd8315b9f2dfc4860d16a7bd181e200bb47ff977c2f95c58139b",
+    "project_overlap.csv": "9f6cf9ddbc1bf9c53f05432246b574e0da0f86cd7fead5fa2b462c986ebf4d59"
+  }
+}

@@ -1,0 +1,462 @@
+{
+  "date": "2026-12-03",
+  "release": "ChEMBL_37",
+  "candidates": {
+    "CHEMBL4575765": {
+      "pubchem_cid": 53523837,
+      "parent_inchikey": "NNMIBMDLKZZXBB-UHFFFAOYSA-N",
+      "smiles": "CN1CCC(N(C)C(=O)c2ccc3c(c2)CCO3)CC1",
+      "RF_pIC50": 7.770267883896142,
+      "Chemprop_pIC50": 7.150583450450381,
+      "reported_human_GlyT1_uptake_IC50_nM": null,
+      "undefined_atom_stereocenters": 0,
+      "related_structures": [],
+      "distinct_compound_assays": 6,
+      "bindingdb_compound_hits": 0,
+      "europe_pmc_target_alias_hits": 0
+    },
+    "CHEMBL4545680": {
+      "pubchem_cid": 244559,
+      "parent_inchikey": "BSMNENKVFMPEGA-UHFFFAOYSA-N",
+      "smiles": "OC(c1cccc(C(F)(F)F)c1)C(F)(F)F",
+      "RF_pIC50": 7.033998316015239,
+      "Chemprop_pIC50": 8.016031946832161,
+      "reported_human_GlyT1_uptake_IC50_nM": null,
+      "undefined_atom_stereocenters": 1,
+      "related_structures": [
+        {
+          "cid": 92159348,
+          "name": "(1R)-2,2,2-trifluoro-1-[3-(trifluoromethyl)phenyl]ethanol",
+          "inchikey": "BSMNENKVFMPEGA-SSDOTTSWSA-N",
+          "pubchem_assay_count": 0
+        },
+        {
+          "cid": 11253560,
+          "name": "(1S)-2,2,2-trifluoro-1-[3-(trifluoromethyl)phenyl]ethanol",
+          "inchikey": "BSMNENKVFMPEGA-ZETCQYMHSA-N",
+          "pubchem_assay_count": 0
+        }
+      ],
+      "distinct_compound_assays": 2,
+      "bindingdb_compound_hits": 0,
+      "europe_pmc_target_alias_hits": 0
+    }
+  },
+  "public_assays": [
+    {
+      "candidate": "CHEMBL4575765",
+      "chembl_activity_id": 20208826,
+      "chembl_assay_id": "CHEMBL4296187",
+      "pubchem_aid": "1409568",
+      "document": "CHEMBL4513160",
+      "target_id": "CHEMBL348",
+      "target_name": "Pseudomonas aeruginosa",
+      "endpoint": "Inhibition",
+      "relation": "=",
+      "value": "18.72",
+      "units": "%",
+      "text": null
+    },
+    {
+      "candidate": "CHEMBL4575765",
+      "chembl_activity_id": 20208827,
+      "chembl_assay_id": "CHEMBL4296188",
+      "pubchem_aid": "1409569",
+      "document": "CHEMBL4513160",
+      "target_id": "CHEMBL614425",
+      "target_name": "Acinetobacter baumannii",
+      "endpoint": "Inhibition",
+      "relation": "=",
+      "value": "7.33",
+      "units": "%",
+      "text": null
+    },
+    {
+      "candidate": "CHEMBL4575765",
+      "chembl_activity_id": 20208828,
+      "chembl_assay_id": "CHEMBL4296802",
+      "pubchem_aid": "1409577",
+      "document": "CHEMBL4513160",
+      "target_id": "CHEMBL348",
+      "target_name": "Pseudomonas aeruginosa",
+      "endpoint": "Inhibition",
+      "relation": "=",
+      "value": "-9.97",
+      "units": "%",
+      "text": null
+    },
+    {
+      "candidate": "CHEMBL4575765",
+      "chembl_activity_id": 22996644,
+      "chembl_assay_id": "CHEMBL4649948",
+      "pubchem_aid": "1671161",
+      "document": "CHEMBL3988442",
+      "target_id": "CHEMBL612545",
+      "target_name": "Unchecked",
+      "endpoint": "Percent Effect",
+      "relation": "=",
+      "value": "-0.4772",
+      "units": "%",
+      "text": null
+    },
+    {
+      "candidate": "CHEMBL4575765",
+      "chembl_activity_id": 23000345,
+      "chembl_assay_id": "CHEMBL4649955",
+      "pubchem_aid": "1671168",
+      "document": "CHEMBL3988442",
+      "target_id": "CHEMBL612545",
+      "target_name": "Unchecked",
+      "endpoint": "Percent Effect",
+      "relation": "=",
+      "value": "-0.07526",
+      "units": "%",
+      "text": null
+    },
+    {
+      "candidate": "CHEMBL4575765",
+      "chembl_activity_id": 23015720,
+      "chembl_assay_id": "CHEMBL4649949",
+      "pubchem_aid": "1671162",
+      "document": "CHEMBL3988442",
+      "target_id": "CHEMBL612545",
+      "target_name": "Unchecked",
+      "endpoint": "Percent Effect",
+      "relation": "=",
+      "value": "10.92",
+      "units": "%",
+      "text": null
+    },
+    {
+      "candidate": "CHEMBL4545680",
+      "chembl_activity_id": 19322739,
+      "chembl_assay_id": "CHEMBL4418065",
+      "pubchem_aid": "1618487",
+      "document": "CHEMBL4417634",
+      "target_id": "CHEMBL4523236",
+      "target_name": "DNA replication ATP-dependent helicase/nuclease DNA2",
+      "endpoint": "Inhibition",
+      "relation": null,
+      "value": null,
+      "units": "%",
+      "text": "Not active"
+    },
+    {
+      "candidate": "CHEMBL4545680",
+      "chembl_activity_id": 19322773,
+      "chembl_assay_id": "CHEMBL4418066",
+      "pubchem_aid": "1618488",
+      "document": "CHEMBL4417634",
+      "target_id": "CHEMBL4523236",
+      "target_name": "DNA replication ATP-dependent helicase/nuclease DNA2",
+      "endpoint": "Inhibition",
+      "relation": null,
+      "value": null,
+      "units": "%",
+      "text": "Not active"
+    }
+  ],
+  "sources_checked_by_structure": [
+    {
+      "source": "data/raw/glyt1_activities.json.gz",
+      "rows": 2134,
+      "readable_structures": 2134,
+      "by_candidate": {
+        "CHEMBL4575765": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        },
+        "CHEMBL4545680": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        }
+      }
+    },
+    {
+      "source": "followup/glyt2_snapshot.json.gz",
+      "rows": 1871,
+      "readable_structures": 1871,
+      "by_candidate": {
+        "CHEMBL4575765": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        },
+        "CHEMBL4545680": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        }
+      }
+    },
+    {
+      "source": "full_library/assay_review/extra_glyt1_activities.csv.gz",
+      "rows": 2685,
+      "readable_structures": 2685,
+      "by_candidate": {
+        "CHEMBL4575765": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        },
+        "CHEMBL4545680": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        }
+      }
+    },
+    {
+      "source": "data_expansion/uptake_activities.json.gz",
+      "rows": 56,
+      "readable_structures": 56,
+      "by_candidate": {
+        "CHEMBL4575765": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        },
+        "CHEMBL4545680": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        }
+      }
+    },
+    {
+      "source": "data_expansion/chembl/measurement_audit.csv",
+      "rows": 1117,
+      "readable_structures": 1117,
+      "by_candidate": {
+        "CHEMBL4575765": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        },
+        "CHEMBL4545680": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        }
+      }
+    },
+    {
+      "source": "data_expansion/pubchem/measurement_audit.csv.gz",
+      "rows": 2089,
+      "readable_structures": 2089,
+      "by_candidate": {
+        "CHEMBL4575765": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        },
+        "CHEMBL4545680": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        }
+      }
+    },
+    {
+      "source": "data_expansion/patents/bi_examples.csv",
+      "rows": 161,
+      "readable_structures": 161,
+      "by_candidate": {
+        "CHEMBL4575765": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        },
+        "CHEMBL4545680": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        }
+      }
+    },
+    {
+      "source": "glyt2_selectivity/pair_checks.csv",
+      "rows": 74,
+      "readable_structures": 74,
+      "by_candidate": {
+        "CHEMBL4575765": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        },
+        "CHEMBL4545680": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        }
+      }
+    },
+    {
+      "source": "BindingDB_P48067",
+      "rows": 1987,
+      "readable_structures": 1987,
+      "by_candidate": {
+        "CHEMBL4575765": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        },
+        "CHEMBL4545680": {
+          "exact_parent": 0,
+          "same_connectivity": 0,
+          "id_matches": 0
+        }
+      }
+    }
+  ],
+  "positive_lookup_control": {
+    "molecule_id": "CHEMBL213394",
+    "parent_inchikey": "LDWWIPUCUNFEAR-UHFFFAOYSA-N",
+    "structure_matches": {
+      "data/raw/glyt1_activities.json.gz": 1,
+      "followup/glyt2_snapshot.json.gz": 1,
+      "full_library/assay_review/extra_glyt1_activities.csv.gz": 0,
+      "data_expansion/uptake_activities.json.gz": 0,
+      "data_expansion/chembl/measurement_audit.csv": 0,
+      "data_expansion/pubchem/measurement_audit.csv.gz": 1,
+      "data_expansion/patents/bi_examples.csv": 0,
+      "glyt2_selectivity/pair_checks.csv": 0,
+      "BindingDB_P48067": 1
+    }
+  },
+  "patent_table": {
+    "table": 1,
+    "compound": "C10",
+    "NSC": "55521",
+    "formula": "C9H6F6O",
+    "mw": "244.13",
+    "nuclease_inhibition": "−",
+    "DNA_dependent_ATPase": "−"
+  },
+  "same_assay_test": {
+    "test_molecules": 46,
+    "assays": 9,
+    "assays_with_pairs": 6,
+    "candidate_abs_differences_pIC50": {
+      "RF": 0.7362695678809024,
+      "Chemprop": 0.8654484963817799
+    },
+    "overall": {
+      "pairs": 183,
+      "discordant": 76,
+      "rf_correct": 40,
+      "chemprop_correct": 36,
+      "measured_tie_if_discordant": 0,
+      "both_margins_if_discordant": 0
+    },
+    "per_assay": [
+      {
+        "assay_id": "CHEMBL2328380",
+        "molecules": 1,
+        "pairs": 0,
+        "discordant": 0,
+        "rf_correct": 0,
+        "chemprop_correct": 0,
+        "measured_tie_if_discordant": 0,
+        "both_margins_if_discordant": 0
+      },
+      {
+        "assay_id": "CHEMBL4221489",
+        "molecules": 7,
+        "pairs": 21,
+        "discordant": 10,
+        "rf_correct": 9,
+        "chemprop_correct": 1,
+        "measured_tie_if_discordant": 0,
+        "both_margins_if_discordant": 0
+      },
+      {
+        "assay_id": "CHEMBL4429876",
+        "molecules": 9,
+        "pairs": 36,
+        "discordant": 5,
+        "rf_correct": 5,
+        "chemprop_correct": 0,
+        "measured_tie_if_discordant": 0,
+        "both_margins_if_discordant": 0
+      },
+      {
+        "assay_id": "CHEMBL4624480",
+        "molecules": 3,
+        "pairs": 3,
+        "discordant": 0,
+        "rf_correct": 0,
+        "chemprop_correct": 0,
+        "measured_tie_if_discordant": 0,
+        "both_margins_if_discordant": 0
+      },
+      {
+        "assay_id": "CHEMBL828567",
+        "molecules": 1,
+        "pairs": 0,
+        "discordant": 0,
+        "rf_correct": 0,
+        "chemprop_correct": 0,
+        "measured_tie_if_discordant": 0,
+        "both_margins_if_discordant": 0
+      },
+      {
+        "assay_id": "CHEMBL862962",
+        "molecules": 15,
+        "pairs": 105,
+        "discordant": 54,
+        "rf_correct": 22,
+        "chemprop_correct": 32,
+        "measured_tie_if_discordant": 0,
+        "both_margins_if_discordant": 0
+      },
+      {
+        "assay_id": "CHEMBL903197",
+        "molecules": 1,
+        "pairs": 0,
+        "discordant": 0,
+        "rf_correct": 0,
+        "chemprop_correct": 0,
+        "measured_tie_if_discordant": 0,
+        "both_margins_if_discordant": 0
+      },
+      {
+        "assay_id": "CHEMBL924334",
+        "molecules": 3,
+        "pairs": 3,
+        "discordant": 1,
+        "rf_correct": 1,
+        "chemprop_correct": 0,
+        "measured_tie_if_discordant": 0,
+        "both_margins_if_discordant": 0
+      },
+      {
+        "assay_id": "CHEMBL993724",
+        "molecules": 6,
+        "pairs": 15,
+        "discordant": 6,
+        "rf_correct": 3,
+        "chemprop_correct": 3,
+        "measured_tie_if_discordant": 0,
+        "both_margins_if_discordant": 0
+      }
+    ]
+  },
+  "input_sha256": {
+    "data/raw/glyt1_activities.json.gz": "e36f8c6b779048b3234fa06faeb3e08a05d64275d937b7a62384412e7c3f2935",
+    "followup/glyt2_snapshot.json.gz": "a7053828574f252ea3a947e5173b56c1a55c432a7bc08e3d25734eb8f7b80df5",
+    "full_library/assay_review/extra_glyt1_activities.csv.gz": "f64115b33638b8d7eec0b6366dc3320e4fe4afcf03ac876593c5ad5f0c4e918b",
+    "data_expansion/uptake_activities.json.gz": "0f5e93e1f26f71faa1cc94ed6926f941eb414ef7f3d11edd820762347cc51d6b",
+    "data_expansion/chembl/measurement_audit.csv": "44dd353c103b971fe23a69ed383f7b6843a936c201655ac56832c8a4ba26ebf4",
+    "data_expansion/pubchem/measurement_audit.csv.gz": "6826d2ebf65111479419eb7504c1d7e721f53bdafba7f3df4f50acbf3328b1c3",
+    "data_expansion/patents/bi_examples.csv": "eea394b1947a61b2a44ad0af5756ee2194421f733896a4ee11e5c70d82261c10",
+    "glyt2_selectivity/pair_checks.csv": "f44aea13dbfe81ea0f945044935aef14285a2046bb4cb05edf14ba44df5e16c9",
+    "model_results/predictions.csv": "ddbf3388e2de2b65ced815182891ca1e6586a7722ef594f5bd0a3ffaf7051531",
+    "data/assay_audit.csv": "40a293775647755387d8e276ad37d5aa6bce98ebd7cbbbdc7f3a32b8e3ada76d",
+    "data/curated.csv": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515",
+    "selection_audit/whole_library_model_comparison/parents.csv.gz": "b09e9bad2171e922efc02bf74e49b7e142dad8e210bc5d7ece87a01befd8d6a5",
+    "selection_audit/whole_library_model_comparison/paired_uptake/public_sources_2026-12-03.json.gz": "e1571b54f1b61755cac16026176b3a2834b98a945233cba5204f1adc3cee8b06"
+  }
+}

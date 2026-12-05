@@ -1,0 +1,23 @@
+{
+  "input_sha256": {
+    "external_libraries/comparison_protocol.json": "ccdf8cd6a2e00ca850e6ddab8527ed6fe2fd0ec6efbf0928ac7ffa1df6321726",
+    "external_libraries/chembl_baseline.json": "747606ef0c265cbb321a236d69637e7a4467ff045f219793e61a8747824afb4b",
+    "generative/scores.csv": "0d7ee52aeffbb315e3aba4ebcea7ab43c53ad74b412fabe679dc71b8cf2851f9",
+    "generative/novelty.csv": "9fdfebb18ffd46a6f48e3a637c7e72b6edec3e1f1cfed08194779e859ef857f7",
+    "external_libraries/scored/drugbank/manifest.json": "b43f6773bb1ef9b02445c61c9980f0e23964b911dc08990803985ade141fc935",
+    "external_libraries/scored/coconut/manifest.json": "a782a818eff06cae30a37c9b05fd8ed20a7abdfc9bc9912e7f5851aa28bbb7f4",
+    "external_libraries/scored/enamine/manifest.json": "bf9ebefc484c6ddf1e86e49707a164a58a285929fb251eef0767ee3929b5864b",
+    "external_libraries/scored/zinc/manifest.json": "fd578b97849393034323cb109e106e5e076221be763d87b6ecd6d4fe0be141ec"
+  },
+  "output_sha256": {
+    "comparison.csv": "4fabd1c6bc0a68e28171766f11a03d7bb862a8c7fd31ac54564700acb3a6a62d",
+    "rarefaction.csv": "ab3a68788037769338092684cf25e0a069afe11363fd0b43641c299d25e6b3ad",
+    "overlap.csv": "8284bae986e7d307ded1ce6721a35ade027093332618f7a1b365da909218bf61",
+    "added_coverage.csv": "b568029c13434cc01983cf515515d8339e7a85119318bfb46cf0177020404747",
+    "new_scaffold_leaders.csv": "273f0dd944a0782ba9b6635f316dc927b45612e76612202d55639e7c7f0860d2",
+    "library_comparison.png": "f305678fe5bcc8367d7568702975f403ef8ef4cf2121a971a1adabff60c09d11"
+  },
+  "rarefaction_stage": "eligible",
+  "main_sample_size": 1000,
+  "extra_coverage_reference": "Every comparable ChEMBL37 structure plus every eligible E-1 REINVENT parent."
+}

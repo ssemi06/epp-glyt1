@@ -9,6 +9,8 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.colors import LogNorm
+from matplotlib.patches import Rectangle
+from matplotlib.ticker import MaxNLocator
 import numpy as np
 import pandas as pd
 
@@ -18,6 +20,7 @@ from figures import finish, structure_figure, style
 
 SELECT = HERE / "selection"
 OUT = HERE / "figures"
+SHARED_CANDIDATE_MOTIF = "Cn1cnc(S(=O)(=O)N2CCC(C(=O)N)CC2)c1"
 
 
 def load(path):
@@ -125,21 +128,46 @@ def make_density_plot(representatives):
     matrix = np.zeros((ymax-ymin, 100), dtype=np.int64)
     matrix[iy-ymin, ix] = density["count"]
     style()
-    fig, ax = plt.subplots(figsize=(8.0,4.6), layout="constrained")
-    mesh = ax.pcolormesh(np.arange(101)/100, np.arange(ymin, ymax+1)/20, np.ma.masked_equal(matrix,0),
-                         cmap="viridis", norm=LogNorm(vmin=1, vmax=max(2, matrix.max())), rasterized=True)
+    fig, (ax, zoom) = plt.subplots(1, 2, figsize=(9.3, 4.55), layout="constrained")
+    for panel in (ax, zoom):
+        mesh = panel.pcolormesh(np.arange(101)/100, np.arange(ymin, ymax+1)/20, np.ma.masked_equal(matrix,0),
+                                cmap="viridis", norm=LogNorm(vmin=1, vmax=max(2, matrix.max())), rasterized=True)
+        panel.set_xlabel("Tanimoto similarity to bitopertin")
+        panel.set_ylabel("Predicted GlyT1 uptake inhibition (RF pIC₅₀)")
     ax.axhline(rules["min_predicted_pIC50"], lw=1, ls="--", color="#B3590A")
     ax.axvline(rules["max_bitopertin_similarity"], lw=1, ls=":", color="#B3590A")
-    for marker, row in zip(["D","^","s"], representatives.itertuples()):
-        ax.scatter(row.bitopertin_similarity, row.predicted_pIC50, s=60, marker=marker,
-                   facecolor="#FDD171", edgecolor="#182D43", label=row.molecule_id, zorder=4)
-    ax.set(xlim=(0,1), xlabel="Tanimoto similarity to bitopertin",
-           ylabel="Predicted GlyT1 uptake inhibition (RF pIC₅₀)")
-    ax.set_title(f"Unique external parent structures (n = {audit['unique_external_parents']:,})",
-                 loc="left", fontweight="bold", fontsize=12)
-    if len(representatives):
-        ax.legend(loc="lower right", fontsize=8)
-    fig.colorbar(mesh, ax=ax, label="Structures per bin (log scale)", shrink=0.90)
+    ax.text(0.98, rules["min_predicted_pIC50"]+0.035, "Activity cutoff", ha="right", color="#94500A", fontsize=8)
+    ax.text(rules["max_bitopertin_similarity"]+0.012, 0.04, "Similarity cutoff", rotation=90,
+            transform=ax.get_xaxis_transform(), color="#94500A", fontsize=8)
+    ax.set_xlim(0, 1)
+    ax.set_title("All external parent structures", loc="left", fontweight="bold")
+    zoom.set_title("Candidate region", loc="left", fontweight="bold")
+    if not representatives.empty:
+        xs = representatives.bitopertin_similarity
+        ys = representatives.predicted_pIC50
+        dx, dy = max(0.035, xs.max()-xs.min()), max(0.035, ys.max()-ys.min())
+        left, right = max(0, xs.min()-0.24*dx), min(1, xs.max()+1.2*dx)
+        bottom, top = ys.min()-0.42*dy, ys.max()+0.50*dy
+        ax.add_patch(Rectangle((left, bottom), right-left, top-bottom, fill=False, linewidth=1.15,
+                               edgecolor="#526575", linestyle="--", zorder=4, clip_on=False))
+        ax.set_ylim(min(ymin/20, bottom), max(ymax/20, top)+0.045)
+        zoom.set(xlim=(left,right), ylim=(bottom,top))
+        zoom.xaxis.set_major_locator(MaxNLocator(nbins=5))
+        zoom.yaxis.set_major_locator(MaxNLocator(nbins=5))
+    for marker, row, label_y in zip(["D", "^", "s"], representatives.itertuples(),
+                                    np.linspace(0.84, 0.16, len(representatives))):
+        xy = (row.bitopertin_similarity, row.predicted_pIC50)
+        for panel, size in [(ax, 24), (zoom, 54)]:
+            panel.scatter(*xy, s=size, marker=marker, facecolor="#FDD171", edgecolor="#182D43",
+                          linewidth=0.9, zorder=5)
+        zoom.annotate(f"{row.rank}  {row.molecule_id}", xy=xy, xytext=(0.97, label_y),
+                      textcoords="axes fraction", ha="right", va="center", fontsize=8.1, zorder=6,
+                      bbox={"facecolor": "white", "edgecolor": "none", "boxstyle": "square,pad=0.16"},
+                      arrowprops={"arrowstyle": "-", "color": "#314859", "lw": 0.8, "shrinkB": 4})
+    fig.colorbar(mesh, ax=[ax, zoom], location="bottom", label="Parent structures per bin (log scale)",
+                 shrink=0.50, aspect=36, pad=0.04)
+    fig.suptitle(f"GlyT1 activity predictions for {audit['unique_external_parents']:,} parent structures",
+                 fontweight="bold")
     finish(fig, "external_screen.png", OUT)
 
 
@@ -152,7 +180,7 @@ def main():
         compare_models(reps)
     OUT.mkdir(exist_ok=True)
     make_density_plot(reps)
-    structure_figure(reps, screen=SELECT, folder=OUT)
+    structure_figure(reps, screen=SELECT, folder=OUT, shared_smiles=SHARED_CANDIDATE_MOTIF)
     from rdkit import Chem, DataStructs
     from rdkit.Chem import rdFingerprintGenerator
     from rdkit.Chem.Scaffolds import MurckoScaffold

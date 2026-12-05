@@ -1,0 +1,35 @@
+{
+  "cohort": "Frozen qualified compounds; excludes the separately profiled bitopertin reference",
+  "n_qualified": 24962,
+  "threshold_log10_mol_per_L": -5.0,
+  "n_esol_at_or_above_threshold": 24962,
+  "n_aqsol_below_threshold": 1516,
+  "fraction_aqsol_below_threshold": 0.06073231311593622,
+  "spearman_rho_esol_vs_aqsol": 0.6268194953331091,
+  "focus": [
+    {
+      "molecule_id": "CHEMBL1314552",
+      "role": "representative",
+      "esol_logS": -4.701397937157087,
+      "Solubility_AqSolDB": -3.3913898
+    },
+    {
+      "molecule_id": "CHEMBL1336897",
+      "role": "representative",
+      "esol_logS": -3.724570478063018,
+      "Solubility_AqSolDB": -2.5213344
+    },
+    {
+      "molecule_id": "CHEMBL1317922",
+      "role": "representative",
+      "esol_logS": -3.8549597200070784,
+      "Solubility_AqSolDB": -3.0948303
+    },
+    {
+      "molecule_id": "CHEMBL1171829",
+      "role": "bitopertin",
+      "esol_logS": -6.376489847815071,
+      "Solubility_AqSolDB": -4.852191
+    }
+  ]
+}

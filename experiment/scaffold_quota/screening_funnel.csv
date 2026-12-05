@@ -1,0 +1,14 @@
+order,stage,unit,count,unique_parents,scaffold_groups,scaffold_groups_absent_from_train,acyclic_records
+1,all_release_ids,molecule_id,2921148,,,,
+2,with_canonical_smiles,molecule_id,2897819,,,,
+3,both_models_scored,molecule_id,2897798,2644162,863127,863048,25100
+4,external_after_reference_and_known_GlyT1,molecule_id,2895048,2641676,862407,862387,25062
+5,eligible_chemical_scope,molecule_id,2843337,2595427,843630,843610,22955
+6,unique_external_parents,unique_parent,2595427,2595427,843630,843610,18320
+7,predicted_activity,unique_parent,2528376,2528376,817681,817661,18278
+8,bitopertin_dissimilarity,unique_parent,2528290,2528290,817679,817659,18278
+9,nearest_train_support,unique_parent,51247,51247,24479,24464,4
+10,physicochemical,unique_parent,24962,24962,11891,11882,3
+11,ro5_pass,unique_parent,24962,24962,11891,11882,3
+12,ro5_cap3,unique_parent,16697,16697,11891,11882,3
+13,top_representatives,unique_parent,3,3,3,3,0

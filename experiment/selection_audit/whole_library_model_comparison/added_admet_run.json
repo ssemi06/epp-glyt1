@@ -1,0 +1,48 @@
+{
+  "fresh_parents": 445,
+  "endpoints_exported": [
+    "hERG",
+    "AMES",
+    "DILI",
+    "CYP3A4_Veith",
+    "Solubility_AqSolDB"
+  ],
+  "control_ids": [
+    "CHEMBL4931612",
+    "CHEMBL4575765",
+    "CHEMBL3717903"
+  ],
+  "control_values_compared": 15,
+  "max_abs_difference": 5.501258848461532e-08,
+  "max_abs_difference_by_endpoint": {
+    "hERG": 5.501258848461532e-08,
+    "AMES": 1.6140441899681335e-08,
+    "DILI": 4.111099238812699e-09,
+    "CYP3A4_Veith": 4.06967165522687e-09,
+    "Solubility_AqSolDB": 1.3201904458526315e-08
+  },
+  "absolute_tolerance": 0.0001,
+  "versions": {
+    "admet-ai": "2.0.1",
+    "chemprop": "2.3.1",
+    "torch": "2.15.0",
+    "rdkit": "2026.3.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "device": "cpu",
+  "weights_verified": [
+    "admet_classification/model_0.pt",
+    "admet_classification/model_1.pt",
+    "admet_classification/model_2.pt",
+    "admet_classification/model_3.pt",
+    "admet_classification/model_4.pt",
+    "admet_regression/model_0.pt",
+    "admet_regression/model_1.pt",
+    "admet_regression/model_2.pt",
+    "admet_regression/model_3.pt",
+    "admet_regression/model_4.pt"
+  ],
+  "model_manifest_sha256": "fef435e72f26cc3ba0249e077fdcdfc0597a091783743a36d2ca65d94ade1d71",
+  "prediction_sha256": "73c941b555326c02ea7bc28bdc796fc990176fc9d31fa24be5d42eb9d494ac12"
+}

@@ -1,0 +1,23 @@
+{
+  "model": "Published ChEMBL retrosynthetic accessibility neural classifier (DNN_chembl_fcfp_counts)",
+  "paper": "https://doi.org/10.1039/D0SC05401A",
+  "commit": "cb77db503ee5cbf0e8bb8963df6e5b76b3a94f06",
+  "repository": "https://github.com/reymond-group/RAscore",
+  "archive_url": "https://raw.githubusercontent.com/reymond-group/RAscore/cb77db503ee5cbf0e8bb8963df6e5b76b3a94f06/RAscore/models/models.zip",
+  "archive_sha256": "3f3cee22bfa973f704482402acdc6154c404e9b1adf59f38eb00e7340d9d416f",
+  "archive_member": "models/DNN_chembl_fcfp_counts/model.h5",
+  "member_sha256": "cf0b84bf9bd77fa7eccc73a6a56d011dab7d075cfe21ca31156ec4f4c7a73fed",
+  "checkpoint": "chembl_fcfp6.npz",
+  "checkpoint_sha256": "f5dad77189c71676891d55e3d430413d45c6cd97bd36c5853fcc25c55fe0ee3d",
+  "conversion": "Original 11 Dense kernels and biases in Keras inference order, float32; original activations. Dropout is inactive during inference. Optimizer state is omitted.",
+  "fingerprint": "Counted feature Morgan (FCFP6), radius 3, 2048 bins, no chirality, atomic feature invariants. The publisher folds sparse indices modulo 2048 and adds colliding counts. Inputs use the supplied SMILES, including fragments when present.",
+  "endpoint": "Score for the positive class: AiZynthFinder found a planning solution under the authors' templates, search settings and stock. No per-candidate search or laboratory synthesis was performed here.",
+  "reference_code_url": "https://raw.githubusercontent.com/reymond-group/RAscore/cb77db503ee5cbf0e8bb8963df6e5b76b3a94f06/RAscore/RAscore_NN.py",
+  "reference_code_sha256": "cebeccb43270610afefa90d505e8fbbf97d3e8c08fe226e01ff3ff0da711606d",
+  "reference_examples_url": "https://raw.githubusercontent.com/reymond-group/RAscore/cb77db503ee5cbf0e8bb8963df6e5b76b3a94f06/README.md",
+  "reference_examples_sha256": "4732595e6165794634a010fbb9624c770c287424500c0efbd35e415c8191548e",
+  "license": "MIT",
+  "license_url": "https://raw.githubusercontent.com/reymond-group/RAscore/cb77db503ee5cbf0e8bb8963df6e5b76b3a94f06/LICENSE",
+  "license_sha256": "aea46b4b814ae55673994b8e4754ffbc25a2716e9c60abe4198b2b7258fbe41b",
+  "score_direction": "Higher values more strongly favor a planner solution. Float32 sigmoid can yield numerical 1.0 for highly positive logits."
+}

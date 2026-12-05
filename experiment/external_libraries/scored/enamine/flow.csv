@@ -1,0 +1,11 @@
+stage,count,unit
+source_records,10000,source_id
+with_standardized_parent,10000,source_id
+unique_parents,10000,unique_parent
+eligible,10000,unique_parent
+passed_activity,9896,unique_parent
+passed_reference,9896,unique_parent
+passed_training_support,105,unique_parent
+qualified,85,unique_parent
+qualifying_scaffolds,85,scaffold
+representatives,3,unique_parent

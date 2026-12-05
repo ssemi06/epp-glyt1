@@ -1,0 +1,39 @@
+{
+  "question": "After applying the frozen GlyT1 activity, similarity and property filters, what synthetic complexity/accessibility evidence distinguishes the original three scaffold representatives, generator leads and external library candidates?",
+  "cohorts": {
+    "chembl": 24962,
+    "reinvent": 482,
+    "drugbank": 33,
+    "coconut": 24,
+    "enamine": 85,
+    "zinc": 98,
+    "reference": 1
+  },
+  "unit": "Keep one row per archived qualified source parent. Preserve the archived representative stereochemical SMILES, ID, scaffold and within-cohort order. Reuse calculated scores for identical isomeric SMILES across sources. Bitopertin is a reference only. Four external sources overlap; do not sum their rows as unique molecules. The 102 E-2/E-3 new scaffold representatives and the three B-6 alternatives are nonexclusive annotations on the above populations.",
+  "scales": {
+    "scscore": "Authors' 1024-bit Boolean Morgan SCScore; 1 to 5, lower indicates less learned synthetic complexity.",
+    "rascore": "Authors' ChEMBL neural classifier with FCFP counts. 0 to 1, higher indicates higher predicted likelihood of route-finding under the source AiZynthFinder configuration.",
+    "sa_score": "RDKit contributed Ertl–Schuffenhauer fragment/complexity SAscore, 1 to 10, lower is easier. Replay the archived E-1 SA scores."
+  },
+  "selection": {
+    "baseline": "Every previously qualified parent. Preserve the frozen qualified_rank within each cohort, then select the first available parent per scaffold and take three.",
+    "ra_050": "Add RAscore >= 0.50 before scaffold representatives are chosen. Operational post-screen comparison, not a change to the historical candidates.",
+    "ra_090": "Sensitivity only: RAscore >= 0.90.",
+    "ra_050_sc_q75": "Sensitivity only: RAscore >= 0.50 and SCScore <= the 75th percentile (linear quantile) of all frozen ChEMBL qualified parents. Use the same ChEMBL SCScore cutoff for every cohort. This relative threshold is not a feasibility boundary."
+  },
+  "summary": "Summarize all qualifying members for each cohort, plus the separate 102 new-scaffold leaders. Report medians, quartiles and the share passing each gate; list prior candidate IDs retained and the actual new top three under each scenario. For designated candidates compare accessibility with the fixed 24,962-parent ChEMBL baseline, using mid-rank empirical percentile in the easier direction. Report rank agreement between the three accessibility scores after orienting them in the easier direction. No averaging incompatible numerical scales.",
+  "scope_limit": "These are in-silico accessibility and complexity scores. Route discovery, experimental synthesis, cost, yield and procurement are outside the measurements. Original ChEMBL screen was a census of 2,921,148 IDs. All comparisons use the population remaining after the original gates.",
+  "input_sha256": {
+    "full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "generative/scores.csv": "0d7ee52aeffbb315e3aba4ebcea7ab43c53ad74b412fabe679dc71b8cf2851f9",
+    "generative/lead_profiles.csv": "5943585ccf878dc763f316c4d9559eb5055d3c509e95ceac52ec606c8cdc9b3b",
+    "full_library/selection/representatives_all_models.csv": "78e58e9534270307702005864de1eea209553ff81ac595f6215fc33f5670f167",
+    "screening/reference.csv": "152970aeb1b9b7e8462e21c2d8146b9173944d11da34a3060cfba170a85194f5",
+    "model_comparison/b6/scaffold_top3.csv": "f97552d30b366d44c60ef97d12cff1a0b4b4fd4614aaf3cdf824c38386a50b13",
+    "external_libraries/new_scaffold_leaders.csv": "273f0dd944a0782ba9b6635f316dc927b45612e76612202d55639e7c7f0860d2",
+    "external_libraries/scored/drugbank/parents.csv.gz": "8fb0fd709a3f3f4480d640a48d287f09497191955ef4de94ec6c80e8366235e7",
+    "external_libraries/scored/coconut/parents.csv.gz": "09cbfb789046cea6b4cddb27c29200af502f20359c211c92e462bb94b6d24780",
+    "external_libraries/scored/enamine/parents.csv.gz": "c90240807cf8aea599ca573ff72255a105c044236edb74119827c9bef16110e3",
+    "external_libraries/scored/zinc/parents.csv.gz": "2e9c0eec5de28f9497f05414cac5345fb59c0ac7548fc6e70d095436b3e31835"
+  }
+}

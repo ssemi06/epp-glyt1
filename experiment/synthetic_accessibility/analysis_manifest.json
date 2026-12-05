@@ -1,0 +1,21 @@
+{
+  "qualified_chembl_scscore_q75": 3.902303055820418,
+  "input_sha256": "76f742cff1c51f39a94e2bfc45e258eedfc0c65c38f3ad3ce674666901f32e0c",
+  "protocol_sha256": "16a77ce9df9a14706918c402f328a5f829458ff0630e23c9d9e1f46336e992c6",
+  "code_sha256": "ceaf3a7df3b457ccb1c6a3f79d42ca837d7275d6da74930deff9efd54f80434d",
+  "output_sha256": {
+    "summary.csv": "62b9bd54c00532e5c9806caa91af42667f4b80a84edb4e87744166df231c5ad2",
+    "gate_summary.csv": "14b24318688ccba65ffb857fa530da8067a96a86523c558d46c066373785cb95",
+    "gate_picks.csv": "0acdba32b4ec95dcc6c991c16754ceaec294e76cf94947ec241fd38ffb315fe6",
+    "representatives.csv": "413ede5d482a0d222d1f307fea113576afae48339e9c0a00e7920215a2146274",
+    "external_coverage.csv": "64efe85d0e41cb11e0f27b56e057a8790c76e2e85a730236a85b7ae247b7042c",
+    "external_new_leaders.csv": "a7d03b3856360edd5a9aa172c8a7f40c3fa58d03f02243a9f9b099938e51f8bf"
+  },
+  "percentile_direction": "Higher percentile = easier according to this score relative to the original 24,962 qualified ChEMBL parents. Ties count half.",
+  "scenarios": [
+    "baseline",
+    "ra_050",
+    "ra_090",
+    "ra_050_sc_q75"
+  ]
+}

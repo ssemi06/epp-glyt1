@@ -1,0 +1,76 @@
+{
+  "sampling": "Retain up to 10,000 distinct source IDs per frame with lowest SHA-256 of UTF-8 bytes 'EPP-GlyT1-E2-external-2026-v1', NUL, lowercase source (coconut/enamine/zinc), NUL, source_id. No model output, activity, scaffold or descriptors enter selection. Input rows must have a source identifier and SMILES. Project standardization and connectivity deduplication follow sampling.",
+  "sources": {
+    "zinc": {
+      "cohort": "ZINC20 2D static tranches, reactivity C and purchasability A or B",
+      "source_page": "https://cache.docking.org/2D/",
+      "inventory_file": "zinc_tranches.csv",
+      "inventory_sha256": "1cf174f32adfd07d0ee89d830668609070a7b2200ccd067d5005a68799abc101",
+      "inventory_description": "All 121 indexed molecular-weight/logP bins (AA to KK); queried CA and CB within each. The source defines C in position 3 as clean (but PAINS ok), and A/B in position 4 as in stock. Other reactivity categories, availability through agents, make-on-demand, boutique and annotated/not-for-sale are outside this frame. Repeated accessions receive a single sampling key. Availability describes the timestamped export.",
+      "queried_files": 242,
+      "files_found": 238,
+      "no_file_404": [
+        "AJCA",
+        "AJCB",
+        "AKCA",
+        "AKCB"
+      ],
+      "unique_source_ids_in_frame": 226985,
+      "source_id": "ZINC plus zero-padded (12 digits) numeric zinc_id from the tranche.",
+      "terms": "ZINC permits sharing search/screening results; redistribution of major portions requires the written permission specified at the source URL. This local comparison sample represents a small portion of ZINC.",
+      "rows_read": 226985,
+      "rows_missing_id_or_structure": 0,
+      "sample_unique_source_ids": 10000,
+      "sample_file": "zinc.csv.gz",
+      "sample_sha256": "a9f7c3da0423903649eca1ca6f86232a76fc57165701c9acf5807fb29e62ef02",
+      "retrieved_utc": "2026-11-22"
+    },
+    "coconut": {
+      "archive_url": "https://coconut.s3.uni-jena.de/prod/downloads/2026-11/coconut_csv_lite-11-2026.zip",
+      "archive_sha256": "81f3edc1731f01da289fe6b84d162667863e331d52041a781565e1af2eb79939",
+      "archive_bytes": 199108039,
+      "archive_member": "coconut_csv_lite-11-2026.csv",
+      "cohort": "COCONUT natural products, November 2026 complete CSV Lite release",
+      "source_page": "https://coconut.naturalproducts.net/download",
+      "citation": "https://doi.org/10.1093/nar/gkae1063",
+      "official_archive_etag": "ff30cff5276dfe8880fb3c8ce539b7ef-24",
+      "terms": "CC0 as stated on the COCONUT download page.",
+      "source_id": "Released CNP identifier, including the version suffix.",
+      "structure_field": "canonical_smiles (as deposited, including stereochemical annotations)",
+      "rows_read": 738793,
+      "rows_missing_id_or_structure": 0,
+      "sample_unique_source_ids": 10000,
+      "sample_file": "coconut.csv.gz",
+      "sample_sha256": "a5757238ccb3f9a65e5ff286e11475085ee153983ed42505a9818d3b46ac2574",
+      "retrieved_utc": "2026-11-22"
+    },
+    "enamine": {
+      "archive_url": "https://media.githubusercontent.com/media/santiromoli/ml_score_benchmark_set/2de2411827972efc34dcf397cecb17953d940ee2/E10M_plants_docking.zip",
+      "archive_sha256": "f11852fc5904956acea0350a956a73e0d28ac3f8fb506d86dadb0e96459fe269",
+      "archive_bytes": 489822566,
+      "archive_member": "E10M_plants_docking.csv",
+      "cohort": "Verified contiguous structural block of the E10M public research subset of the January 2024 Enamine REAL Diversity Set",
+      "source_page": "https://github.com/santiromoli/ml_score_benchmark_set/tree/2de2411827972efc34dcf397cecb17953d940ee2",
+      "methods": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12019444/",
+      "citation": "https://doi.org/10.1021/acsomega.5c00829",
+      "official_latest_subset_page": "https://enamine.net/compound-collections/real-compounds/real-database-subsets",
+      "official_latest_download_status": "The advertised current 16.1M sample redirects to the supplier login page.",
+      "source_frame": "Authors report a 48M REAL Diversity Set, filtered to about 19M by 180 < MW < 500, logP >= -4, and fewer than five chiral centers, then randomly subsampled to 10M. The published PLANTS payload changes schema mid-file. Our frame contains all 5,354,410 complete molecular records in its verified initial block, counted after the header; data row 5,354,411 (file line 5,354,412) is a hybrid record with the wrong column count. Selection uses the full deposited SMILES/CXSMILES field, with no docking score. The order and truncation of this public file can bias a comparison against the full E10M and supplier sets.",
+      "artifact_data_rows_including_nonmolecular": 7706508,
+      "artifact_column_count_histogram": {
+        "11": 5354410,
+        "9": 1,
+        "3": 2352097
+      },
+      "companion_file_audit": "The Vina ZIP at the same commit matches its published SHA-256 db61811c4ba85e3b86b75e42794880b5a2c89c89935812ef5a3cd92a864f6786. Only its first 163,823 data lines have the documented 11 fields and a nonempty text structure. Later sections contain 3-field records and non-UTF-8 bytes. None of its rows enter the sample.",
+      "source_id": "E10M- followed by the full SHA-256 hex of the exact trimmed UTF-8 source SMILES. This is a local structure key; the release supplies no Enamine vendor identifiers or molecule names.",
+      "terms": "Author-deposited data for the published benchmark, with public release linked by the article. No separate redistribution license is supplied by the repository. Retain the sample for local coursework and distribute citations, screening results and regeneration instructions. Do not infer current availability or vendor identifiers.",
+      "rows_read": 5354410,
+      "rows_missing_id_or_structure": 0,
+      "sample_unique_source_ids": 10000,
+      "sample_file": "enamine.csv.gz",
+      "sample_sha256": "dad787154b6ab87cbd59b48a73be05b42dec0fe3f8a93b7ff64060f0fa23b1d6",
+      "retrieved_utc": "2026-11-22"
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "release": "ChEMBL_37",
+  "rdkit": "2026.3.6",
+  "calculation": "Descriptors.MolWt, Crippen.MolLogP, Lipinski.NumHDonors, Lipinski.NumHAcceptors on stored standardized parent SMILES",
+  "strict_upper_bounds": {
+    "MW": 500,
+    "logP": 5,
+    "HBD": 5,
+    "HBA": 10
+  },
+  "maximum_retained_violations": 1,
+  "input_score_manifest_sha256": "efa8b52c16dc993998720656fca0a5337c9566938fc6c04e540070ee222e27d8",
+  "id_inventory_sha256": "c1a2cfface3f8218dbb79add422c29cfe58d0d9a773232684ae7c8f511cb003f",
+  "qualified_parents": {
+    "pass": 24962
+  },
+  "id_ro5_sha256": "54a8ac0e177307d00c761feb17b98eb2f0e8d8a5caac330fc9d3de332631282d"
+}

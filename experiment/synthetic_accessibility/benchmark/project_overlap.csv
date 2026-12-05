@@ -1,0 +1,15 @@
+cohort,author_split,project_members,matched,matched_representatives,exact_strings,solved_only,unsolved_only,conflicting
+chembl,train,24962,1639,0,1639,1610,29,0
+reinvent,train,482,1,0,1,1,0,0
+drugbank,train,33,2,0,2,2,0,0
+coconut,train,24,1,0,1,1,0,0
+enamine,train,85,0,0,0,0,0,0
+zinc,train,98,0,0,0,0,0,0
+reference,train,1,0,0,0,0,0,0
+chembl,test,24962,185,0,185,180,5,0
+reinvent,test,482,0,0,0,0,0,0
+drugbank,test,33,0,0,0,0,0,0
+coconut,test,24,0,0,0,0,0,0
+enamine,test,85,0,0,0,0,0,0
+zinc,test,98,0,0,0,0,0,0
+reference,test,1,0,0,0,0,0,0

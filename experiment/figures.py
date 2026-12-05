@@ -2,6 +2,7 @@
 
 import json
 import math
+from io import BytesIO
 from pathlib import Path
 
 import matplotlib
@@ -9,9 +10,12 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
+from PIL import Image
 from matplotlib.ticker import MaxNLocator
 from rdkit import Chem
-from rdkit.Chem import Draw, Fragments, rdMolDescriptors
+from matplotlib.patches import Patch
+from rdkit.Chem import Draw, Fragments, rdDepictor, rdMolDescriptors
+from rdkit.Chem.Draw import rdMolDraw2D
 
 
 ROOT = Path(__file__).resolve().parent
@@ -87,19 +91,56 @@ def screen_figure(representatives):
     finish(fig, "external_screen.png")
 
 
-def structure_figure(representatives, screen=SCREEN, folder=OUT):
+def structure_figure(representatives, screen=SCREEN, folder=OUT, shared_smiles=None):
     ref = pd.read_csv(screen / "reference.csv").assign(role="reference")
     rows = pd.concat([ref, representatives.assign(role="representative")], ignore_index=True)
+    common_color = (0.58, 0.85, 0.80)
+    substituent_color = (1.0, 0.82, 0.53)
+    template = Chem.MolFromSmiles(shared_smiles) if shared_smiles else None
+    if template is not None:
+        # Other selections can contain different chemotypes; only label a motif shared by the set.
+        if len(representatives) and all(Chem.MolFromSmiles(s).HasSubstructMatch(template)
+                                        for s in representatives.smiles):
+            rdDepictor.Compute2DCoords(template)
+        else:
+            template = None
     cols = min(2, len(rows))
     fig, axes = plt.subplots(math.ceil(len(rows)/cols), cols, squeeze=False,
-                             figsize=(3.7*cols, 2.5*math.ceil(len(rows)/cols)),
+                             figsize=((4.5 if template is not None else 3.7)*cols,
+                                      2.5*math.ceil(len(rows)/cols)),
                              layout="constrained")
     counts = []
     for ax in axes.flat:
         ax.axis("off")
     for ax, row in zip(axes.flat, rows.itertuples(index=False)):
         mol = Chem.MolFromSmiles(row.smiles)
-        ax.imshow(Draw.MolToImage(mol, size=(720, 355)))
+        matched = ()
+        if template is not None and row.role == "representative":
+            # Map the actual template bonds: two atoms in the match can still have an extra bond.
+            mapping = dict(rdDepictor.GenerateDepictionMatching2DStructure(mol, template))
+            matched = tuple(mapping[i] for i in range(template.GetNumAtoms()))
+            if matched not in mol.GetSubstructMatches(template, uniquify=False):
+                raise ValueError(f"Shared substructure mismatch for {row.molecule_id}")
+            core_atoms = set(matched)
+            core_bonds = {
+                mol.GetBondBetweenAtoms(mapping[b.GetBeginAtomIdx()], mapping[b.GetEndAtomIdx()]).GetIdx()
+                for b in template.GetBonds()
+            }
+            atom_colors = {a.GetIdx(): common_color if a.GetIdx() in core_atoms else substituent_color
+                           for a in mol.GetAtoms()}
+            bond_colors = {b.GetIdx(): common_color if b.GetIdx() in core_bonds else substituent_color
+                           for b in mol.GetBonds()}
+            drawer = rdMolDraw2D.MolDraw2DCairo(900, 360)
+            options = drawer.drawOptions()
+            options.useBWAtomPalette()
+            options.fillHighlights = True
+            options.highlightBondWidthMultiplier = 14
+            drawer.DrawMolecule(mol, highlightAtoms=list(atom_colors), highlightBonds=list(bond_colors),
+                                highlightAtomColors=atom_colors, highlightBondColors=bond_colors)
+            drawer.FinishDrawing()
+            ax.imshow(Image.open(BytesIO(drawer.GetDrawingText())))
+        else:
+            ax.imshow(Draw.MolToImage(mol, size=(720, 355)))
         label = "Bitopertin" if row.role == "reference" else f"Candidate {int(row.rank)}"
         ax.set_title(f"{label}   ·   {row.molecule_id}", loc="left", fontweight="bold", fontsize=10)
         counts.append({
@@ -110,6 +151,18 @@ def structure_figure(representatives, screen=SCREEN, folder=OUT):
             "nitrile_groups": Fragments.fr_nitrile(mol), "sulfonamide_groups": Fragments.fr_sulfonamd(mol),
             "sulfone_groups": Fragments.fr_sulfone(mol), "scaffold": row.scaffold,
         })
+        if template is not None:
+            counts[-1].update({
+                "candidate_motif_smiles": shared_smiles,
+                "candidate_motif_present": mol.HasSubstructMatch(template),
+                "highlighted_motif_atoms": len(matched),
+                "highlighted_substituent_atoms": mol.GetNumHeavyAtoms() - len(matched) if matched else 0,
+            })
+    if template is not None:
+        fig.legend(handles=[
+            Patch(facecolor=common_color, label=f"Shared motif ({template.GetNumHeavyAtoms()} heavy atoms)"),
+            Patch(facecolor=substituent_color, label="Substituents outside the shared motif"),
+        ], loc="outside lower center", ncols=2, fontsize=9)
     pd.DataFrame(counts).to_csv(folder / "structure_features.csv", index=False)
     finish(fig, "structures.png", folder)
 

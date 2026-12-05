@@ -1,0 +1,50 @@
+{
+  "package": "admet-ai",
+  "version": "2.0.1",
+  "model": "Chemprop v2 graph models. Each of two multitask ensembles averages five members.",
+  "model_version_source": "https://github.com/swansonk14/admet_ai/blob/c65bf0418e19c65d7228f9e40da5d0152aade756/README.md#versions",
+  "ensemble_implementation": "https://github.com/swansonk14/admet_ai/blob/c65bf0418e19c65d7228f9e40da5d0152aade756/admet_ai/admet_model.py",
+  "package_catalog": "https://github.com/swansonk14/admet_ai/blob/c65bf0418e19c65d7228f9e40da5d0152aade756/admet_ai/resources/data/admet.csv",
+  "catalog_sha256": "027a1b7f976efa299c80455acbdf75934aeda41077a7d9543396a697e4e41f84",
+  "weight_sha256": {
+    "admet_classification/model_0.pt": "9a5fb298a6564e8ef739890c90b02e831521073f49eefd2310fb56cdb61a2378",
+    "admet_classification/model_1.pt": "2bf047553eef397060af376e78dd4e990114df8428e05f734c4e4aca284280ca",
+    "admet_classification/model_2.pt": "0e9d7eb3ff0b53bd2f20e43a75e0872c682b0ee27059dd50735c416d97a3fd24",
+    "admet_classification/model_3.pt": "4b35cb5686f23c6e3e5a4c587a5c4dd79b7f1f46be26684260c0b78366145d58",
+    "admet_classification/model_4.pt": "9fdac559e3058b5f7b03780f9c696223d27adb94c78f9eb9aba6154e2dbff492",
+    "admet_regression/model_0.pt": "c709dc4526dc7f6cf39cea64190f63adbb2b95e280d34582c492fc53da64a1a4",
+    "admet_regression/model_1.pt": "57e8011a180cddf8acf66f94f5b123023c3fed503e3870a2f3f6f5300a7f3c82",
+    "admet_regression/model_2.pt": "05e8509fea4ddc4686c521d75ee2fe770113cb93f09a849a6378b0a0e3ce113e",
+    "admet_regression/model_3.pt": "04b265ff444190247b159932ab2225afc844bae9552299bf1ddf99b336c28d71",
+    "admet_regression/model_4.pt": "b58c76493744edfb022e50e531a8ad82453bdf543c2195d878ecfd248795c7c8"
+  },
+  "endpoint_counts": {
+    "classification": 31,
+    "regression": 10
+  },
+  "category_counts": {
+    "Toxicity": 19,
+    "Absorption": 8,
+    "Metabolism": 8,
+    "Distribution": 3,
+    "Excretion": 3
+  },
+  "separate_physchem_fields": [
+    "molecular_weight",
+    "logP",
+    "hydrogen_bond_acceptors",
+    "hydrogen_bond_donors",
+    "Lipinski",
+    "QED",
+    "stereo_centers",
+    "tpsa",
+    "PAINS_alert",
+    "BRENK_alert",
+    "NIH_alert"
+  ],
+  "reference": "Bitopertin is profiled with the same trained ensembles. Candidate percentiles use the 24,962 qualified structures. The package's optional DrugBank percentiles use a different reference population.",
+  "interpretation": "Classification predictions are continuous model scores for the positive assay label. Raw regression predictions use the units in the installed model catalog. Target ranges in the table describe the endpoint and are independent of the model's numerical output.",
+  "Caco2_Wang": "The package prints log(10^-6 cm/s). Preserve the native values and compare permeability on that scale.",
+  "Solubility_AqSolDB": "Higher log10(mol/L) means greater predicted aqueous solubility.",
+  "solubility_unit_source": "https://doi.org/10.1038/s41597-019-0151-1"
+}

@@ -1,0 +1,79 @@
+{
+  "inventory": {
+    "release_ids": 2921148,
+    "missing_structure_ids": 23329,
+    "structure_rows": 2897819,
+    "both_scored": 2897798,
+    "external_parents": 2595427,
+    "external_passing_reference_support_and_properties_before_activity": 26078,
+    "shard_pairs": 354
+  },
+  "pool_overlap_after_ro5": {
+    "rf_only": 4804,
+    "both": 20158,
+    "chemprop_only": 445
+  },
+  "retained_overlap_by_ranker": [
+    {
+      "activity_gate": "RF",
+      "admet_rule": "fixed",
+      "shared_before_cap": 1571,
+      "shared_after_cap": 921,
+      "rf_only_after_cap": 75,
+      "chemprop_only_after_cap": 75
+    },
+    {
+      "activity_gate": "RF",
+      "admet_rule": "RF_median",
+      "shared_before_cap": 1785,
+      "shared_after_cap": 973,
+      "rf_only_after_cap": 75,
+      "chemprop_only_after_cap": 75
+    },
+    {
+      "activity_gate": "Chemprop",
+      "admet_rule": "fixed",
+      "shared_before_cap": 1028,
+      "shared_after_cap": 622,
+      "rf_only_after_cap": 46,
+      "chemprop_only_after_cap": 46
+    },
+    {
+      "activity_gate": "Chemprop",
+      "admet_rule": "RF_median",
+      "shared_before_cap": 1259,
+      "shared_after_cap": 726,
+      "rf_only_after_cap": 46,
+      "chemprop_only_after_cap": 46
+    },
+    {
+      "activity_gate": "Chemprop",
+      "admet_rule": "Chemprop_median",
+      "shared_before_cap": 1533,
+      "shared_after_cap": 866,
+      "rf_only_after_cap": 64,
+      "chemprop_only_after_cap": 64
+    }
+  ],
+  "compared_within_original_rf_pool": true,
+  "priority_id": "CHEMBL4575765",
+  "input_sha256": {
+    "full_library/results/score_manifest.json": "efa8b52c16dc993998720656fca0a5337c9566938fc6c04e540070ee222e27d8",
+    "full_library/chemprop_results/chemprop_manifest.json": "133992f273bd78aaf73a801e0697249ad05fa4a040eb15b571a73c13fcf7d7b4",
+    "full_library/selection/model_coverage.json": "fb62a2c08fbbdab806b2f07f54026f538b70222912ae9d52ec508e8dfb52d3e2",
+    "filter_ablation/library/manifest.json": "a78822257e156f28b66dc526acfb4ea0cc672c7d97e86d63aeff177194138f4c",
+    "filter_ablation/library/parent_gates.sqlite": "310be84025c81274f41a8cc643c39399a7612c82072354120ff6da77f11d4318",
+    "ro5_audit/audit.json": "e8a75e80e9d6d9bd1c1000a79a411b95e6ffa7dea0478bb79e8aa97d13b5e479",
+    "screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+    "selection_audit/admet_gate.json": "665a5fd604dc70d158bf030de89a7024a73d9af625e4505889f54be358368e46",
+    "selection_audit/priority_sensitivity.csv": "4a2aca0c770c71db9c9508ab6740c875462d5845ed18c6998f18eec9b8fbdc85",
+    "admet_full/predictions.csv.gz": "9dd739b4eb2c2fc37be8bdf6abcc8b0f0340630881023b90d7cf5db696bd2f9a",
+    "admet_full/predict_manifest.json": "fef435e72f26cc3ba0249e077fdcdfc0597a091783743a36d2ca65d94ade1d71",
+    "ro5_audit/id_ro5.csv.gz": "54a8ac0e177307d00c761feb17b98eb2f0e8d8a5caac330fc9d3de332631282d",
+    "full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "scaffold_quota/screening_funnel.csv": "76ac948fdf3cb01b7ba884915678ba6bd35a63658b7b1ba6798cdd56325db553",
+    "selection_audit/admet_finalists.csv": "2cfcbb9e043c7c4d48de9781c102c2a425d08093dec162812ea179a77d6f4f16"
+  },
+  "added_parent_admet_sha256": "73c941b555326c02ea7bc28bdc796fc990176fc9d31fa24be5d42eb9d494ac12",
+  "admet_run_sha256": "5d132d5fc5f950ce7b9da497393038ab2140a2ffcf0a3f9412d0acf99f889745"
+}

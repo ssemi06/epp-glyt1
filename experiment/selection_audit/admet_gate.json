@@ -1,0 +1,79 @@
+{
+  "input_parents": 24962,
+  "passed_all": 1571,
+  "per_endpoint_excluded": {
+    "hERG": 13810,
+    "AMES": 3698,
+    "DILI": 17046,
+    "CYP3A4_Veith": 8808,
+    "Solubility_AqSolDB": 1516
+  },
+  "leads_pass": {
+    "CHEMBL1314552": false,
+    "CHEMBL1336897": false,
+    "CHEMBL1317922": false
+  },
+  "excluded": 23391,
+  "thresholds": [
+    {
+      "endpoint": "hERG",
+      "operator": "lt",
+      "value": 0.5,
+      "label": "hERG 차단 양성 점수",
+      "reason": "hERG 차단 위험 비교"
+    },
+    {
+      "endpoint": "AMES",
+      "operator": "lt",
+      "value": 0.5,
+      "label": "Ames 변이원성 양성 점수",
+      "reason": "변이원성 위험 비교"
+    },
+    {
+      "endpoint": "DILI",
+      "operator": "lt",
+      "value": 0.5,
+      "label": "약물유발 간손상 양성 점수",
+      "reason": "간손상 위험 비교"
+    },
+    {
+      "endpoint": "CYP3A4_Veith",
+      "operator": "lt",
+      "value": 0.5,
+      "label": "CYP3A4 억제 양성 점수",
+      "reason": "대사 상호작용 위험 비교"
+    },
+    {
+      "endpoint": "Solubility_AqSolDB",
+      "operator": "ge",
+      "value": -5.0,
+      "label": "예측 수용해도 log₁₀(mol/L)",
+      "reason": "기존 ESOL 선별 하한과 같은 수치로 비교"
+    }
+  ],
+  "relative_gate": {
+    "rule": "Same endpoints at the unrounded medians of the qualified parents.",
+    "thresholds": {
+      "hERG": 0.54761998,
+      "AMES": 0.217902925,
+      "DILI": 0.69472515,
+      "CYP3A4_Veith": 0.312263505,
+      "Solubility_AqSolDB": -3.48713255
+    },
+    "passed_all": 1785,
+    "per_endpoint_excluded": {
+      "hERG": 12481,
+      "AMES": 12481,
+      "DILI": 12481,
+      "CYP3A4_Veith": 12481,
+      "Solubility_AqSolDB": 12481
+    },
+    "leads_pass": {
+      "CHEMBL1314552": false,
+      "CHEMBL1336897": false,
+      "CHEMBL1317922": false
+    }
+  },
+  "predictions_sha256": "9dd739b4eb2c2fc37be8bdf6abcc8b0f0340630881023b90d7cf5db696bd2f9a",
+  "note": "Two post-selection comparison scenarios on the same qualified cohort. Neither changes the recorded primary selection."
+}

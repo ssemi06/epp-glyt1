@@ -1,0 +1,23 @@
+{
+  "cohort": "DrugBank v5.1.14 approved reference distributed with ADMET-AI v2",
+  "release_record": "https://doi.org/10.5281/zenodo.18673143",
+  "drugbank_release": "https://go.drugbank.com/releases/5-1-14",
+  "attribution": "DrugBank and the ADMET-AI authors (Kyle Swanson et al.)",
+  "access": "Public versioned ADMET-AI research software reference CSV. DrugBank documents separate terms for its database releases. The ADMET-AI software MIT license alone does not establish an unrestricted license for third-party data.",
+  "software_license": "https://github.com/swansonk14/admet_ai/blob/c65bf0418e19c65d7228f9e40da5d0152aade756/LICENSE.txt",
+  "source_commit": "c65bf0418e19c65d7228f9e40da5d0152aade756",
+  "source_url": "https://raw.githubusercontent.com/swansonk14/admet_ai/c65bf0418e19c65d7228f9e40da5d0152aade756/admet_ai/resources/data/drugbank_approved.csv",
+  "source_sha256": "85ebf5960916a2410ca979e4c5a8c8c5d29d4d71bac5d70b9c336f9b847de40b",
+  "source_bytes": 2116643,
+  "upstream_selection_code": "https://github.com/swansonk14/admet_ai/blob/c65bf0418e19c65d7228f9e40da5d0152aade756/scripts/get_drugbank_approved.py",
+  "upstream_selection": "DrugBank entries carrying the approved group and a SMILES property. The authors deduplicated the initial SMILES, removed RDKit-unparseable entries and canonicalized SMILES. Drugs may have other status groups. This reference does not certify current regulatory approval, jurisdiction or indication.",
+  "local_selection": "All published CSV rows in original order. source_id is the first DrugBank identifier listed per row. drugbank_ids preserves the full original field including secondary and salt identifiers. raw_smiles is the published SMILES.",
+  "source_rows": 2845,
+  "export_rows": 2845,
+  "unique_first_listed_drugbank_ids": 2845,
+  "unique_published_smiles": 2845,
+  "rows_with_secondary_identifiers": 332,
+  "output": "drugbank_approved.csv.gz",
+  "uncompressed_output_sha256": "acd162cdc4109deb06fd48c14f2dbbc65312a21194a1ae44dd37225b8cf754da",
+  "compressed_output_sha256": "f3bad1db4e6c17ad4fa848cbe46e94f6e4c57ad0266c9687710fca7945730ea8"
+}

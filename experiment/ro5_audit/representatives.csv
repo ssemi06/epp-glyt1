@@ -1,0 +1,4 @@
+molecule_id,mw_da,logP,hbd,hba,violation_count,violated_rules,ro5_status,unassessable_reason
+CHEMBL1314552,485.5320000000002,2.1884000000000006,0,5,0,,pass,
+CHEMBL1336897,376.48200000000014,1.7922199999999995,0,4,0,,pass,
+CHEMBL1317922,396.9000000000001,1.7906,1,4,0,,pass,

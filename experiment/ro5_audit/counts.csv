@@ -1,0 +1,10 @@
+ro5_status,violation_count,unassessable_reason,release_ids
+exclude,2,,296741
+exclude,3,,87599
+exclude,4,,5527
+pass,0,,1973312
+pass,1,,534619
+unassessable,,invalid_smiles,15
+unassessable,,missing_canonical_smiles,23329
+unassessable,,standardize_error:AtomValenceException,5
+unassessable,,standardize_error:KekulizeException,1
