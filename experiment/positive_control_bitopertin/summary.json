@@ -1,0 +1,51 @@
+{
+  "question": "Where does the pipeline place bitopertin, the clinically studied human GlyT1 inhibitor that motivated this project, among all scored ChEMBL 37 parents?",
+  "molecule": "CHEMBL1171829",
+  "smiles": "C[C@H](Oc1ccc(S(C)(=O)=O)cc1C(=O)N1CCN(c2ncc(C(F)(F)F)cc2F)CC1)C(F)(F)F",
+  "murcko_scaffold": "O=C(c1ccccc1)N1CCN(c2ccccn2)CC1",
+  "held_out": {
+    "in_curated_labels": false,
+    "in_any_split": false,
+    "scaffold_in_curated_labels": 0,
+    "note": "Bitopertin measurements exist in ChEMBL but were excluded by the curation rules (binding Ki and percent-inhibition endpoints, ambiguous target species), so no bitopertin label reached training, validation or test."
+  },
+  "models": {
+    "RandomForest": {
+      "predicted_pIC50": 7.799028931072039,
+      "rank": 2246,
+      "scored_molecules": 2897798,
+      "top_percent": 0.07750712782602515
+    },
+    "Chemprop": {
+      "predicted_pIC50": 7.6904589009057975,
+      "rank": 41643,
+      "scored_molecules": 2897798,
+      "top_percent": 1.4370566892516317
+    }
+  },
+  "training_support": {
+    "nearest_train_similarity": 0.5185185185185185,
+    "nearest_train_id": "CHEMBL4211012",
+    "train_molecules_at_or_above_0.5": 5,
+    "train_molecules_at_or_above_0.4": 12,
+    "median_similarity_to_train": 0.14018691588785046,
+    "neighbour_pIC50_range": [
+      6.391473966,
+      8.301029996
+    ]
+  },
+  "comparison_to_selected_candidates": {
+    "candidate_nearest_train_similarity": {
+      "CHEMBL4575765": 0.3150684931506849,
+      "CHEMBL4931612": 0.3287671232876712,
+      "CHEMBL3717903": 0.3055555555555556
+    },
+    "note": "Bitopertin sits closer to the training set than any selected candidate, so its recovery does not demonstrate that the models extrapolate to the sparser region the candidates occupy."
+  },
+  "limits": "One positive control cannot estimate a recovery rate. The ranking is read from stored scores produced before this analysis; no model was refitted and no gate was changed. Bitopertin is excluded from the candidate shortlist by the frozen screening protocol's identity and dissimilarity gates.",
+  "source_sha256": {
+    "full_library/results/score_manifest.json": "efa8b52c16dc993998720656fca0a5337c9566938fc6c04e540070ee222e27d8",
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "data/curated.csv": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515"
+  }
+}
