@@ -2,6 +2,10 @@
 # Snapshots and protocols have SHA-256 checksums of their original bytes.
 *.csv -text whitespace=trailing-space,cr-at-eol
 *.json -text whitespace=trailing-space,cr-at-eol
+# The submitted report records the byte hashes of its writing instructions.
+/skill/**/*.md -text
+/.agents/skills/**/*.md -text
+/.opencode/skills/**/*.md -text
 *.gz binary
 *.joblib binary
 *.pt binary
