@@ -1,0 +1,121 @@
+{
+  "question": "Read the candidates' adverse-effect predictions against bitopertin, the only reference here that has actually been dosed in humans, and test the project's own ADMET gate on that same reference.",
+  "status": "declared_post_hoc_analysis_no_reranking",
+  "endpoints_available": 41,
+  "endpoints_used_in_selection": [
+    "AMES",
+    "CYP3A4_Veith",
+    "DILI",
+    "Solubility_AqSolDB",
+    "hERG"
+  ],
+  "endpoints_never_read_before": 33,
+  "scored_endpoints": {
+    "rule": "Toxicity-category classification heads only; a higher score is worse for all of them. Absorption, distribution, metabolism and excretion heads are reported but not scored, because the preferred direction depends on the indication.",
+    "count": 18,
+    "endpoints": [
+      "AMES",
+      "Carcinogens_Lagunin",
+      "ClinTox",
+      "DILI",
+      "NR-AR-LBD",
+      "NR-AR",
+      "NR-AhR",
+      "NR-Aromatase",
+      "NR-ER-LBD",
+      "NR-ER",
+      "NR-PPAR-gamma",
+      "SR-ARE",
+      "SR-ATAD5",
+      "SR-HSE",
+      "SR-MMP",
+      "SR-p53",
+      "Skin_Reaction",
+      "hERG"
+    ]
+  },
+  "worse_than_bitopertin": {
+    "CHEMBL4931612": 12,
+    "CHEMBL4575765": 7,
+    "CHEMBL3717903": 14
+  },
+  "disease_relevant": {
+    "Skin_Reaction": {
+      "note": "EPP의 주증상이 광과민성 피부 통증이다.",
+      "bitopertin": 0.09486392,
+      "pool_median": 0.47573284,
+      "CHEMBL4931612": 0.38683277,
+      "CHEMBL4575765": 0.61578846,
+      "CHEMBL3717903": 0.5311106
+    },
+    "DILI": {
+      "note": "EPP 환자는 프로토포르피린 간병증 위험이 있다.",
+      "bitopertin": 0.9632805,
+      "pool_median": 0.69472515,
+      "CHEMBL4931612": 0.37550855,
+      "CHEMBL4575765": 0.08856292,
+      "CHEMBL3717903": 0.44341955
+    },
+    "SR-MMP": {
+      "note": "헴 합성의 마지막 단계와 FECH가 미토콘드리아에 있다.",
+      "bitopertin": 0.06994186,
+      "pool_median": 0.0743345,
+      "CHEMBL4931612": 0.015077844,
+      "CHEMBL4575765": 0.0015823751,
+      "CHEMBL3717903": 0.11806099
+    },
+    "ClinTox": {
+      "note": "임상시험 중단 사유로 정의된 분류다.",
+      "bitopertin": 0.022990989,
+      "pool_median": 0.13497277,
+      "CHEMBL4931612": 0.23303361,
+      "CHEMBL4575765": 0.22071655,
+      "CHEMBL3717903": 0.04103737
+    }
+  },
+  "bitopertin_against_our_gate": {
+    "rows": [
+      {
+        "endpoint": "hERG",
+        "bitopertin": 0.35337895,
+        "rule": "< 0.5",
+        "passed": true
+      },
+      {
+        "endpoint": "AMES",
+        "bitopertin": 0.003460462,
+        "rule": "< 0.5",
+        "passed": true
+      },
+      {
+        "endpoint": "DILI",
+        "bitopertin": 0.9632805,
+        "rule": "< 0.5",
+        "passed": false
+      },
+      {
+        "endpoint": "CYP3A4_Veith",
+        "bitopertin": 0.49845833,
+        "rule": "< 0.5",
+        "passed": true
+      },
+      {
+        "endpoint": "Solubility_AqSolDB",
+        "bitopertin": -4.852191,
+        "rule": ">= -5",
+        "passed": true
+      }
+    ],
+    "failed": [
+      "DILI"
+    ],
+    "verdict": "fails",
+    "pool_pass_fraction": 0.06293566220655396,
+    "interpretation": "The gate is conservative. A compound that reached phase 3 does not clear it. Failing the gate therefore does not mark a molecule as unsuitable, and clearing it does not make one safe. The gate is not changed in response to this check."
+  },
+  "limits": "ADMET-AI heads are model predictions, not measurements. Bitopertin is the only anchor with human exposure, and one anchor cannot calibrate 41 endpoints. Nothing here is evidence of safety for any candidate.",
+  "source_sha256": {
+    "admet_full/predictions.csv.gz": "9dd739b4eb2c2fc37be8bdf6abcc8b0f0340630881023b90d7cf5db696bd2f9a",
+    "admet_full/endpoints.csv": "56f69d48010e42bee7b5aac23fbe93f3ff66e414332908f231fddbd3f8e80050"
+  }
+}
