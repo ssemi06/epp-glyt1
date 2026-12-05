@@ -1,0 +1,24 @@
+{
+  "id": "b4a13b18-7bbb-4118-b50a-f4900572ce0d",
+  "created": 1796039439,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 548,
+    "completion_tokens": 362,
+    "total_tokens": 910,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"6. CHEMBL4575765의 선택성 예측과 해석\",\n  \"paragraphs\": [\n    \"그림 7은 선택성 지표 Δ = pIC₅₀(GlyT1)−pIC₅₀(GlyT2)를 기준으로 CHEMBL4575765의 모델별 예측을 비교한다. Δ가 양수이면 GlyT1 우세, 음수이면 GlyT2 우세로 해석한다. RF는 +1.48, 단일작업 Chemprop은 +0.68, 다중작업 Chemprop은 +0.64를 내어 세 모델 모두 GlyT1 우세를 가리킨다. 이 화합물의 최근접 학습 유사도는 0.315로, 적용 하한 0.30을 간신히 넘는다.\",\n    \"별도 문헌 4편에서 모은 74쌍을 대조군으로 삼아 예측 방향을 검증했다. 양쪽 정확한 농도가 확보된 쌍은 1쌍뿐이지만, RF는 GlyT1 우세 68/69, GlyT2 우세 2/5를 적중해 총 70/74를 맞혔다. 항상 GlyT1로 예측한 단순 기준도 69/74로, 두 결과의 차이는 한 쌍에 그친다. 개발 자료와 대조군 사이에 겹침이 있어 독립 평가로 보기 어렵다.\",\n    \"CHEMBL4575765 자체의 실측 선택성은 아직 확인되지 않았다. 고정 ADMET 세 후보의 전체 모분자 분포와 문헌의 두 표적 측정쌍, 모델별 선택성 예측은 그림 7에 함께 제시된다. 각 후보의 특징과 독성 예측은 별개의 관찰로 다룬다.\"\n  ],\n  \"captions\": [\n    \"그림 7. 모분자 분포, 문헌 측정쌍, 모델별 선택성 예측\"\n  ]\n}",
+  "request_sha256": "d2a4c91aa0a9fb103da7707ed66d11e636019a3ceade8485ad2fc79b166b139a"
+}

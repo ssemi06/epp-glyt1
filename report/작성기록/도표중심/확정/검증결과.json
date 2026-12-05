@@ -1,0 +1,51 @@
+{
+  "authoring_model": "Solar Pro 4 (solar-pro4-260806, AIMy)",
+  "pages": 5,
+  "page_size": "A4",
+  "body_font_pt": 11,
+  "tables": 2,
+  "figures": 3,
+  "candidate_ids_verified_on_page_4": [
+    "CHEMBL1314552",
+    "CHEMBL1336897",
+    "CHEMBL1317922",
+    "CHEMBL4931612",
+    "CHEMBL4575765",
+    "CHEMBL3717903"
+  ],
+  "candidate_panels": {
+    "활성 우선": [
+      "CHEMBL1314552",
+      "CHEMBL1336897",
+      "CHEMBL1317922"
+    ],
+    "고정 ADMET": [
+      "CHEMBL4931612",
+      "CHEMBL4575765",
+      "CHEMBL3717903"
+    ]
+  },
+  "body_characters_including_spaces": {
+    "previous_edition": 3291,
+    "current_edition": 2176
+  },
+  "current_skill_sha256": "c8c53f6c0eea767851d7c33e21cd58f57a676c68e47f9828a376cb6268e9df6d",
+  "source_checks": {
+    "evidence_script_passed": true,
+    "report_assets_checked": 21,
+    "embedded_figures_match_source_png": true,
+    "page_headings_in_pdf_checked": true,
+    "word_pdf_visual_inspection_completed": true
+  },
+  "branch_specific_paragraphs_and_labels_checked": true,
+  "saved_response_replay": {
+    "matching_docx_parts": 21,
+    "manuscript_json_byte_identical": true,
+    "docx_package_difference": "ZIP timestamps only",
+    "manuscript_sha256": "07808f49752bc4a0e2fefa5baf34235e5efd7dccbc0a47ec11b5fe844c4716ee"
+  },
+  "sha256": {
+    "EPP_GlyT1_가상스크리닝_보고서.docx": "88a0c9659d4eaad0cb57e3e9d15238a26aa8ccacca3dc92601182ebfa8198588",
+    "EPP_GlyT1_가상스크리닝_보고서.pdf": "6e7a5322a20f117bce33dd566ca8207b9fa00e90aad95c1557e0f47269f194fb"
+  }
+}

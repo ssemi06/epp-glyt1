@@ -1,0 +1,24 @@
+{
+  "id": "2fcbe683-cd52-4924-a9dc-0313bd2812f8",
+  "created": 1796039447,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 671,
+    "completion_tokens": 398,
+    "total_tokens": 1069,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"2. 모델 선택과 검증, 계산 자원\",\n  \"paragraphs\": [\n    \"GlyT1 흡수 억제 pIC₅₀ 예측에는 골격 중복 없이 분자 수 기준으로 나눈 305개 분자(학습 213, 검증 46, 시험 46)를 사용했다. 검증 46분자는 17개 골격을 포함하며, 평균절대오차(MAE)가 작은 모델을 선택 기준으로 삼았다. 검증 MAE는 랜덤 포레스트(RF) 0.781, Chemprop 0.786으로 RF를 선택했다(그림 1).\",\n    \"선택 후 시험 MAE는 RF 0.981, Chemprop 1.063이었다. 짝지은 검증 MAE 차이(Chemprop−RF)는 +0.005였고, 95% 골격 재표집 구간은 −0.068~+0.141로 0을 포함해 두 모델 성능의 우열은 불확실했다. 문헌 한 편씩 보류한 MAE는 학습 중앙값만 쓴 기준선 0.907, RF 0.932로, 새 문헌에 대한 일반화 한계가 나타났다(그림 1).\",\n    \"두 모델의 전수 예측은 모두 완료했으며, CPU 시간은 표본에서 추정했다. 비교용 2,048개 표본에서 RF 단일과 2프로세스 실제 경과시간을 측정했고, GNINA 기본 CNN 앙상블 실행 3건은 메모리 부족으로 단일 CNN을 사용했다. 적용 범위와 CPU 시간 추정·실측, 자원 제약에 따른 선택은 그림 2에 정리했다(그림 2).\"\n  ],\n  \"captions\": [\n    \"그림 1. 검증·시험·문헌 보류에서 모델별 GlyT1 활성 예측 오차와 검증 MAE 차이의 구간\",\n    \"그림 2. 12개 계산 항목의 적용 범위, CPU 시간의 추정과 실측, 자원 제약에 따른 선택\"\n  ]\n}",
+  "request_sha256": "85afebeb89275064ab40ee0f5c7a281b96adfd3ad59538dafb0d19e1b0dcd611"
+}

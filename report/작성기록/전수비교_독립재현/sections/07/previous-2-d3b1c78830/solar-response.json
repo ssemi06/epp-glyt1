@@ -1,0 +1,24 @@
+{
+  "id": "05159643-27d1-40e7-8572-923ca796c090",
+  "created": 1796300384,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 678,
+    "completion_tokens": 425,
+    "total_tokens": 1103,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"7. 도킹 검증과 후속 측정 제안\",\n  \"paragraphs\": [\n    \"표 3에 정리한 두 GlyT1 구조의 도킹 검증에서 기준 자세 오차(RMSD) ≤2 Å와 대조군 강약 판별력(AUROC) ≥0.75를 목표로 삼았다. 9J8D는 RMSD 3.776 Å, AUROC 0.667로 대조군 6개 기준 양쪽 목표를 모두 밑돌았고, 실제 도킹한 탐색 후보는 5개였다. 8WFJ는 RMSD 1.520 Å로 자세 재현 기준을 통과했지만 강약 대조군 4개에서 GNINA와 Vina의 AUROC가 모두 0.500에 머물러 두 방법 모두 짝지은 강약 비교 1/2 적중에 그쳤다. 8WFJ에서는 추가 후보가 0개였고, 도킹 점수는 최종 순위에서 제외했다.\",\n    \"그림 6 하단의 별도 점검에서는 골격 시험 분자들의 동일 GlyT1 실험 내 183쌍 중 모델 순서가 반대인 76쌍을 확인했다. 실측 순서와 RF는 40쌍, Chemprop은 36쌍이 일치했다. 여러 쌍이 분자를 공유하고 두 후보만큼 두 모델이 크게 엇갈린 대조쌍은 0개여서 후보 우열은 아직 미정이다.\",\n    \"RF 우선 CHEMBL4575765와 Chemprop 고정 ADMET 1위 CHEMBL4545680을 골랐다. 검색한 공개·과제 기록에서 두 후보 모두 사람 GlyT1 글리신 흡수 IC₅₀가 미확인 상태다. 같은 GlyT1 실험으로 두 후보를 비교하면 모델이 갈린 순서를 검증할 수 있으며, CHEMBL4575765의 선택성은 사람 GlyT2를 같은 조건에서 함께 측정해 확인했다. 제안한 실험은 아직 실시 전이다.\"\n  ],\n  \"captions\": [\n    \"표 3. 두 GlyT1 구조의 기준 리간드 자세 오차, 강약 대조군 판별력, 실제 후보 도킹 수\"\n  ]\n}",
+  "request_sha256": "d3b1c788303595b56ad72834e66da4715c8780331bb6b97ef6622e272acc12f5"
+}

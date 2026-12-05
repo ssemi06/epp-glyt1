@@ -1,0 +1,119 @@
+{
+  "title": "FECH 결핍형 EPP의 사람 GlyT1(SLC6A9) 억제 후보: ChEMBL 37 전수 선별과 ADMET 분기",
+  "sections": [
+    {
+      "heading": "1쪽 | 질환·표적과 모델 선정",
+      "paragraphs": [
+        "FECH(ferrochelatase) 기능이 저하되면 적혈구계에 유리 PPIX(protoporphyrin IX)가 축적되어 FECH 결핍형 EPP가 생긴다. 같은 축적을 줄이는 두 경로 중 글리신 공급을 줄이는 쪽을 표적으로 삼았고, 그 수송체가 사람 GlyT1(glycine transporter 1, SLC6A9)이다. 비토퍼틴(bitopertin)은 환자 유래 적혈모세포에서 PPIX를 낮췄고 AURORA 전혈 유리 PPIX 결과에서도 위약 대비 변화율을 낮췄다[1,2].",
+        "FECH를 대안으로 둔 이유는 특정 저발현 대립유전자를 가진 환자 적혈모세포에서 스플라이싱 교정으로 기능성 FECH mRNA가 늘고 PPIX가 줄었기 때문이다[3]. 2HRE는 기질 결합을 보여 주지만, 저분자로 효소 활성을 높이려면 별도의 기능성 측정이 필요하다.",
+        "사람 글리신 흡수 억제 IC₅₀가 있는 구조 305개를 Murcko 골격으로 나누어 학습했고, RF 입력은 Morgan 원형 지문(ECFP), Chemprop D-MPNN 입력은 원자·결합 그래프다. 골격 검증 오차로 순위를 정했고, 문헌별 보류에서는 학습 중앙값이 앞섰다는 해석이다. MAE=평균절대오차, pIC₅₀는 몰농도 IC₅₀의 음의 상용로그다."
+      ],
+      "table": {
+        "headers": [
+          "모델",
+          "골격 검증",
+          "골격 시험",
+          "문헌별 보류"
+        ],
+        "rows": [
+          [
+            "학습 중앙값",
+            "0.840",
+            "1.590",
+            "0.907"
+          ],
+          [
+            "랜덤 포레스트",
+            "0.781",
+            "0.981",
+            "0.932"
+          ],
+          [
+            "Chemprop D-MPNN",
+            "0.786",
+            "1.063",
+            "1.009"
+          ]
+        ],
+        "source": "experiment/model_selection_summary/performance.csv",
+        "caption": "표 1은 골격 검증·골격 시험·문헌별 보류에서의 MAE를 모델별로 보여준다. 적은 MAE가 더 정밀함을 뜻하고, 문헌별 보류 열은 분자별 오차를 합산한 값이다."
+      }
+    },
+    {
+      "heading": "2쪽 | 전수 선별과 두 갈래 경로",
+      "paragraphs": [
+        "전체 ChEMBL 37에 공통으로 적용한 선별 과정에서 학습 구조와의 최소 Tanimoto 유사도 조건이 골격 수를 가장 많이 줄였다. 전수 ID 총수는 2,921,148개다.",
+        "공통 선별을 통과한 뒤 물성과 Lipinski 조건을 만족하는 모분자에서 두 갈래가 갈린다. 활성 우선 선발은 통과군에서 골격별 상한을 적용한 뒤 RF 순서로 대표를 정한다. 고정 ADMET 선발은 같은 출발점에서 ADMET 조건을 먼저 적용하고 같은 골격 상한과 RF 선발을 거친다.",
+        "ADMET-AI 41 지표는 고정 ADMET 갈래에만 적용했다. 표본에서 측정한 병렬화 시간은 직렬 11.46초, 2작업자 병렬 5.52초였고, 이는 같은 2,048개 표본의 중앙값이다. 전체 경과시간은 계측하지 않았다."
+      ],
+      "figure": {
+        "path": "experiment/selection_audit/screening_branches.png",
+        "source": "experiment/selection_audit/figure_screening_branches.py",
+        "caption": "그림 1은 공통 선별 단계와, 물성·Lipinski 통과 모분자에서 갈린 활성 우선 선발과 고정 ADMET 선발의 ID·모분자·골격 수를 보여준다."
+      }
+    },
+    {
+      "heading": "3쪽 | 생성물과 외부 라이브러리의 화학 공간",
+      "paragraphs": [
+        "생성물과 외부 자료는 ChEMBL 밖의 골격을 더했다. REINVENT4 Mol2Mol의 출발 구조는 활성 우선 1위 CHEMBL1314552이며, 통과한 생성물 중 ChEMBL 37에 없던 골격은 217개다.",
+        "외부 라이브러리(DrugBank 승인약, COCONUT, Enamine, ZINC20)의 선별 통과 합집합 중 ChEMBL과 생성물 양쪽에 없던 골격은 102개다. 이는 해당 표집에 한한 결론이다.",
+        "생성물은 생성물로 표기한다."
+      ],
+      "figure": {
+        "path": "report/그림/04_외부_라이브러리_비교.png",
+        "source": "experiment/external_libraries/added_coverage.csv",
+        "caption": "그림 2는 라이브러리별 골격 수와 신규성, 모분자 수를 맞춘 기대 골격 수, RF 분포를 보여준다."
+      }
+    },
+    {
+      "heading": "4쪽 | 활성 우선 세 후보와 고정 ADMET 세 후보",
+      "paragraphs": [
+        "활성 우선 세 후보는 이미다졸-설포닐과 피페리딘 부분구조를 공유하지만 서로 다른 Murcko 골격을 가진다. 이 세 후보의 DILI 예측 점수는 모두 0.5 이상이어서 사후 간손상 기준에서 모두 제외된다.",
+        "고정 ADMET 세 후보는 네 예측 위험점수(hERG·Ames·DILI·CYP3A4) 각각 0.5 미만 및 logS −5 이상을 충족한다. 고정 ADMET 1위 CHEMBL4931612는 Ames 경계, 고정 ADMET 2위 CHEMBL4575765는 N-메틸피페리딘과 산소 함유 융합 고리 및 중앙값 ADMET 1위, 고정 ADMET 3위 CHEMBL3717903은 알킬 사슬과 CYP3A4/용해도에 민감하다.",
+        "고정 ADMET 내 예측 활성 차이는 시험 오차보다 작다. 그림 비교용 ID는 구조에 직접 표기되어 있다."
+      ],
+      "figure": {
+        "path": "experiment/selection_audit/report_candidate_panels_labeled.png",
+        "source": "experiment/selection_audit/figure_report_panels.py",
+        "caption": "그림 3은 위·아래 행에 활성 우선 세 후보와 고정 ADMET 세 후보의 구조를, 갈래별 RF 순위·ID·pIC₅₀와 함께 보여준다."
+      }
+    },
+    {
+      "heading": "5쪽 | 도킹 검증과 후속 측정 제안",
+      "paragraphs": [
+        "도킹 점수를 최종 순위에서 배제한 이유는 8WFJ에서 결정 자세는 복원했으나 실측 강약 대조군을 구별하지 못했기 때문이다. 효력·독성 실측과는 구분된다. GNINA에서는 CNNscore로 자세를 선택한 뒤 CNNaffinity로 강약을 비교했다.",
+        "후속 측정은 고정 ADMET 2위이자 중앙값 ADMET 1위인 CHEMBL4575765의 사람 GlyT1 흡수 억제를 먼저 확인하고, 고정 ADMET 각 분자의 불확실성과 GlyT2 선택성을 독립 실측하는 제안으로 닫는다."
+      ],
+      "table": {
+        "headers": [
+          "수용체",
+          "재도킹 RMSD",
+          "대조군 AUROC (분자 수)",
+          "탐색 분자 도킹"
+        ],
+        "rows": [
+          [
+            "9J8D · 초기",
+            "3.776 Å",
+            "0.667 (6개)",
+            "5개"
+          ],
+          [
+            "8WFJ · 후속",
+            "1.520 Å",
+            "0.500 (4개)",
+            "0개"
+          ]
+        ],
+        "source": "experiment/docking_8wfj/summary.json",
+        "caption": "표 2는 두 수용체의 기준 리간드 재도킹 RMSD, 대조군 AUROC, 실제 탐색용 분자 도킹 수를 보여준다."
+      }
+    }
+  ],
+  "authoring_model": "Solar Pro 4 (solar-pro4-260806, AIMy)",
+  "references": [
+    "[1] 비토퍼틴의 환자 유래 적혈모세포 연구. PMID 40663422. https://pubmed.ncbi.nlm.nih.gov/40663422/",
+    "[2] AURORA 무작위 위약 대조시험. PMID 41390126. https://pubmed.ncbi.nlm.nih.gov/41390126/",
+    "[3] 환자 적혈모세포에서 FECH 스플라이싱 교정 연구. PMID 24680888. https://pubmed.ncbi.nlm.nih.gov/24680888/"
+  ]
+}

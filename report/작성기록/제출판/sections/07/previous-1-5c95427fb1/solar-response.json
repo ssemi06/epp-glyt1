@@ -1,0 +1,24 @@
+{
+  "id": "402f1000-00bc-42bb-8474-c0c5fd040638",
+  "created": 1796039433,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 533,
+    "completion_tokens": 353,
+    "total_tokens": 886,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"7. 도킹 검증과 다음 실험 제안\",\n  \"paragraphs\": [\n    \"표 3의 기준 자세 오차(RMSD) ≤2 Å과 대조군 강약 판별력(AUROC) ≥0.75 목표를 두 GlyT1 구조에 적용했다. 9J8D는 RMSD 3.776 Å, AUROC 0.667(대조군 6개)로 양쪽 기준을 모두 충족하지 못했고, 실제 도킹한 탐색 후보는 5개였다. 8WFJ는 RMSD 1.520 Å로 자세 재현 기준을 통과했으나 AUROC 0.500(대조군 4개)에 그쳐 강약 대응쌍 1/2로 활성 판별에 미달했다. 8WFJ에서는 추가 후보가 0개였고, 도킹 점수는 최종 순위에서 제외했다.\",\n    \"두 구조의 기준 리간드 자세 오차와 강약 대조군 판별력, 실제 후보 도킹 수는 표 3에 정리했다. 각 후보의 특징과 독성 예측은 독립된 관찰로 남겨, 자세 재현과 활성 판별이 구조별로 분리됨을 확인했다. 자세 기준을 통과한 8WFJ조차 강약 판별력이 낮아, 현재 도킹 결과만으로는 후보 우선순위를 확정하기 어렵다.\",\n    \"다음 실험으로 CHEMBL4575765를 제안한다. 사람 GlyT1·GlyT2 매개 글리신 흡수 IC₅₀를 같은 조건으로 측정해 수송체 억제 활성과 선택성을 확인할 예정이다. 이 실측 결과가 도킹 검증의 한계를 보완하는지 평가할 계획이다.\"\n  ],\n  \"captions\": [\n    \"표 3. 두 GlyT1 구조의 기준 리간드 자세 오차, 강약 대조군 판별력, 실제 후보 도킹 수\"\n  ]\n}",
+  "request_sha256": "5c95427fb1550adaa643509ccbcc39686c2dad43a17e2e96ece8c63e3df2e7c6"
+}

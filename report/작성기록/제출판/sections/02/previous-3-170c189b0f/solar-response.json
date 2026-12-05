@@ -1,0 +1,24 @@
+{
+  "id": "f480903a-dcb8-4ccf-b0e7-d68855fd8f62",
+  "created": 1796039320,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 567,
+    "completion_tokens": 499,
+    "total_tokens": 1066,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"2. 모델 선택과 검증, 계산 자원\",\n  \"paragraphs\": [\n    \"그림 1의 측정 분자 305개를 골격이 겹치지 않도록 학습 213개, 검증 46개, 시험 46개로 나누어 pIC₅₀의 MAE를 비교했다. 검증 단계에서 RF는 0.781, Chemprop은 0.786을 기록해 차이가 미미했으나, 이 결과만으로 RF를 최종 모델로 선택했다. 검증 46분자는 17개 골격에 걸쳐 있으며, 관측된 MAE 차이(Chemprop−RF)는 +0.005였고 골격 재표집 95% 구간은 −0.068에서 +0.141로 넓어 우연 변동을 배제하기 어려웠다.\",\n    \"선택 이후 시험 성능은 RF 0.981, Chemprop 1.063으로 RF가 더 낮은 오차를 보였다. 문헌 한 편씩을 보류하고 학습값 중앙값으로 예측한 단순 기준선은 0.907, RF는 0.932로 기준선보다 RF가 근소하게 나빴으나, 이는 보류 문헌이 적어 중앙값 예측이 유리하게 작용한 정황으로 읽었다. 따라서 검증 오차 기반의 선택과 시험 성능, 기준선 비교를 함께 고려해 RF를 계산 자원 평가의 대상으로 삼았다.\",\n    \"그림 2는 12개 계산의 적용 범위와 제약을 정리한다. RF와 Chemprop의 전수 예측을 수행했고, 전수 CPU 시간은 표본으로 추정했다. 2,048개 같은 표본에서 RF 단일 및 두 프로세스 실측을 진행했으며, GNINA 기본 앙상블에서는 메모리 부족으로 3건이 실패해 단일 CNN으로 대체했다. 이 실측 결과는 후보 모델의 예측 정확도뿐 아니라 실행 가능성과 자원 비용을 함께 따져야 함을 보여준다.\"\n  ],\n  \"captions\": [\n    \"그림 1. 분자 분할과 검증 MAE 비교. 측정 분자 305개를 골격 비겹침 기준으로 학습 213개, 검증 46개, 시험 46개로 나누고 pIC₅₀ MAE를 비교했다.\",\n    \"그림 2. 12개 계산의 적용 범위와 제약. RF와 Chemprop 전수 예측, 표본 기반 CPU 시간 추정, 2,048개 표본에서 RF 단일·두 프로세스 실측, GNINA 앙상블 메모리 부족 3건의 단일 CNN 대체를 요약한다.\"\n  ]\n}",
+  "request_sha256": "170c189b0fcc336820a6b55d38a6acfb3d62b10afd3f241ed68103ce08a0194a"
+}

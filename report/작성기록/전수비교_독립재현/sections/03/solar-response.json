@@ -1,0 +1,24 @@
+{
+  "id": "76dc10af-4b82-4afb-b3dc-66f3ebc9847e",
+  "created": 1796300379,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 708,
+    "completion_tokens": 440,
+    "total_tokens": 1148,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"3. ChEMBL 전수와 두 선별 경로\",\n  \"paragraphs\": [\n    \"ChEMBL 37에 등록된 2,921,148개 ID에서 구조식이 없는 23,329개와 구조 처리 실패 21개를 제외하고, 두 모델로 실제 점수를 계산한 2,897,798개를 확보하였다. 염과 중복을 정리한 기본 구조를 모분자로 삼아 이후 선별의 출발점으로 삼았다.\",\n    \"활성 RF의 pIC₅₀ ≥6.5와 비토퍼틴과 다른 골격, Tanimoto 유사도 ≤0.45를 적용한 직후 817,679개 골격이 남았고, 여기에 최근접 학습 유사도 ≥0.30 조건을 더하자 24,479개 골격으로 줄었다. 학습 집합에서 너무 먼 분자를 제외하는 대가로 약 97%의 골격을 제외하였다.\",\n    \"물성과 Lipinski를 이미 통과한 고유 모분자 24,962개에서 두 경로가 분기하였다. 활성 우선 경로는 골격당 최대 3개를 뽑아 16,697개 모분자를 얻었고, 고정 ADMET 경로에서는 hERG·Ames·DILI·CYP3A4 각 <0.5와 수용해도 logS ≥−5를 적용해 1,571개가 통과한 뒤 같은 골격 상한을 거쳐 996개 모분자, 749개 골격으로 정리되었다(그림 3).\",\n    \"별도 후향 표본은 알려진 활성 70개와 활성이 미상인 무작위 배경 30,000개로 구성하였다. RF 점수 상위 1%인 301개의 회수는 19/70이었고, 별도 표본에 기존 활성 우선 필터와 골격당 1개 대표 선발을 적용하자 2/70만 통과하였다. 이 회수 시험에는 고정 ADMET을 적용하지 않았다.\"\n  ],\n  \"captions\": [\n    \"그림 3. ChEMBL 선별 단계의 잔존 분자·골격 수와 별도 대조 표본에서 활성 우선 경로의 회수 결과\"\n  ]\n}",
+  "request_sha256": "31e8edf038b5ef6b5abe986939cc01019a7a269fef9ee52dc0214b5ddaec9989"
+}

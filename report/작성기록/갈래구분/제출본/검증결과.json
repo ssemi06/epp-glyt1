@@ -1,0 +1,38 @@
+{
+  "authoring_model": "Solar Pro 4 (solar-pro4-260806, AIMy)",
+  "pages": 6,
+  "page_size": "A4",
+  "body_font_pt": 11,
+  "tables": 3,
+  "figures": 3,
+  "candidate_ids_verified_on_page_5": [
+    "CHEMBL1314552",
+    "CHEMBL1336897",
+    "CHEMBL1317922",
+    "CHEMBL4931612",
+    "CHEMBL4575765",
+    "CHEMBL3717903"
+  ],
+  "candidate_panels": {
+    "활성 우선": [
+      "CHEMBL1314552",
+      "CHEMBL1336897",
+      "CHEMBL1317922"
+    ],
+    "고정 ADMET": [
+      "CHEMBL4931612",
+      "CHEMBL4575765",
+      "CHEMBL3717903"
+    ]
+  },
+  "current_skill_sha256": "703da48a66570b2d7a30119b7d33c34ca1d54d614326d16fa00c492b6f1d6255",
+  "branch_specific_paragraphs_and_labels_checked": true,
+  "saved_response_replay": {
+    "matching_docx_parts": 21,
+    "manuscript_json_byte_identical": true
+  },
+  "sha256": {
+    "EPP_GlyT1_가상스크리닝_보고서.docx": "e2c4aec1b311af73ade2ef4d14f0eca3a1e55229acc3796e4b4987d74ad94668",
+    "EPP_GlyT1_가상스크리닝_보고서.pdf": "3b1d127b89cf29d858d4274db6f6c989c847612ab39794893c0647a5a5941371"
+  }
+}

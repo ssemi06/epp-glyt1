@@ -1,0 +1,93 @@
+{
+  "activity_models": {
+    "validation_mae": {
+      "TrainMedian": 0.84,
+      "RandomForest": 0.781,
+      "Chemprop": 0.786
+    },
+    "test_mae": {
+      "TrainMedian": 1.59,
+      "RandomForest": 0.981,
+      "Chemprop": 1.063
+    },
+    "held_document_pooled_mae": {
+      "TrainMedian": 0.907,
+      "RandomForest": 0.932,
+      "Chemprop": 1.009
+    },
+    "development_rows": 259,
+    "held_documents": 15,
+    "test_documents": 9,
+    "test_documents_seen_in_train": 9
+  },
+  "positive_recovery": {
+    "actives": 70,
+    "background_unknown_activity": 30000,
+    "one_percent_slots": 301,
+    "rf_hits": 19,
+    "active_after_historical_gates_and_one_per_scaffold": 2
+  },
+  "scaffold_sets": {
+    "single_draws": 2048,
+    "single_parents_passing": 482,
+    "single_scaffolds": 231,
+    "single_absent_from_chembl": 217,
+    "four_seed_draws": {
+      "CHEMBL1314552": 256,
+      "CHEMBL3717903": 256,
+      "CHEMBL4575765": 256,
+      "CHEMBL4931612": 256
+    },
+    "four_seed_scaffolds": 99,
+    "four_seed_absent_from_chembl": 81,
+    "four_seed_absent_from_both": 42,
+    "external_scaffolds": 202,
+    "external_absent_from_both": 102
+  },
+  "first_candidate": {
+    "id": "CHEMBL4575765",
+    "fixed_top_three_activity_spread": 0.023,
+    "deltas": {
+      "delta_rf": 1.48,
+      "delta_chemprop": 0.68,
+      "delta_multitask": 0.64
+    }
+  },
+  "selectivity_benchmark": {
+    "pairs": 74,
+    "exact_pairs": 1,
+    "always_glyt1_correct": 69,
+    "rf_correct": 70,
+    "glyt2_favored_pairs": 5,
+    "rf_glyt2_correct": 2,
+    "held_document_rf_correct": 69,
+    "held_document_rf_glyt2_correct": 0,
+    "outside_both_development_sets": 0
+  },
+  "docking": {
+    "9J8D_gnina_auc": 0.667,
+    "9J8D_candidates": 5,
+    "8WFJ_controls": 4,
+    "8WFJ_gnina_auc": 0.5,
+    "8WFJ_vina_auc": 0.5
+  },
+  "input_sha256": {
+    "model_results/predictions.csv": "ddbf3388e2de2b65ced815182891ca1e6586a7722ef594f5bd0a3ffaf7051531",
+    "feedback/document_predictions.csv": "c87728dfde89c4ac52e1381a368ca053b850feee448e3b012b089c06637dd931",
+    "model_results/split_context.csv": "d6ea998b3f9f3b6266338426d27d9768578017e5cadc3df7963d99ad0796bc65",
+    "retrospective_enrichment/replay_scores.csv.gz": "5b220437f3f7a0e8fc042bce033c81422cbb32ff180906d314fde8820c67dcf9",
+    "generative/scores.csv": "0d7ee52aeffbb315e3aba4ebcea7ab43c53ad74b412fabe679dc71b8cf2851f9",
+    "generative/novelty.csv": "9fdfebb18ffd46a6f48e3a637c7e72b6edec3e1f1cfed08194779e859ef857f7",
+    "generative/seed_sensitivity/draws.csv.gz": "9832960cf3b82e7231a00e1255d14a4e58b6c2ae1f4e3487dda992182c61bde1",
+    "external_libraries/scored/drugbank/parents.csv.gz": "8fb0fd709a3f3f4480d640a48d287f09497191955ef4de94ec6c80e8366235e7",
+    "external_libraries/scored/coconut/parents.csv.gz": "09cbfb789046cea6b4cddb27c29200af502f20359c211c92e462bb94b6d24780",
+    "external_libraries/scored/enamine/parents.csv.gz": "c90240807cf8aea599ca573ff72255a105c044236edb74119827c9bef16110e3",
+    "external_libraries/scored/zinc/parents.csv.gz": "2e9c0eec5de28f9497f05414cac5345fb59c0ac7548fc6e70d095436b3e31835",
+    "generative/draws.csv": "ebf36b2c2294522b715190a6afb32448f0407b5bbf39b2d18539853686ae0f50",
+    "glyt2_selectivity/pair_checks.csv": "f44aea13dbfe81ea0f945044935aef14285a2046bb4cb05edf14ba44df5e16c9",
+    "selection_audit/finalist_decisions.csv": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
+    "glyt2_selectivity/selectivity_scores.csv.gz": "640df363ae95547098285505c79f28a7bf7e832e7371787a60a7c10316b1dcea",
+    "week3_docking/top_poses.csv": "53b15bf4c7ad9ba58807988e465424eedbd44e05a7661499596cbd4b30c5470c",
+    "docking_engine_comparison/control_scores.csv": "644c562ca88984208747d84db2f41e6e2888b6e4dfbe39612195240442ad6861"
+  }
+}

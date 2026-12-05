@@ -1,0 +1,81 @@
+{
+  "authoring_model": "Solar Pro 4 (solar-pro4-260806, Upstage)",
+  "current_skill_sha256": "9b8a4a00d652b7229a3e87a051928ab0d2ff307892df34d7ec514731638f4c0b",
+  "evidence_guide_sha256": "6462e8f029fd003b854629c929547afb454c22abe1fc4ba70f79aea4ec600965",
+  "pages": 6,
+  "page_size": "A4",
+  "body_font_pt": 11,
+  "title_font_pt": 18,
+  "tables": 2,
+  "figures": 6,
+  "figures_per_page": [
+    0,
+    1,
+    1,
+    1,
+    2,
+    1
+  ],
+  "candidate_panels_verified_on_page_5": {
+    "활성 우선": [
+      "CHEMBL1314552",
+      "CHEMBL1336897",
+      "CHEMBL1317922"
+    ],
+    "고정 ADMET": [
+      "CHEMBL4931612",
+      "CHEMBL4575765",
+      "CHEMBL3717903"
+    ]
+  },
+  "checked_results": {
+    "chembl_release_ids": 2921148,
+    "two_model_scores": 2897798,
+    "nearest_train_tanimoto_min": 0.3,
+    "scaffolds_before_after_similarity": [
+      817679,
+      24479
+    ],
+    "fixed_candidates_predicted_pIC50_range_width": 0.023,
+    "independent_rf_mae": 0.981,
+    "new_scaffolds_generated_out_of": [
+      217,
+      231
+    ],
+    "new_scaffolds_external_out_of": [
+      102,
+      202
+    ],
+    "selectivity_direction_correct_out_of": {
+      "GlyT1": [
+        68,
+        69
+      ],
+      "GlyT2": [
+        2,
+        5
+      ]
+    },
+    "exploratory_docked_molecules": {
+      "9J8D": 5,
+      "8WFJ": 0
+    }
+  },
+  "source_checks": {
+    "evidence_script_passed": true,
+    "original_asset_copies": 21,
+    "print_figure_verified_lossless": true,
+    "embedded_figures_match_source_png": true,
+    "page_headings_one_line": true,
+    "word_pdf_visual_inspection_completed": true
+  },
+  "saved_response_replay": {
+    "matching_docx_parts": 24,
+    "manuscript_json_byte_identical": true,
+    "manuscript_sha256": "b6ea4aa89b23b06665005c42de64eefbc0920ae8e8001cfe7106611be19e1ba1"
+  },
+  "sha256": {
+    "EPP_GlyT1_가상스크리닝_보고서.docx": "a268a143dae25e33a2dcd0a1de2269e3e76de67f8df103a64729d8fc9cfbb0f8",
+    "EPP_GlyT1_가상스크리닝_보고서.pdf": "b707ce35a4d380b4572bcba17f02548b3ae4ae15a32f5cb725f0ff36984773f4"
+  }
+}

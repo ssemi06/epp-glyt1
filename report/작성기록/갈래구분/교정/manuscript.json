@@ -1,0 +1,149 @@
+{
+  "title": "EPP·사람 GlyT1 가상 스크리닝: ChEMBL 37 전수 탐색과 활성 우선·고정 ADMET 선발",
+  "sections": [
+    {
+      "heading": "1. FECH 결핍형 EPP에서 GlyT1을 표적으로 고른 이유",
+      "paragraphs": [
+        "적혈구생성 프로토포르피린증(EPP)은 페로킬라테이스(FECH) 기능 저하로 적혈구계에 유리 프로토포르피린 IX(PPIX)가 축적되는 질환이다. 이 과제에서는 같은 축적을 줄이는 두 경로를 비교했다. 하나는 적혈구 전구세포로 헴 합성에 필요한 글리신을 수송하는 사람 GlyT1(SLC6A9)의 글리신 흡수를 억제하는 경로이고, 다른 하나는 PPIX에 Fe²⁺를 넣어 헴을 합성하는 FECH의 효소 기능을 회복하는 경로다.",
+        "비토퍼틴은 환자 유래 적혈모세포에서 프로토포르피린 IX(PPIX)를 감소시켰으며, AURORA 위약 대조 무작위 2상에서는 121일째 전혈 유리 PPIX의 기저치 대비 변화율을 감소시켰다. 사람 GlyT1의 글리신 흡수 억제를 모델링하기 위해 억제 IC₅₀가 측정된 305개 구조를 수송 기능 학습에 사용했고, 이번 가상 스크리닝에서는 PPIX 변화를 측정하지 않았다.",
+        "대안 표적으로 FECH를 고려할 수 있으며, 환자 적혈모세포에서 스플라이싱을 교정했을 때 기능성 FECH mRNA는 증가하고 PPIX는 감소하였다. 저분자에 의한 FECH 기능 회복은 별도의 기능성 측정이 필요하다."
+      ],
+      "table": {
+        "headers": [
+          "표적",
+          "조절 방향",
+          "근거가 있는 범위"
+        ],
+        "rows": [
+          [
+            "GlyT1 (SLC6A9)",
+            "글리신 흡수 억제",
+            "비토퍼틴 세포·임상 자료, 사람 GlyT1 활성 학습 자료"
+          ],
+          [
+            "페로킬라테이스 (FECH)",
+            "헴 합성 효소 기능 회복",
+            "환자 세포의 스플라이싱 교정 결과"
+          ]
+        ],
+        "source": "experiment/target_selection/README.md",
+        "caption": "표 1. FECH 결핍형 EPP에서 비교한 두 사람 단백질의 조절 방향과 근거가 있는 범위. GlyT1은 비토퍼틴의 세포·임상 자료와 사람 GlyT1 활성 학습 자료로 지지되고, FECH는 환자 세포의 스플라이싱 교정 결과로 지지된다. 출처: experiment/target_selection/README.md, 참고문헌 [1–3]."
+      }
+    },
+    {
+      "heading": "2. 모델 선택과 예측 평가변수, 계산 범위",
+      "paragraphs": [
+        "정제한 사람 GlyT1 측정 구조 305개를 Murcko 골격 단위로 학습·검증·시험 213·46·46으로 나누었다. 랜덤 포레스트(RF)에는 원형 지문을, Chemprop D-MPNN에는 원자와 결합의 그래프를 입력했으며, 목표는 글리신 흡수 억제 pIC₅₀(몰농도 IC₅₀의 음의 상용로그)이다. 검증 평균절대오차(MAE)는 RF 0.781, Chemprop 0.786으로 RF가 작아 순위 모델로 채택하였다.",
+        "모델 일반화를 확인하기 위해 15편 문헌을 한 번에 한 편씩 보류하여 모은 259개 예측에서 분자별 합산 MAE를 계산하였다. 학습 중앙값은 0.907, RF는 0.932, Chemprop은 1.009로, 새 문헌에 적용했을 때 RF의 우위에는 한계가 있었다.",
+        "ADMET-AI의 41개 지표는 물성 통과 모분자 24,962개와 기준물질 비토퍼틴에만 예측하였다. 같은 2,048개 표본에서 RF 직렬 경과시간 중앙값은 11.46초, 2작업자 병렬 중앙값은 5.52초였으며, 전수 경과시간은 계측하지 않았다."
+      ],
+      "table": {
+        "headers": [
+          "모델",
+          "골격 검증",
+          "골격 시험",
+          "문헌 제외¹"
+        ],
+        "rows": [
+          [
+            "학습 중앙값",
+            "0.840",
+            "1.590",
+            "0.907"
+          ],
+          [
+            "랜덤 포레스트",
+            "0.781",
+            "0.981",
+            "0.932"
+          ],
+          [
+            "Chemprop D-MPNN",
+            "0.786",
+            "1.063",
+            "1.009"
+          ]
+        ],
+        "source": "experiment/model_selection_summary/performance.csv",
+        "caption": "표 2. 모델별 예측 평가변수와 오차. 활성은 사람 GlyT1 글리신 흡수 억제 pIC₅₀이며, 골격 검증·시험 MAE와 문헌 15편을 각각 보류한 259개 예측의 합산 MAE를 함께 보인다. ‘문헌 제외’는 모든 보류 분자를 합산한 MAE다. 출처: experiment/model_selection_summary/performance.csv."
+      }
+    },
+    {
+      "heading": "3. ChEMBL 37 전수 292만 개에서 골격이 가장 많이 줄어든 단계",
+      "paragraphs": [
+        "ChEMBL 37 등록 화합물 ID 2,921,148개 전체 중 구조를 보유한 2,897,819개에서 양 모델 점수를 얻은 2,897,798개와 863,127개 골격을 대상으로 하였다. 외부 중복 정리 후 2,595,427개 고유 모분자부터 집계 단위가 바뀌며, 학습 분자와 최근접 Tanimoto ≥0.30 기준으로 모분자는 2,528,290개에서 51,247개, 골격은 817,679개에서 24,479개로 줄었다. 물성과 Lipinski를 통과한 24,962개 모분자·11,891개 골격이 두 분석의 공통 출발점이다.",
+        "활성 우선 선발은 적격 모분자 24,962개에서 골격당 최대 3개를 보존하여 16,697개 모분자로 좁힌 뒤, 동결한 RF 활성 순으로 활성 우선 세 후보를 선정하였다.",
+        "고정 ADMET 선발은 적격 모분자 24,962개로 돌아가 다섯 조건을 적용해 1,571개가 통과하였고, 그중 골격당 최대 3개를 보존하여 996개 모분자와 749개 골격을 얻었다. 고정 ADMET 세 후보는 이 996개 모분자에서 RF 순으로 결정하였다."
+      ],
+      "figure": {
+        "path": "experiment/scaffold_quota/screening_funnel_labeled.png",
+        "source": "experiment/scaffold_quota/screening_funnel.csv",
+        "caption": "그림 1. 활성 우선 선발. ChEMBL 37 전체 등록 ID에서 선별한 수와 고유 골격 수. ID 중복 처리 이후 집계 단위는 고유 모분자이며, 마지막 단계가 활성 우선 세 후보이다."
+      }
+    },
+    {
+      "heading": "4. ChEMBL 밖에서 추가한 골격과 외부 라이브러리 표집",
+      "paragraphs": [
+        "REINVENT4 Mol2Mol 생성 분석에서 출발 구조는 활성 우선 1위 CHEMBL1314552였고, 2,048회 생성에서 고유 모분자 1,490개와 선별 통과 482개를 얻었다. 통과 골격 231개 중 217개는 ChEMBL 37 전체에 없던 골격이었다.",
+        "외부 출처 표집으로 DrugBank 승인약 2,845개 ID와 COCONUT·Enamine·ZINC20 각각 10,000개 ID를 사용하였다. 같은 기준으로 선별해 출처 간 중복을 제거한 뒤 통과 모분자 238개와 골격 202개를 얻었고, 그중 102개는 ChEMBL 37과 REINVENT 생산물 양쪽에 없던 골격이었다.",
+        "고유 골격 수는 표집 규모에 의존하므로, 같은 크기의 모분자 표본으로 환산한 기대 골격 수를 함께 비교하였다. RF pIC₅₀ 분포는 모분자별 계산 결과이며 실제 억제 활성은 미측정이다."
+      ],
+      "figure": {
+        "path": "report/그림/04_외부_라이브러리_비교.png",
+        "source": "experiment/external_libraries/added_coverage.csv",
+        "caption": "그림 2. 외부 라이브러리 표집에서 통과한 골격 수와 RF pIC₅₀ 분포. DrugBank 승인약, COCONUT, Enamine, ZINC20의 합집합에서 통과 고유 모분자 238개·골격 202개가 나왔고, 이 중 ChEMBL과 생성물 양쪽에 없는 골격은 102개다. 출처: experiment/external_libraries/added_coverage.csv."
+      }
+    },
+    {
+      "heading": "5. 활성 우선 세 후보와 고정 ADMET 세 후보의 구조와 검증 목적",
+      "paragraphs": [
+        "활성 우선 세 후보 CHEMBL1314552·CHEMBL1336897·CHEMBL1317922는 서로 다른 Murcko 골격에 속하며 이미다졸-설포닐기와 피페리딘 고리 부분구조를 공유한다. 활성 우선 세 후보의 약물 유발 간손상(DILI) 예측 점수는 모두 0.5 이상이어서 사후 간손상 임계값에서 세 분자 모두 제외되었다. 원래 활성 우선 선발 자체에서는 세 화합물 모두 실제로 선발되었다.",
+        "고정 ADMET 1위 CHEMBL4931612는 이중 고리와 트리플루오로메틸 치환기를 가지며 Ames 예측 0.497로 0.5 경계에 근접한다. 고정 ADMET 2위 CHEMBL4575765는 N-메틸피페리딘과 산소가 든 융합 고리를 가지며 모집단 중앙값 ADMET 1위에도 선정되었다. 고정 ADMET 3위 CHEMBL3717903은 가지 달린 알킬 사슬과 산소 함유 융합 고리를 가지며 중앙값 ADMET 적용 시 CYP3A4·용해도 기준에 미달하였다.",
+        "고정 ADMET 세 후보는 hERG·Ames·DILI·CYP3A4 네 예측점수 각각 0.5 미만, 예측 수용해도 logS(농도 mol/L 기준) −5 이상 조건을 모두 통과하였다. 고정 ADMET 세 후보의 RF pIC₅₀ 최대 차이는 0.023으로 RF 시험 MAE 0.981과 비교해 작아, 실제 흡수 억제 활성을 동일 조건에서 비교할 필요가 있다."
+      ],
+      "figure": {
+        "path": "experiment/selection_audit/report_candidate_panels_labeled.png",
+        "source": "experiment/selection_audit/figure_report_panels.py",
+        "caption": "그림 3. 위 행은 활성 우선 세 후보, 아래 행은 고정 ADMET 세 후보. 두 행에 구조·ChEMBL ID·갈래별 RF 순위와 예측 pIC₅₀를 표시하였다. 근거 파일은 experiment/candidate_comparison/candidates.csv 및 experiment/selection_audit/admet_finalists.csv이다."
+      }
+    },
+    {
+      "heading": "6. 도킹 대조검증과 고정 ADMET 후보의 후속 측정 제안",
+      "paragraphs": [
+        "수용체별 도킹 대조검증에서 9J8D 초기 탐색 분자 5개의 RMSD는 3.776 Å, 대조군 6개의 AUROC는 0.667이었다. 8WFJ 후속에서는 RMSD 1.520 Å, 대조군 4개의 AUROC 0.50, 지정 강·약 짝 1/2 적중, 8WFJ 추가 탐색 분자 도킹 0건으로 자세 재현과 기능 구별에 차이가 있었다.",
+        "고정 ADMET 2위 CHEMBL4575765는 중앙값 ADMET 1위에도 남은 유일 공통 분자이므로 사람 GlyT1 글리신 흡수 억제 실측을 먼저 제안한다. 고정 ADMET 세 후보의 동등 조건 활성과 GlyT2 선택성, 물성·독성 검증은 후속 실험으로 남겨 둔다.",
+        "GNINA의 CNNscore가 가장 높은 자세의 CNNaffinity로 강·약 대조군을 구별하였으며, 8WFJ 기능 통과 조건은 AUROC ≥0.75와 두 지정 짝 모두 적중이다. 실제 대조군 기능 구별 기준에 미달하여 도킹 점수는 선별 순위에 반영하지 않았다."
+      ],
+      "table": {
+        "headers": [
+          "수용체",
+          "재도킹 RMSD",
+          "대조군 AUROC",
+          "탐색 분자 도킹"
+        ],
+        "rows": [
+          [
+            "9J8D · 초기",
+            "3.776 Å",
+            "0.667 (6개)",
+            "5개"
+          ],
+          [
+            "8WFJ · 후속",
+            "1.520 Å",
+            "0.500 (4개)",
+            "0개"
+          ]
+        ],
+        "source": "experiment/docking_8wfj/summary.json",
+        "caption": "표 3. 도킹 대조검증의 수용체별 결과. 9J8D 초기는 RMSD 3.776 Å, 대조군 AUROC 0.667(6개), 탐색 분자 5개를 도킹했고, 8WFJ 후속은 RMSD 1.520 Å, 대조군 AUROC 0.500(4개), 추가 도킹 0개다. 출처: experiment/week3_docking/summary.json, experiment/docking_8wfj/summary.json."
+      }
+    }
+  ],
+  "authoring_model": "Solar Pro 4 (solar-pro4-260806, AIMy)",
+  "references": [
+    "[1] 비토퍼틴의 환자 유래 적혈모세포 연구. PMID 40663422. https://pubmed.ncbi.nlm.nih.gov/40663422/",
+    "[2] AURORA 무작위 위약 대조시험. PMID 41390126. https://pubmed.ncbi.nlm.nih.gov/41390126/",
+    "[3] 환자 적혈모세포에서 FECH 스플라이싱 교정 연구. PMID 24680888. https://pubmed.ncbi.nlm.nih.gov/24680888/"
+  ]
+}

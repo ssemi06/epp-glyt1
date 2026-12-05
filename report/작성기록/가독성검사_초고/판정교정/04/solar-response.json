@@ -1,0 +1,24 @@
+{
+  "id": "63dc3995-abeb-4032-9f0c-c4fd959731dd",
+  "created": 1796039161,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 871,
+    "completion_tokens": 335,
+    "total_tokens": 1206,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"4. 구조 다양성과 외부 라이브러리의 추가 골격\",\n  \"paragraphs\": [\n    \"원래 단일 출발점 CHEMBL1314552로 REINVENT4 Mol2Mol을 2,048회 수행했다. 선별을 통과한 모분자는 482개, 고유 골격은 231개였다.\",\n    \"이 중 ChEMBL 37에 없는 골격은 217개였다. 네 외부 라이브러리의 통과 골격 202개 중 102개는 ChEMBL 37과 원래 생성물 양쪽에 없었다.\",\n    \"그림 4는 각 외부 라이브러리의 통과 및 추가 골격 수와 선별 전 모분자 1,000개당 기대 골격을 함께 보여준다. 표 2는 서로 다른 출발점 넷으로 공정한 비교를 제시한다.\",\n    \"합집합 99개 통과 골격 중 81개가 ChEMBL 37에 없었고, 이 중 42개는 원래 단일 출발점의 전체 생성물에도 없었다. 42개 중 두 새 기여는 CHEMBL4931612에서 13개, CHEMBL4575765에서 29개였다.\"\n  ],\n  \"captions\": [\n    \"그림 4는 네 외부 라이브러리 각각의 통과 골격 절대 수와 선별 전 모분자 1,000개로 맞춘 기대 골격 수를 함께 나타낸다.\",\n    \"표 2는 서로 다른 출발점 넷(각 256회)의 통과 골격, ChEMBL 37 부재, 그리고 원래 단일 출발점 전체 생성물 부재 수를 비교한다.\"\n  ]\n}",
+  "request_sha256": "90eabe54ccaace7d7d195dbf06cc409bac9e2ade90409e8857e4d077c72b66e5"
+}

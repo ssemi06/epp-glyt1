@@ -1,0 +1,206 @@
+{
+  "authoring_model": "Solar Pro 4 (solar-pro4-260806, Upstage)",
+  "receipt_id": "aaedb889-b7a3-4de3-82ec-bc8539555120",
+  "records": "report/작성기록/제출판",
+  "current_skill_sha256": "c7190abf0b6390ef854c5ffd16680fa9da373073a1a5edfa2e8bfa399d7c1c50",
+  "solar_section_receipts": [
+    {
+      "section": 1,
+      "model": "solar-pro4-260806",
+      "response_id": "d2426893-8751-429b-b91f-760caebe1022",
+      "request_sha256": "299ab7d9b5cf0940ed5158d6aa709bba28bd7ae432b1bc5a100b1603a1004cc5",
+      "response_sha256": "0daab9c1a840ff74860dfbadc3b70621a0d1d81329768c061893c10607858837"
+    },
+    {
+      "section": 2,
+      "model": "solar-pro4-260806",
+      "response_id": "8f62ff26-05cc-4fc8-b9a1-c303b12be356",
+      "request_sha256": "e9863f2aa70fa91f540540dfea833ee7322051e20c6091e2964faccefa3fca82",
+      "response_sha256": "8ef2fc44a2b3e4a60fa183e011a0fe2344c0d684a61b444f6c9d4f60c2bc53c3"
+    },
+    {
+      "section": 3,
+      "model": "solar-pro4-260806",
+      "response_id": "b54d2c05-b481-4df5-987a-d8800863bddb",
+      "request_sha256": "96fa4b37f9d20bc396f5d44922098f2afb795e7457f05d96d33cd63048b7ec77",
+      "response_sha256": "15be5d45889aa3950a20b667d8e45900047f6351e2f54eb289246fd5c214dc1c"
+    },
+    {
+      "section": 4,
+      "model": "solar-pro4-260806",
+      "response_id": "0535393e-554c-4529-9cb3-f3299af25c85",
+      "request_sha256": "edbe3e964afbba3a75daabd14ea65d0dc1f787be8bf591681a23c65bda05b1f9",
+      "response_sha256": "9174f1d16b5fe3f2eb5b9c40f1fa46be4953be191ffd8e8d7ca29446da025ff1"
+    },
+    {
+      "section": 5,
+      "model": "solar-pro4-260806",
+      "response_id": "9d98a14d-4322-4779-aa0c-126a248a6473",
+      "request_sha256": "c52fee3bcd2b825334a1fba8a51866650e836133418fc832ad84addcfca4fc0c",
+      "response_sha256": "e179f5bd3a804d509b7c38f69cacced47973e9e672bd4dfaa62b1f118a02106a"
+    },
+    {
+      "section": 6,
+      "model": "solar-pro4-260806",
+      "response_id": "d2d8cdbf-2d8b-477c-a93d-9ed5f6bc19a0",
+      "request_sha256": "0a670ed4d83f69bd0ab93126df1cb69ea534aee74c1e42043f2e2f5464cf76fd",
+      "response_sha256": "6f9d1bca367f6124556bacf0814b9fa6b33b4786a8e8789c4216474e3864a8c0"
+    },
+    {
+      "section": 7,
+      "model": "solar-pro4-260806",
+      "response_id": "fb5051c2-86b5-4344-8af6-1b5e0b3e5611",
+      "request_sha256": "0477c6fc3ed956e2c792b69818e5ae5054430f2b7d7abfc0e39979d2dbbc8f5f",
+      "response_sha256": "ac21b578d1977f8507d3278742da32d94b9f91fdc64bcb152e487ca87de7134d"
+    }
+  ],
+  "pages": 8,
+  "page_size": "A4",
+  "body_font_pt": 11,
+  "figures": 7,
+  "tables": 3,
+  "pdf_metadata": {
+    "title": "",
+    "author": "",
+    "creator": "Microsoft® Word 2024"
+  },
+  "numbered_body_sections": 7,
+  "section_start_pages": {
+    "1. 첫 실험 후보와 표적 선택 근거": 1,
+    "2. 모델 선택과 검증, 계산 자원": 2,
+    "3. ChEMBL 전수 선별과 두 경로의 남은 분자": 4,
+    "4. 구조 다양성과 외부 라이브러리의 추가 골격": 5,
+    "5. 최종 후보와 구조 관찰, 측정 계획": 6,
+    "6. CHEMBL4575765의 선택성 예측과 해석": 7,
+    "7. 도킹 검증과 다음 실험 제안": 8
+  },
+  "exhibits_in_pdf": [
+    {
+      "path": "experiment/model_selection_summary/model_selection.png",
+      "page": 2,
+      "bounds_pt": [
+        51.0,
+        267.8,
+        544.2,
+        456.7
+      ]
+    },
+    {
+      "path": "experiment/model_selection_summary/model_resources.png",
+      "page": 3,
+      "bounds_pt": [
+        51.0,
+        53.8,
+        544.2,
+        527.3
+      ]
+    },
+    {
+      "path": "experiment/selection_audit/screening_branches.png",
+      "page": 4,
+      "bounds_pt": [
+        51.0,
+        267.8,
+        544.2,
+        636.1
+      ]
+    },
+    {
+      "path": "experiment/external_libraries/report_coverage.png",
+      "page": 5,
+      "bounds_pt": [
+        51.0,
+        251.8,
+        544.2,
+        438.5
+      ]
+    },
+    {
+      "path": "experiment/selection_audit/report_candidate_panels_labeled.png",
+      "page": 6,
+      "bounds_pt": [
+        87.0,
+        251.8,
+        508.2,
+        467.2
+      ]
+    },
+    {
+      "path": "experiment/selection_audit/finalist_decisions.png",
+      "page": 6,
+      "bounds_pt": [
+        51.0,
+        500.2,
+        544.2,
+        692.8
+      ]
+    },
+    {
+      "path": "experiment/selection_audit/finalist_selectivity.png",
+      "page": 7,
+      "bounds_pt": [
+        77.0,
+        299.8,
+        518.3,
+        690.9
+      ]
+    }
+  ],
+  "doi_visible_in_print_and_linked": [
+    "https://doi.org/10.1172/JCI181875",
+    "https://doi.org/10.1016/j.jaad.2025.12.024",
+    "https://doi.org/10.1016/j.ajhg.2014.02.010"
+  ],
+  "finalist_decision": {
+    "priority": "CHEMBL4575765",
+    "fixed_rank": 2,
+    "median_rank": 1,
+    "predicted_selectivity_deltas": {
+      "delta_rf": 1.48,
+      "delta_chemprop": 0.68,
+      "delta_multitask": 0.64
+    },
+    "fixed_candidates_in_rank_order": [
+      "CHEMBL4931612",
+      "CHEMBL4575765",
+      "CHEMBL3717903"
+    ]
+  },
+  "source_sha256": {
+    "experiment/candidate_comparison/candidates.csv": "0c532a796e4e6024d7d913cb5ebefe6798d62178bd8d3c96eab66995f15e9cfb",
+    "experiment/docking_8wfj/summary.json": "7eaaa711fb7b1026685247272695144408ee521780ae3740db475ac44543e84b",
+    "experiment/external_libraries/added_coverage.csv": "b568029c13434cc01983cf515515d8339e7a85119318bfb46cf0177020404747",
+    "experiment/external_libraries/rarefaction.csv": "ab3a68788037769338092684cf25e0a069afe11363fd0b43641c299d25e6b3ad",
+    "experiment/generative/seed_sensitivity/summary.csv": "ce8b1cf06e59838fe9ec241ae2f81ca63079d2b7a82daf162b7f6292a4f7c4b1",
+    "experiment/glyt2_selectivity/summary.json": "145cfbf7d32a49b5c8f622fa63e092ca7271c45484b5cf6730e8a46417f11e8f",
+    "experiment/model_comparison/paired_mae.csv": "f07d830bd67b15ec00fe51d3df649752b2405dc5dc3275a5f91a18f141cfd131",
+    "experiment/model_selection_summary/execution.csv": "19c6870ae0806f08bae72d523206f0b64081d881da5c0280d28ca3f84ebb2e10",
+    "experiment/model_selection_summary/performance.csv": "9582845962c1f9f317eb7f0c978fee7a3ef2f7332a4f1b6c2137dc51e25d5dbb",
+    "experiment/model_selection_summary/unused.csv": "704b3baac487c3633d09ae2b4865c1d79f2bf750944c3e94f0b9e5da84e2378c",
+    "experiment/scaffold_quota/screening_funnel.csv": "76ac948fdf3cb01b7ba884915678ba6bd35a63658b7b1ba6798cdd56325db553",
+    "experiment/selection_audit/admet_finalists.csv": "2cfcbb9e043c7c4d48de9781c102c2a425d08093dec162812ea179a77d6f4f16",
+    "experiment/selection_audit/admet_scenario_counts.csv": "d654cf23dd560c1e4a915f7f7ac25a7e60638d04547a25a650defb0023a8a91f",
+    "experiment/selection_audit/finalist_decisions.csv": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
+    "experiment/target_selection/README.md": "8c8311fd0b9f7d560d24477bb16bacf9b3225438be37659fb5bbee1630c4d816",
+    "experiment/week3_docking/summary.json": "63b5db20896f0dbc5dbb2c6984e9d8dae18c3dbf7431cf9b34ca003bfbb1e37a"
+  },
+  "embedded_figures_match_source_png": true,
+  "finalist_panel_sha256": {
+    "experiment/selection_audit/finalist_decisions.png": "3a3f9d5df415e0d487bf87574498f9ad5b87124507cbcb1637ff3ceee96cfae9",
+    "experiment/selection_audit/finalist_selectivity.png": "9afe62a36becfb35fc716d42814a337ef961705f0f1c296328d646daf8380e97"
+  },
+  "saved_response_replay": {
+    "manuscript_json_byte_identical": true,
+    "matching_docx_parts": 25,
+    "manuscript_sha256": "735556bd1fd5ac532c206ecfe8a80a658d4103fa58bab710a70bcb39d7918d07"
+  },
+  "sha256": {
+    "EPP_GlyT1_가상스크리닝_보고서.docx": "6ef60d02bf4c5c0e938b55e60d8eb812c68004b622476c4bb127ef0b54258512",
+    "EPP_GlyT1_가상스크리닝_보고서.pdf": "377e5ace9d2e4036579b273fc7f2ade6a0aec7474e381a2ab9ae1ac1188479f7"
+  },
+  "visual_review_pdf_sha256": "377e5ace9d2e4036579b273fc7f2ade6a0aec7474e381a2ab9ae1ac1188479f7",
+  "previous_edition_verification": {
+    "path": "report/작성기록/독립도판/확정/검증결과.json",
+    "sha256": "f188320ece7b35e93e516dc7608b1b488a08b85b7895185336feeaa0d222dec1"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "2425b8aa-8ed4-430a-ab3e-84f8b9602486",
+  "created": 1796039107,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 1895,
+    "completion_tokens": 623,
+    "total_tokens": 2518,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"5. 최종 후보와 구조 관찰, 측정 계획\",\n  \"paragraphs\": [\n    \"그림 5에 제시한 고정 ADMET 기준 최종 세 후보는 CHEMBL4575765, CHEMBL4931612, CHEMBL3717903이며, 셋 모두 고정 기준을 통과한다. CHEMBL4575765는 N-메틸피페리딘을 포함하고 패널 순위 2위, 중앙값 기준 순위 1위이며 Ames 변이원성 예측값이 0.098로 낮다. CHEMBL4931612는 트리플루오로메틸 치환 벤젠을 가지며 패널 순위 1위이나 Ames 예측값이 0.497로 0.5 미만이어서 고정 기준은 통과하지만 중앙값 분석에서는 제외된다. CHEMBL3717903은 헵탄-4-일기가 붙은 질소를 포함하고 패널 순위 3위이며, 중앙값 기준일 때만 CYP3A4 억제와 수용해도에서 탈락하므로 두 항목을 실측한다.\",\n    \"그림 5 위쪽에 배치한 활성 우선 세 후보는 CHEMBL1314552, CHEMBL1336897, CHEMBL1317922이며, 공통 부분구조로 이미다졸-설포닐과 피페리딘이 관찰되고 DILI 예측값은 0.808에서 0.911 사이로 고정 간손상 기준을 모두 벗어난다. 그림 6에 제시한 고정 ADMET 세 후보만의 구체 구조와 측정 이유는 다음과 같다. 고정 2위와 3위 후보에는 2,3-디히드로벤조푸란 고리가 공통으로 나타나며, 세 후보의 최대 예측 활성 차이는 0.023으로 RF 시험 MAE 0.981보다 작아 예측만으로 활성을 구분하기 어렵다.\",\n    \"첫 확인 측정은 사람 GlyT1과 GlyT2의 글리신 흡수 IC₅₀를 같은 조건에서 구하는 것이다. 선택성은 Δ=pIC₅₀(GlyT1)−pIC₅₀(GlyT2)로 정의하며 양수이면 GlyT1 우세이다. 고정 2위 CHEMBL4575765는 중앙값 기준 1위이므로 두 표적 글리신 흡수를 먼저 측정하고, 고정 3위 CHEMBL3717903은 CYP3A4 억제와 수용해도를 실측한다. 중앙값 기준은 동일 24,962개 모분자의 항목별 중앙값으로 다섯 절단값을 대체한 별도 분석이며, 고정 1위 CHEMBL4931612의 Ames 0.497은 0.5 미만으로 고정 기준은 통과하나 중앙값에서 제외된다.\"\n  ],\n  \"captions\": [\n    \"그림 5. 위에 활성 우선 세 후보, 아래에 고정 ADMET 세 후보의 구조와 패널 순위·실패 항목·구조 강조를 보여준다.\",\n    \"그림 6. 고정 ADMET 세 후보만의 구체 구조와 각 후보를 측정하는 이유를 보여준다.\"\n  ]\n}",
+  "request_sha256": "3435fe38b6c1e34d203f0a50251d3550fbd2208a00c8f3d823232cec33a12fa4"
+}

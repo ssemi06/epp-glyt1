@@ -1,0 +1,24 @@
+{
+  "id": "9d98a14d-4322-4779-aa0c-126a248a6473",
+  "created": 1796039545,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 616,
+    "completion_tokens": 344,
+    "total_tokens": 960,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"5. 최종 후보와 구조 관찰, 측정 계획\",\n  \"paragraphs\": [\n    \"그림 5에 제시한 활성 우선 세 후보는 서로 다른 Murcko 골격을 가지며, 국소적으로 이미다졸-설포닐과 피페리딘 부분구조만 공통으로 나타난다. 세 분자 모두 간손상 예측값이 0.808에서 0.911 사이로 0.5를 초과한다. 별도로 고정한 ADMET 세 후보는 다섯 고정 기준을 모두 통과한다.\",\n    \"그림 6의 고정 ADMET 후보에서 2위는 CHEMBL4575765로, N-메틸피페리딘 부분구조를 가지며 모집단 항목별 중앙값 기준 1위에 해당한다. 이 분자는 첫 비교 실험에 사용된다. 1위 CHEMBL4931612는 트리플루오로메틸 치환 벤젠을 가지며, Ames 예측값 0.497은 0.5 미만이지만 근접하므로 변이원성을 측정한다. 3위 CHEMBL3717903은 가지 친 탄소 사슬을 가지며, 기준을 중앙값으로 바꾸면 CYP3A4 억제와 수용해도 두 기준에서 탈락하므로 이 두 특성을 측정한다.\",\n    \"예측 활성의 최대 차이는 0.023 pIC₅₀이며, RF의 골격 분할 시험 MAE는 0.981이다. 실제 활성의 서열은 아직 미확정이다.\"\n  ],\n  \"captions\": [\n    \"그림 5. 활성 우선 세 후보와 고정 ADMET 세 후보의 구조 및 예측 활성\",\n    \"그림 6. 고정 ADMET 세 후보의 부분구조와 기준 변경 결과 및 측정 계획\"\n  ]\n}",
+  "request_sha256": "c52fee3bcd2b825334a1fba8a51866650e836133418fc832ad84addcfca4fc0c"
+}

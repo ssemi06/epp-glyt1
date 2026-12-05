@@ -1,0 +1,24 @@
+{
+  "id": "14c5274a-7269-45c3-9970-6d9d1802c091",
+  "created": 1796293026,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 654,
+    "completion_tokens": 377,
+    "total_tokens": 1031,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"5. 고정 기준 상위 후보와 구조·첫 확인 항목\",\n  \"paragraphs\": [\n    \"그림 5의 활성 우선 세 후보는 서로 다른 골격임에도 이미다졸-설포닐과 피페리딘을 공유한다. 세 후보 모두 간손상 예측값이 0.808에서 0.911 사이로 기준 0.5를 초과한다. 고정 ADMET 세 후보는 다섯 조건을 모두 통과한다.\",\n    \"그림 6에서 CHEMBL4575765(N-메틸피페리딘)는 RF 고정 2위, 중앙값 1위를 기록한다. CHEMBL4931612는 Ames 0.497로 0.5에 근접해 변이원성 측정을 진행한다. CHEMBL3717903은 중앙값 두 기준에서 밀려 CYP3A4와 용해도를 측정한다.\",\n    \"최종 세 후보의 RF 활성차는 최대 0.023 pIC₅₀이다. 골격 분할 시험의 MAE는 0.981이며 실제 활성 서열은 아직 미확정이다. RF가 선별한 24,962개 안에서 Chemprop으로 재정렬하고 골격당 최대 3개를 다시 선발했다. 하한 0.30에서 첫 후보의 고정 순위는 243위/996개, 중앙값은 309위/1,048개다. 최근접 학습 유사도 0.315로 사후 하한 0.32에서는 두 기준 모두 제외된다.\"\n  ],\n  \"captions\": [\n    \"그림 5. 활성 우선과 고정 ADMET 후보의 구조 및 경로별 예측 활성\",\n    \"그림 6. 고정 ADMET 후보의 부분구조와 후속 측정, 첫 후보의 순위 모델·유사도 하한별 민감도\"\n  ]\n}",
+  "request_sha256": "4eb9d54aac2ae3bc41bb4f5e83160696f1f0fd43ab5f660f3c91cb67b932ad73"
+}

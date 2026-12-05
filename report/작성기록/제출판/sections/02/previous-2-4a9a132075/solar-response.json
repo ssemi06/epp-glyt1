@@ -1,0 +1,24 @@
+{
+  "id": "5928858f-13ce-49c6-adfe-c94b421c05e8",
+  "created": 1796039779,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 656,
+    "completion_tokens": 397,
+    "total_tokens": 1053,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"2. 모델 선택과 검증, 계산 자원\",\n  \"paragraphs\": [\n    \"GlyT1 흡수 억제 pIC₅₀ 예측에서는 값이 클수록 억제력이 강하므로, 오차를 줄이는 모델을 우선했다. 골격 중복 없이 분자 수 기준으로 학습 213개, 검증 46개, 시험 46개로 나눈 305개 분자를 사용했다. 검증 평균절대오차(MAE)가 작은 순으로 모델을 고르기로 했고, 검증 MAE는 랜덤 포레스트(RF) 0.781, Chemprop 0.786으로 RF가 근소하게 낮았다.\",\n    \"검증 46분자는 17개 골격을 포함한다. 짝지은 검증 MAE 차이(Chemprop−RF)는 +0.005였고, 95% 골격 재표집 구간은 −0.068~+0.141로 0을 포함해 두 모델의 우열을 확정하기 어려웠다. 선택 후 시험 MAE는 RF 0.981, Chemprop 1.063이었다. 문헌 한 편씩 보류한 MAE는 학습 중앙값만 쓴 기준선 0.907, RF 0.932로, 새 문헌에 대한 일반화에는 한계가 있었다.\",\n    \"계산 자원 비교(그림 2)에서는 12개 계산 항목별 적용 규모와 자원 제약을 함께 보았다. RF와 Chemprop은 전수 예측을 마쳤고, 전수 CPU 시간은 표본 기반 추정으로 구했다. 동일 2,048개 표본에서 RF 단일 및 2프로세스 실측을 수행했다. GNINA 기본 앙상블은 메모리 부족 3건이 발생해 단일 CNN으로 대체했다.\"\n  ],\n  \"captions\": [\n    \"그림 1. 검증·시험·문헌 보류 MAE와 검증 MAE 차이 구간\",\n    \"그림 2. 계산 항목별 적용 범위와 CPU 시간 추정·실측, 자원 제약에 따른 선택\"\n  ]\n}",
+  "request_sha256": "4a9a1320753e35e271ee7d20386352b9c4a89a9e6491e6991cb38e29c75b5a57"
+}

@@ -1,0 +1,435 @@
+{
+  "title": "ChEMBL 기반 GlyT1 억제 후보 CHEMBL4575765의 우선순위와 EPP 표적 선택",
+  "sections": [
+    {
+      "heading": "1. 첫 실험 후보와 표적 선택 근거",
+      "paragraphs": [
+        "CHEMBL4575765는 이번 실험에서 첫 우선순위로 추천한 분자이며, 아직 실험적으로 측정된 후보가 아니다. 고정 약물성·독성 기준에서는 2위, 항목별 중앙값 기준에서는 1위를 기록했고, 두 기준의 상위 3종에 공통으로 포함된 유일한 분자이다. 향후 측정할 단백질은 사람 GlyT1 수송체와 사람 GlyT2 수송체이며, 측정 지표는 두 수송체에 대해 동일한 조건의 글리신 흡수 IC₅₀로 정했으나 이번에는 예측만 수행하였다.",
+        "대상 질환은 적혈구생성 프로토포르피린증(EPP)으로, 페로킬라테이스(FECH) 결핍이 원인이며 적혈구계 프로토포르피린 IX(PPIX)가 축적된다. 선택한 표적 단백질은 사람 글리신 수송체 GlyT1으로, 헴 합성에 쓰일 글리신을 적혈구 전구세포에 공급하는 경로를 겨냥한다. 연구 질문은 기존 억제제 비토퍼틴과 골격이 다른 GlyT1 억제 후보를 찾는 것이다.",
+        "표적 선택의 근거는 비토퍼틴이 환자 유래 적혈모세포에서 PPIX를 감소시켰다는 보고 [1]와 AURORA에서 비토퍼틴군이 위약군보다 전혈 유리 PPIX를 감소시켰다는 결과 [2]에 둔다. 대안 표적인 FECH는 헴 합성 효소로서 환자세포 스플라이싱 교정에 관한 연구 [3]가 있으나, 저분자 활성 회복은 아직 입증되지 않았다. 표 1은 선별 표적 GlyT1 구조와 대안 FECH 구조의 단순 비교를 보여준다."
+      ],
+      "exhibits": [
+        {
+          "table": {
+            "headers": [
+              "사람 표적",
+              "구조 ID와 상태",
+              "해상도",
+              "결합 물질"
+            ],
+            "rows": [
+              [
+                "GlyT1 (SLC6A9)",
+                "8WFJ · 야생형",
+                "3.35 Å",
+                "ALX-5407"
+              ],
+              [
+                "FECH",
+                "2HRE · E343K 변이",
+                "2.50 Å",
+                "PPIX"
+              ]
+            ],
+            "source": "experiment/target_selection/README.md",
+            "caption": "표 1. 사람 GlyT1 야생형과 FECH E343K 변이의 구조 및 결합 물질"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "2. 모델 선택과 검증, 계산 자원",
+      "paragraphs": [
+        "GlyT1 흡수 억제 pIC₅₀ 예측에서는 값이 클수록 억제력이 강하며, 골격 중복 없이 분자 수 기준으로 학습 213개, 검증 46개, 시험 46개를 나누어 305개 분자를 사용했다. 평균절대오차(MAE)가 작은 모델을 선택하기로 했고, 그림 1의 검증 MAE에서 랜덤 포레스트(RF)가 0.781, Chemprop이 0.786으로 RF를 선택했다.",
+        "검증 46분자는 17골격을 포함하며, 짝지은 검증 MAE 차이(Chemprop−RF)는 +0.005였다. 95% 골격 재표집 구간은 −0.068~+0.141로 0을 포함하므로 두 모델의 성능 우열은 불확실하다. 선택 후 시험 MAE는 RF 0.981, Chemprop 1.063이었고, 문헌 한 편씩 보류한 MAE에서는 학습 중앙값만 쓴 기준선 0.907, RF 0.932로 새 문헌에 일반화하는 데 한계가 있었다.",
+        "그림 2는 12개 계산 항목별 적용 범위와 자원 제약을 보여준다. RF와 Chemprop은 전수 예측을 마쳤고, 전수 CPU 시간은 표본 기반 추정이었다. 동일 2,048개 표본에서 RF 단일 및 2프로세스 실측을 수행했으며, GNINA 기본 앙상블은 메모리 부족 3건으로 단일 CNN을 사용했다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/model_selection_summary/model_selection.png",
+            "source": [
+              "experiment/model_selection_summary/performance.csv",
+              "experiment/model_comparison/paired_mae.csv"
+            ],
+            "max_height_mm": 68,
+            "caption": "그림 1. 검증·시험·문헌 보류 MAE와 검증 MAE 차이 구간"
+          }
+        },
+        {
+          "figure": {
+            "path": "experiment/model_selection_summary/model_resources.png",
+            "source": [
+              "experiment/model_selection_summary/execution.csv",
+              "experiment/model_selection_summary/unused.csv"
+            ],
+            "width_mm": 174,
+            "page_break_before": true,
+            "caption": "그림 2. 계산 항목별 적용 범위와 자원 제약"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "3. ChEMBL 전수 선별과 두 경로의 남은 분자",
+      "paragraphs": [
+        "ChEMBL 37에는 2,921,148개의 등록 ID가 있으나 구조식이 없는 23,329개와 구조 처리 실패 21개를 제외하면 실제 점수를 계산할 수 있는 ID는 2,897,798개이다. 염과 중복을 정리해 얻은 기본 구조를 모분자로 삼았고, 이 모분자를 기준으로 이후 선별을 진행했다.",
+        "활성 RF에서 pIC₅₀ ≥6.5이고 비토퍼틴과 골격이 다르며 Tanimoto 유사도가 0.45 이하인 조건을 적용하자 817,679개 골격이 남았다. 여기에 최근접 학습 유사도 ≥0.30 조건을 추가로 적용하면 24,479개 골격으로 줄어, 학습 집합에서 너무 먼 분자를 제외하는 대가로 약 97%의 골격이 제외되었다.",
+        "그림 3은 물성과 Lipinski 조건을 이미 통과한 고유 모분자 24,962개에서 두 경로가 분기하는 과정을 보여준다. 활성 우선 경로는 골격당 최대 3개를 뽑아 16,697개 모분자에 도달했고, 고정 ADMET 경로는 hERG·Ames·DILI·CYP3A4 각 0.5 미만과 수용해도 logS ≥−5를 모두 만족하는 1,571개를 먼저 고른 뒤 같은 골격 상한을 적용해 996개 모분자와 749개 골격을 남겼다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/selection_audit/screening_branches.png",
+            "source": [
+              "experiment/scaffold_quota/screening_funnel.csv",
+              "experiment/selection_audit/admet_scenario_counts.csv"
+            ],
+            "max_height_mm": 132,
+            "caption": "그림 3. ChEMBL 등록 ID에서 물성 통과 모분자와 두 선발 경로까지 단계별 분자·골격 수"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "4. 구조 다양성과 외부 라이브러리의 추가 골격",
+      "paragraphs": [
+        "단일 출발 분자 CHEMBL1314552를 REINVENT4 Mol2Mol로 2,048회 생성하여 선별을 통과한 모분자 482개를 얻었고, 이 가운데 고유 골격은 231개였다. 이 231개 중 217개는 ChEMBL 37에 등재되지 않은 구조였다. 다만 여기서 말하는 ‘새 골격’은 이 연구의 ChEMBL 37 구조 목록과 대조한 결과이며, 문헌 전체의 신규성을 평가한 것은 아니다.",
+        "그림 4는 DrugBank 승인약, COCONUT, Enamine, ZINC20 같은 외부 표본을 함께 보여준다. 통과한 고유 골격 202개 중 102개는 ChEMBL과 원래 단일 출발점 생성물 양쪽에 모두 없던 골격이었다. 서로 다른 표본 크기를 보정하기 위해 모분자 1,000개당 기대 골격 수도 비교하였다.",
+        "표 2는 추가 실험 결과로, 네 출발점 각 256회 생성에서 중복을 제거한 통과 골격 99개, ChEMBL에 없는 골격 81개, 그리고 원 단일 출발점 전체 생성물에도 없는 골격 42개를 보고한다. 새로 더한 골격은 CHEMBL4931612에서 13개, CHEMBL4575765에서 29개였다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/external_libraries/report_coverage.png",
+            "source": [
+              "experiment/external_libraries/added_coverage.csv",
+              "experiment/external_libraries/rarefaction.csv"
+            ],
+            "max_height_mm": 74,
+            "caption": "그림 4. 네 외부 표본의 통과·추가 골격과 선별 전 모분자 1,000개당 기대 골격"
+          }
+        },
+        {
+          "table": {
+            "headers": [
+              "출발 분자",
+              "생성 횟수",
+              "통과 골격",
+              "ChEMBL에 없음",
+              "원 생성물에도 없음"
+            ],
+            "rows": [
+              [
+                "CHEMBL1314552",
+                "256",
+                "45",
+                "39",
+                "0"
+              ],
+              [
+                "CHEMBL4931612",
+                "256",
+                "21",
+                "13",
+                "13"
+              ],
+              [
+                "CHEMBL4575765",
+                "256",
+                "32",
+                "29",
+                "29"
+              ],
+              [
+                "CHEMBL3717903",
+                "256",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "중복 제거 합계",
+                "1024",
+                "99",
+                "81",
+                "42"
+              ]
+            ],
+            "source": "experiment/generative/seed_sensitivity/summary.csv",
+            "caption": "표 2. 같은 횟수로 생성한 네 출발점의 통과 골격과 두 비교군에서의 신규성"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "5. 최종 후보와 구조 관찰, 측정 계획",
+      "paragraphs": [
+        "그림 5에 제시한 활성 우선 세 후보는 서로 다른 Murcko 골격을 가지며, 국소적으로 이미다졸-설포닐과 피페리딘 부분구조만 공통으로 나타난다. 세 분자 모두 간손상 예측값이 0.808에서 0.911 사이로 0.5를 초과한다. 별도로 고정한 ADMET 세 후보는 다섯 고정 기준을 모두 통과한다.",
+        "그림 6의 고정 ADMET 후보에서 2위는 CHEMBL4575765로, N-메틸피페리딘 부분구조를 가지며 모집단 항목별 중앙값 기준 1위에 해당한다. 이 분자는 첫 비교 실험에 사용된다. 1위 CHEMBL4931612는 트리플루오로메틸 치환 벤젠을 가지며, Ames 예측값 0.497은 0.5 미만이지만 근접하므로 변이원성을 측정한다. 3위 CHEMBL3717903은 가지 친 탄소 사슬을 가지며, 기준을 중앙값으로 바꾸면 CYP3A4 억제와 수용해도 두 기준에서 탈락하므로 이 두 특성을 측정한다.",
+        "예측 활성의 최대 차이는 0.023 pIC₅₀이며, RF의 골격 분할 시험 MAE는 0.981이다. 실제 활성의 서열은 아직 미확정이다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/selection_audit/report_candidate_panels_labeled.png",
+            "source": [
+              "experiment/candidate_comparison/candidates.csv",
+              "experiment/selection_audit/admet_finalists.csv"
+            ],
+            "max_height_mm": 76,
+            "caption": "그림 5. 활성 우선 세 후보와 고정 ADMET 세 후보의 구조 및 예측 활성"
+          }
+        },
+        {
+          "figure": {
+            "path": "experiment/selection_audit/finalist_decisions.png",
+            "source": "experiment/selection_audit/finalist_decisions.csv",
+            "max_height_mm": 68,
+            "caption": "그림 6. 고정 ADMET 세 후보의 부분구조와 기준 변경 결과 및 측정 계획"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "6. CHEMBL4575765의 선택성 예측과 해석",
+      "paragraphs": [
+        "선택성 Δ는 pIC₅₀(GlyT1)에서 pIC₅₀(GlyT2)를 뺀 값으로 정의하며, 양수는 GlyT1 우세 예측을 뜻한다. 그림 7에서 CHEMBL4575765의 Δ는 RF가 +1.48, 단일작업 Chemprop이 +0.68, 다중작업 Chemprop이 +0.64로 세 모델 모두 GlyT1 우세를 가리킨다. 이 분자의 최근접 학습 분자와의 구조 닮음(Tanimoto)은 0.315로, 적용 하한 0.30을 간신히 통과한다. 따라서 선택성의 크기는 실측으로 확인해야 하며, 개별 분자의 예측 오차 구간은 아직 산출하지 않았다.",
+        "그림 7 전체 분포의 분모는 24,962개 모분자이며, 그중 ADMET 세 후보만 강조되어 있다. 별도 문헌 대조 4편에서 추출한 74쌍 중 양쪽 정확한 농도가 있는 쌍은 1쌍뿐이다. RF의 방향 적중 결과는 GlyT1 우세에서 68/69, GlyT2 우세에서 2/5로, 총 70/74를 기록했다. 이는 항상 GlyT1로 예측한 단순 기준 69/74와 한 쌍만 차이 난다.",
+        "개발 자료와 대조군이 겹치는 점을 고려하면 RF의 우세는 기준선 대비 제한적 개선일 수 있다. CHEMBL4575765 자체의 실측 선택성은 아직 확인되지 않았다. 구조 유사도 기준을 통과했더라도 예측값만으로 선택성 크기를 단정할 수 없으므로, 후속 실험에서 GlyT1과 GlyT2에 대한 농도-반응 측정이 필요하다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/selection_audit/finalist_selectivity.png",
+            "source": [
+              "experiment/selection_audit/finalist_decisions.csv",
+              "experiment/glyt2_selectivity/summary.json"
+            ],
+            "max_height_mm": 138,
+            "caption": "그림 7. 전체 모분자 분포와 문헌 측정쌍, ADMET 세 후보의 모델별 선택성 예측"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "7. 도킹 검증과 다음 실험 제안",
+      "paragraphs": [
+        "표 3의 기준 자세 오차(RMSD) 목표는 2 Å 이하, 대조군 강약 판별력(AUROC) 목표는 0.75 이상이었다. 9J8D는 RMSD 3.776 Å, AUROC 0.667(대조군 6개)로 두 기준을 모두 충족하지 못했고, 실제 도킹한 탐색 후보는 5개였다.",
+        "8WFJ는 RMSD 1.520 Å로 자세 재현 기준을 통과했으나 AUROC는 0.500(대조군 4개)에 그쳐 강약 대응쌍 1/2로 활성 판별에 미달했다. 8WFJ에서는 추가 후보가 0개였으며, 도킹 점수는 최종 순위에서 제외했다.",
+        "다음 실험으로 CHEMBL4575765의 사람 GlyT1·GlyT2 매개 글리신 흡수 IC₅₀를 같은 조건으로 측정할 것을 제안한다. 이 실험은 사람 수송체 두 종류의 억제력과 선택성을 확인하기 위한 것으로, 아직 실시 전이다."
+      ],
+      "exhibits": [
+        {
+          "table": {
+            "headers": [
+              "수용체",
+              "기준 리간드 RMSD",
+              "대조군 AUROC (분자 수)",
+              "탐색 분자 도킹"
+            ],
+            "rows": [
+              [
+                "9J8D · 초기",
+                "3.776 Å",
+                "0.667 (6개)",
+                "5개"
+              ],
+              [
+                "8WFJ · 후속",
+                "1.520 Å",
+                "0.500 (4개)",
+                "0개"
+              ]
+            ],
+            "source": [
+              "experiment/week3_docking/summary.json",
+              "experiment/docking_8wfj/summary.json"
+            ],
+            "caption": "표 3. 두 GlyT1 구조의 기준 리간드 자세 오차, 강약 대조군 판별력, 실제 후보 도킹 수"
+          }
+        }
+      ]
+    }
+  ],
+  "figures_and_tables": [
+    {
+      "table": {
+        "headers": [
+          "사람 표적",
+          "구조 ID와 상태",
+          "해상도",
+          "결합 물질"
+        ],
+        "rows": [
+          [
+            "GlyT1 (SLC6A9)",
+            "8WFJ · 야생형",
+            "3.35 Å",
+            "ALX-5407"
+          ],
+          [
+            "FECH",
+            "2HRE · E343K 변이",
+            "2.50 Å",
+            "PPIX"
+          ]
+        ],
+        "source": "experiment/target_selection/README.md"
+      }
+    },
+    {
+      "figure": {
+        "path": "experiment/model_selection_summary/model_selection.png",
+        "source": [
+          "experiment/model_selection_summary/performance.csv",
+          "experiment/model_comparison/paired_mae.csv"
+        ],
+        "max_height_mm": 68
+      }
+    },
+    {
+      "figure": {
+        "path": "experiment/model_selection_summary/model_resources.png",
+        "source": [
+          "experiment/model_selection_summary/execution.csv",
+          "experiment/model_selection_summary/unused.csv"
+        ],
+        "width_mm": 174,
+        "page_break_before": true
+      }
+    },
+    {
+      "figure": {
+        "path": "experiment/selection_audit/screening_branches.png",
+        "source": [
+          "experiment/scaffold_quota/screening_funnel.csv",
+          "experiment/selection_audit/admet_scenario_counts.csv"
+        ],
+        "max_height_mm": 132
+      }
+    },
+    {
+      "figure": {
+        "path": "experiment/external_libraries/report_coverage.png",
+        "source": [
+          "experiment/external_libraries/added_coverage.csv",
+          "experiment/external_libraries/rarefaction.csv"
+        ],
+        "max_height_mm": 74
+      }
+    },
+    {
+      "table": {
+        "headers": [
+          "출발 분자",
+          "생성 횟수",
+          "통과 골격",
+          "ChEMBL에 없음",
+          "원 생성물에도 없음"
+        ],
+        "rows": [
+          [
+            "CHEMBL1314552",
+            "256",
+            "45",
+            "39",
+            "0"
+          ],
+          [
+            "CHEMBL4931612",
+            "256",
+            "21",
+            "13",
+            "13"
+          ],
+          [
+            "CHEMBL4575765",
+            "256",
+            "32",
+            "29",
+            "29"
+          ],
+          [
+            "CHEMBL3717903",
+            "256",
+            "1",
+            "0",
+            "0"
+          ],
+          [
+            "중복 제거 합계",
+            "1024",
+            "99",
+            "81",
+            "42"
+          ]
+        ],
+        "source": "experiment/generative/seed_sensitivity/summary.csv"
+      }
+    },
+    {
+      "figure": {
+        "path": "experiment/selection_audit/report_candidate_panels_labeled.png",
+        "source": [
+          "experiment/candidate_comparison/candidates.csv",
+          "experiment/selection_audit/admet_finalists.csv"
+        ],
+        "max_height_mm": 76
+      }
+    },
+    {
+      "figure": {
+        "path": "experiment/selection_audit/finalist_decisions.png",
+        "source": "experiment/selection_audit/finalist_decisions.csv",
+        "max_height_mm": 68
+      }
+    },
+    {
+      "figure": {
+        "path": "experiment/selection_audit/finalist_selectivity.png",
+        "source": [
+          "experiment/selection_audit/finalist_decisions.csv",
+          "experiment/glyt2_selectivity/summary.json"
+        ],
+        "max_height_mm": 138
+      }
+    },
+    {
+      "table": {
+        "headers": [
+          "수용체",
+          "기준 리간드 RMSD",
+          "대조군 AUROC (분자 수)",
+          "탐색 분자 도킹"
+        ],
+        "rows": [
+          [
+            "9J8D · 초기",
+            "3.776 Å",
+            "0.667 (6개)",
+            "5개"
+          ],
+          [
+            "8WFJ · 후속",
+            "1.520 Å",
+            "0.500 (4개)",
+            "0개"
+          ]
+        ],
+        "source": [
+          "experiment/week3_docking/summary.json",
+          "experiment/docking_8wfj/summary.json"
+        ]
+      }
+    }
+  ],
+  "references": [
+    "[1] Ducamp S 외. 비토퍼틴에 의한 적혈구계 PPIX 생성 감소. J Clin Invest (2025). https://doi.org/10.1172/JCI181875",
+    "[2] Yeung AK 외. EPP 환자의 비토퍼틴 효과를 조사한 AURORA 무작위 대조시험. J Am Acad Dermatol (2026). https://doi.org/10.1016/j.jaad.2025.12.024",
+    "[3] Oustric V 외. 사람 EPP 세포에서 안티센스 올리고뉴클레오타이드로 FECH 스플라이싱 교정. Am J Hum Genet (2014). https://doi.org/10.1016/j.ajhg.2014.02.010"
+  ],
+  "reading_layout": true,
+  "print_identifiers": true,
+  "authoring_model": "Solar Pro 4 (solar-pro4-260806, Upstage)"
+}

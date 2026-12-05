@@ -1,0 +1,24 @@
+{
+  "id": "3f3bf9e1-4537-44a6-83f6-b987e2ee6c95",
+  "created": 1796039097,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 1357,
+    "completion_tokens": 420,
+    "total_tokens": 1777,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"2. 모델 선택과 검증, 계산 자원\",\n  \"paragraphs\": [\n    \"pIC₅₀는 −log₁₀(IC₅₀/mol L⁻¹)로 정의했고, 모델 성능은 평균절대오차(MAE)로 비교했다. 학습·검증·시험 분할은 중복 없는 Murcko 골격(고리와 연결부) 기준으로 나누었으며, 305개 실측 분자를 골격별 학습 213개·검증 46개·시험 46개로 구분했다. 검증 집합 MAE는 RandomForest 0.781, Chemprop 0.786으로 RandomForest가 근소하게 낮았고, 이 검증 MAE만을 기준으로 RandomForest를 순위 산출 모델로 선택했다. 선택이 끝난 뒤 시험 집합 MAE는 RandomForest 0.981, Chemprop 1.063이었으며, 문헌 보류 시 중앙값은 0.907, RandomForest는 0.932였다.\",\n    \"짝지은 골격 재표집으로 검증 집합 46개 분자와 17개 골격에서 Chemprop−RF의 MAE 차이를 확인한 결과, 중앙값은 +0.005였고 95% 구간은 −0.068~+0.141이었다(그림 1). 이 구간은 0을 포함하므로 골격 단위 성능 차이는 통계적으로 뚜렷하지 않다. 다만 선택이 검증 MAE에 기반했으므로, 시험 MAE는 선택 후 평가로만 해석한다. RF와 Chemprop의 전수 예측은 완료했고, 12개 계산 항목 중 기본 GNINA 3건은 메모리 부족으로 단일 CNN으로 대체했다. 가까운 2,048개 표본에서 실측 병렬 속도를 측정한 결과는 그림 2에, 전수 CPU 시간은 추정값으로 제시했다.\"\n  ],\n  \"captions\": [\n    \"그림 1. 학습·검증·시험 MAE와 문헌 보류 시 중앙값을 모델별로 비교한 결과.\",\n    \"그림 2. 가까운 2,048개 표본에서 측정한 실측 병렬 속도와 추정 전수 CPU 시간을 모델별로 나타낸 결과.\"\n  ]\n}",
+  "request_sha256": "b222aedb7f6b6870cedbaa7f584278de64c5314e05feed6e352d0ba91955bcc9"
+}

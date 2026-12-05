@@ -1,0 +1,24 @@
+{
+  "id": "35bc533d-0d2d-4449-9acb-e5c0b9a144ec",
+  "created": 1796039180,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 1589,
+    "completion_tokens": 393,
+    "total_tokens": 1982,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"5. 최종 후보와 구조 관찰, 측정 계획\",\n  \"paragraphs\": [\n    \"그림 5는 활성 우선 세 후보와 고정 ADMET 세 후보의 구조를 함께 보여준다. 활성 우선 세 후보는 이미다졸-설포닐과 피페리딘을 공통으로 가지며, DILI 값은 0.808에서 0.911 사이로 고정 간손상 기준을 모두 벗어난다.\",\n    \"그림 6은 고정 ADMET 세 후보만의 구체 구조와 측정 이유를 제시한다. 고정 1위 CHEMBL4931612는 트리플루오로메틸 치환 벤젠을 지니며 Ames 0.497로 0.5 미만이라 고정 기준을 통과하고, 중앙값 분석에서는 제외된다. 고정 2위 CHEMBL4575765는 N-메틸피페리딘을 포함하고 중앙값 기준 1위이며, 두 표적 글리신 흡수 측정을 먼저 진행한다. 고정 3위 CHEMBL3717903은 가지 친 탄소 사슬을 가지며 고정 기준 전부를 통과하고, 중앙값일 때만 CYP3A4 억제와 수용해도에서 탈락하므로 두 항목을 실측한다.\",\n    \"세 후보의 최대 활성차는 0.023이고 RF 시험 MAE는 0.981이다. 중앙값 기준은 동일 24,962개 모분자의 항목별 중앙값으로 다섯 절단값을 대체한 별도 분석이며, 고정 1위만 중앙값에서 제외된다.\"\n  ],\n  \"captions\": [\n    \"그림 5는 위에 활성 우선 세 후보, 아래에 고정 ADMET 세 후보의 구조를 보여주며, 활성 우선 세 후보는 공통 부분구조와 DILI 0.808~0.911을 갖고 고정 간손상 기준을 모두 벗어난다.\",\n    \"그림 6은 고정 ADMET 세 후보만의 구체 구조와 측정 이유를 제시하며, 세 후보 모두 고정 기준을 통과한다.\"\n  ]\n}",
+  "request_sha256": "aa8a9be01ee326cdeba2bb4311030d27da88d7b9331891a94741503151db81af"
+}

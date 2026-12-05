@@ -1,0 +1,24 @@
+{
+  "id": "d2426893-8751-429b-b91f-760caebe1022",
+  "created": 1796039594,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 738,
+    "completion_tokens": 394,
+    "total_tokens": 1132,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"1. 첫 실험 후보와 표적 선택 근거\",\n  \"title\": \"ChEMBL 기반 GlyT1 억제 후보 CHEMBL4575765의 우선순위와 EPP 표적 선택\",\n  \"paragraphs\": [\n    \"CHEMBL4575765는 이번 실험에서 첫 우선순위로 추천한 분자이며, 아직 실험적으로 측정된 후보가 아니다. 고정 약물성·독성 기준에서는 2위, 항목별 중앙값 기준에서는 1위를 기록했고, 두 기준의 상위 3종에 공통으로 포함된 유일한 분자이다. 향후 측정할 단백질은 사람 GlyT1 수송체와 사람 GlyT2 수송체이며, 측정 지표는 두 수송체에 대해 동일한 조건의 글리신 흡수 IC₅₀로 정했으나 이번에는 예측만 수행하였다.\",\n    \"대상 질환은 적혈구생성 프로토포르피린증(EPP)으로, 페로킬라테이스(FECH) 결핍이 원인이며 적혈구계 프로토포르피린 IX(PPIX)가 축적된다. 선택한 표적 단백질은 사람 글리신 수송체 GlyT1으로, 헴 합성에 쓰일 글리신을 적혈구 전구세포에 공급하는 경로를 겨냥한다. 연구 질문은 기존 억제제 비토퍼틴과 골격이 다른 GlyT1 억제 후보를 찾는 것이다.\",\n    \"표적 선택의 근거는 비토퍼틴이 환자 유래 적혈모세포에서 PPIX를 감소시켰다는 보고 [1]와 AURORA에서 비토퍼틴군이 위약군보다 전혈 유리 PPIX를 감소시켰다는 결과 [2]에 둔다. 대안 표적인 FECH는 헴 합성 효소로서 환자세포 스플라이싱 교정에 관한 연구 [3]가 있으나, 저분자 활성 회복은 아직 입증되지 않았다. 표 1은 선별 표적 GlyT1 구조와 대안 FECH 구조의 단순 비교를 보여준다.\"\n  ],\n  \"captions\": [\n    \"표 1. 사람 GlyT1 야생형과 FECH E343K 변이의 구조 및 결합 물질\"\n  ]\n}",
+  "request_sha256": "299ab7d9b5cf0940ed5158d6aa709bba28bd7ae432b1bc5a100b1603a1004cc5"
+}

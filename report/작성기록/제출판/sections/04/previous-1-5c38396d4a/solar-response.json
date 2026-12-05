@@ -1,0 +1,24 @@
+{
+  "id": "956d6eb6-373e-4d7c-b25f-f6e2967945b4",
+  "created": 1796039309,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 490,
+    "completion_tokens": 469,
+    "total_tokens": 959,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"4. 구조 다양성과 외부 라이브러리의 추가 골격\",\n  \"paragraphs\": [\n    \"기존 생성 결과를 외부 네 표본과 다시 비교하기 위해, 원래 CHEMBL1314552에서 2,048회 생성해 선별을 통과한 482개 모분자와 231개 골격을 출발점으로 삼았다. 이 중 ChEMBL 37에 등록되지 않은 골격은 217개였으며, 그림 4는 DrugBank 승인약·COCONUT·Enamine·ZINC20의 통과 고유 골격 202개 가운데 ChEMBL과 원래 생성물에 모두 없던 102개를 보여준다. 그림 오른쪽은 선별 전 모분자 1,000개로 통일했을 때의 기대 골격 수를 함께 제시해, 외부 라이브러리 추가가 단순 중복 제거가 아니라 실제 신규 골격 확보로 이어졌음을 확인하게 한다.\",\n    \"표 2는 네 출발점 각각 256회 생성으로 얻은 중복 제거 통과 골격 99개를 정리한 것으로, 이 중 ChEMBL에 없는 골격이 81개이고, 다시 원래 2,048회 전체 생성물에도 없던 골격이 42개였다. 고정 1위 출발점에서는 13개, 고정 2위 출발점에서는 29개가 나와, 출발 구조에 따라 추가되는 골격의 폭이 달라진다는 점이 드러난다. 이 결과는 외부 라이브러리와의 교차가 생성물의 구조 다양성을 넓히는 실질적 수단이며, 출발점 선택이 신규 골격 확보 규모를 좌우함을 보여준다.\"\n  ],\n  \"captions\": [\n    \"그림 4. DrugBank 승인약·COCONUT·Enamine·ZINC20의 통과 고유 골격 202개 중 ChEMBL 및 원래 생성물에 없던 골격 102개. 오른쪽은 선별 전 모분자 1,000개로 통일한 기대 골격 수.\",\n    \"표 2. 네 출발점 각 256회 생성에서 중복 제거 통과 골격 99개, 그중 ChEMBL에 없는 81개, 원래 2,048회 전체 생성물에도 없는 42개. 고정 1위 출발점 13개, 고정 2위 출발점 29개.\"\n  ]\n}",
+  "request_sha256": "5c38396d4a34dc83df5675f152e5c0456a0ba0483e0e3356e78114db42b5b745"
+}

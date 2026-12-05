@@ -1,0 +1,188 @@
+{
+  "title": "ChEMBL에서 찾은 EPP의 GlyT1 억제 후보",
+  "sections": [
+    {
+      "heading": "1. 비토퍼틴과 다른 골격을 찾는 이유",
+      "paragraphs": [
+        "비토퍼틴(bitopertin)과 분자 골격이 달라도 사람 GlyT1(glycine transporter 1, SLC6A9)을 억제할 수 있을까? 알려진 약물과 닮은 분자에 탐색이 쏠리지 않도록 ChEMBL 전체에서 다른 골격을 찾았다.",
+        "적혈구생성 프로토포르피린증(EPP)에서는 FECH(ferrochelatase)의 활성이 떨어져 헴으로 바뀌지 못한 PPIX(protoporphyrin IX)가 적혈구계에 쌓인다. GlyT1은 헴을 만드는 데 필요한 글리신을 세포 안으로 운반한다. 이 수송체를 억제하면 글리신 공급을 줄여 PPIX 축적을 낮출 수 있다. 비토퍼틴은 환자 유래 적혈모세포에서 PPIX를 낮췄고[1], AURORA 무작위 대조시험에서도 위약군보다 전혈 유리 PPIX를 더 낮췄다[2].",
+        "표적 후보로 FECH의 기능 회복도 검토했다(표 1의 E343K 변이 구조). 환자 세포에서 FECH 스플라이싱을 교정한 근거는 있지만[3], 저분자가 효소 활성을 회복하는지는 별도의 실험이 필요하다. 이번에는 사람 글리신 흡수 억제 자료가 있는 GlyT1을 선택했다. 새 후보가 환자 세포에서 PPIX를 낮추는지는 후속 실험에서 확인해야 한다."
+      ],
+      "exhibits": [
+        {
+          "table": {
+            "headers": [
+              "사람 표적",
+              "구조 ID와 상태",
+              "해상도",
+              "결합 물질"
+            ],
+            "rows": [
+              [
+                "GlyT1 (SLC6A9)",
+                "8WFJ · 야생형",
+                "3.35 Å",
+                "ALX-5407"
+              ],
+              [
+                "FECH",
+                "2HRE · E343K 변이",
+                "2.50 Å",
+                "PPIX"
+              ]
+            ],
+            "source": "experiment/target_selection/README.md",
+            "caption": "표 1. 채택한 표적 GlyT1과 대안 표적 FECH의 실험 구조. 해상도 단위는 옹스트롬(Å)이다."
+          }
+        }
+      ]
+    },
+    {
+      "heading": "2. 활성 예측과 모델 선택",
+      "paragraphs": [
+        "글리신 흡수를 절반으로 줄이는 농도(IC₅₀)가 알려진 분자 305개로 예측 모델을 비교했다. 농도를 몰 단위로 나타낸 뒤 음의 상용로그를 취한 값이 pIC₅₀다. 값이 클수록 적은 양으로 흡수를 억제한다. 분자의 고리와 그 사이의 연결부를 Murcko 골격이라 하며, 같은 골격이 학습·검증·시험 세트에 겹치지 않게 나눴다.",
+        "랜덤 포레스트(RF)는 분자의 부분구조를 기록한 Morgan 원형 지문(ECFP)을, Chemprop(D-MPNN)은 원자와 결합으로 된 그래프를 입력받았다. 평균절대오차(MAE)는 예측이 실측값에서 평균적으로 얼마나 벗어났는지 나타낸다. 검증 MAE가 더 작은 RF를 순위 모델로 골랐다(RF 0.781, Chemprop 0.786). 골격 단위 시험 세트의 오차도 RF 0.981, Chemprop 1.063이었다. 반면 문헌 한 편씩을 빼고 평가하면 학습값의 중앙값만 쓰는 방법(0.907)이 RF(0.932)보다 정확했다.",
+        "ChEMBL 37의 전체 등록 ID는 2,921,148개였다. 구조식이 없는 23,329개와 구조를 읽거나 표준화할 수 없는 21개를 제외해 두 모델이 2,897,798개에 점수를 매겼다. 전수 계산의 CPU 시간은 표본에서 추정했다. 그림 1에는 실제 계산 범위를, 그림 2에는 GPU·메모리 제약과 도킹 대조군 결과를 고려해 쓰지 않은 방법을 정리했다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "report/그림/02_모델_선택과_계산_범위.png",
+            "source": "experiment/model_selection_summary/execution.csv",
+            "width_mm": 174,
+            "split_after_px": 1781,
+            "caption": "그림 1. 실제 실행한 12개 계산 항목의 역할, 적용한 분자 수와 시간. ‘추정’은 표본의 CPU 시간으로 환산한 값이다."
+          }
+        },
+        {
+          "figure": {
+            "path": "report/그림/02b_쓰지_않은_모델.png",
+            "source": "experiment/model_selection_summary/unused.csv",
+            "width_mm": 174,
+            "page_break_before": true,
+            "caption": "그림 2. 검토한 6개 항목을 사용하지 않거나 설정을 바꾼 이유. GNINA는 기본 CNN 앙상블을 단일 CNN으로 바꿔 실행했다."
+          }
+        }
+      ]
+    },
+    {
+      "heading": "3. 전수 선별에서 줄어든 분자 골격",
+      "paragraphs": [
+        "분자 골격이 가장 많이 줄어든 단계는 학습 분자와의 구조 유사도를 확인할 때였다. 가장 닮은 학습 구조와의 Tanimoto 유사도(1에 가까울수록 비슷함)가 0.30 미만인 분자를 제외하자 고유 골격은 817,679개에서 24,479개로 줄었다. 모델이 낯선 구조를 잘못 평가할 위험을 줄이는 만큼 탐색할 골격도 줄었다.",
+        "ChEMBL에서는 같은 기본 구조에도 염 형태 등에 따라 여러 ID가 붙을 수 있다. 중복을 정리해 기본 구조 하나를 모분자 하나로 셌다. RF 예측 pIC₅₀가 6.5 이상이면서 비토퍼틴과 골격이 다르고 Tanimoto 유사도가 0.45 이하인 모분자를 구조 비교에 사용했다(그림 3).",
+        "활성 우선 선발은 분자 물성과 Lipinski 기준을 통과한 모분자 24,962개에서 출발했다. 한 골격에 후보가 몰리지 않게 골격당 최대 3개를 남기고 RF 예측 활성이 높은 순서로 대표를 골랐다.",
+        "고정 ADMET 선발은 같은 24,962개에서 약물의 흡수·분포·대사·배설·독성(ADMET)을 먼저 고려했다. ADMET-AI로 모분자와 비토퍼틴의 41개 항목을 예측했다. 고정 기준은 hERG 차단·Ames 변이원성·약물 유발 간손상(DILI)·CYP3A4 억제 점수가 각각 0.5 미만이고 예측 수용해도(logS)가 −5 이상인 경우다. 이를 통과한 모분자 1,571개에 같은 골격 상한을 적용했다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/selection_audit/screening_branches.png",
+            "source": "experiment/selection_audit/figure_screening_branches.py",
+            "max_height_mm": 132,
+            "caption": "그림 3. 위쪽은 공통 단계별로 남은 분자와 골격 수, 아래쪽은 같은 모분자에서 출발한 두 선발 경로다."
+          }
+        }
+      ]
+    },
+    {
+      "heading": "4. ChEMBL 밖에서 찾은 골격",
+      "paragraphs": [
+        "활성 우선 1위 CHEMBL1314552의 구조에서 출발해 REINVENT4의 Mol2Mol로 새 분자를 생성했다. 선별을 통과한 생성물에서 서로 다른 골격 231개를 찾았고, 이 중 217개는 ChEMBL 37 전체에 없었다.",
+        "기존 라이브러리를 추가해도 탐색 범위가 넓어졌다. DrugBank 승인약·COCONUT·Enamine·ZINC20 표본에 같은 선별 기준을 적용하고 중복을 제거했다. 남은 골격 202개 중 102개는 ChEMBL과 생성물 어디에도 없었다. 출처 간 다양성은 같은 수의 분자를 뽑았을 때 기대되는 골격 수도 함께 비교했다(그림 4)."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "report/그림/04_외부_라이브러리_비교.png",
+            "source": "experiment/external_libraries/added_coverage.csv",
+            "max_height_mm": 140,
+            "caption": "그림 4. ChEMBL, 생성물, 외부 네 표본의 골격 다양성과 RF 예측 활성 분포. 같은 크기의 표본에서 기대되는 골격 수를 비교할 수 있다."
+          }
+        }
+      ]
+    },
+    {
+      "heading": "5. 활성 우선 세 후보와 고정 ADMET 세 후보",
+      "paragraphs": [
+        "활성 우선 세 후보는 Murcko 골격이 서로 달랐지만 이미다졸-설포닐과 피페리딘 부분구조를 공유했다(그림 5·6). 활성 우선 세 후보의 간손상 예측 점수는 0.808~0.911로 모두 고정 기준 0.5를 넘었다.",
+        "고정 ADMET 기준을 바꿔도 같은 분자가 남는지 확인했다. 다섯 절단값을 공통 모분자 24,962개의 항목별 중앙값으로 바꿔 선발한 것이 중앙값 ADMET 분석이다.",
+        "고정 ADMET 2위 CHEMBL4575765는 중앙값 ADMET 1위였다. 두 기준의 상위 세 목록에 모두 든 유일한 분자여서 글리신 흡수 억제를 먼저 측정할 대상으로 골랐다.",
+        "고정 ADMET 1위 CHEMBL4931612는 Ames 점수 0.497이 기준 0.5에 가까워 변이원성을 확인할 필요가 있다.",
+        "고정 ADMET 3위 CHEMBL3717903은 중앙값 기준에서 CYP3A4 억제와 수용해도 조건을 벗어나 두 항목을 실측할 필요가 있다. 고정 ADMET 세 후보의 예측 활성 차이(최대 0.023 pIC₅₀)는 RF의 골격 단위 시험 세트 오차(0.981)보다 작았다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/selection_audit/report_candidate_panels_labeled.png",
+            "source": "experiment/selection_audit/figure_report_panels.py",
+            "max_height_mm": 73,
+            "caption": "그림 5. 위 행은 활성 우선 세 후보, 아래 행은 고정 ADMET 세 후보. 구조 옆에는 갈래별 순위와 RF 예측 pIC₅₀를 표시했다."
+          }
+        },
+        {
+          "figure": {
+            "path": "report/그림/05_후보별_Murcko_골격.png",
+            "source": "experiment/scaffold_quota/structure_figure.py",
+            "max_height_mm": 68,
+            "caption": "그림 6. 활성 우선 세 후보의 모분자에서 왼쪽에 강조한 고리와 연결부가 오른쪽 Murcko 골격이다."
+          }
+        }
+      ]
+    },
+    {
+      "heading": "6. 선택성 검증과 첫 후속 실험",
+      "paragraphs": [
+        "선택성은 어느 수송체를 더 강하게 억제하는지를 뜻한다. GlyT1의 예측 pIC₅₀에서 GlyT2(glycine transporter 2)의 값을 뺀 차이(Δ)가 양수이면 GlyT1 우세다. 단일작업 RF·단일작업 Chemprop·다중작업 Chemprop은 모분자 24,962개 중 20,473개에서 모두 양수를 예측했다. 활성 우선 1위 CHEMBL1314552의 RF Δ는 1.85였다.",
+        "문헌 4편의 실측 74쌍 중 양쪽 농도가 모두 확정된 것은 1쌍이었다. RF는 GlyT1 우세 69쌍 중 68쌍의 방향을 맞혔지만, GlyT2 우세에서는 5쌍 중 2쌍만 맞혔다.",
+        "도킹 점수는 순위에서 제외했다. 첫 GlyT1 구조 9J8D는 기준 리간드 자세 오차(RMSD)가 3.776 Å로 허용치 2 Å를 넘어 탐색 분자 5개의 결과만 남겼다. 다음 구조 8WFJ의 자세 오차는 1.520 Å였지만 강·약 대조군 판별력(AUROC)이 0.50으로 기준 0.75에 미달해 추가 후보 도킹을 중단했다.",
+        "고정 ADMET 2위 CHEMBL4575765부터 사람 GlyT1과 GlyT2의 글리신 흡수를 절반으로 줄이는 농도를 같은 조건에서 측정해, 실제로 어느 수송체를 더 강하게 억제하는지 확인할 수 있다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "report/그림/06_GlyT1_GlyT2_선택성.png",
+            "source": "experiment/glyt2_selectivity/summary.json",
+            "max_height_mm": 92,
+            "caption": "그림 7. 모분자의 두 표적 예측 분포, 실측 대조쌍, 활성 우선 세 후보의 모델별 선택성. Δ가 클수록 GlyT1 쪽 억제를 더 강하게 예측한다."
+          }
+        },
+        {
+          "table": {
+            "headers": [
+              "수용체",
+              "기준 리간드 RMSD",
+              "대조군 AUROC (분자 수)",
+              "탐색 분자 도킹"
+            ],
+            "rows": [
+              [
+                "9J8D · 초기",
+                "3.776 Å",
+                "0.667 (6개)",
+                "5개"
+              ],
+              [
+                "8WFJ · 후속",
+                "1.520 Å",
+                "0.500 (4개)",
+                "0개"
+              ]
+            ],
+            "source": [
+              "experiment/week3_docking/summary.json",
+              "experiment/docking_8wfj/summary.json"
+            ],
+            "caption": "표 2. 기준 리간드의 자세 오차(RMSD)는 작을수록, 강·약 대조군 판별력(AUROC)은 클수록 좋다."
+          }
+        }
+      ]
+    }
+  ],
+  "references": [
+    "[1] Ducamp S 외. 비토퍼틴에 의한 적혈구계 PPIX 생성 감소. J Clin Invest (2025). https://doi.org/10.1172/JCI181875",
+    "[2] Yeung AK 외. EPP 환자의 비토퍼틴 효과를 조사한 AURORA 무작위 대조시험. J Am Acad Dermatol (2026). https://doi.org/10.1016/j.jaad.2025.12.024",
+    "[3] Oustric V 외. 사람 EPP 세포에서 안티센스 올리고뉴클레오타이드로 FECH 스플라이싱 교정. Am J Hum Genet (2014). https://doi.org/10.1016/j.ajhg.2014.02.010"
+  ],
+  "authoring_model": "Solar Pro 4 (solar-pro4-260806, Upstage)",
+  "reading_layout": true
+}

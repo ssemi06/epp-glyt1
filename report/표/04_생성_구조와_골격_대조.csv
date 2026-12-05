@@ -1,0 +1,4 @@
+stage,parents,scaffolds,parents_absent_from_release,scaffolds_absent_from_release,parents_on_scaffolds_absent_from_release,scaffolds_absent_from_qualified,scaffolds_absent_from_training,nearest_qualified_tanimoto_min,nearest_qualified_tanimoto_median,nearest_qualified_tanimoto_max
+unique_generated_parents,1490,782,1482,742,1067,765,782,0.41935483870967744,0.6714285714285714,1.0
+qualified,482,231,476,217,298,224,231,0.47368421052631576,0.7101449275362319,1.0
+representative,3,3,3,2,2,2,3,0.7096774193548387,0.7213114754098361,0.7285714285714285

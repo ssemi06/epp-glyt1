@@ -1,0 +1,24 @@
+{
+  "id": "aa0266bd-4ddc-41e9-8d67-6cae74d02dc1",
+  "created": 1796292340,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 555,
+    "completion_tokens": 301,
+    "total_tokens": 856,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"7. 도킹 검증과 다음 실험 제안\",\n  \"paragraphs\": [\n    \"두 GlyT1 구조에 대해 기준 자세 오차 RMSD ≤2 Å과 대조군 강약 판별력 AUROC ≥0.75를 목표로 검증을 진행했다. 표 3에서 9J8D는 RMSD 3.776 Å, AUROC 0.667로 대조군 6개 기준 양쪽 목표를 모두 미달했고, 실제 도킹한 탐색 후보는 5개였다. 8WFJ는 RMSD 1.520 Å로 자세 재현 기준을 통과했다.\",\n    \"8WFJ의 강약 대조군 4개에서 GNINA와 Vina의 AUROC는 모두 0.500이었고, 두 방법 모두 짝지은 강약 비교에서 1/2만 적중했다. 이 구조에서는 추가 후보가 0개였으며, 도킹 점수는 최종 순위에서 제외했다. 따라서 자세 재현과 판별력 기준을 함께 충족한 구조는 확인되지 않았다.\",\n    \"다음 실험으로 CHEMBL4575765를 이용해 사람 GlyT1과 GlyT2 매개 글리신 흡수의 IC₅₀를 같은 조건으로 측정할 것을 제안한다. 이 실험은 사람 수송체 두 종류의 억제력과 선택성을 확인하기 위한 것으로, 아직 실시 전이다.\"\n  ],\n  \"captions\": [\n    \"표 3. 두 GlyT1 구조의 기준 리간드 자세 오차, 강약 대조군 판별력, 실제 후보 도킹 수\"\n  ]\n}",
+  "request_sha256": "7523c69377b1c4d4127ca7ab59333d4906c2b276a9d3d57ff25af0e4a1e93656"
+}

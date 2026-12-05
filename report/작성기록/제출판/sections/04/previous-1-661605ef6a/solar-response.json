@@ -1,0 +1,24 @@
+{
+  "id": "67fb30c3-f999-49f9-a6ff-142d7e7f0cd9",
+  "created": 1796039428,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 598,
+    "completion_tokens": 362,
+    "total_tokens": 960,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"4. 구조 다양성과 외부 라이브러리의 추가 골격\",\n  \"paragraphs\": [\n    \"단일 출발 분자 CHEMBL1314552를 REINVENT4 Mol2Mol로 2,048회 생성하자 선별을 통과한 모분자는 482개였고, 이 가운데 고유 골격은 231개였다. 231개 중 217개는 ChEMBL 37에 미등재된 골격이었다. 이 결과는 한 출발점에서 얻은 생성물만으로도 문헌에 없는 골격이 다수 나올 수 있음을 보여준다.\",\n    \"그림 4의 외부 표본은 DrugBank 승인약, COCONUT, Enamine, ZINC20으로 구성하였다. 통과한 고유 골격 202개 중 102개는 ChEMBL과 원래 단일 출발점 생성물 양쪽 어디에도 없던 골격이었다. 서로 다른 표본 크기를 모분자 1,000개로 맞춘 기대 골격 수도 함께 비교하였다.\",\n    \"표 2의 추가 실험에서는 네 출발점을 각 256회씩 생성하였다. 중복을 제거한 통과 골격은 99개, ChEMBL에 없는 골격은 81개였으며, 그중 원 단일 출발점 전체 생성물에도 없는 골격은 42개였다. 새로 더한 골격은 CHEMBL4931612에서 13개, CHEMBL4575765에서 29개였다.\"\n  ],\n  \"captions\": [\n    \"그림 4. 네 외부 표본의 통과·추가 골격과 선별 전 모분자 1,000개당 기대 골격\",\n    \"표 2. 같은 횟수로 생성한 네 출발점의 통과 골격과 두 비교군에서의 신규성\"\n  ]\n}",
+  "request_sha256": "661605ef6ab7d6b02fa9eb7856da202437709fc2e21be91ab189e1cc42bc15a9"
+}

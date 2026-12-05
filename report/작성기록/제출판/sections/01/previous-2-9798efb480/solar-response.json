@@ -1,0 +1,24 @@
+{
+  "id": "79232905-88ea-4fb6-96d4-aa311cc2c40c",
+  "created": 1796039499,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 671,
+    "completion_tokens": 313,
+    "total_tokens": 984,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"1. 첫 실험 후보와 표적 선택 근거\",\n  \"paragraphs\": [\n    \"CHEMBL4575765는 고정 약물성·독성 기준에서 2위로 평가되었고, 같은 기준의 기준값을 모집단 중앙값으로 바꾸면 1위가 된다. 두 기준의 상위 3종에 공통으로 남은 유일한 분자이므로 첫 후보로 선정했으나, 아직 실측 전이다. 표 1은 사람 GlyT1 야생형과 FECH E343K 변이의 구조 및 결합 물질을 함께 보여준다.\",\n    \"대상 질환은 페로킬라테이스(FECH) 결핍으로 적혈구계 프로토포르피린 IX(PPIX)가 축적되는 적혈구생성 프로토포르피린증(EPP)이다. 헴 합성에 쓰일 글리신을 적혈구 전구세포에 공급하기 위해 표적 단백질로 사람 글리신 수송체 GlyT1을 선택했다. 따라서 기존 억제제 비토퍼틴과 골격이 다른 GlyT1 억제 후보를 찾는 것이 연구 질문이다.\",\n    \"비토퍼틴의 근거는 환자 유래 적혈모세포에서 PPIX가 감소했다는 보고 [1]와 AURORA 시험에서 비토퍼틴 투여군의 전혈 유리 PPIX가 위약군보다 감소했다는 결과 [2]이다. 한편 환자 세포의 FECH 스플라이싱 교정이라는 대안 [3]은 저분자에 의한 기능 회복 효과가 아직 확인되지 않았다.\"\n  ],\n  \"captions\": [\n    \"표 1. 사람 GlyT1 야생형과 FECH E343K 변이의 구조 및 결합 물질\"\n  ]\n}",
+  "request_sha256": "9798efb4802985068e4953dc82511328bbe67d96fd882e6e822144983cc97668"
+}
