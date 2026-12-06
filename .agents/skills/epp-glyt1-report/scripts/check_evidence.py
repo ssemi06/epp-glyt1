@@ -313,6 +313,147 @@ def seed_comparison(exp):
 
 
 
+def frozen(exp, folder, expected_sha):
+    """동결된 판정 기준이 기록된 해시 그대로인지 확인하고 요약을 돌려준다."""
+    import hashlib
+    path = exp / folder / "decision_protocol.json"
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    match(folder, "decision_protocol.sha256", expected_sha, digest)
+    recorded = (exp / folder / "decision_protocol.sha256").read_text(encoding="utf-8").split()[0]
+    match(folder, "sha256 파일", expected_sha, recorded)
+    return json.loads((exp / folder / "summary.json").read_text(encoding="utf-8"))
+
+
+def limits(exp):
+    """8절 — 방법의 한계를 자기 자료로 잰 네 점검."""
+    lines = []
+
+    control = json.loads((exp / "positive_control_bitopertin/summary.json")
+                         .read_text(encoding="utf-8"))
+    require(control["held_out"]["in_any_split"] is False, "비토퍼틴이 어느 분할에도 없어야 한다")
+    require(control["held_out"]["scaffold_in_curated_labels"] == 0, "비토퍼틴 골격이 0회여야 한다")
+    rf = control["models"]["RandomForest"]
+    support = float(control["training_support"]["nearest_train_similarity"])
+    lines.append(f"양성 대조 비토퍼틴 · 학습·검증·시험 모두 제외, 골격 0회 · RF {rf['rank']:,}등 / "
+                 f"{rf['scored_molecules']:,} (상위 {rf['top_percent']:.4f}%) · 학습 최근접 {support:.3f}")
+
+    distance = json.loads((exp / "recovery_by_distance/summary.json").read_text(encoding="utf-8"))
+    band = distance["finalist_band"]
+    rows = distance["bands"][band]
+    big = distance["bands"][list(distance["bands"])[0]]
+    require(all(v is not None for v in (big["AUROC"], big["AUROC_hi95"])), "가장 큰 구간은 보고 가능해야 한다")
+    require(big["AUROC_hi95"] < 0.5, "가장 큰 구간의 95% 상한이 0.5 미만이어야 한다")
+    lines.append(f"거리별 회수 · [0.0, 0.3) AUROC {big['AUROC']:.3f} "
+                 f"[{big['AUROC_lo95']:.3f}, {big['AUROC_hi95']:.3f}] · 최종 후보 구간 {band} "
+                 f"활성 {int(rows['n_active'])}개 AUROC {rows['AUROC']:.3f} "
+                 f"[{rows['AUROC_lo95']:.3f}, {rows['AUROC_hi95']:.3f}] EF@1% {rows['EF_1pct']:.2f}")
+
+    recovery = {}
+    with (exp / "retrospective_enrichment/metrics_summary.csv").open(encoding="utf-8-sig",
+                                                                    newline="") as handle:
+        for row in csv.DictReader(handle):
+            recovery[(row["panel"], row["cohort"], row["method"])] = row
+    whole = recovery[("random", "all", "rf_score")]
+    lines.append(f"회수 실험 · 알려진 활성 {int(whole['n_active'])}개 · AUROC {float(whole['AUROC']):.3f} · "
+                 f"EF@1% {float(whole['EF_1pct']):.1f}배 (상위 1% 적중 {int(float(whole['hits_1pct']))}) · "
+                 f"고정 게이트 통과 활성 {int(recovery[('random', 'all', 'scaffold_rf')]['eligible_active'])}")
+
+    span = json.loads((exp / "conformal_uncertainty/current_candidate_intervals.json")
+                      .read_text(encoding="utf-8"))
+    match("conformal", "문턱을 가로지르는 구간", span["intervals"],
+          span["intervals_spanning_activity_threshold"])
+    lines.append(f"적합 예측구간 · {span['intervals']}개 전부 활성 문턱 "
+                 f"{span['activity_threshold_pIC50']}을(를) 가로지름 "
+                 f"(문턱 이상 {span['intervals_entirely_at_or_above']} · "
+                 f"문턱 미만 {span['intervals_entirely_below']})")
+
+    adr = json.loads((exp / "adr_profile/summary.json").read_text(encoding="utf-8"))
+    gate = adr["bitopertin_against_our_gate"]
+    require(gate["verdict"] == "fails", "비토퍼틴은 고정 ADMET 기준에서 탈락해야 한다")
+    lines.append(f"기준 보정 · 비토퍼틴이 우리 고정 ADMET 기준에서 {'·'.join(gate['failed'])}로 탈락 · "
+                 f"통과 모분자 중 기준 통과 비율 {gate['pool_pass_fraction'] * 100:.1f}%")
+    return lines
+
+
+def disease_context(exp):
+    """9절 — 질환 맥락의 선언된 사후 주석."""
+    lines = []
+
+    brain = json.loads((exp / "brain_exposure/summary.json").read_text(encoding="utf-8"))
+    match("brain_exposure", "패널 크기", brain["panel_replay"]["expected"],
+          brain["panel_replay"]["candidates"])
+    spread = brain["panel_distribution"]
+    cheap = next(t for t in brain["tradeoff"] if t["bbb_threshold"] == 0.8)
+    lines.append(f"뇌 노출 · 비토퍼틴 BBB {brain['bitopertin']['BBB_Martins']:.3f} · "
+                 f"패널 {brain['panel_replay']['candidates']}개 중 "
+                 f"{spread['fraction_above_bitopertin'] * 100:.1f}%가 더 높음 · "
+                 f"BBB<0.8이면 후보 {cheap['candidates']}개/골격 {cheap['scaffolds']}개, "
+                 f"포기 활성 {cheap['activity_given_up_pIC50']:.3f} pIC50 "
+                 f"(1순위 {cheap['top1']}, 원래 {cheap['top1_original_rank']}위)")
+
+    adr = json.loads((exp / "adr_profile/summary.json").read_text(encoding="utf-8"))
+    skin = adr["disease_relevant"]["Skin_Reaction"]
+    worse = adr["worse_than_bitopertin"]
+    scored = adr["scored_endpoints"]["count"]
+    candidate_skin = [v for k, v in skin.items() if k.startswith("CHEMBL")]
+    lines.append("이상반응 · 비토퍼틴보다 높은 독성 항목 "
+                 + " · ".join(f"{m} {n}/{scored}" for m, n in worse.items())
+                 + f" · Skin_Reaction 비토퍼틴 {skin['bitopertin']:.3f} / 풀 중앙값 "
+                 f"{skin['pool_median']:.3f} / 후보 {min(candidate_skin):.3f}~"
+                 f"{max(candidate_skin):.3f}")
+
+    heme = frozen(exp, "heme_pathway",
+                  "9f660df45da85dd9f590c1644083fbcbbc7c973b2e1f9415f8b1441d4ee440cb")
+    for name in ("finalist", "docked"):
+        counts = heme["per_set"][name]["grades"]
+        require(counts["E"] == heme["per_set"][name]["rows"],
+                f"heme_pathway {name} 집합은 전부 E등급이어야 한다")
+    pool = heme["per_set"]["qualified"]["grades"]
+    forward = heme["by_direction"]["more_PPIX"]
+    require(forward["A"] == forward["B"] == forward["D"] == 0,
+            "PPIX 증가 방향에는 A·B·D가 없어야 한다")
+    lines.append(f"헴 경로 · 효소 {len(heme['enzymes'])}개 · 최종 후보 "
+                 f"{heme['per_set']['finalist']['rows']}행 전부 E · 도킹 "
+                 f"{heme['per_set']['docked']['rows']:,}행 전부 E · 통과 모분자 A {pool['A']} "
+                 f"/ B {pool['B']} / C {pool['C']} / D {pool['D']} · "
+                 f"PPIX 증가 방향 A·B·D 0건")
+
+    fech = frozen(exp, "fech_offtarget",
+                  "ff05b58bceebf2ecf8a2c2d24f253d63fb173db873329586c5381ce1606b5570")
+    qualified = fech["sets"]["qualified"]["grades"]
+    lines.append(f"FECH 단독(PubChem 포함) · 통과 모분자 B {qualified['B']} / C {qualified['C']} "
+                 f"/ D {qualified['D']} / E {qualified['E']:,} — ChEMBL만으로는 전부 E")
+    return lines
+
+
+def docked_total(exp):
+    """표 3 — 8WFJ 전체 실행 수와 기하 통과율, 그리고 같은 기준의 배경 통과율."""
+    ids = set()
+    for path in sorted(exp.glob("docking_8wfj*/**/gnina_runs.json")):
+        ids.update(job["id"] for job in
+                   json.loads(path.read_text(encoding="utf-8"))["jobs"] if job.get("id"))
+    with gzip.open(exp / "full_library/selection/qualified.csv.gz", "rt",
+                   encoding="utf-8-sig", newline="") as handle:
+        pool = {row["molecule_id"] for row in csv.DictReader(handle)}
+    overlap = ids & pool
+    rows = []
+    with (exp / "docking_8wfj_disagreement/background_rate.csv").open(
+            encoding="utf-8-sig", newline="") as handle:
+        rows = list(csv.DictReader(handle))
+    groups = Counter()
+    passes = Counter()
+    for row in rows:
+        groups[row["group"]] += 1
+        passes[row["group"]] += row["meets"].strip() in ("1", "True", "true")
+    prior = "prior_candidate"
+    panel = "disagreement_40"
+    return [f"8WFJ 전체 실행 {len(ids)}개 · 통과 모분자와 겹치는 것 {len(overlap)}개 "
+            f"(나머지 {len(ids) - len(overlap)}개는 대조군)",
+            f"기하 통과율 · 엇갈림 패널 {passes[panel]}/{groups[panel]} "
+            f"({passes[panel] / groups[panel] * 100:.1f}%) 대 배경 {passes[prior]}/{groups[prior]} "
+            f"({passes[prior] / groups[prior] * 100:.1f}%) — 반드시 같이 쓴다"]
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, help="다른 EPP_GlyT1 프로젝트의 루트")
@@ -329,6 +470,9 @@ def main():
         output += expansion(exp)
         output += seed_comparison(exp)
         output += docking(exp)
+        output += docked_total(exp)
+        output += limits(exp)
+        output += disease_context(exp)
     except (OSError, ValueError, KeyError, csv.Error, ArithmeticError, EOFError) as error:
         print(f"검산 실패: {error}", file=sys.stderr)
         return 1
