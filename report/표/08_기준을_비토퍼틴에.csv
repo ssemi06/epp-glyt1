@@ -1,0 +1,6 @@
+endpoint,bitopertin,rule,passed
+hERG,0.35337895,< 0.5,True
+AMES,0.003460462,< 0.5,True
+DILI,0.9632805,< 0.5,False
+CYP3A4_Veith,0.49845833,< 0.5,True
+Solubility_AqSolDB,-4.852191,>= -5,True

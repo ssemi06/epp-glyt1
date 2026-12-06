@@ -1,0 +1,32 @@
+{
+  "purpose": "Apply the quantiles frozen in frozen_protocol.json to the candidates the current selection returns. No refitting, no change to the calibration split.",
+  "nominal_coverage": 0.9,
+  "methods_applied": [
+    "absolute",
+    "scaffold_absolute"
+  ],
+  "methods_excluded": {
+    "scaled": "Needs per-molecule ensemble spread, which is not archived for these molecules."
+  },
+  "activity_threshold_pIC50": 6.5,
+  "molecules": [
+    "CHEMBL3717903",
+    "CHEMBL4545680",
+    "CHEMBL4575765",
+    "CHEMBL4931612"
+  ],
+  "intervals": 16,
+  "intervals_spanning_activity_threshold": 16,
+  "intervals_entirely_at_or_above": 0,
+  "intervals_entirely_below": 0,
+  "nearest_train_similarity_range": [
+    0.3055555555555556,
+    0.3584905660377358
+  ],
+  "source_sha256": {
+    "frozen_quantiles.csv": "ceb9a991b4b393627426f2a6e3b26633e9e75afa366373ee39d0d89664d18964",
+    "frozen_protocol.json": "7d2e09d0a677c6e85e891bf679afe2bee138103e9c0c45e5380ce0a01da9d24d",
+    "selection_audit/finalist_decisions.csv": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
+    "screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29"
+  }
+}

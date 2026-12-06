@@ -44,6 +44,20 @@ ASSETS = (
     ("selection_audit/whole_library_model_comparison/paired_uptake/same_assay_pairs.csv", "표/05_동일실험_측정쌍.csv"),
     ("glyt2_selectivity/representatives.csv", "표/06_세_후보_선택성.csv"),
     ("docking_engine_comparison/comparisons.csv", "표/06_도킹_대조군_검증.csv"),
+    ("docking_8wfj_disagreement/background_rate.csv", "표/07_8WFJ_기하_배경통과율.csv"),
+    ("recovery_by_distance/recovery_by_distance.pdf", "그림/08_거리별_회수율.pdf"),
+    ("recovery_by_distance/recovery_by_distance.png", "그림/08_거리별_회수율.png"),
+    ("recovery_by_distance/recovery_by_distance.csv", "표/08_거리별_회수율.csv"),
+    ("retrospective_enrichment/enrichment.png", "그림/08b_알려진_활성_회수.png"),
+    ("conformal_uncertainty/current_candidate_intervals.json", "표/08_적합_예측구간.json"),
+    ("adr_profile/bitopertin_gate_check.csv", "표/08_기준을_비토퍼틴에.csv"),
+    ("brain_exposure/brain_exposure.pdf", "그림/09_뇌_노출.pdf"),
+    ("brain_exposure/brain_exposure.png", "그림/09_뇌_노출.png"),
+    ("adr_profile/adr_profile.pdf", "그림/09b_이상반응_프로파일.pdf"),
+    ("adr_profile/adr_profile.png", "그림/09b_이상반응_프로파일.png"),
+    ("adr_profile/endpoint_comparison.csv", "표/09_항목별_비토퍼틴_대조.csv"),
+    ("heme_pathway/heme_pathway.pdf", "그림/09c_헴_경로_오프타깃.pdf"),
+    ("heme_pathway/heme_pathway.png", "그림/09c_헴_경로_오프타깃.png"),
 )
 
 PRINT_ASSET = None  # 그림이 전폭 한 단으로 들어가므로 2단 인쇄본을 만들지 않는다
