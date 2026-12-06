@@ -1,0 +1,21 @@
+panel,method,method_role,band,n_total,n_active,n_background,k_1pct,hits_1pct,EF_1pct,cascade_pass_active,cascade_pass_fraction,reportable,AUROC,AUROC_lo95,AUROC_hi95
+matched,rf_pic50,primary,"[0.0, 0.3)",3422,41,3381,35,1,2.3846689895470385,0,0.0,True,0.35265219555478605,0.27159377006369884,0.43729683814140713
+matched,rf_pic50,primary,"[0.3, 0.4)",121,5,116,2,0,0.0,0,0.0,True,0.4724137931034483,0.2810344827586207,0.7086206896551724
+matched,rf_pic50,primary,"[0.4, 0.5)",1,0,1,1,0,,0,,False,,,
+matched,rf_pic50,primary,"[0.5, 0.6)",6,4,2,1,1,1.5,0,0.0,False,,,
+matched,rf_pic50,primary,"[0.6, 1.0]",20,20,0,1,1,1.0,2,0.1,False,,,
+matched,chemprop_pic50,secondary,"[0.0, 0.3)",3422,41,3381,35,0,0.0,0,0.0,True,0.1645998802490243,0.12586350552946524,0.2124964832168286
+matched,chemprop_pic50,secondary,"[0.3, 0.4)",121,5,116,2,0,0.0,0,0.0,True,0.3275862068965517,0.2361637931034483,0.42758620689655175
+matched,chemprop_pic50,secondary,"[0.4, 0.5)",1,0,1,1,0,,0,,False,,,
+matched,chemprop_pic50,secondary,"[0.5, 0.6)",6,4,2,1,1,1.5,0,0.0,False,,,
+matched,chemprop_pic50,secondary,"[0.6, 1.0]",20,20,0,1,1,1.0,2,0.1,False,,,
+random,rf_pic50,primary,"[0.0, 0.3)",29350,41,29309,294,1,2.434876389580222,0,0.0,True,0.41253955956257504,0.33606893828500195,0.4939164195797678
+random,rf_pic50,primary,"[0.3, 0.4)",676,5,671,7,0,0.0,0,0.0,True,0.4518628912071535,0.2965499254843517,0.6983606557377049
+random,rf_pic50,primary,"[0.4, 0.5)",18,0,18,1,0,,0,,False,,,
+random,rf_pic50,primary,"[0.5, 0.6)",6,4,2,1,1,1.5,0,0.0,False,,,
+random,rf_pic50,primary,"[0.6, 1.0]",20,20,0,1,1,1.0,2,0.1,False,,,
+random,chemprop_pic50,secondary,"[0.0, 0.3)",29350,41,29309,294,0,0.0,0,0.0,True,0.22700427488767705,0.19189562600017143,0.2713789321352219
+random,chemprop_pic50,secondary,"[0.3, 0.4)",676,5,671,7,0,0.0,0,0.0,True,0.3698956780923994,0.30610283159463486,0.4235543964232488
+random,chemprop_pic50,secondary,"[0.4, 0.5)",18,0,18,1,0,,0,,False,,,
+random,chemprop_pic50,secondary,"[0.5, 0.6)",6,4,2,1,1,1.5,0,0.0,False,,,
+random,chemprop_pic50,secondary,"[0.6, 1.0]",20,20,0,1,1,1.0,2,0.1,False,,,

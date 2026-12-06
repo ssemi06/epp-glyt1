@@ -1,0 +1,134 @@
+{
+  "protocol_sha256": "8cdc14fd79e14eaa5c12e6e38c056a5f4f8d48991671465c7aa7e7dd50c8f798",
+  "protocol_recorded_utc": "2026-12-06T01:30:14Z",
+  "status": "declared_post_hoc_stratification_of_an_existing_frozen_replay",
+  "question": "At the distance from training chemistry where this project's three finalists actually sit, what is the model's recovery rate for known human GlyT1 actives?",
+  "band_edges": [
+    0.0,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    1.0
+  ],
+  "anchor_bands": {
+    "CHEMBL3717903": "[0.3, 0.4)",
+    "CHEMBL4575765": "[0.3, 0.4)",
+    "CHEMBL4931612": "[0.3, 0.4)",
+    "bitopertin": "[0.5, 0.6)"
+  },
+  "finalist_band": "[0.3, 0.4)",
+  "bitopertin_band": "[0.5, 0.6)",
+  "primary_panel": "random",
+  "primary_method": "rf_pic50",
+  "bands": {
+    "[0.0, 0.3)": {
+      "n_total": 29350.0,
+      "n_active": 41.0,
+      "n_background": 29309.0,
+      "AUROC": 0.41253955956257504,
+      "AUROC_lo95": 0.33606893828500195,
+      "AUROC_hi95": 0.4939164195797678,
+      "k_1pct": 294.0,
+      "hits_1pct": 1.0,
+      "EF_1pct": 2.434876389580222,
+      "cascade_pass_active": 0.0,
+      "cascade_pass_fraction": 0.0
+    },
+    "[0.3, 0.4)": {
+      "n_total": 676.0,
+      "n_active": 5.0,
+      "n_background": 671.0,
+      "AUROC": 0.4518628912071535,
+      "AUROC_lo95": 0.2965499254843517,
+      "AUROC_hi95": 0.6983606557377049,
+      "k_1pct": 7.0,
+      "hits_1pct": 0.0,
+      "EF_1pct": 0.0,
+      "cascade_pass_active": 0.0,
+      "cascade_pass_fraction": 0.0
+    },
+    "[0.4, 0.5)": {
+      "n_total": 18.0,
+      "n_active": 0.0,
+      "n_background": 18.0,
+      "AUROC": null,
+      "AUROC_lo95": null,
+      "AUROC_hi95": null,
+      "k_1pct": 1.0,
+      "hits_1pct": 0.0,
+      "EF_1pct": null,
+      "cascade_pass_active": 0.0,
+      "cascade_pass_fraction": null
+    },
+    "[0.5, 0.6)": {
+      "n_total": 6.0,
+      "n_active": 4.0,
+      "n_background": 2.0,
+      "AUROC": null,
+      "AUROC_lo95": null,
+      "AUROC_hi95": null,
+      "k_1pct": 1.0,
+      "hits_1pct": 1.0,
+      "EF_1pct": 1.5,
+      "cascade_pass_active": 0.0,
+      "cascade_pass_fraction": 0.0
+    },
+    "[0.6, 1.0]": {
+      "n_total": 20.0,
+      "n_active": 20.0,
+      "n_background": 0.0,
+      "AUROC": null,
+      "AUROC_lo95": null,
+      "AUROC_hi95": null,
+      "k_1pct": 1.0,
+      "hits_1pct": 1.0,
+      "EF_1pct": 1.0,
+      "cascade_pass_active": 2.0,
+      "cascade_pass_fraction": 0.1
+    }
+  },
+  "actives_by_source_per_band": [
+    {
+      "band": "[0.0, 0.3)",
+      "actives": 41,
+      "external_patent": 41
+    },
+    {
+      "band": "[0.3, 0.4)",
+      "actives": 5,
+      "external_patent": 5
+    },
+    {
+      "band": "[0.4, 0.5)",
+      "actives": 0
+    },
+    {
+      "band": "[0.5, 0.6)",
+      "actives": 4,
+      "scaffold_test": 4
+    },
+    {
+      "band": "[0.6, 1.0]",
+      "actives": 20,
+      "scaffold_test": 20
+    }
+  ],
+  "headline": {
+    "finalist_band": "[0.3, 0.4)",
+    "finalist_band_actives": 5,
+    "finalist_band_AUROC": 0.4518628912071535,
+    "bitopertin_band_AUROC": null
+  },
+  "reading": {
+    "background": "배경 분자는 활성 여부 미상이다. 측정된 비활성이 아니다.",
+    "wide_intervals": "먼 구간은 측정된 활성이 적어 구간이 넓다. 그 폭 자체가 결과다.",
+    "not_a_reranking": "선언된 사후 층화다. 후보 순위도 선별 기준도 바꾸지 않는다."
+  },
+  "source_sha256": {
+    "experiment/retrospective_enrichment/replay_scores.csv.gz": "5b220437f3f7a0e8fc042bce033c81422cbb32ff180906d314fde8820c67dcf9",
+    "experiment/retrospective_enrichment/protocol.json": "ded5ab4c61cb7c584d1ac8f622645494f3b36291a76699f65b187645d47b7d85",
+    "experiment/retrospective_enrichment/cohort.csv": "fe2b3b48f11e0e6ca997f288c44b9cdf48e50eb2693c6bd703de2ad198fb2651",
+    "experiment/selection_audit/whole_library_model_comparison/parents.csv.gz": "b09e9bad2171e922efc02bf74e49b7e142dad8e210bc5d7ece87a01befd8d6a5"
+  }
+}

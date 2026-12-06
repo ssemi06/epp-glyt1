@@ -1,0 +1,55 @@
+{
+  "recorded_utc": "2026-12-06T01:30:14Z",
+  "status": "frozen_before_computing_any_band_metric",
+  "question": "At the distance from training chemistry where this project's three finalists actually sit, what is the model's recovery rate for known human GlyT1 actives?",
+  "why": "The existing retrospective_enrichment experiment splits recovery by source. Source and distance are different things, and the decision the project actually makes - trusting a prediction for a molecule far from training - depends on distance. This re-reads the same frozen replay without rescoring anything.",
+  "design": "declared_post_hoc_stratification_of_an_existing_frozen_replay",
+  "band_edges": [
+    0.0,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    1.0
+  ],
+  "band_rule": "Half-open [lo, hi) on nearest_train_similarity, except the last band which closes at 1.0. Edges are round decimals chosen before reading any band metric and are not moved afterwards.",
+  "distance_variable": "nearest_train_similarity as already stored in retrospective_enrichment/replay_scores.csv.gz - Morgan r=2, 2048 bits, includeChirality=False, maximum Tanimoto to any training parent. Not recomputed here.",
+  "panels": {
+    "primary": "random (30,000 unlabeled ChEMBL background parents)",
+    "secondary": "matched (3,500 property-matched background parents)"
+  },
+  "methods": {
+    "primary": "rf_pic50",
+    "secondary": "chemprop_pic50"
+  },
+  "metrics": {
+    "AUROC": "Rank-based separation of measured actives from unlabeled background inside one band. Ties receive average ranks. Reported only when the band holds at least 3 actives and at least 30 background structures.",
+    "auroc_ci": "Stratified bootstrap over actives and background separately, 2000 resamples, percentile 2.5 and 97.5, seed 20261206.",
+    "EF_1pct": "k = ceil(0.01 * n_band); hits = measured actives among the top k by score; EF = (hits / k) / (n_active / n_band). Reported with k.",
+    "cascade_retention": "Fraction of the band's measured actives with passes_cascade true, using the frozen screening gates exactly as stored."
+  },
+  "anchors": {
+    "finalists": {
+      "CHEMBL3717903": 0.3055555555555556,
+      "CHEMBL4575765": 0.3150684931506849,
+      "CHEMBL4931612": 0.3287671232876712
+    },
+    "bitopertin_nearest_train_similarity": 0.5185185185185185,
+    "note": "Anchors are read here only to name which band each one falls in. No band edge was chosen to place an anchor anywhere."
+  },
+  "prohibitions": [
+    "Moving a band edge after reading any band metric.",
+    "Refitting or rescoring any model.",
+    "Recomputing the candidate ranking.",
+    "Reading an unlabeled background structure as a measured inactive.",
+    "Reporting AUROC for a band below the minimum counts.",
+    "Pooling the random and matched panels into one number."
+  ],
+  "limits": "Background activity is unknown, not measured inactive, so AUROC here is recovery against unlabeled chemistry. Bands far from training hold few measured actives, so their intervals are wide and that width is the result, not a nuisance.",
+  "inputs_sha256": {
+    "experiment/retrospective_enrichment/replay_scores.csv.gz": "5b220437f3f7a0e8fc042bce033c81422cbb32ff180906d314fde8820c67dcf9",
+    "experiment/retrospective_enrichment/protocol.json": "ded5ab4c61cb7c584d1ac8f622645494f3b36291a76699f65b187645d47b7d85",
+    "experiment/retrospective_enrichment/cohort.csv": "fe2b3b48f11e0e6ca997f288c44b9cdf48e50eb2693c6bd703de2ad198fb2651",
+    "experiment/selection_audit/whole_library_model_comparison/parents.csv.gz": "b09e9bad2171e922efc02bf74e49b7e142dad8e210bc5d7ece87a01befd8d6a5"
+  }
+}
