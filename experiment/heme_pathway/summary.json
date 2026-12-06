@@ -1,0 +1,379 @@
+{
+  "protocol_sha256": "9f660df45da85dd9f590c1644083fbcbbc7c973b2e1f9415f8b1441d4ee440cb",
+  "protocol_recorded_utc": "2026-12-06T00:54:03Z",
+  "status": "declared_post_hoc_offtarget_annotation_no_reranking",
+  "question": "Do the selected human GlyT1 candidates have evidence of unintended inhibition anywhere in human haem biosynthesis, and does the direction of concern depend on where in the pathway the enzyme sits?",
+  "enzymes": [
+    {
+      "step": 2,
+      "symbol": "ALAD",
+      "target_chembl_id": "CHEMBL3126",
+      "position": "upstream_of_PPIX",
+      "direction_if_inhibited": "less_PPIX",
+      "activity_records": 58,
+      "molecules_in_chembl": 43,
+      "record_grades": {
+        "A": 2,
+        "B": 0,
+        "C": 0,
+        "U": 56
+      }
+    },
+    {
+      "step": 3,
+      "symbol": "PBGD",
+      "target_chembl_id": "CHEMBL3988601",
+      "position": "upstream_of_PPIX",
+      "direction_if_inhibited": "less_PPIX",
+      "activity_records": 404,
+      "molecules_in_chembl": 402,
+      "record_grades": {
+        "A": 4,
+        "B": 0,
+        "C": 0,
+        "U": 400
+      }
+    },
+    {
+      "step": 4,
+      "symbol": "UROS",
+      "target_chembl_id": "CHEMBL4433",
+      "position": "upstream_of_PPIX",
+      "direction_if_inhibited": "less_PPIX",
+      "activity_records": 30,
+      "molecules_in_chembl": 15,
+      "record_grades": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "U": 30
+      }
+    },
+    {
+      "step": 5,
+      "symbol": "UROD",
+      "target_chembl_id": "CHEMBL1681619",
+      "position": "upstream_of_PPIX",
+      "direction_if_inhibited": "less_PPIX",
+      "activity_records": 3,
+      "molecules_in_chembl": 2,
+      "record_grades": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "U": 3
+      }
+    },
+    {
+      "step": 6,
+      "symbol": "CPOX",
+      "target_chembl_id": "CHEMBL1681618",
+      "position": "upstream_of_PPIX",
+      "direction_if_inhibited": "less_PPIX",
+      "activity_records": 5,
+      "molecules_in_chembl": 3,
+      "record_grades": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "U": 5
+      }
+    },
+    {
+      "step": 7,
+      "symbol": "PPOX",
+      "target_chembl_id": "CHEMBL1926488",
+      "position": "produces_PPIX",
+      "direction_if_inhibited": "less_PPIX",
+      "activity_records": 208,
+      "molecules_in_chembl": 118,
+      "record_grades": {
+        "A": 175,
+        "B": 0,
+        "C": 0,
+        "U": 33
+      }
+    },
+    {
+      "step": 8,
+      "symbol": "FECH",
+      "target_chembl_id": "CHEMBL3879831",
+      "position": "consumes_PPIX",
+      "direction_if_inhibited": "more_PPIX",
+      "activity_records": 657,
+      "molecules_in_chembl": 645,
+      "record_grades": {
+        "A": 0,
+        "B": 32,
+        "C": 211,
+        "U": 414
+      }
+    }
+  ],
+  "record_classification_rule": {
+    "A": "standard_type in ['IC50', 'Ki'] with a finite positive value in ['nM', 'uM', 'ug ml-1'], relation in ['<', '<=', '='] or absent, no data_validity_comment, and not marked inactive. Kd, binding EC50, Delta Tm, Km and kcat are excluded by the frozen definition.",
+    "B": "activity_comment in ['Active'] without a qualifying A record.",
+    "C": "activity_comment in ['Inactive', 'Not Active'].",
+    "U": "Tested but the outcome cannot be decided without inventing a numerical cutoff. Reported as grade E with tested_but_indeterminate set, never as C."
+  },
+  "per_set": {
+    "finalist": {
+      "molecules": 3,
+      "rows": 21,
+      "grades": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 21
+      },
+      "molecules_with_any_A": 0,
+      "molecules_with_any_B": 0,
+      "molecules_all_E": 3,
+      "reference_band_rows": 0,
+      "by_enzyme": {
+        "ALAD": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 3
+        },
+        "PBGD": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 3
+        },
+        "UROS": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 3
+        },
+        "UROD": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 3
+        },
+        "CPOX": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 3
+        },
+        "PPOX": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 3
+        },
+        "FECH": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 3
+        }
+      }
+    },
+    "docked": {
+      "molecules": 629,
+      "rows": 4403,
+      "grades": {
+        "A": 0,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 4403
+      },
+      "molecules_with_any_A": 0,
+      "molecules_with_any_B": 0,
+      "molecules_all_E": 629,
+      "reference_band_rows": 0,
+      "by_enzyme": {
+        "ALAD": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 629
+        },
+        "PBGD": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 629
+        },
+        "UROS": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 629
+        },
+        "UROD": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 629
+        },
+        "CPOX": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 629
+        },
+        "PPOX": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 629
+        },
+        "FECH": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 629
+        }
+      }
+    },
+    "qualified": {
+      "molecules": 25407,
+      "rows": 177849,
+      "grades": {
+        "A": 2,
+        "B": 0,
+        "C": 0,
+        "D": 0,
+        "E": 177847
+      },
+      "molecules_with_any_A": 2,
+      "molecules_with_any_B": 0,
+      "molecules_all_E": 25405,
+      "reference_band_rows": 2,
+      "by_enzyme": {
+        "ALAD": {
+          "A": 1,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 25406
+        },
+        "PBGD": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 25407
+        },
+        "UROS": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 25407
+        },
+        "UROD": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 25407
+        },
+        "CPOX": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 25407
+        },
+        "PPOX": {
+          "A": 1,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 25406
+        },
+        "FECH": {
+          "A": 0,
+          "B": 0,
+          "C": 0,
+          "D": 0,
+          "E": 25407
+        }
+      }
+    }
+  },
+  "by_direction": {
+    "less_PPIX": {
+      "A": 2,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "E": 156232
+    },
+    "more_PPIX": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "E": 26039
+    }
+  },
+  "fech_alone": {
+    "finalist": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "E": 3
+    },
+    "docked": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "E": 629
+    },
+    "qualified": {
+      "A": 0,
+      "B": 0,
+      "C": 0,
+      "D": 0,
+      "E": 25407
+    }
+  },
+  "structure_matching": {
+    "exact": "RDKit FragmentParent and Uncharger, stereochemistry ignored, canonical SMILES compared.",
+    "similarity": "Morgan fingerprint radius 2, 2048 bits, includeChirality=False, as in experiment/full_library/select_features.py.",
+    "analog_tanimoto_min": 0.7,
+    "reference_band": "0.50 <= Tc < 0.70 recorded in a separate column, never promoted to D."
+  },
+  "unmatchable_chembl_records": 3,
+  "unmatchable_record_ids": [
+    17806915,
+    17807315,
+    17902544
+  ],
+  "reading": {
+    "E": "근거 부족 · 측정 필요. 안전하다는 뜻이 아니다.",
+    "less_PPIX": "억제되면 PPIX가 줄어드는 방향이라는 라벨일 뿐, 유익의 근거가 아니다. 상류 차단은 헴 합성 자체를 굶기며 다른 포르피린증의 기전이다.",
+    "ranking": "후보 순위를 다시 계산하지 않는다. 선언된 사후 주석이다."
+  },
+  "source_sha256": {
+    "source/manifest.json": "494e8e2451dfc66ae9a4bf6063dc08a88df8799ebb177ffdd0435bd157ead9e6",
+    "decision_protocol.json": "9f660df45da85dd9f590c1644083fbcbbc7c973b2e1f9415f8b1441d4ee440cb"
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "api": "https://www.ebi.ac.uk/chembl/api/data",
+  "user_agent": "research-script/1.0",
+  "page_size": 1000,
+  "protocol_sha256": "9f660df45da85dd9f590c1644083fbcbbc7c973b2e1f9415f8b1441d4ee440cb",
+  "counts": {
+    "ALAD": {
+      "target_chembl_id": "CHEMBL3126",
+      "pref_name": "Delta-aminolevulinic acid dehydratase",
+      "activities": 58,
+      "molecules": 43,
+      "reported_total": 58
+    },
+    "PBGD": {
+      "target_chembl_id": "CHEMBL3988601",
+      "pref_name": "Porphobilinogen deaminase",
+      "activities": 404,
+      "molecules": 402,
+      "reported_total": 404
+    },
+    "UROS": {
+      "target_chembl_id": "CHEMBL4433",
+      "pref_name": "Uroporphyrinogen-III synthase",
+      "activities": 30,
+      "molecules": 15,
+      "reported_total": 30
+    },
+    "UROD": {
+      "target_chembl_id": "CHEMBL1681619",
+      "pref_name": "Uroporphyrinogen decarboxylase",
+      "activities": 3,
+      "molecules": 2,
+      "reported_total": 3
+    },
+    "CPOX": {
+      "target_chembl_id": "CHEMBL1681618",
+      "pref_name": "Oxygen-dependent coproporphyrinogen-III oxidase, mitochondrial",
+      "activities": 5,
+      "molecules": 3,
+      "reported_total": 5
+    },
+    "PPOX": {
+      "target_chembl_id": "CHEMBL1926488",
+      "pref_name": "Protoporphyrinogen oxidase",
+      "activities": 208,
+      "molecules": 118,
+      "reported_total": 208
+    },
+    "FECH": {
+      "target_chembl_id": "CHEMBL3879831",
+      "pref_name": "Ferrochelatase, mitochondrial",
+      "activities": 657,
+      "molecules": 645,
+      "reported_total": 657
+    }
+  },
+  "files": [
+    {
+      "file": "target_CHEMBL3126.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL3126.json",
+      "bytes": 5607,
+      "sha256": "ef9ca047aeb9476079c435d796e00ba9a404186dab29c48dce354fcca7ba860a",
+      "retrieved_utc": "2026-12-06T00:54:28Z"
+    },
+    {
+      "file": "activity_CHEMBL3126_00000.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL3126&limit=1000&offset=0",
+      "bytes": 83698,
+      "sha256": "41524eb14643a48c021bb0d83b9683d688c9a8688142a34f8eefbda1a2131207",
+      "retrieved_utc": "2026-12-06T00:54:32Z"
+    },
+    {
+      "file": "target_CHEMBL3988601.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL3988601.json",
+      "bytes": 5493,
+      "sha256": "ef0030ee2a87d11a5f80169d597b6984271c9abdae048a046e3f09dbe22451e8",
+      "retrieved_utc": "2026-12-06T00:54:33Z"
+    },
+    {
+      "file": "activity_CHEMBL3988601_00000.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL3988601&limit=1000&offset=0",
+      "bytes": 573816,
+      "sha256": "d68d38ef157a9179ce9083bf990080317c7292c049ded2b8cf23156e534db9f9",
+      "retrieved_utc": "2026-12-06T00:54:39Z"
+    },
+    {
+      "file": "target_CHEMBL4433.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL4433.json",
+      "bytes": 4018,
+      "sha256": "d88712e277b4f73636920f90e4a2a9fbe7bafac8f5d1dfc85db4b0f97a128176",
+      "retrieved_utc": "2026-12-06T00:54:42Z"
+    },
+    {
+      "file": "activity_CHEMBL4433_00000.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL4433&limit=1000&offset=0",
+      "bytes": 44550,
+      "sha256": "4d9fbe7ac55fb2a8f5c07db3eb5c7e540a25d6b14836e4c454cab4e3dc22010b",
+      "retrieved_utc": "2026-12-06T00:54:45Z"
+    },
+    {
+      "file": "target_CHEMBL1681619.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL1681619.json",
+      "bytes": 6527,
+      "sha256": "113902332a4cd4a14d12d421423c1910656a93f75138e358354100d25388b479",
+      "retrieved_utc": "2026-12-06T00:54:47Z"
+    },
+    {
+      "file": "activity_CHEMBL1681619_00000.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL1681619&limit=1000&offset=0",
+      "bytes": 5546,
+      "sha256": "6113c93717c91b0335b59d644c5d259fe18451e38d956251ad4e60da03789e90",
+      "retrieved_utc": "2026-12-06T00:54:51Z"
+    },
+    {
+      "file": "target_CHEMBL1681618.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL1681618.json",
+      "bytes": 4721,
+      "sha256": "b3ed3500207103bfe6922de11f6b4e6b94ede1324513f81cbc8df4b6c689c1b4",
+      "retrieved_utc": "2026-12-06T00:54:52Z"
+    },
+    {
+      "file": "activity_CHEMBL1681618_00000.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL1681618&limit=1000&offset=0",
+      "bytes": 7581,
+      "sha256": "9daf80a624193af58056f44e039a2ef776c038c079f5f502e6f5b155f0cad4d4",
+      "retrieved_utc": "2026-12-06T00:54:54Z"
+    },
+    {
+      "file": "target_CHEMBL1926488.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL1926488.json",
+      "bytes": 3999,
+      "sha256": "32e6683bf7d9ec8cf893a0c7c9670041bc8881249a117ea151b5f19df95b9822",
+      "retrieved_utc": "2026-12-06T00:54:56Z"
+    },
+    {
+      "file": "activity_CHEMBL1926488_00000.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL1926488&limit=1000&offset=0",
+      "bytes": 315794,
+      "sha256": "a78a1ab92566ddaad77e62e446cebd8830efabd3cf6ce9bcda9e2513b81e2245",
+      "retrieved_utc": "2026-12-06T00:55:01Z"
+    },
+    {
+      "file": "target_CHEMBL3879831.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/target/CHEMBL3879831.json",
+      "bytes": 7948,
+      "sha256": "a2a16d0e504786c6aed835ebf5dd857042905e5bcab062566bf261e9794266e5",
+      "retrieved_utc": "2026-12-06T00:55:03Z"
+    },
+    {
+      "file": "activity_CHEMBL3879831_00000.json",
+      "url": "https://www.ebi.ac.uk/chembl/api/data/activity.json?target_chembl_id=CHEMBL3879831&limit=1000&offset=0",
+      "bytes": 1003972,
+      "sha256": "eae897cb643f8835600849b00a237002eeb980ae736ac33335cdcb46f2708c63",
+      "retrieved_utc": "2026-12-06T00:55:15Z"
+    }
+  ]
+}

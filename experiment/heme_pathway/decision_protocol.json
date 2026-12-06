@@ -1,0 +1,167 @@
+{
+  "recorded_utc": "2026-12-06T00:54:03Z",
+  "status": "frozen_before_retrieving_or_inspecting_pathway_assay_records",
+  "question": "Do the selected human GlyT1 candidates have evidence of unintended inhibition anywhere in human haem biosynthesis, and does the direction of concern depend on where in the pathway the enzyme sits?",
+  "why_direction_matters": "EPP accumulates protoporphyrin IX because ferrochelatase, the last step, is deficient. Inhibiting FECH would add to that accumulation. Every enzyme upstream of PPIX instead feeds its production, so inhibiting one of those would lower PPIX. The same off-target finding therefore points in opposite directions depending on the enzyme, and the direction is fixed here before any record is read.",
+  "direction_is_not_a_benefit_claim": "A less_PPIX direction is not a claim of therapeutic benefit. Upstream blockade also starves haem synthesis and is the mechanism of other porphyrias. The label states which way PPIX would move, not whether that is good for a patient.",
+  "prior_knowledge": "Target ChEMBL IDs and species were resolved by name search before this file was written. No activity, assay or molecule record for any of these targets was retrieved or inspected.",
+  "pathway": [
+    {
+      "step": 2,
+      "symbol": "ALAD",
+      "target_chembl_id": "CHEMBL3126",
+      "name": "Delta-aminolevulinic acid dehydratase",
+      "position": "upstream_of_PPIX",
+      "direction_if_inhibited": "less_PPIX"
+    },
+    {
+      "step": 3,
+      "symbol": "PBGD",
+      "target_chembl_id": "CHEMBL3988601",
+      "name": "Porphobilinogen deaminase",
+      "position": "upstream_of_PPIX",
+      "direction_if_inhibited": "less_PPIX"
+    },
+    {
+      "step": 4,
+      "symbol": "UROS",
+      "target_chembl_id": "CHEMBL4433",
+      "name": "Uroporphyrinogen-III synthase",
+      "position": "upstream_of_PPIX",
+      "direction_if_inhibited": "less_PPIX"
+    },
+    {
+      "step": 5,
+      "symbol": "UROD",
+      "target_chembl_id": "CHEMBL1681619",
+      "name": "Uroporphyrinogen decarboxylase",
+      "position": "upstream_of_PPIX",
+      "direction_if_inhibited": "less_PPIX"
+    },
+    {
+      "step": 6,
+      "symbol": "CPOX",
+      "target_chembl_id": "CHEMBL1681618",
+      "name": "Oxygen-dependent coproporphyrinogen-III oxidase, mitochondrial",
+      "position": "upstream_of_PPIX",
+      "direction_if_inhibited": "less_PPIX"
+    },
+    {
+      "step": 7,
+      "symbol": "PPOX",
+      "target_chembl_id": "CHEMBL1926488",
+      "name": "Protoporphyrinogen oxidase",
+      "position": "produces_PPIX",
+      "direction_if_inhibited": "less_PPIX"
+    },
+    {
+      "step": 8,
+      "symbol": "FECH",
+      "target_chembl_id": "CHEMBL3879831",
+      "name": "Ferrochelatase, mitochondrial",
+      "position": "consumes_PPIX",
+      "direction_if_inhibited": "more_PPIX"
+    }
+  ],
+  "fech_already_checked": {
+    "folder": "experiment/fech_offtarget",
+    "note": "FECH was checked separately against PubChem AID 1671448 and ChEMBL CHEMBL3879831. Its ChEMBL records are re-acquired here for one consistent pathway table; the earlier result stands on its own protocol."
+  },
+  "sources": [
+    {
+      "provider": "ChEMBL",
+      "target_chembl_id": "CHEMBL3126",
+      "symbol": "ALAD",
+      "scope": "Target metadata and all paginated activity records for this exact target; assay and molecule metadata as needed. Verify target identity and Homo sapiens before interpretation."
+    },
+    {
+      "provider": "ChEMBL",
+      "target_chembl_id": "CHEMBL3988601",
+      "symbol": "PBGD",
+      "scope": "Target metadata and all paginated activity records for this exact target; assay and molecule metadata as needed. Verify target identity and Homo sapiens before interpretation."
+    },
+    {
+      "provider": "ChEMBL",
+      "target_chembl_id": "CHEMBL4433",
+      "symbol": "UROS",
+      "scope": "Target metadata and all paginated activity records for this exact target; assay and molecule metadata as needed. Verify target identity and Homo sapiens before interpretation."
+    },
+    {
+      "provider": "ChEMBL",
+      "target_chembl_id": "CHEMBL1681619",
+      "symbol": "UROD",
+      "scope": "Target metadata and all paginated activity records for this exact target; assay and molecule metadata as needed. Verify target identity and Homo sapiens before interpretation."
+    },
+    {
+      "provider": "ChEMBL",
+      "target_chembl_id": "CHEMBL1681618",
+      "symbol": "CPOX",
+      "scope": "Target metadata and all paginated activity records for this exact target; assay and molecule metadata as needed. Verify target identity and Homo sapiens before interpretation."
+    },
+    {
+      "provider": "ChEMBL",
+      "target_chembl_id": "CHEMBL1926488",
+      "symbol": "PPOX",
+      "scope": "Target metadata and all paginated activity records for this exact target; assay and molecule metadata as needed. Verify target identity and Homo sapiens before interpretation."
+    },
+    {
+      "provider": "ChEMBL",
+      "target_chembl_id": "CHEMBL3879831",
+      "symbol": "FECH",
+      "scope": "Target metadata and all paginated activity records for this exact target; assay and molecule metadata as needed. Verify target identity and Homo sapiens before interpretation."
+    }
+  ],
+  "preservation": "Record UTC retrieval time, request URL, SHA-256 and size for every retained response and keep its bytes as received. Identify incomplete acquisitions and unmapped structures. Do not present unavailable data as negative evidence.",
+  "sets": {
+    "finalist": {
+      "n": 3,
+      "ids": [
+        "CHEMBL3717903",
+        "CHEMBL4575765",
+        "CHEMBL4931612"
+      ],
+      "ids_sha256": "a93b6dbe6596ac8d84fedd6a80241e5c2575f8d61379210c8b07b8e4cf933529"
+    },
+    "docked": {
+      "n": 629,
+      "ids_sha256": "7e8d1f7509f41b064582345988bca7196e372616b8a3b545de3c24635605392c",
+      "selector": "Union jobs[].id from experiment/docking_8wfj*/**/gnina_runs.json intersect qualified.csv.gz"
+    },
+    "qualified": {
+      "n": 25407,
+      "ids_sha256": "6e99fb9b39c3d3f8e99a791eb6128ad3f445bbf765660673d6cfa8e529be3c04",
+      "selector": "all unique molecule_id in the parent comparison table"
+    }
+  },
+  "id_hash_format": "UTF-8, lexicographically sorted IDs, LF-delimited, trailing LF. Sets overlap; emit one row per (set, molecule_id, enzyme) and never sum sets.",
+  "structure_matching": {
+    "exact": "RDKit FragmentParent and Uncharger, stereochemistry ignored, canonical SMILES compared.",
+    "similarity": "Morgan fingerprint radius 2, 2048 bits, includeChirality=False, as in experiment/full_library/select_features.py.",
+    "analog_tanimoto_min": 0.7,
+    "reference_band": "0.50 <= Tc < 0.70 recorded in a separate column, never promoted to D."
+  },
+  "grades": {
+    "A": "동일 모분자에 농도별 재시험으로 확인된 억제. 기능적 억제 IC50 또는 Ki의 유한한 양성값, 또는 문서화된 농도-반응 확인. 결합 Kd, 결합 EC50, 단일 농도 신호는 여기에 들어가지 않는다.",
+    "B": "동일 모분자에 단일 농도 1차 스크리닝 양성만 있음.",
+    "C": "동일 모분자가 해당 시험에서 비활성으로 명시됨.",
+    "D": "동일 모분자 없음. Tanimoto >= 0.70인 유사체에 A 또는 B 기록이 있음.",
+    "E": "위 어디에도 해당 없음. 근거 부족 · 측정 필요."
+  },
+  "reporting": "Report grade counts per set and per enzyme, with the frozen direction label attached to each enzyme. Report the pathway total as well as FECH alone.",
+  "use_of_result": "Declared off-target annotation. The frozen screening protocol's candidate ranking is not recomputed. A grade A finding is attached as an annotation beside the original rank, never as a new rank.",
+  "prohibitions": [
+    "Changing the 0.70 analogue threshold after reading any record.",
+    "Merging grades A and B.",
+    "Recomputing the candidate ranking.",
+    "Widening the molecule sets because intersections are small.",
+    "Reading grade E as 'no problem'. E means untested, not safe.",
+    "Reading a less_PPIX direction as evidence of benefit."
+  ],
+  "inputs_sha256": {
+    "experiment/selection_audit/finalist_decisions.csv": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
+    "experiment/selection_audit/whole_library_model_comparison/parents.csv.gz": "b09e9bad2171e922efc02bf74e49b7e142dad8e210bc5d7ece87a01befd8d6a5",
+    "experiment/full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "experiment/full_library/select_features.py": "0b4ac3761e68a65d2a0cb7ed776cba0dacdfe5552fa884cdebc1000664e86816",
+    "experiment/fech_offtarget/decision_protocol.json": "ff05b58bceebf2ecf8a2c2d24f253d63fb173db873329586c5381ce1606b5570"
+  }
+}
