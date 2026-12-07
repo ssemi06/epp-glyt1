@@ -1,0 +1,239 @@
+{
+  "question": "Gate by gate, what did each pre-docking filter actually remove, and does the project's own held-out data support the thresholds that were used?",
+  "status": "declared_post_hoc_audit_of_a_frozen_screen_no_reranking",
+  "thresholds_read_from": "experiment/screening/protocol.json (frozen before external predictions)",
+  "frozen_thresholds": {
+    "min_predicted_pIC50": 6.5,
+    "max_bitopertin_similarity": 0.45,
+    "min_nearest_train_similarity": 0.3,
+    "max_mw_da": 550.0,
+    "logP": [
+      -1.0,
+      5.0
+    ],
+    "max_tpsa_A2": 140.0,
+    "min_esol_logS_mol_L": -5.0,
+    "max_representatives": 3
+  },
+  "sequential_stages": [
+    {
+      "stage": "predicted_activity",
+      "input": 2595427,
+      "output": 2528376,
+      "removed": 67051,
+      "removed_fraction_of_input": 0.025834284686103673,
+      "scaffolds_before": 843630,
+      "scaffolds_after": 817681
+    },
+    {
+      "stage": "bitopertin_dissimilarity",
+      "input": 2528376,
+      "output": 2528290,
+      "removed": 86,
+      "removed_fraction_of_input": 3.401392830813139e-05,
+      "scaffolds_before": 817681,
+      "scaffolds_after": 817679
+    },
+    {
+      "stage": "nearest_train_support",
+      "input": 2528290,
+      "output": 51247,
+      "removed": 2477043,
+      "removed_fraction_of_input": 0.9797305688825253,
+      "scaffolds_before": 817679,
+      "scaffolds_after": 24479
+    },
+    {
+      "stage": "physicochemical",
+      "input": 51247,
+      "output": 24962,
+      "removed": 26285,
+      "removed_fraction_of_input": 0.5129080726676684,
+      "scaffolds_before": 24479,
+      "scaffolds_after": 11891
+    },
+    {
+      "stage": "ro5_pass",
+      "input": 24962,
+      "output": 24962,
+      "removed": 0,
+      "removed_fraction_of_input": 0.0,
+      "scaffolds_before": 11891,
+      "scaffolds_after": 11891
+    },
+    {
+      "stage": "ro5_cap3",
+      "input": 24962,
+      "output": 16697,
+      "removed": 8265,
+      "removed_fraction_of_input": 0.33110327698101116,
+      "scaffolds_before": 11891,
+      "scaffolds_after": 11891
+    }
+  ],
+  "gate_unique_contribution": [
+    {
+      "gate": "activity",
+      "input_parents": 2595427,
+      "final_parents": 24962,
+      "original_first_fail": 67051,
+      "first_fail_min": 1116,
+      "first_fail_max": 67051,
+      "sole_failure": 1116,
+      "sole_fraction_of_library": 0.00042998705030039373,
+      "attribution_range": 65935
+    },
+    {
+      "gate": "reference",
+      "input_parents": 2595427,
+      "final_parents": 24962,
+      "original_first_fail": 86,
+      "first_fail_min": 6,
+      "first_fail_max": 86,
+      "sole_failure": 6,
+      "sole_fraction_of_library": 2.3117583349483532e-06,
+      "attribution_range": 80
+    },
+    {
+      "gate": "train_support",
+      "input_parents": 2595427,
+      "final_parents": 24962,
+      "original_first_fail": 2477043,
+      "first_fail_min": 1040190,
+      "first_fail_max": 2541527,
+      "sole_failure": 1040190,
+      "sole_fraction_of_library": 0.4007779837383213,
+      "attribution_range": 1501337
+    },
+    {
+      "gate": "properties",
+      "input_parents": 2595427,
+      "final_parents": 24962,
+      "original_first_fail": 26285,
+      "first_fail_min": 26285,
+      "first_fail_max": 1504727,
+      "sole_failure": 26285,
+      "sole_fraction_of_library": 0.010127427972352911,
+      "attribution_range": 1478442
+    }
+  ],
+  "order_dependence": "A sequential funnel attributes every rejection to whichever gate comes first. Across all 24 orders of the four molecular gates the survivor set is identical, but the count credited to a single gate moves by as much as the attribution_range column shows. Only sole_failure - the parents that no other gate would have caught - is order-free.",
+  "applicability_domain": {
+    "reference_set": "the 213 training-split parents, Morgan r=2 / 2048 bits / achiral",
+    "loo_nearest_neighbour_percentiles": {
+      "p1": 0.5924137931034483,
+      "p5": 0.6311627906976744,
+      "p10": 0.6896551724137931,
+      "p25": 0.7391304347826086,
+      "p50": 0.8142857142857143,
+      "p75": 0.8615384615384616,
+      "p95": 1.0
+    },
+    "training_parents_below_gate": 0.0,
+    "note": "A data-derived domain threshold is normally taken from the training set's own leave-one-out nearest-neighbour distances. Reporting where 0.30 falls on that distribution says whether the frozen value was strict, permissive or arbitrary."
+  },
+  "heldout_error_vs_similarity": {
+    "n": 92,
+    "similarity_range": [
+      0.2441860465116279,
+      0.9636363636363636
+    ],
+    "primary_comparison": {
+      "below_gate": {
+        "n": 1,
+        "TrainMedian": {
+          "MAE": 1.7269987279999999,
+          "lo95": 1.7269987279999999,
+          "hi95": 1.7269987279999999
+        },
+        "RandomForest": {
+          "MAE": 1.524662814267777,
+          "lo95": 1.524662814267777,
+          "hi95": 1.524662814267777
+        },
+        "Chemprop": {
+          "MAE": 1.3935365821909373,
+          "lo95": 1.3935365821909373,
+          "hi95": 1.3935365821909373
+        }
+      },
+      "at_or_above_gate": {
+        "n": 91,
+        "TrainMedian": {
+          "MAE": 1.209625989142857,
+          "lo95": 1.061338977711264,
+          "hi95": 1.3531391127321426
+        },
+        "RandomForest": {
+          "MAE": 0.8741597090301795,
+          "lo95": 0.7637204941324509,
+          "hi95": 0.9898173011547077
+        },
+        "Chemprop": {
+          "MAE": 0.9194074288996641,
+          "lo95": 0.8097919179680022,
+          "hi95": 1.0347434936456947
+        }
+      }
+    },
+    "secondary_bands": [
+      {
+        "band": "[0.0, 0.2)",
+        "n": 0,
+        "TrainMedian": null,
+        "RandomForest": null,
+        "Chemprop": null
+      },
+      {
+        "band": "[0.2, 0.3)",
+        "n": 1,
+        "TrainMedian": 1.7269987279999999,
+        "RandomForest": 1.524662814267777,
+        "Chemprop": 1.3935365821909373
+      },
+      {
+        "band": "[0.3, 0.4)",
+        "n": 5,
+        "TrainMedian": 1.8910160212,
+        "RandomForest": 1.0027147390643,
+        "Chemprop": 0.903476174786127
+      },
+      {
+        "band": "[0.4, 0.5)",
+        "n": 6,
+        "TrainMedian": 2.2730658999999998,
+        "RandomForest": 1.1838753445785648,
+        "Chemprop": 1.0139144983287787
+      },
+      {
+        "band": "[0.5, 1.0]",
+        "n": 80,
+        "TrainMedian": 1.087281118825,
+        "RandomForest": 0.842896346986918,
+        "Chemprop": 0.9133151020745766
+      }
+    ],
+    "correlation": {
+      "TrainMedian": {
+        "spearman": -0.2573043753340331,
+        "pearson": -0.35447491093714145
+      },
+      "RandomForest": {
+        "spearman": -0.06805001652270884,
+        "pearson": -0.07512057603508356
+      },
+      "Chemprop": {
+        "spearman": 0.09002947825801638,
+        "pearson": 0.052405885720031485
+      }
+    },
+    "reading": "The gate claims that predictions below 0.30 are not worth keeping. The direct test is whether held-out error is actually larger below 0.30. Held-out molecules are few, so intervals are wide and that width is part of the answer."
+  },
+  "source_sha256": {
+    "experiment/screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+    "experiment/scaffold_quota/screening_funnel.csv": "76ac948fdf3cb01b7ba884915678ba6bd35a63658b7b1ba6798cdd56325db553",
+    "experiment/filter_ablation/order_summary.csv": "610c02a1d9edc12c615d5c35780eaffdeb5a7812290215404fa5099045fee7cf",
+    "experiment/model_results/predictions.csv": "ddbf3388e2de2b65ced815182891ca1e6586a7722ef594f5bd0a3ffaf7051531",
+    "experiment/model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b"
+  }
+}
