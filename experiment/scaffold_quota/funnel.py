@@ -86,7 +86,16 @@ def main():
         writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
-    draw((rows, labels, selected), output=HERE)
+    with (HERE.parent / "selection_audit/admet_finalists.csv").open(encoding="utf-8-sig",
+                                                                    newline="") as stream:
+        fixed = sorted((r for r in csv.DictReader(stream) if r["scenario"] == "fixed"),
+                       key=lambda r: int(r["panel_rank"]))
+    if len(fixed) != 3:
+        raise ValueError("Expected three fixed-ADMET finalists")
+    notes = ["Lipinski 단계는 앞 단계의 분자량·지용성 조건에 이미 포함되어 따로 제거하는 분자가 없다.",
+             "보고서의 최종 후보 3개(" + " · ".join(r["molecule_id"] for r in fixed) +
+             ")는 같은 통과 모분자에서 갈라지는 고정 ADMET 갈래에서 나온다."]
+    draw((rows, labels, selected), output=HERE, footnotes=notes)
 
 
 if __name__ == "__main__":

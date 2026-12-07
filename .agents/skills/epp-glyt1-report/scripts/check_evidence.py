@@ -324,6 +324,45 @@ def frozen(exp, folder, expected_sha):
     return json.loads((exp / folder / "summary.json").read_text(encoding="utf-8"))
 
 
+def gate_audit(exp):
+    """3절 — 어느 기준이 실제로 걸렀는지와 그 문턱이 자료로 지지되는지."""
+    audit = json.loads((exp / "gate_justification/summary.json").read_text(encoding="utf-8"))
+    stages = {row["stage"]: row for row in audit["sequential_stages"]}
+    unique = {row["gate"]: row for row in audit["gate_unique_contribution"]}
+    domain = audit["applicability_domain"]
+    gate = audit["frozen_thresholds"]["min_nearest_train_similarity"]
+    p5 = domain["loo_nearest_neighbour_percentiles"]["p5"]
+
+    require(stages["ro5_pass"]["removed"] == 0,
+            "Lipinski 단계는 아무것도 제거하지 않아야 한다 (물성 단계에 포함됨)")
+    require(stages["nearest_train_support"]["removed_fraction_of_input"] > 0.97,
+            "학습 유사도 하한이 입력의 97% 이상을 제거해야 한다")
+    require(unique["reference"]["sole_failure"] < unique["train_support"]["sole_failure"],
+            "비토퍼틴 조건의 고유 기여는 학습 유사도 하한보다 훨씬 작아야 한다")
+    require(domain["training_parents_below_gate"] == 0.0,
+            "학습 분자 중 하한 미만은 0%여야 한다")
+    require(p5 > gate * 2, "자료에서 유도한 하한이 우리 값의 두 배를 넘어야 한다")
+
+    lines = [f"단계별 제거 · 활성 {stages['predicted_activity']['removed']:,} "
+             f"({stages['predicted_activity']['removed_fraction_of_input'] * 100:.2f}%) · "
+             f"비토퍼틴 {stages['bitopertin_dissimilarity']['removed']:,} · "
+             f"학습 유사도 {stages['nearest_train_support']['removed']:,} "
+             f"({stages['nearest_train_support']['removed_fraction_of_input'] * 100:.2f}%) · "
+             f"물성 {stages['physicochemical']['removed']:,} · "
+             f"Lipinski {stages['ro5_pass']['removed']} (별도 효과 없음) · "
+             f"골격 상한 {stages['ro5_cap3']['removed']:,}"]
+    for name, label in (("train_support", "학습 유사도"), ("properties", "물성"),
+                        ("activity", "활성"), ("reference", "비토퍼틴")):
+        row = unique[name]
+        lines.append(f"고유 기여 · {label} {row['sole_failure']:,}개 "
+                     f"(모집단의 {row['sole_fraction_of_library'] * 100:.4f}%) · "
+                     f"순서에 따른 귀속 범위 {row['first_fail_min']:,}~{row['first_fail_max']:,}")
+    lines.append(f"적용 범위 · 학습 213개 LOO 최근접 5백분위 {p5:.3f} 대 우리 하한 {gate:.2f} · "
+                 f"학습 분자 중 하한 미만 {domain['training_parents_below_gate'] * 100:.0f}% · "
+                 f"자료에서 유도했다면 최종 후보 3개(0.306~0.329)는 모두 탈락")
+    return lines
+
+
 def limits(exp):
     """8절 — 방법의 한계를 자기 자료로 잰 네 점검."""
     lines = []
@@ -471,6 +510,7 @@ def main():
         output += seed_comparison(exp)
         output += docking(exp)
         output += docked_total(exp)
+        output += gate_audit(exp)
         output += limits(exp)
         output += disease_context(exp)
     except (OSError, ValueError, KeyError, csv.Error, ArithmeticError, EOFError) as error:

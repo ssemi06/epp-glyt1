@@ -59,7 +59,7 @@ def load_figure_data():
     return rows, labels, candidates
 
 
-def draw(data=None, output=OUTPUT, *, labeled_w13=False):
+def draw(data=None, output=OUTPUT, *, labeled_w13=False, footnotes=()):
     rows, labels, candidates = load_figure_data() if data is None else data
     counts = [int(row["count"]) for row in rows]
     scaffolds = [int(row["scaffold_groups"]) if row["scaffold_groups"] else None for row in rows]
@@ -67,14 +67,15 @@ def draw(data=None, output=OUTPUT, *, labeled_w13=False):
     title = ("ChEMBL 37 전수 탐색과 GlyT1 활성 우선 후보 선발" if labeled_w13
              else "ChEMBL 37 전수 탐색에서 GlyT1 후보 선발까지")
     plt.rcParams.update({"font.family": korean_font(), "text.color": INK, "pdf.fonttype": 42})
-    fig, ax = plt.subplots(figsize=(9.5, 7.2))
+    fig, ax = plt.subplots(figsize=(9.5, 8.0))
     fig.subplots_adjust(left=0, right=1, bottom=0, top=1)
     ax.set(xlim=(0, 1), ylim=(0, 1))
     ax.axis("off")
-    left, right = 0.036, 0.965
-    plot_left, plot_right = 0.381, 0.643
-    count_col, unit_col = 0.774, 0.800
-    first_y, last_y = 0.779, 0.235
+    left, right = 0.030, 0.968
+    plot_left, plot_right = 0.330, 0.585
+    count_col, unit_col = 0.700, 0.716
+    drop_col = 0.830
+    first_y, last_y = 0.800, 0.300
     gap = (first_y - last_y) / (len(rows) - 1)
     heights = [first_y - i * gap for i in range(len(rows))]
 
@@ -87,22 +88,23 @@ def draw(data=None, output=OUTPUT, *, labeled_w13=False):
     def scale(value):
         return plot_left + (plot_right - plot_left) * math.log10(value) / x_span
 
-    label(left, 0.950, title, 20, weight="bold")
+    label(left, 0.957, title, 20, weight="bold")
     by_stage = {row["stage"]: row for row in rows}
     scored = int(by_stage["both_models_scored"]["scaffold_groups"])
     qualified = by_stage["physicochemical"]
-    label(left, 0.895, f"점수화한 분자의 골격은 {scored:,}개다. 통과 골격 "
+    label(left, 0.906, f"점수화한 분자의 골격은 {scored:,}개다. 통과 골격 "
           f"{int(qualified['scaffold_groups']):,}개 중 {int(qualified['scaffold_groups_absent_from_train']):,}개는 학습 세트에 없었다.",
           12.4, MUTED)
-    header_y = 0.836
+    header_y = 0.858
     label(left, header_y, "선별 단계", 11.1, weight="bold")
     label((plot_left + plot_right) / 2, header_y, "잔여 규모 · 로그 눈금", 10.3, MUTED, align="center")
     label(count_col, header_y, "잔여 수", 11.1, BLUE, "bold", "right")
     label(unit_col, header_y, "단위", 10.5, MUTED)
+    label(drop_col, header_y, "제거율", 10.6, MUTED, "bold", "right")
     label(right, header_y, "고유 골격 수", 11.1, TEAL, "bold", "right")
-    ax.scatter(count_col - 0.068, header_y, s=13, color=BLUE)
-    ax.scatter(right - 0.105, header_y, s=34, marker="s", facecolor="white", edgecolor=TEAL, linewidth=1.1)
-    ax.plot([left, right], [0.812] * 2, color=RULE, linewidth=0.9)
+    ax.scatter(count_col - 0.062, header_y, s=13, color=BLUE)
+    ax.scatter(right - 0.118, header_y, s=34, marker="s", facecolor="white", edgecolor=TEAL, linewidth=1.1)
+    ax.plot([left, right], [0.833] * 2, color=RULE, linewidth=0.9)
 
     ax.add_patch(Rectangle((left - 0.009, last_y - gap * 0.48),
                            right - left + 0.019, gap * 0.96,
@@ -114,7 +116,7 @@ def draw(data=None, output=OUTPUT, *, labeled_w13=False):
         x = scale(tick)
         ax.plot([x, x], [last_y - gap * 0.42, first_y + gap * 0.42],
                 color=RULE, linewidth=0.65, linestyle=(0, (2, 3)), zorder=1)
-        label(x, 0.193, text, 8.9, MUTED, align="center")
+        label(x, 0.258, text, 8.9, MUTED, align="center")
 
     ax.plot([scale(n) for n in counts], heights, color=BLUE, linewidth=1.4, zorder=2)
     ax.plot([scale(n) if n is not None else math.nan for n in scaffolds], heights,
@@ -124,19 +126,32 @@ def draw(data=None, output=OUTPUT, *, labeled_w13=False):
         label(left, y, labels[row["stage"]], 11.4, weight=weight)
         label(count_col, y, f"{count:,}", 11.7, BLUE, weight, "right")
         label(unit_col, y, unit_labels[row["unit"]], 10.2, MUTED)
+        if i == 0:
+            label(drop_col, y, "—", 10.6, MUTED, align="right")
+        else:
+            removed = counts[i - 1] - count
+            share = removed / counts[i - 1]
+            text = "0 (없음)" if removed == 0 else (
+                "<0.01%" if share < 0.0001 else f"{share * 100:.2f}%")
+            label(drop_col, y, text, 10.6, MUTED if removed == 0 else INK, weight, "right")
         label(right, y, "—" if scaffold is None else f"{scaffold:,}", 11.7, TEAL, weight, "right")
         if scaffold is not None:
             ax.scatter(scale(scaffold), y, s=34, marker="s", facecolor="white",
                        edgecolor=TEAL, linewidth=1.1, zorder=3)
         ax.scatter(scale(count), y, s=13, color=BLUE, zorder=4)
 
-    label(left, 0.137, "활성 우선 세 후보" if labeled_w13 else "최종 후보", 11.6, weight="bold")
-    label(0.215 if labeled_w13 else 0.154, 0.137, "   ·   ".join(row["molecule_id"] for row in candidates),
-          12.2, weight="bold")
-    label(left, 0.073, "모분자는 입체화학·동위원소를 구분하지 않는 연결성으로 묶었다. "
-          "무고리 분자는 하나의 Murcko 골격 그룹에 포함했다.", 9.7, MUTED)
-    label(left, 0.037, "—는 구조식 누락 또는 처리 실패로 해당 단계 전체의 골격 수를 확정할 수 없음을 뜻한다.",
-          9.7, MUTED)
+    caption = "활성 우선 세 후보" if labeled_w13 or "ro5_pass" in by_stage else "최종 후보"
+    label(left, 0.215, caption, 11.6, weight="bold")
+    label(left + 0.012 * len(caption) + 0.030, 0.215,
+          "   ·   ".join(row["molecule_id"] for row in candidates), 12.2, weight="bold")
+    notes = ["단계별 수는 이 적용 순서에서의 값이다. 순서를 바꾸면 각 단계에 귀속되는 수가 달라지고 "
+             "통과 집합은 같다.",
+             "모분자는 입체화학·동위원소를 구분하지 않는 연결성으로 묶었고, 무고리 분자는 하나의 "
+             "Murcko 골격 그룹에 포함했다.",
+             "—는 구조식 누락 또는 처리 실패로 해당 단계 전체의 골격 수를 확정할 수 없음을 뜻한다."]
+    notes.extend(footnotes)
+    for offset, note in enumerate(notes):
+        label(left, 0.168 - offset * 0.032, note, 9.4, MUTED)
     output.mkdir(exist_ok=True)
     target = output / ("screening_funnel_labeled" if labeled_w13 else "screening_funnel")
     fig.savefig(target.with_suffix(".png"), dpi=300, facecolor="white")
