@@ -1,0 +1,24 @@
+{
+  "id": "f2afbab0-60cb-462e-bb1f-59eb662cb207",
+  "created": 1796651348,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 7398,
+    "completion_tokens": 474,
+    "total_tokens": 7872,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"7. 도킹 검증과 후속 확대\",\n  \"paragraphs\": [\n    \"두 GlyT1 구조에서 도킹 검증을 수행했다. 9J8D에서는 실측 강·약 대조군 6개와 별도의 예비 후보 5개를 도킹했고, 8WFJ에서는 원래 리간드의 RMSD가 1.52 Å, 실측 대조군 4개의 강·약 AUROC가 0.50으로 기준 미달이었다. 이에 따라 8WFJ의 F-1 단계에서 예정된 후보 도킹을 시작하지 않고 종료했으며, 이후 다른 질문으로 탐색을 확대했다(표 3).\",\n    \"첫 67개 분자는 RF 1위 예측 IC₅₀의 2배 이내에 들었고 24개 골격을 포함했으나, 미선정 분자의 1.43%에만 Tc≥0.50 이웃이 있었다. 미선정 분자의 절반에 대표를 제공하려고 512개를 추가해 총 579개를 준비했고, 실제 대표율은 50.02%였다. 구조 대표와 활성 회수의 구별은 Lyu 등[8]의 논의와 연결된다(표 3).\",\n    \"579개 밖의 고정 ADMET 최종 3개, 네 선발안에서 신규 7개, RF와 Chemprop 순위가 엇갈린 40개를 더해 고유합 629개를 구성했다. 마지막 40개 중 사전 포켓 기준을 통과한 분자는 35/40(87.5%)였고, 보관해둔 자세의 같은 기준을 사후 대조한 결과는 459/589(77.9%)였다(표 3).\",\n    \"별도 동일 실험 183쌍에서 순위가 엇갈린 76쌍 중 RF가 40개, Chemprop이 36개였다. CHEMBL4575765와 CHEMBL4545680의 GlyT1 흡수 실측값은 확인되지 않았으며, 두 후보의 사람 GlyT1 및 GlyT2 흡수 IC₅₀는 후속으로 측정될 것이다(표 3).\"\n  ],\n  \"captions\": [\n    \"표 3. 두 GlyT1 구조의 기준 자세 오차와 강약 대조군 판별력, 각 검증 단계의 후보 도킹 수\"\n  ]\n}",
+  "request_sha256": "ec86f3cf2a65fefc93349f3d87a1c55ad2cc5b73af1fa16a8112eb770f55d83d"
+}

@@ -510,6 +510,11 @@ def make_request(feedback):
             [{"figure": {"path": "experiment/recovery_by_distance/recovery_by_distance.png", "max_height_mm": 94,
                          "source": ["experiment/recovery_by_distance/recovery_by_distance.csv",
                                     "experiment/independent_glyt1_boundary/summary.json"]}},
+             {"figure": {"path": "experiment/chemprop_replication/chemprop_replication.png",
+                         "width_mm": 174, "page_break_before": True,
+                         "source": ["experiment/chemprop_replication/null_comparison.csv",
+                                    "experiment/chemprop_replication/curve_summary.csv",
+                                    "experiment/chemprop_replication/posthoc_baselines.json"]}},
              {"table": {"headers": ["실측 자료", "학습 유사도", "모분자 수", "RF MAE", "Chemprop MAE"],
                         "rows": boundary_rows, "source": boundary_sources}}],
             [{"figure": {"path": "experiment/heme_pathway/heme_pathway.png", "max_height_mm": 88,
@@ -786,14 +791,16 @@ def review_sections(folder, provider, key_env):
             raise ValueError("독립 실험을 포함한 집필의 초고에는 9개 절이 필요합니다.")
         plan[2]["caption_notes"] = ["ChEMBL ID에서 통과 모분자와 세 8WFJ 도킹 표본으로 이어지는 단계별 수. 제외율의 분모는 각 직전 단계."]
         plan.extend([
-            {"figs": ["그림 8", "표 4"], "paragraph_notes": [
+            {"figs": ["그림 8", "그림 9", "표 4"], "paragraph_notes": [
                 ["기존 골격 분할·후향 분석의 거리별 결과(그림 8)와 새 독립 표본을 명확히 구별한다. 새 분석의 실측 출처, 단위, 구조·문서 중복 제외, 유사도 0.30 양측 표본과 오차, 측정값 형태 및 독립성 한계에서 주요 결과를 선택한다."],
-                ["표 4의 평균절대오차(MAE) 단위는 pIC₅₀. 두 모델의 라벨 치환·학습 곡선, 빈 지문 예측, 비토퍼틴 회수·DILI와 90% 예측구간을 한계와 함께 간결하게 연결한다."]],
+                ["그림 9는 같은 두 검정을 Chemprop에도 돌린 결과다. 씨앗까지 같은 치환 500개. 시험 MAE에서 따라온 치환은 두 모델 모두 0/500이고 p는 0.002다. 순위상관은 다르다 — 중원자수 한 변수만 쓴 선형회귀가 시험 46개에서 0.776을 내고, Chemprop의 0.730은 그 아래, RF 0.881의 몫은 그 위로 0.104다. 이 맞물림은 시험 46개의 성질이며 학습에서는 0.435, 검증에서는 -0.002다. 상위 1% 선별은 RF만 귀무를 벗어났다(p = 0.006 대 0.090)."],
+                ["표 4의 평균절대오차(MAE) 단위는 pIC₅₀. 빈 지문 예측, 비토퍼틴 회수·DILI와 90% 예측구간을 한계와 함께 간결하게 연결한다."]],
              "caption_notes": ["기존 후향 자료에서 최근접 학습 유사도 구간별 활성 회수. 활성 또는 배경 표본이 부족한 구간 포함.",
+                               "같은 치환 500개와 같은 축소 자료를 두 모델에 돌린 결과. 시험 MAE·순위상관의 귀무분포와 중원자수 기준선, 자료량에 따른 두 지표의 변화.",
                                "비중복 실측 자료에서 0.30 양쪽 구간의 모분자 수와 RF·Chemprop 평균절대오차(pIC₅₀). 대시는 표본 없음."]},
-            {"figs": ["그림 9"], "paragraph_notes": [
+            {"figs": ["그림 10"], "paragraph_notes": [
                 ["EPP 목표는 말초 적혈구 계열. BBB 점수와 피부 감작 예측은 추가 측정의 단서다. 일반 피부 감작 점수로 EPP 광독성이나 환자 광과민성을 예측했다고 단정할 수 없다."],
-                ["그림 9는 헴 경로 7종의 ChEMBL 대조. 별도 FECH 단독은 PubChem도 포함. E는 근거 부족, C는 시험 비활성. 분모와 제공처를 구분한다. 잔여 FECH·말초 적혈구 PPIX 및 헴·글리신 흡수·시험 용해도를 확인할 다음 측정을 제안한다."]], "caption_notes": ["헴 합성 경로 효소의 대조 자료와 후보별 비의도적 억제 근거"]},
+                ["그림 10은 헴 경로 7종의 ChEMBL 대조. 별도 FECH 단독은 PubChem도 포함. E는 근거 부족, C는 시험 비활성. 분모와 제공처를 구분한다. 잔여 FECH·말초 적혈구 PPIX 및 헴·글리신 흡수·시험 용해도를 확인할 다음 측정을 제안한다."]], "caption_notes": ["헴 합성 경로 효소의 대조 자료와 후보별 비의도적 억제 근거"]},
         ])
     save(folder / "section-start.json", {"primary_request_sha256": primary["request_sha256"], "review_plan_sha256":file_sha(review_file)})
 
@@ -830,7 +837,7 @@ def review_sections(folder, provider, key_env):
             else:
                 rule["paragraph_notes"] = [
                     ["EPP 후보의 목표 조직은 말초 적혈구 계열. 뇌혈관장벽 통과 예측 점수는 비토퍼틴 0.801, 최종 세 후보 0.899~0.976. 일반 피부 감작 예측은 후보 0.387~0.616, 비토퍼틴 0.095. EPP 광과민성 직접 측정은 미수행."],
-                    ["그림 9의 ChEMBL 헴 경로 7개 효소×최종 후보 3개 = 21건 모두 E(근거 부족). FECH 기능 저하는 PPIX 축적 위험. 상류 효소 억제도 헴 생성을 저해할 수 있음."],
+                    ["그림 10의 ChEMBL 헴 경로 7개 효소×최종 후보 3개 = 21건 모두 E(근거 부족). FECH 기능 저하는 PPIX 축적 위험. 상류 효소 억제도 헴 생성을 저해할 수 있음."],
                     ["별도 FECH 단독(PubChem+ChEMBL), 25,407개 분모 B 1·C 31·D 3·E 25,372. C는 시험 비활성, E는 자료 부족. 최종 3개 FECH E는 안전성 미확인. 후보별 FECH 활성·적혈구 PPIX와 헴 측정을 제안."]]
         section = draft["sections"][idx-1]
         area = folder / "sections" / f"{idx:02d}"

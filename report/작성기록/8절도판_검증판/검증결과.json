@@ -1,0 +1,267 @@
+{
+  "authoring_model": "Solar Pro 4 (solar-pro4-260806, Upstage)",
+  "receipt_id": "c5c252cc-8ef6-4a8f-aad5-680601c846cd",
+  "records": "report/작성기록/8절도판_검증판",
+  "current_skill_sha256": "ace55c4eb757758d53100eba96fef96c649a0b58680496b5519bc42c20ccc995",
+  "solar_section_receipts": [
+    {
+      "section": 1,
+      "model": "solar-pro4-260806",
+      "response_id": "51ac1679-6de9-4987-abaf-1139bcdf36f4",
+      "request_sha256": "0c723d964ff2885a42dea726d2638f9102ac99078196300e62acd4aa603a19e8",
+      "response_sha256": "b8494135461285da78324eb94bf94ab35961f4a443602532a6697c91236941e6"
+    },
+    {
+      "section": 2,
+      "model": "solar-pro4-260806",
+      "response_id": "dc9f8ece-454f-4e6c-8fcc-de434714d5d0",
+      "request_sha256": "7153b9e22562f606e2e171c78f94d2b4215297aa81430e98a67785bb2b3603dd",
+      "response_sha256": "d9a0f44c7c07f0cbd893e37f928ce6b3e7b0bea82a74da50b9b7f2a254e18659"
+    },
+    {
+      "section": 3,
+      "model": "solar-pro4-260806",
+      "response_id": "d345e7db-a4fc-4609-a699-cf93f1a5f4a0",
+      "request_sha256": "db7bd6850b0d101dcad5b9f2570034dd47cdc59d307f82c58684e68b25ccc5b2",
+      "response_sha256": "09435f488463caea283d83b29571eeb866471b6b431d7fbe09e705669d83bc24"
+    },
+    {
+      "section": 4,
+      "model": "solar-pro4-260806",
+      "response_id": "afb80028-4be9-44c6-9dd0-89108f0cb38c",
+      "request_sha256": "b814f549e2bdf52780115216aed6866e3d47c4ea71513f8496341f9525598ab1",
+      "response_sha256": "cc9a4e2149473cc8fb975f7d180ec333e28418a751afd55eb94ec53a1728e00c"
+    },
+    {
+      "section": 5,
+      "model": "solar-pro4-260806",
+      "response_id": "98d66d8b-eb10-42ed-8963-0747ff979f6a",
+      "request_sha256": "7b7dabee63e9faa4311b6e0855d52e3f6eb2551534ba2ca575836a544ca04a7b",
+      "response_sha256": "2ec92fbd4e05f1967d9c66d6b45e62007bcd35d97c057988a6bfdef63271912c"
+    },
+    {
+      "section": 6,
+      "model": "solar-pro4-260806",
+      "response_id": "16f43b6f-b879-4073-a469-fe86dc961c1d",
+      "request_sha256": "258522968f665f6b268b4ec23dcc6adda3e5135bc439d62284dd2d4931341a71",
+      "response_sha256": "0920676d67b89a6662328c77b09acdb63b39d5e488c75452c5b91e5546973639"
+    },
+    {
+      "section": 7,
+      "model": "solar-pro4-260806",
+      "response_id": "f2afbab0-60cb-462e-bb1f-59eb662cb207",
+      "request_sha256": "ec86f3cf2a65fefc93349f3d87a1c55ad2cc5b73af1fa16a8112eb770f55d83d",
+      "response_sha256": "bb829b6b0cd786b72e01de1f27395b9bb65561d55a72705460d13078581f7b37"
+    },
+    {
+      "section": 8,
+      "model": "solar-pro4-260806",
+      "response_id": "64d94330-1ae5-4db1-b9fd-e3147a7cd5ed",
+      "request_sha256": "20a5c2621845726f1f5ea50c59d6f12a9ec2dee81a5c2bccddde64dac023b6bf",
+      "response_sha256": "976f3d38a4cf7370b8bbb938de8f925ec5d1db895be26d3bc9d4f70e8cd06dbe"
+    },
+    {
+      "section": 9,
+      "model": "solar-pro4-260806",
+      "response_id": "7ce4303a-56df-4b09-9db8-3e827c9183d6",
+      "request_sha256": "8734f7aeb16f3010894728c85da691b6b462aeebb47ce3bfa514b707758a2bbc",
+      "response_sha256": "ffa9af64be27b7da6c46d5859dec72dd7dfef91dba61c7915a063857f04544ce"
+    }
+  ],
+  "pages": 12,
+  "page_size": "A4",
+  "body_font_pt": 11,
+  "figures": 10,
+  "tables": 4,
+  "pdf_metadata": {
+    "title": "",
+    "author": "",
+    "creator": "Microsoft® Word 2024"
+  },
+  "numbered_body_sections": 9,
+  "section_start_pages": {
+    "1. 질환·표적 근거와 첫 측정 후보": 1,
+    "2. 모델 선택과 검증 설계": 2,
+    "3. ChEMBL 전수 선별과 기준별 탈락": 4,
+    "4. 구조 탐색과 외부 라이브러리의 추가 골격": 5,
+    "5. 최종 후보 구조와 측정 순서": 6,
+    "6. GlyT1·GlyT2 선택성 예측과 문헌 대조": 7,
+    "7. 도킹 검증과 후속 확대": 8,
+    "8. 독립 실측을 포함한 검증과 방법의 한계": 9,
+    "9. EPP 질환 맥락에서 본 비의도적 효과": 11
+  },
+  "exhibits_in_pdf": [
+    {
+      "path": "experiment/model_selection_summary/model_selection.png",
+      "page": 2,
+      "bounds_pt": [
+        51.0,
+        278.1,
+        544.2,
+        467.0
+      ]
+    },
+    {
+      "path": "experiment/model_selection_summary/model_resources.png",
+      "page": 3,
+      "bounds_pt": [
+        51.0,
+        48.2,
+        544.2,
+        521.7
+      ]
+    },
+    {
+      "path": "experiment/selection_audit/screening_docking_path.png",
+      "page": 4,
+      "bounds_pt": [
+        97.2,
+        265.1,
+        498.1,
+        659.1
+      ]
+    },
+    {
+      "path": "experiment/external_libraries/report_coverage.png",
+      "page": 5,
+      "bounds_pt": [
+        51.0,
+        262.1,
+        544.2,
+        448.8
+      ]
+    },
+    {
+      "path": "experiment/selection_audit/report_candidate_panels_labeled.png",
+      "page": 6,
+      "bounds_pt": [
+        100.9,
+        246.1,
+        494.4,
+        447.4
+      ]
+    },
+    {
+      "path": "experiment/selection_audit/finalist_rank_comparison.png",
+      "page": 6,
+      "bounds_pt": [
+        95.8,
+        480.4,
+        499.5,
+        710.0
+      ]
+    },
+    {
+      "path": "experiment/selection_audit/finalist_selectivity.png",
+      "page": 7,
+      "bounds_pt": [
+        111.4,
+        259.1,
+        483.9,
+        596.4
+      ]
+    },
+    {
+      "path": "experiment/recovery_by_distance/recovery_by_distance.png",
+      "page": 9,
+      "bounds_pt": [
+        72.1,
+        329.1,
+        523.2,
+        561.5
+      ]
+    },
+    {
+      "path": "experiment/chemprop_replication/chemprop_replication.png",
+      "page": 10,
+      "bounds_pt": [
+        51.0,
+        48.2,
+        544.2,
+        364.7
+      ]
+    },
+    {
+      "path": "experiment/heme_pathway/heme_pathway.png",
+      "page": 11,
+      "bounds_pt": [
+        113.4,
+        278.1,
+        481.8,
+        473.7
+      ]
+    }
+  ],
+  "doi_visible_in_print_and_linked": [
+    "https://doi.org/10.1172/JCI181875",
+    "https://doi.org/10.1016/j.jaad.2025.12.024",
+    "https://doi.org/10.1016/j.ajhg.2014.02.010",
+    "https://doi.org/10.1021/ci049782w",
+    "https://doi.org/10.1016/S0169-409X(96)00423-1",
+    "https://doi.org/10.1021/jm020017n",
+    "https://doi.org/10.1021/ci034243x",
+    "https://doi.org/10.1038/s41586-019-0917-9"
+  ],
+  "finalist_decision": {
+    "priority": "CHEMBL4575765",
+    "fixed_rank": 2,
+    "median_rank": 1,
+    "predicted_selectivity_deltas": {
+      "delta_rf": 1.48,
+      "delta_chemprop": 0.68,
+      "delta_multitask": 0.64
+    },
+    "fixed_candidates_in_rank_order": [
+      "CHEMBL4931612",
+      "CHEMBL4575765",
+      "CHEMBL3717903"
+    ]
+  },
+  "source_sha256": {
+    "experiment/candidate_comparison/candidates.csv": "0c532a796e4e6024d7d913cb5ebefe6798d62178bd8d3c96eab66995f15e9cfb",
+    "experiment/chemprop_replication/curve_summary.csv": "489485ffa7df4ba3e6283d5881fcd5392ca08623901a978d8ca118325bf4bbb4",
+    "experiment/chemprop_replication/null_comparison.csv": "d11821cac44392a8ab248187480df8f2edfc73eec09245e364915107ff5f01fe",
+    "experiment/chemprop_replication/posthoc_baselines.json": "31ce024e6a3b2f96be043a2dea5406b241fb59be8d2e89323602fbd7faf25ef2",
+    "experiment/docking_8wfj/summary.json": "7eaaa711fb7b1026685247272695144408ee521780ae3740db475ac44543e84b",
+    "experiment/docking_selection_design/docking_history.md": "5fc4c9f3a2adda1f647d9e60a62f5b69806e850ee24d91b190ca3ba687befef4",
+    "experiment/external_libraries/added_coverage.csv": "b568029c13434cc01983cf515515d8339e7a85119318bfb46cf0177020404747",
+    "experiment/external_libraries/rarefaction.csv": "ab3a68788037769338092684cf25e0a069afe11363fd0b43641c299d25e6b3ad",
+    "experiment/fech_offtarget/summary.json": "91f56425127cb0157d6a2bf10f5ab18d5869f2586efbc408699a2c3fefa20286",
+    "experiment/generative/seed_sensitivity/summary.csv": "ce8b1cf06e59838fe9ec241ae2f81ca63079d2b7a82daf162b7f6292a4f7c4b1",
+    "experiment/glyt2_selectivity/pair_document_evaluation.csv": "b31b6a7def378ae28a4fec8772eea7a79e7a161cc3a7278c05c77ebe25c1651b",
+    "experiment/glyt2_selectivity/summary.json": "145cfbf7d32a49b5c8f622fa63e092ca7271c45484b5cf6730e8a46417f11e8f",
+    "experiment/heme_pathway/summary.json": "edb66c234ff9285d538d680925273760bb61b58bbcd255efa6472efdf23ed369",
+    "experiment/independent_glyt1_boundary/summary.json": "ab01612356a6a262bbf5ff00adee5a64beef5713ee20d3b6b1a2acf4a6ed083f",
+    "experiment/independent_glyt1_boundary/supplement/summary.json": "cacc335b8c598070f079fae33e561b410949898f08622c8e13d9f63c3d4f42db",
+    "experiment/model_comparison/paired_mae.csv": "f07d830bd67b15ec00fe51d3df649752b2405dc5dc3275a5f91a18f141cfd131",
+    "experiment/model_selection_summary/execution.csv": "19c6870ae0806f08bae72d523206f0b64081d881da5c0280d28ca3f84ebb2e10",
+    "experiment/model_selection_summary/performance.csv": "9582845962c1f9f317eb7f0c978fee7a3ef2f7332a4f1b6c2137dc51e25d5dbb",
+    "experiment/model_selection_summary/unused.csv": "704b3baac487c3633d09ae2b4865c1d79f2bf750944c3e94f0b9e5da84e2378c",
+    "experiment/recovery_by_distance/recovery_by_distance.csv": "a6ee0e0810f88afb8dac2b9b4e799003e775f36100228ed82d3182ed066c5341",
+    "experiment/scaffold_quota/screening_funnel.csv": "76ac948fdf3cb01b7ba884915678ba6bd35a63658b7b1ba6798cdd56325db553",
+    "experiment/selection_audit/admet_finalists.csv": "2cfcbb9e043c7c4d48de9781c102c2a425d08093dec162812ea179a77d6f4f16",
+    "experiment/selection_audit/finalist_decisions.csv": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
+    "experiment/target_selection/README.md": "8c8311fd0b9f7d560d24477bb16bacf9b3225438be37659fb5bbee1630c4d816",
+    "experiment/week3_docking/summary.json": "63b5db20896f0dbc5dbb2c6984e9d8dae18c3dbf7431cf9b34ca003bfbb1e37a",
+    "report/표/05_동일실험_측정쌍.csv": "00eac9de6fc2da7c5caf49727241e23f29eba02ba75d49d5d219a107c1e901e6",
+    "report/표/05_전수_후보순위.csv": "7a9ce89ac9b2fc07b2bb5915b5eb6f80dcc90bcb4280e8d4b3227c0b778c9bfe"
+  },
+  "embedded_figures_match_source_png": true,
+  "finalist_panel_sha256": {
+    "experiment/selection_audit/finalist_rank_comparison.png": "afa7e1149690bb962e3f048ff91e0bfdf32413b51db4929a14f6cd40033b404e",
+    "experiment/selection_audit/finalist_selectivity.png": "8ce82bbfce169265f0aa244a941f64eeef7054fdac8cf1e7287d8a3b71f4e041"
+  },
+  "saved_response_replay": {
+    "manuscript_json_byte_identical": true,
+    "matching_docx_parts": 28,
+    "manuscript_sha256": "c160b3c7b40e015134339336095973e0ffa97ffc573f156050b7ef182e6dfc2a"
+  },
+  "sha256": {
+    "EPP_GlyT1_가상스크리닝_보고서.docx": "5cb8b4924d349e0e2cdfce2ba12965fd0647932ac990e7a0bc8b71d9f44c0cbf",
+    "EPP_GlyT1_가상스크리닝_보고서.pdf": "e2891ea5a69cb06e4d31a72403953649afb2cd33fc3d6c2ea17afef0077f68ec"
+  },
+  "previous_edition_verification": {
+    "path": "report/작성기록/전수비교_검증결과.json",
+    "sha256": "c27123f12b5ba8c5583a781ba6f1d258b4d1628d757b3998e4e41b2e34842b07"
+  }
+}
