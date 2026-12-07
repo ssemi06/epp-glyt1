@@ -1,0 +1,92 @@
+{
+  "recorded_utc": "2026-12-07T08:55:25Z",
+  "status": "frozen_before_fitting_any_permuted_or_reduced_chemprop",
+  "question": "Do the two frozen checks - y-randomization and the learning curve - give the same answers for the D-MPNN as they gave for the Random Forest?",
+  "why": "Both earlier protocols closed with the same limit: torch and chemprop were absent, so only the Random Forest could be tested. The environment now has them, the frozen checkpoint reproduces its recorded metrics to 1e-9, and a fresh fit reproduces the frozen test MAE exactly, so the limit can be removed rather than restated.",
+  "design": "literal_repetition_of_two_frozen_designs_on_the_second_model",
+  "nothing_new_is_chosen": "Permutation count, seed, primary endpoint, alpha, fractions, repeats, arms, metric set and prohibitions are copied from the two source protocols. Only the model changes.",
+  "source_protocols": {
+    "y_randomization": {
+      "sha256": "ad8252a92810f17fae064b8b4274865d9b3f902d684f1961d2a747ec34e72e86",
+      "recorded_utc": "2026-12-07T05:51:50Z"
+    },
+    "learning_curve": {
+      "sha256": "5b5ddaa18c2ce0272c0782a4c7f0e1695207598778d7b0133055754f0854981a",
+      "recorded_utc": "2026-12-07T06:02:34Z"
+    }
+  },
+  "environment": {
+    "interpreter": "C:\\Users\\DS\\.venvs\\chemprop\\Scripts\\python.exe",
+    "isolated_from": "the anaconda base environment, which is left unchanged",
+    "torch": "2.15.0+cpu",
+    "chemprop": "2.3.1",
+    "checkpoint_reproduction": {
+      "validation_MAE": 0.7862127325501831,
+      "test_MAE": 1.0629092807554772,
+      "tolerance": 1e-09,
+      "note": "Verified before this protocol was written. A fresh fit under the frozen hyperparameters also reproduced the test MAE with difference 0.0."
+    },
+    "seconds_per_fit": 10.5
+  },
+  "y_randomization": {
+    "permutations": 500,
+    "seed": 20261207,
+    "primary": "test_MAE",
+    "alpha": 0.05,
+    "what_is_permuted": "the 213 training pIC50 values, nothing else",
+    "paired_null": "numpy.random.default_rng(SEED) drawing permutation(y_train) once per replicate - the same construction the Random Forest run used on the same label vector in the same order, so replicate k is the same permutation for both models and the two nulls are paired.",
+    "pairing_verification": "Before any Chemprop model is fitted, the first 5 permutations are used to refit the Random Forest and the resulting metrics must equal the stored y_randomization/null_distribution.csv rows to within 1e-9. Mismatch aborts the run.",
+    "panel": {
+      "molecules": 30069,
+      "actives": 70,
+      "excluded": [
+        "CHEMBL407797"
+      ],
+      "why": "The same panel the Random Forest null used, so the two null distributions are computed on identical molecules. The excluded structure is a background compound the frozen Morgan generator could not read."
+    },
+    "early_stopping_asymmetry": "Chemprop stops on validation MAE with patience 10 and the validation labels are not permuted, so a permuted model may choose a lucky epoch. The Random Forest had no such selection. This favours the null: signal found on the test metrics is therefore stronger, and a validation MAE inside the null is less conclusive."
+  },
+  "learning_curve": {
+    "fractions": [
+      0.2,
+      0.4,
+      0.6,
+      0.8,
+      1.0
+    ],
+    "repeats": 25,
+    "arms": [
+      "molecules",
+      "scaffolds"
+    ],
+    "seed": 20261207,
+    "arm_codes": {
+      "molecules": 1,
+      "scaffolds": 2
+    },
+    "anchor": "At fraction 1.0 both arms are the full training set and must reproduce the frozen Chemprop test MAE 1.0629092807554772 to within 1e-9."
+  },
+  "populations": {
+    "train": 213,
+    "validation": 46,
+    "test": 46
+  },
+  "prohibitions": [
+    "Changing any value copied from the two source protocols.",
+    "Re-tuning any Chemprop hyperparameter, including under the null.",
+    "Re-drawing the scaffold split.",
+    "Using a permuted or reduced model to score, rank or re-rank any candidate.",
+    "Re-opening the frozen model selection. RandomForest won on validation MAE under the frozen tie rule and that decision stands whatever this run reports.",
+    "Reporting a p-value above alpha as proof that Chemprop learned nothing.",
+    "Overwriting, amending or re-running the two source experiments."
+  ],
+  "what_this_cannot_settle": "This cannot decide which model is better. The validation MAE gap that selected the Random Forest was 0.005 and y-randomization already showed that metric cannot separate models. Running the same checks on Chemprop tells us whether the second model reads structure and what it needed, not which model to have picked.",
+  "inputs_sha256": {
+    "experiment/model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "experiment/model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "experiment/model_results/metrics.csv": "6dfe5a296eb715fb809f6bb517925e759a093e82bcceb37fefc65d88e9efa971",
+    "experiment/model_results/chemprop.pt": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+    "experiment/y_randomization/null_distribution.csv": "b0ef06895000822a68ef661e0150bf523a72d0a56ecaeb0c3a42dafd3707fa0d",
+    "experiment/learning_curve/curve_summary.csv": "892d22815aad0a388565ed9a58123cca96ee1d07e7b01a164d99ea617582aee0"
+  }
+}

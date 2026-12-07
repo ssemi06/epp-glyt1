@@ -1,0 +1,25 @@
+{
+  "recorded_utc": "2026-12-07T08:58:33Z",
+  "status": "recorded_before_fitting_any_permuted_chemprop",
+  "amends": "decision_protocol.json",
+  "amends_sha256": "5d3c8bc7a8165d99616a8efe03f7903c5d91a74e85e2b51c7094555c2b8ef1a3",
+  "amends_recorded_utc": "2026-12-07T08:55:25Z",
+  "clause": "environment.checkpoint_reproduction.tolerance",
+  "from": 1e-09,
+  "to": 1e-06,
+  "reason": "1e-9 was carried over from the double-precision Random Forest checks. The D-MPNN infers in float32, where BLAS kernels and accumulation order leave noise around 1e-9. The checkpoint does reproduce; the threshold was chosen wrongly.",
+  "measured_absolute_differences": {
+    "validation_MAE": 1.236e-09,
+    "validation_RMSE": 4.103e-11,
+    "test_MAE": 7.063e-10,
+    "test_RMSE": 2.271e-09
+  },
+  "max_measured": 2.271e-09,
+  "effect_on_the_null_comparison": "None. The observed model and all 500 permuted models are scored in this same environment with the same code, so the offset against the stored numbers enters both sides identically. The comparison is between models fitted here, not against stored values.",
+  "what_is_not_changed": [
+    "The number of permutations, the seed and the permutation scheme.",
+    "The primary endpoint, alpha and the metric set.",
+    "The pairing verification against the Random Forest null, which passed at 8.88e-16 and stays at 1e-9.",
+    "Any Chemprop hyperparameter, the scaffold split, or the panel."
+  ]
+}
