@@ -1,0 +1,67 @@
+{
+  "question": "Do the two frozen checks - y-randomization and the learning curve - give the same answers for the D-MPNN as they gave for the Random Forest?",
+  "status": "completed_under_the_frozen_protocol",
+  "protocol_sha256": "5d3c8bc7a8165d99616a8efe03f7903c5d91a74e85e2b51c7094555c2b8ef1a3",
+  "model": "Chemprop D-MPNN, frozen hyperparameters",
+  "repeats": 25,
+  "fractions": [
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "frozen_test_MAE_reproduced_at_fraction_1": true,
+  "anchor_max_abs_difference": 0.0,
+  "frozen_test_MAE": 1.0629092807554772,
+  "slope": {
+    "molecules": {
+      "test_MAE_at_20pct": 1.5029034057284756,
+      "test_MAE_at_100pct": 1.0629092807554772,
+      "improvement": 0.4399941249729984
+    },
+    "scaffolds": {
+      "test_MAE_at_20pct": 1.4644006941965533,
+      "test_MAE_at_100pct": 1.0629092807554772,
+      "improvement": 0.4014914134410761
+    }
+  },
+  "diversity_gap_at_matched_fraction": {
+    "0.2": {
+      "molecules_arm_scaffolds": 26.0,
+      "scaffolds_arm_scaffolds": 17.0,
+      "molecules_arm_test_MAE": 1.5029034057284756,
+      "scaffolds_arm_test_MAE": 1.4644006941965533,
+      "gap": -0.03850271153192231
+    },
+    "0.4": {
+      "molecules_arm_scaffolds": 43.0,
+      "scaffolds_arm_scaffolds": 31.0,
+      "molecules_arm_test_MAE": 1.3262652417649712,
+      "scaffolds_arm_test_MAE": 1.3178900370620084,
+      "gap": -0.008375204702962824
+    },
+    "0.6": {
+      "molecules_arm_scaffolds": 58.0,
+      "scaffolds_arm_scaffolds": 48.0,
+      "molecules_arm_test_MAE": 1.3410180721325158,
+      "scaffolds_arm_test_MAE": 1.4104088775398809,
+      "gap": 0.06939080540736509
+    },
+    "0.8": {
+      "molecules_arm_scaffolds": 68.0,
+      "scaffolds_arm_scaffolds": 62.0,
+      "molecules_arm_test_MAE": 1.184028475380523,
+      "scaffolds_arm_test_MAE": 1.3309933479367897,
+      "gap": 0.14696487255626667
+    },
+    "1.0": {
+      "molecules_arm_scaffolds": 79.0,
+      "scaffolds_arm_scaffolds": 79.0,
+      "molecules_arm_test_MAE": 1.0629092807554772,
+      "scaffolds_arm_test_MAE": 1.0629092807554772,
+      "gap": 0.0
+    }
+  },
+  "runtime_seconds": 988.0
+}

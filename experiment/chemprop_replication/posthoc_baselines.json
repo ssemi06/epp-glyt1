@@ -1,0 +1,79 @@
+{
+  "status": "POST_HOC - not part of any frozen protocol, no hypothesis is tested here",
+  "asked_after_seeing": "the Chemprop null distribution of test Spearman",
+  "question": "Why is the Chemprop null Spearman centred at +0.318 when the Random Forest null is centred at -0.002?",
+  "null_spearman_median": {
+    "RandomForest": -0.0023128160848649,
+    "Chemprop": 0.3180178237041935
+  },
+  "hypothesis_1_early_stopping_selection": {
+    "best_epoch_median": 3.0,
+    "best_epoch_p25": 1.0,
+    "best_epoch_p75": 13.0,
+    "frozen_best_epoch": 26,
+    "rho_epoch_vs_test_spearman": -0.09174095711366081,
+    "median_spearman_if_stopped_by_epoch_3": 0.4298621606163539,
+    "models_stopped_by_epoch_3": 263,
+    "median_spearman_if_trained_10_or_more": 0.1478614820771461,
+    "models_trained_10_or_more": 156,
+    "verdict": "The declared early-stopping asymmetry does NOT explain the shift. The relation between best epoch and test Spearman is -0.092, and the models that stopped earliest rank the test set better (0.430 against 0.148), not worse. Whatever lifts the null is present after one to three epochs, so it is not something the net learned from the labels."
+  },
+  "hypothesis_2_molecule_size": {
+    "idea": "A D-MPNN pools atom messages, so an almost untrained net outputs something that grows with the number of atoms. If size tracks potency in the test set, a permuted model inherits a rank correlation it never learned.",
+    "rho_by_split": {
+      "train": {
+        "molecules": 213,
+        "rho_heavy_atoms_vs_pIC50": 0.4354057820571598,
+        "rho_molecular_weight_vs_pIC50": 0.41653065554228924
+      },
+      "validation": {
+        "molecules": 46,
+        "rho_heavy_atoms_vs_pIC50": -0.002237060686304267,
+        "rho_molecular_weight_vs_pIC50": -0.0353242459060529
+      },
+      "test": {
+        "molecules": 46,
+        "rho_heavy_atoms_vs_pIC50": 0.7762663963672418,
+        "rho_molecular_weight_vs_pIC50": 0.6654947003515314
+      }
+    },
+    "verdict": "Supported, and the size-potency relation is a property of this particular 46-molecule test split (rho 0.776) far more than of the training set (0.435) or the validation set (-0.002 through the fitted baseline)."
+  },
+  "trivial_baseline": {
+    "definition": "LinearRegression on one feature, the heavy-atom count, fitted on the 213 training molecules.",
+    "scores": {
+      "validation": {
+        "MAE": 0.8558865314530888,
+        "spearman": -0.002237060686304267
+      },
+      "test": {
+        "MAE": 1.1571345428429556,
+        "spearman": 0.7762663963672418
+      }
+    }
+  },
+  "ladder_on_the_test_set": {
+    "test_MAE": {
+      "train_median": 1.5900729294130431,
+      "one_feature_size_regression": 1.1571345428429556,
+      "Chemprop": 1.0629092814617551,
+      "RandomForest": 0.9814933237504072
+    },
+    "test_spearman": {
+      "one_feature_size_regression": 0.7762663963672418,
+      "Chemprop": 0.7300872679162695,
+      "RandomForest": 0.8805353398297767
+    }
+  },
+  "what_this_changes": [
+    "The frozen y-randomization verdicts are not touched. Chemprop still beats all 500 permuted models on test MAE and RMSE at p = 0.002.",
+    "It explains the one metric where the two models disagree. Chemprop's test Spearman 0.730 sits inside its own null because that null is lifted by size, and 0.730 is in fact BELOW the 0.776 a one-feature size regression reaches for free.",
+    "It puts a floor under the Random Forest's 0.881 too. The honest margin over counting atoms is 0.105, not 0.881.",
+    "The ranking claim in report section 2 must be read against this baseline, for both models."
+  ],
+  "what_this_does_not_show": [
+    "Not that bigger GlyT1 ligands are more potent in general. The relation is 0.776 in these 46 test molecules and 0.435 in the 213 training molecules, and the fitted baseline ranks the validation set at -0.002.",
+    "Not that the models only use size. The Random Forest's MAE 0.981 beats the size baseline's 1.157, and the substructure attribution shows which fragments move its score.",
+    "Nothing about the candidates. No permuted, reduced or baseline model was used to score or re-rank anything."
+  ]
+}

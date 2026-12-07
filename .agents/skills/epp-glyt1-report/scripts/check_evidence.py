@@ -521,6 +521,73 @@ def attribution_audit(exp):
             "학습에 없는 비트의 기여는 전부 0.0"]
 
 
+def replication_audit(exp):
+    """2·8절 — 두 번째 모델에 같은 검정을 돌린 결과와 순위상관의 공짜 바닥."""
+    import hashlib
+    folder = exp / "chemprop_replication"
+    sha = hashlib.sha256((folder / "decision_protocol.json").read_bytes()).hexdigest()
+    match("chemprop_replication", "decision_protocol.sha256",
+          (folder / "decision_protocol.sha256").read_text(encoding="utf-8").split()[0], sha)
+    null = json.loads((folder / "y_randomization_summary.json").read_text(encoding="utf-8"))
+    curve = json.loads((folder / "learning_curve_summary.json").read_text(encoding="utf-8"))
+    post = json.loads((folder / "posthoc_baselines.json").read_text(encoding="utf-8"))
+    rf = json.loads((exp / "y_randomization/summary.json").read_text(encoding="utf-8"))
+
+    require(null["paired_with_random_forest"] is True and
+            null["pairing_max_abs_difference"] < 1e-9,
+            "RF와 같은 치환을 썼다는 짝 검증이 통과한 기록이어야 한다")
+    require(curve["anchor_max_abs_difference"] < 1e-9,
+            "비율 1.0이 동결된 Chemprop 시험 MAE를 재현해야 한다")
+
+    cp = {row["metric"]: row for row in rows(
+        folder / "null_comparison.csv", "metric", "observed", "null_median", "p_value",
+        "replicates_at_least_as_extreme")}
+    rf_metrics = rf["per_metric"]
+    require(sorted(cp) == sorted(rf_metrics),
+            "두 모델을 비교한 지표 집합이 달라졌다 — 글자 그대로의 반복이 아니다")
+
+    for model, value in (("Chemprop", float(cp["test_MAE"]["replicates_at_least_as_extreme"])),
+                         ("RandomForest",
+                          float(rf_metrics["test_MAE"]["replicates_at_least_as_extreme"]))):
+        require(value == 0, f"{model}의 시험 MAE를 따라온 치환이 있다면 8절 ⑧을 다시 써야 한다")
+
+    cp_ef, rf_ef = float(cp["random_panel_EF_1pct"]["p_value"]), rf_metrics[
+        "random_panel_EF_1pct"]["p_value"]
+    require(rf_ef < 0.05 <= cp_ef,
+            "선별 주장이 RF에서만 살아남는다는 8절 ⑧의 대비가 더 이상 맞지 않는다")
+    require(float(cp["random_panel_AUROC"]["observed"]) < 0.5,
+            "Chemprop 패널 AUROC가 0.5 아래라는 설명과 값이 어긋난다")
+
+    size = post["trivial_baseline"]["scores"]["test"]["spearman"]
+    cp_rho = float(cp["test_spearman"]["observed"])
+    rf_rho = rf["observed"]["test_spearman"]
+    require(cp_rho < size < rf_rho,
+            "중원자수 기준선이 두 모델 사이에 있다는 2절의 문장이 더 이상 맞지 않는다")
+    require(post["status"].startswith("POST_HOC"),
+            "크기 기준선은 사후 분석으로 표시돼 있어야 한다")
+    require(post["hypothesis_1_early_stopping_selection"][
+                "rho_epoch_vs_test_spearman"] < 0.1,
+            "조기 종료가 귀무 순위상관을 설명하지 않는다는 기록과 값이 어긋난다")
+
+    flat = {row["fraction"]: row for row in rows(
+        folder / "curve_summary.csv", "arm", "fraction", "test_spearman_median")
+        if row["arm"] == "molecules"}
+    small, full = float(flat["0.2"]["test_spearman_median"]), float(
+        flat["1.0"]["test_spearman_median"])
+    require(max(small, full) < size,
+            "Chemprop의 순위상관이 기준선을 넘지 못한다는 8절 ⑧의 문장과 값이 어긋난다")
+
+    return ["",
+            f"[2·8절] 두 모델 모두 시험 MAE를 따라온 치환 0/500 — Chemprop "
+            f"{float(cp['test_MAE']['observed']):.3f}, RF {rf['observed']['test_MAE']:.3f}",
+            f"[8절 ⑧] 상위 1% 선별은 RF만 — EF p = {rf_ef:.3f} 대 Chemprop {cp_ef:.3f}, "
+            f"Chemprop 패널 AUROC {float(cp['random_panel_AUROC']['observed']):.3f}",
+            f"[2절] 순위상관의 공짜 바닥 {size:.3f}(중원자수 1변수) — Chemprop {cp_rho:.3f}은 그 "
+            f"아래, RF {rf_rho:.3f}의 몫은 위로 {rf_rho - size:.3f}",
+            f"[8절 ⑧] Chemprop 순위상관은 43개 {small:.3f} → 213개 {full:.3f}로 평평하다 — "
+            f"자료를 늘려도 기준선을 넘지 않는다"]
+
+
 def disease_context(exp):
     """9절 — 질환 맥락의 선언된 사후 주석."""
     lines = []
@@ -621,6 +688,7 @@ def main():
         output += limits(exp)
         output += model_is_not_noise(exp)
         output += attribution_audit(exp)
+        output += replication_audit(exp)
         output += disease_context(exp)
     except (OSError, ValueError, KeyError, csv.Error, ArithmeticError, EOFError) as error:
         print(f"검산 실패: {error}", file=sys.stderr)
