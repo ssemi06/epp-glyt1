@@ -1,0 +1,68 @@
+{
+  "recorded_utc": "2026-12-07T08:39:38Z",
+  "status": "frozen_before_computing_any_attribution",
+  "question": "The three finalists sit at nearest-training Tanimoto 0.306-0.329, outside the chemistry the model was fitted on, yet the frozen Random Forest scored them highly. Which substructures carried that score, and are those substructures present in the 213 training molecules?",
+  "why": "Applicability-domain work in this project measured distance to training. It never asked what the model actually used. A tree can only split on a feature that varies in training, so a Morgan bit that is off in all 213 training molecules is constant under fitting, can never be a split, and therefore cannot move the prediction. That makes the readable/invisible partition exact rather than approximate, and it makes the novelty of a candidate - which lives in the invisible part - measurable.",
+  "design": "declared_post_hoc_dissection_of_a_frozen_model",
+  "method": {
+    "model": "experiment/model_results/random_forest.joblib, unchanged",
+    "features": "Morgan r=2, 2048 bits, includeChirality=true, exactly as model_protocol.json. The same featurizer that produced every score.",
+    "occlusion": "For each ON bit b of a molecule, set bit b to 0, re-predict, and record delta_b = prediction(original) - prediction(bit b removed). A positive delta means the bit raised the predicted pIC50. Exact, not sampled.",
+    "readable_bit": "a bit that is ON in at least one of the 213 training molecules",
+    "invisible_bit": "a bit that is OFF in all 213 training molecules",
+    "forest_used_bit": "a bit that appears as a split feature in at least one tree of the fitted forest, read from tree_.feature",
+    "bit_decoding": "The top 12 bits by |delta| per molecule are decoded to their atom environments through the generator's bit-info map and written as fragment SMILES.",
+    "training_provenance": "For every decoded bit, the number of training molecules carrying it and their pIC50 mean and range are recorded, so a contribution can be traced to the molecules that taught it."
+  },
+  "endpoints": {
+    "primary": "readable_on_bit_fraction",
+    "primary_definition": "ON bits that are readable, divided by ON bits, per molecule. Reported for each finalist, for the positive control, and as a distribution over the frozen train / validation / test splits.",
+    "primary_rationale": "It is the fraction of a molecule's circular environments the model is able to see at all. It needs no approximation and no choice of attribution method.",
+    "secondary_declared": [
+      "per-bit occlusion delta and its decoded fragment",
+      "share of the total positive contribution held by the top bit and the top 3 bits",
+      "training provenance of each decoded bit",
+      "prediction with every readable bit removed, as the forest's no-information output"
+    ]
+  },
+  "verification_before_reading_results": [
+    "Every invisible bit must have delta exactly 0.0. This follows from the fitting rule and is checked for all invisible bits of all molecules in scope. A non-zero delta means the analysis is wrong and the run aborts.",
+    "Occlusion is not additive: the sum of per-bit deltas is not expected to equal the drop from removing all readable bits at once. The gap is recorded as a diagnostic, never hidden, and no result is stated as if the deltas summed.",
+    "Bit collisions are real at 2048 bits. The number of distinct atom environments mapping to each decoded bit is recorded, and a decoded fragment is described as one of possibly several environments on that bit, never as the bit's unique meaning."
+  ],
+  "molecules_in_scope": {
+    "finalists": [
+      "CHEMBL4931612",
+      "CHEMBL4575765",
+      "CHEMBL3717903"
+    ],
+    "finalists_source": "experiment/selection_audit/admet_finalists.csv scenario=fixed",
+    "positive_control": "CHEMBL1171829",
+    "positive_control_rationale": "Bitopertin is held out of every label, was recovered at rank 2,246 of 2,897,798, and sits at nearest-training Tc 0.519. If the readable fraction means anything, it should be higher for bitopertin than for the three finalists at Tc 0.306-0.329.",
+    "reference_distribution": "all train, validation and test molecules of the frozen split"
+  },
+  "populations": {
+    "train": 213,
+    "validation": 46,
+    "test": 46,
+    "finalists": 3,
+    "positive_control": 1
+  },
+  "prohibitions": [
+    "Using any attribution value to score, rank, re-rank, add or drop a candidate.",
+    "Re-fitting, re-tuning or re-seeding the forest.",
+    "Re-drawing the scaffold split or changing the featurizer.",
+    "Changing TOP_BITS_DECODED after reading any delta.",
+    "Changing the primary readout after reading any attribution value.",
+    "Calling a decoded fragment the cause of the prediction. Occlusion measures what the fitted forest does, not what the chemistry does.",
+    "Reading a high readable fraction as evidence that a candidate is active, or a low one as evidence that it is inactive. Both are statements about model coverage only."
+  ],
+  "limits": "Only the Random Forest is dissected. It is the frozen selection winner that produced every candidate ranking, and it is the only model whose features are individually maskable - a D-MPNN learns its own representation, so the same occlusion has no equivalent. Nothing here says whether the invisible part of a candidate would raise or lower a true measurement; it says the model had no access to it.",
+  "inputs_sha256": {
+    "experiment/model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "experiment/model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "experiment/model_results/random_forest.joblib": "d4bb59fb4b853d7d3174459b331aac5237ea4a7096c6e55c641682b8d919d5d5",
+    "experiment/selection_audit/admet_finalists.csv": "2cfcbb9e043c7c4d48de9781c102c2a425d08093dec162812ea179a77d6f4f16",
+    "experiment/positive_control_bitopertin/summary.json": "d0d3d8b9579098cd8de7fa5e3273704fc9fecaad4e247e531b4dfa9566cd0b86"
+  }
+}

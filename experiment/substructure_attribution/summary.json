@@ -1,0 +1,117 @@
+{
+  "question": "The three finalists sit at nearest-training Tanimoto 0.306-0.329, outside the chemistry the model was fitted on, yet the frozen Random Forest scored them highly. Which substructures carried that score, and are those substructures present in the 213 training molecules?",
+  "status": "completed_under_the_frozen_protocol",
+  "protocol_sha256": "c61e06daba651697302df84498eaad12a021c769a66b44253bd5482e524f43b9",
+  "empty_fingerprint_prediction": 6.797563664856781,
+  "verification": {
+    "invisible_bits_moved_the_prediction": false,
+    "note": "Every bit absent from all 213 training molecules produced a delta of exactly 0.0, as the fitting rule requires. Checked on every molecule in scope.",
+    "total_bits": 2048,
+    "bits_present_in_training": 854,
+    "bits_used_as_a_split_by_the_forest": 547
+  },
+  "by_role": {
+    "train": {
+      "n": 213,
+      "readable_fraction_median": 1.0,
+      "readable_fraction_min": 1.0,
+      "readable_fraction_max": 1.0,
+      "n_on_bits_median": 52.0,
+      "n_invisible_median": 0.0
+    },
+    "test": {
+      "n": 46,
+      "readable_fraction_median": 0.9784722222222222,
+      "readable_fraction_min": 0.8928571428571429,
+      "readable_fraction_max": 1.0,
+      "n_on_bits_median": 50.0,
+      "n_invisible_median": 1.0
+    },
+    "validation": {
+      "n": 46,
+      "readable_fraction_median": 1.0,
+      "readable_fraction_min": 0.6875,
+      "readable_fraction_max": 1.0,
+      "n_on_bits_median": 55.5,
+      "n_invisible_median": 0.0
+    },
+    "finalist": {
+      "n": 3,
+      "readable_fraction_median": 0.86,
+      "readable_fraction_min": 0.8461538461538461,
+      "readable_fraction_max": 0.9024390243902439,
+      "n_on_bits_median": 41.0,
+      "n_invisible_median": 6.0
+    },
+    "positive_control": {
+      "n": 1,
+      "readable_fraction_median": 0.9,
+      "readable_fraction_min": 0.9,
+      "readable_fraction_max": 0.9,
+      "n_on_bits_median": 60.0,
+      "n_invisible_median": 6.0
+    }
+  },
+  "finalists": {
+    "CHEMBL4931612": {
+      "prediction": 7.777337484691577,
+      "n_on_bits": 50.0,
+      "n_readable": 43.0,
+      "n_invisible": 7.0,
+      "readable_on_bit_fraction": 0.86,
+      "forest_used_on_bit_fraction": 0.66,
+      "top_bit_share_of_positive": 0.17957227554965818,
+      "top3_share_of_positive": 0.4323554232373021,
+      "sum_positive_delta": 1.2402919386316489
+    },
+    "CHEMBL4575765": {
+      "prediction": 7.770267883896142,
+      "n_on_bits": 41.0,
+      "n_readable": 37.0,
+      "n_invisible": 4.0,
+      "readable_on_bit_fraction": 0.9024390243902439,
+      "forest_used_on_bit_fraction": 0.7804878048780488,
+      "top_bit_share_of_positive": 0.228111595512744,
+      "top3_share_of_positive": 0.5433102226551293,
+      "sum_positive_delta": 1.1527298420469565
+    },
+    "CHEMBL3717903": {
+      "prediction": 7.754096768178427,
+      "n_on_bits": 39.0,
+      "n_readable": 33.0,
+      "n_invisible": 6.0,
+      "readable_on_bit_fraction": 0.8461538461538461,
+      "forest_used_on_bit_fraction": 0.717948717948718,
+      "top_bit_share_of_positive": 0.2462855338902017,
+      "top3_share_of_positive": 0.5522195691883911,
+      "sum_positive_delta": 1.1371499899786475
+    }
+  },
+  "positive_control": {
+    "CHEMBL1171829": {
+      "prediction": 7.799028931072039,
+      "n_on_bits": 60.0,
+      "n_readable": 54.0,
+      "n_invisible": 6.0,
+      "readable_on_bit_fraction": 0.9,
+      "forest_used_on_bit_fraction": 0.7666666666666667,
+      "top_bit_share_of_positive": 0.22253350111021206,
+      "top3_share_of_positive": 0.5012161046447839,
+      "sum_positive_delta": 1.1266623837064857
+    }
+  },
+  "headline": {
+    "finalist_readable_fraction_range": [
+      0.8461538461538461,
+      0.9024390243902439
+    ],
+    "finalist_invisible_bits_range": [
+      4,
+      7
+    ],
+    "control_readable_fraction": 0.9,
+    "control_invisible_bits": 6,
+    "test_readable_fraction_median": 0.9784722222222222
+  },
+  "runtime_seconds": 14.5
+}

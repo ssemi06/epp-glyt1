@@ -465,6 +465,62 @@ def model_is_not_noise(exp):
     return lines
 
 
+def attribution_audit(exp):
+    """3·8절 — 모델이 후보에서 무엇을 봤고, 문턱이 모델의 무지보다 낮은가."""
+    folder = exp / "substructure_attribution"
+    frozen = json.loads((folder / "summary.json").read_text(encoding="utf-8"))
+    post = json.loads((folder / "posthoc_descriptives.json").read_text(encoding="utf-8"))
+    verify = frozen["verification"]
+    require(verify["invisible_bits_moved_the_prediction"] is False,
+            "학습에 없는 비트는 예측을 바꾸지 못해야 한다")
+
+    empty = post["empty_fingerprint_prediction"]
+    gate = post["screening_gate_pIC50"]
+    require(empty > gate, "빈 지문 예측이 선별 문턱보다 높아야 이 절의 설명이 성립한다")
+    require(post["empty_fingerprint_passes_the_screening_gate"] is True,
+            "빈 지문이 문턱을 통과한다는 기록과 값이 어긋난다")
+
+    audit = json.loads((exp / "gate_justification/summary.json").read_text(encoding="utf-8"))
+    stage = {row["stage"]: row for row in audit["sequential_stages"]}["predicted_activity"]
+    passed = 1 - stage["removed"] / stage["input"]
+    require(passed > 0.95, "활성 기준이 전수의 대부분을 통과시켰다는 설명과 수치가 맞아야 한다")
+
+    low, high = frozen["headline"]["finalist_readable_fraction_range"]
+    control = frozen["headline"]["control_readable_fraction"]
+    require(0.80 < low <= high < 0.95, "후보의 읽히는 비트 비율이 기록된 범위를 벗어났다")
+    require(abs(control - high) < 0.10,
+            "후보와 비토퍼틴의 읽히는 비율 차이가 작다는 설명이 더 이상 맞지 않는다")
+
+    table = list(rows(folder / "attribution.csv", "molecule_id", "role", "rank", "bit",
+                      "train_molecules_with_bit", "fragment_smiles"))
+    watched = [r for r in table if r["role"] in ("finalist", "positive_control")]
+    shared = {}
+    for position in ("1", "2"):
+        bits = {r["molecule_id"]: r["bit"] for r in watched if r["rank"] == position}
+        require(len(set(bits.values())) == 1,
+                f"기여 {position}위 비트가 네 분자에서 같다는 설명이 더 이상 맞지 않는다")
+        row = next(r for r in watched if r["rank"] == position)
+        shared[position] = (row["bit"], row["fragment_smiles"],
+                            int(row["train_molecules_with_bit"]))
+        require(shared[position][2] > 180, "1·2위 비트는 학습 대부분에 있는 흔한 조각이어야 한다")
+
+    common = [info["buckets"]["흔하다 (학습 50% 이상)"]["share_of_positive"]
+              for key, info in post["molecules"].items() if info["role"] == "finalist"]
+    require(min(common) > 0.40, "흔한 조각이 기여의 40% 이상이라는 설명과 값이 어긋난다")
+    for key, info in post["molecules"].items():
+        require(info["buckets"]["보이지 않는다 (학습 0개)"]["share_of_positive"] == 0.0,
+                f"{key}에서 보이지 않는 비트의 기여가 0이 아니다")
+
+    return [f"부분구조 기여 · 빈 지문 예측 {empty:.3f} > 선별 문턱 {gate} · "
+            f"활성 기준은 전수의 {passed:.1%}를 통과시켰다",
+            f"  읽히는 비트 비율 후보 {low:.1%}~{high:.1%} · 비토퍼틴 {control:.1%} — "
+            "낯선 것은 조각이 아니라 조합이다",
+            f"  기여 1위 비트 {shared['1'][0]} `{shared['1'][1]}` 학습 {shared['1'][2]}개 · "
+            f"2위 비트 {shared['2'][0]} `{shared['2'][1]}` 학습 {shared['2'][2]}개 — 네 분자 공통",
+            f"  흔한 조각이 가져가는 몫 {min(common):.1%}~{max(common):.1%} · "
+            "학습에 없는 비트의 기여는 전부 0.0"]
+
+
 def disease_context(exp):
     """9절 — 질환 맥락의 선언된 사후 주석."""
     lines = []
@@ -564,6 +620,7 @@ def main():
         output += gate_audit(exp)
         output += limits(exp)
         output += model_is_not_noise(exp)
+        output += attribution_audit(exp)
         output += disease_context(exp)
     except (OSError, ValueError, KeyError, csv.Error, ArithmeticError, EOFError) as error:
         print(f"검산 실패: {error}", file=sys.stderr)

@@ -1,0 +1,123 @@
+{
+  "label": "결과를 본 뒤에 더한 기술 통계 — 동결 기준에 없었고 어떤 판정에도 쓰지 않는다",
+  "empty_fingerprint_prediction": 6.797563664856781,
+  "train_pIC50_mean": 7.052797146929578,
+  "train_pIC50_median": 7.124938737,
+  "screening_gate_pIC50": 6.5,
+  "empty_fingerprint_passes_the_screening_gate": true,
+  "note": "The all-zero fingerprint is not a molecule. It is the forest's output when no feature it can read is present, and it sits close to the training mean because a regression forest averages leaf values. It is reported to show the size of the structural lift, not as a prediction about any compound.",
+  "molecules": {
+    "CHEMBL4931612": {
+      "role": "finalist",
+      "prediction": 7.777337484691577,
+      "structural_lift_over_empty_fingerprint": 0.9797738198347954,
+      "sum_positive_delta": 1.2402919386316489,
+      "buckets": {
+        "흔하다 (학습 50% 이상)": {
+          "bits": 13,
+          "positive_contribution": 0.6087771216307969,
+          "share_of_positive": 0.490833732502067
+        },
+        "중간 (학습 10~106개)": {
+          "bits": 14,
+          "positive_contribution": 0.3670785267893244,
+          "share_of_positive": 0.2959613905048061
+        },
+        "드물다 (학습 1~9개)": {
+          "bits": 16,
+          "positive_contribution": 0.2644362902115276,
+          "share_of_positive": 0.2132048769931269
+        },
+        "보이지 않는다 (학습 0개)": {
+          "bits": 7,
+          "positive_contribution": 0.0,
+          "share_of_positive": 0.0
+        }
+      }
+    },
+    "CHEMBL4575765": {
+      "role": "finalist",
+      "prediction": 7.770267883896142,
+      "structural_lift_over_empty_fingerprint": 0.9727042190393602,
+      "sum_positive_delta": 1.1527298420469565,
+      "buckets": {
+        "흔하다 (학습 50% 이상)": {
+          "bits": 10,
+          "positive_contribution": 0.4935530109325281,
+          "share_of_positive": 0.4281601750294786
+        },
+        "중간 (학습 10~106개)": {
+          "bits": 14,
+          "positive_contribution": 0.4578588130819945,
+          "share_of_positive": 0.3971952459120457
+        },
+        "드물다 (학습 1~9개)": {
+          "bits": 13,
+          "positive_contribution": 0.20131801803243388,
+          "share_of_positive": 0.1746445790584757
+        },
+        "보이지 않는다 (학습 0개)": {
+          "bits": 4,
+          "positive_contribution": 0.0,
+          "share_of_positive": 0.0
+        }
+      }
+    },
+    "CHEMBL3717903": {
+      "role": "finalist",
+      "prediction": 7.754096768178427,
+      "structural_lift_over_empty_fingerprint": 0.9565331033216458,
+      "sum_positive_delta": 1.1371499899786475,
+      "buckets": {
+        "흔하다 (학습 50% 이상)": {
+          "bits": 10,
+          "positive_contribution": 0.523404120277279,
+          "share_of_positive": 0.46027711813734185
+        },
+        "중간 (학습 10~106개)": {
+          "bits": 13,
+          "positive_contribution": 0.4947753927578935,
+          "share_of_positive": 0.4351012593925134
+        },
+        "드물다 (학습 1~9개)": {
+          "bits": 10,
+          "positive_contribution": 0.11897047694347496,
+          "share_of_positive": 0.10462162247014477
+        },
+        "보이지 않는다 (학습 0개)": {
+          "bits": 6,
+          "positive_contribution": 0.0,
+          "share_of_positive": 0.0
+        }
+      }
+    },
+    "CHEMBL1171829": {
+      "role": "positive_control",
+      "prediction": 7.799028931072039,
+      "structural_lift_over_empty_fingerprint": 1.0014652662152574,
+      "sum_positive_delta": 1.1266623837064857,
+      "buckets": {
+        "흔하다 (학습 50% 이상)": {
+          "bits": 11,
+          "positive_contribution": 0.5593580068357751,
+          "share_of_positive": 0.49647349101653965
+        },
+        "중간 (학습 10~106개)": {
+          "bits": 35,
+          "positive_contribution": 0.519623841189147,
+          "share_of_positive": 0.46120634602150484
+        },
+        "드물다 (학습 1~9개)": {
+          "bits": 8,
+          "positive_contribution": 0.04768053568156372,
+          "share_of_positive": 0.0423201629619555
+        },
+        "보이지 않는다 (학습 0개)": {
+          "bits": 6,
+          "positive_contribution": 0.0,
+          "share_of_positive": 0.0
+        }
+      }
+    }
+  }
+}
