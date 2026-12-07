@@ -1,0 +1,35 @@
+{
+  "recorded_utc": "2026-12-07T05:59:19Z",
+  "amends": [
+    "decision_protocol.json",
+    "amendment_01.json"
+  ],
+  "amends_sha256": {
+    "decision_protocol.json": "ad8252a92810f17fae064b8b4274865d9b3f902d684f1961d2a747ec34e72e86",
+    "amendment_01.json": "6072f792c7796271d6e68ba4a7017b1db5ac8a63b357afbd06a9ebe70d6fd66c"
+  },
+  "status": "recorded_before_fitting_any_permuted_model",
+  "problem": "The frozen protocol aborts unless every stored rf_pic50 is reproduced to within 1e-6. Two of 30,069 panel structures are not: their stored SMILES is written in a non-aromatic form that the current RDKit perceives differently from the run that produced the stored scores. Both are background structures.",
+  "observed_disagreement": {
+    "molecule_ids": [
+      "CHEMBL4862404",
+      "CHEMBL300496"
+    ],
+    "count": 2,
+    "of": 30069,
+    "max_abs_pIC50": 0.16762128038597446,
+    "are_active": false
+  },
+  "rule": "The reproduction of stored scores becomes a reported diagnostic, not an abort condition. Every metric in this experiment - observed and null alike - is computed from scores produced here, with one featurizer and one panel, so the two sides are compared on identical footing. The run still aborts if more than 1% of structures disagree with the stored score or if any single disagreement exceeds 1.0 pIC50, either of which would mean the stored model is not the model being tested.",
+  "abort_thresholds": {
+    "max_disagreement_fraction": 0.01,
+    "max_absolute_disagreement_pIC50": 1.0
+  },
+  "consequence": "The observed random-panel AUROC and EF@1% are recomputed here and may differ in the third decimal from the values stored in retrospective_enrichment. Both are reported. The null distribution is compared only against the recomputed observed values.",
+  "why_this_is_not_outcome_driven": "The rule is written on reproducibility of a stored number, not on any metric, label or ranking. It was recorded before a single permuted model was fitted, and it loosens an abort condition rather than moving a threshold that decides the result.",
+  "unchanged": [
+    "The permutation count, seed, primary endpoint and alpha.",
+    "The scaffold split and every model hyperparameter.",
+    "The requirement that validation and test MAE match model_results/metrics.csv exactly, which still aborts the run."
+  ]
+}

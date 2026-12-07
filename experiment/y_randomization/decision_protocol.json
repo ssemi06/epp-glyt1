@@ -1,0 +1,76 @@
+{
+  "recorded_utc": "2026-12-07T05:51:50Z",
+  "status": "frozen_before_fitting_any_permuted_model",
+  "question": "Does the frozen Random Forest read structure at all, or is its held-out performance reachable by a model trained on shuffled labels?",
+  "why": "Every other check in this project asks how far the model can be trusted. This one asks the prior question - whether there is any signal to trust. Without it, a test MAE of 0.981 cannot be distinguished from what the split, the fingerprint and the label distribution give for free.",
+  "design": "declared_post_hoc_y_randomization_of_a_frozen_model",
+  "null": {
+    "what_is_permuted": "The 213 training-split pIC50 values are permuted among the 213 training molecules. Nothing else changes.",
+    "what_is_held_fixed": [
+      "The scaffold split and its membership (213 / 46 / 46).",
+      "Validation and test labels, which are never touched.",
+      "Morgan r=2, 2048 bits, includeChirality=true, exactly as model_protocol.json.",
+      "RandomForestRegressor trees=300, min_samples_leaf=2, random_state=20261121.",
+      "The retrospective enrichment random panel and its active labels."
+    ],
+    "invariant": "Permuting training labels leaves the training median unchanged, so the TrainMedian reference is identical under the null. Any gap between the observed model and the null is attributable to reading structure.",
+    "permutations": 500,
+    "seed": 20261207,
+    "generator": "numpy.random.default_rng(seed).permutation applied once per replicate"
+  },
+  "endpoints": {
+    "primary": "test_MAE",
+    "primary_rationale": "Test is scaffold-disjoint from training and was frozen before any label was read, so it is the project's generalization claim.",
+    "secondary_declared": [
+      "validation_MAE",
+      "test_spearman",
+      "random_panel_AUROC",
+      "random_panel_EF_1pct"
+    ],
+    "multiplicity": "No correction is applied. The primary endpoint is declared here before any permuted model is fitted; the secondary endpoints are descriptive and are reported with their own p-values uncorrected."
+  },
+  "statistic": {
+    "lower_is_better": [
+      "validation_MAE",
+      "test_MAE",
+      "test_RMSE"
+    ],
+    "higher_is_better": [
+      "test_spearman",
+      "random_panel_AUROC",
+      "random_panel_EF_1pct"
+    ],
+    "p_value": "One-sided empirical p. For a lower-is-better metric p = (1 + #{null <= observed}) / (N + 1); for higher-is-better p = (1 + #{null >= observed}) / (N + 1). The +1 counts the observed model itself, so p is never zero.",
+    "decision": "Signal is declared for the primary endpoint when p < 0.05. A result inside the null distribution is reported as 'not distinguishable from a model trained on shuffled labels', never as evidence of no signal."
+  },
+  "observed_from": {
+    "model": "experiment/model_results/random_forest.joblib (the frozen selection winner)",
+    "metrics": "experiment/model_results/metrics.csv",
+    "panel_scores": "experiment/retrospective_enrichment/replay_scores.csv.gz rf_pic50",
+    "replay_check": "Before any permutation, the stored model is used to re-score the random panel from parent_connectivity. The re-scored values must match the stored rf_pic50 to within 1e-6, otherwise the run aborts."
+  },
+  "populations": {
+    "train": 213,
+    "validation": 46,
+    "test": 46,
+    "random_panel": 30070,
+    "random_panel_actives": 70
+  },
+  "prohibitions": [
+    "Changing the number of permutations after reading any null value.",
+    "Changing the primary endpoint after reading any null value.",
+    "Re-tuning any hyperparameter, including under the null.",
+    "Re-drawing the scaffold split.",
+    "Using a permuted model to score, rank or re-rank any candidate.",
+    "Reading a null distribution that excludes the observed model as if it included it.",
+    "Reporting a p-value above alpha as proof that the model learned nothing."
+  ],
+  "limits": "Chemprop is not permuted: torch and chemprop are not installed in this environment, so only the Random Forest - the frozen selection winner that produced every candidate ranking - is tested. The screening gate 'predicted pIC50 >= 6.5' is model-dependent, but re-screening 2.6 M parents per replicate is out of reach, so the null is evaluated on the held-out splits and the 30,070-molecule enrichment panel only.",
+  "inputs_sha256": {
+    "experiment/model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "experiment/model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "experiment/model_results/metrics.csv": "6dfe5a296eb715fb809f6bb517925e759a093e82bcceb37fefc65d88e9efa971",
+    "experiment/model_results/random_forest.joblib": "d4bb59fb4b853d7d3174459b331aac5237ea4a7096c6e55c641682b8d919d5d5",
+    "experiment/retrospective_enrichment/replay_scores.csv.gz": "5b220437f3f7a0e8fc042bce033c81422cbb32ff180906d314fde8820c67dcf9"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "recorded_utc": "2026-12-07T05:55:43Z",
+  "amends": "decision_protocol.json",
+  "amends_sha256": "ad8252a92810f17fae064b8b4274865d9b3f902d684f1961d2a747ec34e72e86",
+  "status": "recorded_before_fitting_any_permuted_model",
+  "problem": "The frozen protocol scores the enrichment panel by rebuilding fingerprints from stored structures. One stored structure no longer parses with the frozen featurizer, so no permuted model can score it.",
+  "rule": "Drop any panel structure that the frozen featurizer cannot read, from both the observed model and every permuted model, so that the two are compared on an identical panel. The rule is written on parseability alone and does not look at any score, label or metric.",
+  "source_of_structures": "molecule_id joined to the smiles column of retrospective_enrichment/background.csv.gz and cohort.csv. The replay's parent_connectivity column is a connectivity form and is not used for featurization.",
+  "effect": {
+    "panel_before": 30070,
+    "structures_removed": 1,
+    "panel_after": 30069,
+    "removed_ids": [
+      "CHEMBL407797"
+    ],
+    "removed_actives": 0,
+    "actives_after": 70,
+    "replay_tolerance": 1e-06
+  },
+  "consequence": "The observed enrichment numbers are recomputed on the reduced panel and will differ slightly from the figures stored in retrospective_enrichment. Both values are reported; the comparison against the null uses the reduced panel on both sides.",
+  "unchanged": [
+    "The permutation count, seed, primary endpoint and alpha.",
+    "The scaffold split and every model hyperparameter.",
+    "The validation and test populations."
+  ]
+}
