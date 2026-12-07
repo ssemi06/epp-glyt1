@@ -1,0 +1,13 @@
+{
+  "source_sha256": {
+    "source/aqsoldb_v1.csv": "7c47e021d03a5720f53cfddb7aef90c8911ea276a36306c839798733d8630332",
+    "source/chembl_activities.json": "3ecf85e0449da33d79542bbe007c6744bf42c02b66c49fb3a5518e415e30c17e"
+  },
+  "queried_parents": 8,
+  "aqsoldb_rows": 9982,
+  "aqsoldb_unresolved_ids": [],
+  "aqsoldb_matching_rows": 0,
+  "chembl_reviewed_activities": 17,
+  "chembl_reviewed_solubility_records": 0,
+  "chembl_scope": "All 17 endpoints and assay descriptions in this pinned snapshot reviewed; none reports measured solubility."
+}

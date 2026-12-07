@@ -1,0 +1,365 @@
+{
+  "title": "ChEMBL 기반 GlyT1 억제 후보 선별과 EPP 표적 근거",
+  "sections": [
+    {
+      "heading": "1. 질환 배경과 표적 근거: FECH 결핍 EPP에서 GlyT1을 건드리는 이유",
+      "paragraphs": [
+        "CHEMBL4575765는 사람 GlyT1과 GlyT2의 글리신 흡수 IC₅₀를 같은 조건에서 비교할 첫 실험 후보이다. 랜덤 포레스트(RF) 평가에서 이 분자는 고정 ADMET 기준 2위, 중앙값 기준 1위로 두 상위 3개 목록에 공통으로 포함된 유일한 분자이다. 후속 측정에서는 두 수송체의 IC₅₀ 값을 동일 조건에서 확정해 선택성을 판단할 계획이다.",
+        "적혈구생성 프로토포르피린증(EPP)에서는 페로킬라테이스(ferrochelatase, FECH) 결핍으로 적혈구계에 프로토포르피린 IX(PPIX)가 축적된다. 글리신(glycine)은 헴(heme) 합성에 쓰이는 아미노산이며, 사람 글리신 수송체 1(GlyT1)은 적혈구 전구세포에 글리신을 공급한다. 따라서 GlyT1을 통한 글리신 유입을 조절하면 EPP의 대사 경로에 개입할 수 있다.",
+        "비토퍼틴 투여 후 환자 유래 세포의 PPIX 감소가 보고되었고 [1], AURORA 무작위시험에서도 위약 대비 전혈 유리 PPIX 감소가 확인되었다 [2]. 그러나 CHEMBL4575765의 효과는 아직 실측 전이다. 표 1의 GlyT1 야생형과 대안 FECH는 서로 다른 접근을 보여주며, 환자세포의 FECH 스플라이싱 교정 [3]과 저분자 효소 활성 회복은 별개의 전략이다."
+      ],
+      "exhibits": [
+        {
+          "table": {
+            "headers": [
+              "사람 표적",
+              "구조 ID와 상태",
+              "해상도",
+              "결합 물질"
+            ],
+            "rows": [
+              [
+                "GlyT1 (SLC6A9)",
+                "8WFJ · 야생형",
+                "3.35 Å",
+                "ALX-5407"
+              ],
+              [
+                "FECH",
+                "2HRE · E343K 변이",
+                "2.50 Å",
+                "PPIX"
+              ]
+            ],
+            "source": "experiment/target_selection/README.md",
+            "caption": "표 1. 사람 GlyT1 야생형과 FECH E343K 변이의 구조 및 결합 물질"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "2. 예측 모델: Morgan 지문 Random Forest와 Chemprop D-MPNN의 골격 단위 검증",
+      "paragraphs": [
+        "GlyT1 흡수 억제 pIC₅₀ 예측에서는 값이 클수록 억제력이 강하므로, 305개 측정 분자에서 골격 중복 없이 분자 수 기준으로 학습 213, 검증 46, 시험 46을 나누어 모델을 비교했다. 평균절대오차(MAE)가 작은 모델을 우선 선택했고, 그림 1의 검증 MAE에서 랜덤 포레스트(RF)가 0.781, Chemprop이 0.786으로 RF를 선택했다.",
+        "검증 46분자와 17골격에서 Chemprop과 RF의 MAE 차이는 +0.005였고, 95% 짝지은 골격 재표집 구간은 −0.068~+0.141이어서 우열을 확정하기 어렵다. 시험 MAE는 RF 0.981, Chemprop 1.063이었으며, 시험 문헌 9편 모두 학습 자료에 등장했다. 개발 259분자에서 15편을 한 편씩 보류한 전체 MAE는 학습 중앙값 기준선 0.907, RF 0.932, Chemprop 1.009였다.",
+        "그림 2는 12개 계산 항목별 적용 범위와 자원 제약을 정리한 것이다. RF와 Chemprop은 전수 예측을 마쳤고, 전수 CPU 시간은 표본 기반 추정으로 처리했다. 동일 2,048개 표본에서 RF 단일 및 2프로세스 실측을 수행했으며, GNINA 기본 앙상블은 메모리 부족 3건이 발생해 단일 CNN으로 대체했다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/model_selection_summary/model_selection.png",
+            "source": [
+              "experiment/model_selection_summary/performance.csv",
+              "experiment/model_comparison/paired_mae.csv"
+            ],
+            "max_height_mm": 68,
+            "caption": "그림 1. 검증·시험·문헌 보류에서 모델별 GlyT1 활성 예측 오차와 검증 MAE 차이의 구간"
+          }
+        },
+        {
+          "figure": {
+            "path": "experiment/model_selection_summary/model_resources.png",
+            "source": [
+              "experiment/model_selection_summary/execution.csv",
+              "experiment/model_selection_summary/unused.csv"
+            ],
+            "width_mm": 174,
+            "page_break_before": true,
+            "caption": "그림 2. 12개 계산 항목의 적용 범위, CPU 시간의 추정과 실측, 자원 제약에 따른 선택"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "3. ChEMBL 전수 선별: 활성 우선 경로와 고정 ADMET 경로의 단계별 제거",
+      "paragraphs": [
+        "ChEMBL 등록 ID 2,921,148에서 출발해 구조를 처리한 뒤 두 모델로 점수를 낸 ID 2,897,798을 기준으로 삼았다. 기준약, 기측정 분자, 범위 밖 구조, 중복을 제외해 모분자 2,595,427개를 남겼고, 이후 RF pIC₅₀≥6.5, 비토퍼틴과 다른 골격, 유사도≤0.45를 적용했다(그림 3).",
+        "Sheridan 등(2004) [4]을 근거로 이웃 유사도를 점검했으며, 0.30을 프로젝트 문턱으로 삼아 2,528,290개에서 51,247개로 97.97%를 줄였다. 학습 5백분위 유사도 0.631은 사후 요약값이며, 0.30은 먼 외삽을 줄이는 실용 하한으로 해석했다.",
+        "Lipinski 등(1997) [5]의 500 Da·logP 5와 달리 이번 범위는 550 Da와 logP −1~5로 완화했고, Veber 등(2002) [6]의 쥐 경구 흡수 기준 극성표면적 상한 140 Å²를 적용했다. Delaney(2004) [7]의 ESOL 계산법으로 logS ≥−5를 하한으로 두었으며, 전수에서 ESOL만 미달한 분자는 16,888개였다. 별도 실측 활성 특허 46개 재현에서는 5개가 ESOL만 미달해, 두 모집단을 구별했다.",
+        "24,962개에서 활성 우선 16,697개와 고정 ADMET 1,571개를 거쳐 996개, 다시 3개로 갈라졌다. 별도 후향 시험에서는 실측 활성 70개 중 RF 상위 1%에 19개, 기존 필터 통과에는 2개가 들었다. 비토퍼틴과 다른 골격의 후보가 실제 흡수·용해도에서 유리할지는 후속 실험으로 확인할 수 있을 것이다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/selection_audit/screening_docking_path.png",
+            "source": [
+              "experiment/scaffold_quota/screening_funnel.csv",
+              "experiment/docking_selection_design/docking_history.md"
+            ],
+            "max_height_mm": 150,
+            "caption": "그림 3. ChEMBL ID에서 통과 모분자와 세 8WFJ 도킹 표본으로 이어지는 단계별 수"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "4. 구조 다양성 탐색: 단일 출발점과 외부 라이브러리의 추가 골격",
+      "paragraphs": [
+        "단일 출발 분자 CHEMBL1314552를 REINVENT4 Mol2Mol로 2,048회 생성해 선별을 통과한 482개 모분자를 얻었다. 이 모분자는 고유 골격 231개를 포함했으며, 그중 217개는 ChEMBL 37에 등재되지 않은 것이었다. 이 217개라는 수치는 ChEMBL 37과 대조한 결과이며, 전 문헌의 화학적 신규성이나 GlyT1 억제 활성은 아직 검증되지 않았다.",
+        "그림 4는 DrugBank 승인약, COCONUT, Enamine, ZINC20 같은 외부 표본에서 통과한 고유 골격 202개 중 ChEMBL과 원래 단일 출발점 생성물 양쪽에 없던 골격이 102개임을 보여준다. 서로 다른 표본 크기를 모분자 1,000개로 맞춘 기대 골격 수도 함께 비교했다.",
+        "표 2는 추가 실험으로 네 출발점 각 256회를 돌린 결과를 담는다. 중복을 제거한 통과 골격은 99개, ChEMBL에 없는 골격은 81개였으며, 그중 원 단일 출발점 전체 생성물에도 없는 골격은 42개였다. 새로 더한 골격은 CHEMBL4931612에서 13개, CHEMBL4575765에서 29개였다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/external_libraries/report_coverage.png",
+            "source": [
+              "experiment/external_libraries/added_coverage.csv",
+              "experiment/external_libraries/rarefaction.csv"
+            ],
+            "max_height_mm": 74,
+            "caption": "그림 4. 네 외부 표본의 통과·추가 골격과 선별 전 모분자 1,000개당 기대 골격"
+          }
+        },
+        {
+          "table": {
+            "headers": [
+              "출발 분자",
+              "생성 횟수",
+              "통과 골격",
+              "ChEMBL에 없음",
+              "원 생성물에도 없음"
+            ],
+            "rows": [
+              [
+                "CHEMBL1314552",
+                "256",
+                "45",
+                "39",
+                "0"
+              ],
+              [
+                "CHEMBL4931612",
+                "256",
+                "21",
+                "13",
+                "13"
+              ],
+              [
+                "CHEMBL4575765",
+                "256",
+                "32",
+                "29",
+                "29"
+              ],
+              [
+                "CHEMBL3717903",
+                "256",
+                "1",
+                "0",
+                "0"
+              ],
+              [
+                "중복 제거 합계",
+                "1024",
+                "99",
+                "81",
+                "42"
+              ]
+            ],
+            "source": "experiment/generative/seed_sensitivity/summary.csv",
+            "caption": "표 2. 같은 횟수로 생성한 네 출발점의 통과 골격과 두 비교군에서의 신규성"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "5. 최종 후보: 고정 ADMET 3종과 활성 우선 3종의 구조와 측정 순서",
+      "paragraphs": [
+        "그림 5의 활성 우선 세 후보는 서로 다른 골격에 이미다졸-설포닐과 피페리딘을 공유한다. 세 후보 모두 간손상 예측이 0.808~0.911로 기준 0.5를 넘고, 고정 ADMET 세 후보는 다섯 조건을 통과한다.",
+        "그림 6에서 CHEMBL4575765는 RF 고정 2위·중앙값 1위, CHEMBL4931612는 Ames 0.497로 0.5에 근접해 변이원성 측정이 제안된다. CHEMBL3717903은 중앙값 두 기준에서 밀려 CYP3A4·용해도 측정이 제안된다. 최종 세 후보의 RF 활성차 최대 0.023 pIC₅₀, 골격 분할 시험 MAE는 0.981이며 실제 활성 서열은 미확정이다.",
+        "그림 6의 순위는 CHEMBL4575765에 관한 것이다. RF 선별군의 Chemprop 정렬은 고정 243위·중앙값 309위, Chemprop으로 활성 선별부터 최종 정렬까지 수행하면 고정 668개 중 245위·선별군별 중앙값 930개 중 421위, 마지막을 RF로 정렬한 경우는 두 선별군 모두 1~2위이다. 최근접 학습 유사도 0.315, 사후 하한 0.32에서는 탈락한다. 후보 수준 실측은 없으며 후속 측정은 제안으로 남긴다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/selection_audit/report_candidate_panels_labeled.png",
+            "source": [
+              "experiment/candidate_comparison/candidates.csv",
+              "experiment/selection_audit/admet_finalists.csv"
+            ],
+            "max_height_mm": 71,
+            "caption": "그림 5. 활성 우선(위)과 고정 ADMET(아래) 후보의 구조와 경로별 예측 활성"
+          }
+        },
+        {
+          "figure": {
+            "path": "experiment/selection_audit/finalist_rank_comparison.png",
+            "source": [
+              "experiment/selection_audit/finalist_decisions.csv",
+              "report/표/05_전수_후보순위.csv",
+              "report/표/05_동일실험_측정쌍.csv"
+            ],
+            "max_height_mm": 89,
+            "caption": "그림 6. 고정 ADMET 후보의 부분구조와 측정 항목, 선별·정렬 모델별 첫 후보 순위 및 동일 실험 분자쌍 대조"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "6. 선택성 예측: 사람 GlyT1과 GlyT2에 대한 세 모델의 ΔpIC₅₀",
+      "paragraphs": [
+        "선택성 Δ는 pIC₅₀(GlyT1)에서 pIC₅₀(GlyT2)를 뺀 값으로, 양수는 GlyT1 우세 예측을 뜻한다. 그림 7의 전체 분포는 24,962개 모분자를 분모로 하며, 그중 ADMET 세 후보만 강조되어 있다. CHEMBL4575765에 대해 RF는 +1.48, 단일작업 Chemprop은 +0.68, 다중작업 Chemprop은 +0.64를 예측했다. 세 모델 모두 같은 방향으로 GlyT1 우세를 가리키지만, 예측값 크기는 모델마다 다르다.",
+        "이 후보의 최근접 학습 분자와의 구조 닮음(Tanimoto)은 0.315로, 적용 하한 0.30을 간신히 통과했다. 따라서 선택성의 크기는 실측으로 확인해야 하며, 개별 분자의 예측 오차 구간은 아직 산출하지 않았다. 그림 7은 두 표적의 예측 분포와 측정쌍, 세 후보의 선택성, 그리고 다수 방향 기준선과 RF의 방향 적중 수를 함께 보여준다.",
+        "별도 문헌 대조 4편 74쌍 중 양쪽 정확한 농도가 있는 쌍은 1쌍이다. RF는 GlyT1 우세 68/69, GlyT2 우세 2/5로 방향을 적중해 총 70/74를 기록했다. 항상 GlyT1로 예측한 단순 기준도 69/74로, 차이는 한 쌍뿐이다. 문헌 한 편씩 보류한 RF는 69/74로 총 적중은 같지만 GlyT2 우세 적중은 0/5이며, 두 개발 자료와 동시에 독립인 비교쌍은 0개였다.",
+        "첫 후보의 두 수송체 IC₅₀ 실측은 아직 없으므로, 선택성의 크기와 방향은 후보 수준의 실험 가설로 남아 있다. RF가 단순 기준보다 한 쌍 더 맞춘 결과는 방향 판별의 여유를 크게 늘리지 못한다. 따라서 예측 분포와 문헌 대조 결과는 후보 우선순위의 근거로 쓰되, 실측으로 선택성 크기를 확정해야 한다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/selection_audit/finalist_selectivity.png",
+            "source": [
+              "experiment/selection_audit/finalist_decisions.csv",
+              "experiment/glyt2_selectivity/summary.json",
+              "experiment/glyt2_selectivity/pair_document_evaluation.csv"
+            ],
+            "max_height_mm": 138,
+            "caption": "그림 7. 두 표적 예측 분포, 측정쌍, 세 후보 선택성, 방향 적중 수"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "7. 도킹 검증: 9J8D 예비, 8WFJ 대조검증, 579개 구조 대표 표본과 후보 직접 도킹",
+      "paragraphs": [
+        "9J8D에서는 실측 강·약 대조군 6개와 별도의 예비 후보 5개를 도킹했다. 8WFJ에서는 원래 리간드 RMSD 1.52 Å, 실측 대조군 4개의 강·약 AUROC 0.50으로 기준 미달이 확인되어 F-1의 예정된 후보 도킹을 시작하지 않고 종료했으며, 이후 다른 질문으로 탐색을 확대했다(표 3).",
+        "첫 67개는 RF 1위 예측 IC₅₀의 2배 이내, 24골격이었다. 미선정 분자의 1.43%에만 Tc≥0.50 이웃이 있어, 미선정의 절반에 대표를 제공하도록 512개를 추가해 579개로 늘렸다. 실제 대표율은 50.02%였고, 구조 대표와 활성 회수 구별은 Lyu 등 [8]을 따랐다(표 3).",
+        "579개 밖의 고정 ADMET 최종 3개, 네 선발안에서 신규 7개, RF–Chemprop 순위 엇갈림 40개를 더해 고유합 629개가 되었다. 마지막 40개의 사전 포켓 기준 통과는 35/40(87.5%), 보관해둔 자세의 같은 기준 사후 대조는 459/589(77.9%)였다(표 3).",
+        "별도 동일 실험 183쌍에서 엇갈린 76쌍은 RF 40·Chemprop 36이었다. CHEMBL4575765와 CHEMBL4545680의 GlyT1 흡수 실측값은 미확인 상태이며, 두 후보의 사람 GlyT1 및 GlyT2 흡수 IC₅₀는 후속 측정할 예정이다(표 3)."
+      ],
+      "exhibits": [
+        {
+          "table": {
+            "headers": [
+              "수용체·검증 단계",
+              "기준 리간드 RMSD",
+              "대조군 AUROC (분자 수)",
+              "해당 단계의 후보 도킹"
+            ],
+            "rows": [
+              [
+                "9J8D · 초기",
+                "3.776 Å",
+                "0.667 (6개)",
+                "5개"
+              ],
+              [
+                "8WFJ · F-1 대조검증",
+                "1.520 Å",
+                "0.500 (4개)",
+                "0개"
+              ]
+            ],
+            "source": [
+              "experiment/week3_docking/summary.json",
+              "experiment/docking_8wfj/summary.json"
+            ],
+            "caption": "표 3. 두 GlyT1 구조의 기준 자세 오차와 강약 대조군 판별력, 각 검증 단계의 후보 도킹 수"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "8. 독립 실측을 포함한 검증: 거리별 회수율, 예측구간, 라벨 섞기, 학습 거리별 성능",
+      "paragraphs": [
+        "그림 8은 기존 후향 자료에서 최근접 학습 유사도 구간별 활성 회수를 보여준다. 활성 또는 배경 표본이 부족한 구간이 포함되어 있다. 새 표 4 보관 자료 183개는 원래 모델에서 보류됐고 별도 확장 학습에 쓰였다. 전체 0.30 양쪽 RF MAE는 0.59에서 0.71 pIC₅₀로 변했다. 양쪽 표본이 있는 두 실험을 각각 보면 RF 오차가 0.85에서 0.70으로(10개와 26개), 0.55에서 0.39로(106개와 2개) 바뀌어 방향이 반대다. 합산값으로 0.30을 정당화하기 어렵다.",
+        "Albany 특허 문서에서 중복을 제외한 뒤 167개가 남았다. 분포는 표 4와 같고 모두 0.40 이상이다. 앞선 개발 논문 두 편과 일부 연구진이 겹친다. 따라서 0.30의 양쪽 오차나 독립 연구기관 성능 검증에는 사용할 수 없다.",
+        "두 모델 모두 실제 시험 오차를 따라온 라벨 치환 0/500에서 p=0.002였고, 학습 확대 시 시험 오차가 감소했다. RF 빈 지문 6.798은 활성 하한 6.5를 초과한다. 비토퍼틴은 RF 상위 0.078%이지만 DILI 점수가 0.963이다. 90% 예측구간 16개 모두 6.5를 포함할 것으로 보인다.",
+        "고정 최종 3개와 이전 ESOL 탈락 활성 5개에 대해 AqSolDB와 ChEMBL에서 실측 수용해도는 0건이었다. 시험 조건에서 용해도와 흡수 억제를 동시에 측정해야 할 것으로 보인다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/recovery_by_distance/recovery_by_distance.png",
+            "max_height_mm": 94,
+            "source": [
+              "experiment/recovery_by_distance/recovery_by_distance.csv",
+              "experiment/independent_glyt1_boundary/summary.json"
+            ],
+            "caption": "그림 8. 최근접 학습 유사도 구간별 활성 회수"
+          }
+        },
+        {
+          "table": {
+            "headers": [
+              "실측 자료",
+              "학습 유사도",
+              "모분자 수",
+              "RF MAE",
+              "Chemprop MAE"
+            ],
+            "rows": [
+              [
+                "보관 실측",
+                "[0.20,0.30)",
+                "119",
+                "0.59",
+                "0.60"
+              ],
+              [
+                "보관 실측",
+                "[0.30,0.40)",
+                "29",
+                "0.71",
+                "0.91"
+              ],
+              [
+                "Albany 특허",
+                "[0.20,0.30)",
+                "0",
+                "—",
+                "—"
+              ],
+              [
+                "Albany 특허",
+                "[0.30,0.40)",
+                "0",
+                "—",
+                "—"
+              ]
+            ],
+            "source": [
+              "experiment/independent_glyt1_boundary/summary.json",
+              "experiment/independent_glyt1_boundary/supplement/summary.json"
+            ],
+            "caption": "표 4. 0.30 양쪽 구간의 모분자 수와 RF·Chemprop 평균절대오차(pIC₅₀)"
+          }
+        }
+      ]
+    },
+    {
+      "heading": "9. EPP 질환 맥락의 비의도적 효과 점검: 뇌 노출, 피부 감작, 헴 합성 경로",
+      "paragraphs": [
+        "EPP 후보의 목표 조직은 말초 적혈구 계열이다. 뇌혈관장벽 통과 예측 점수는 비토퍼틴 0.801, 최종 세 후보 0.899~0.976으로 나타났다. 일반 피부 감작 예측은 후보 0.387~0.616, 비토퍼틴은 0.095였다. EPP 광과민성에 대한 직접 측정은 아직 수행되지 않았다.",
+        "그림 9의 ChEMBL 헴 경로 7개 효소와 최종 후보 3개를 조합한 21건은 모두 E(근거 부족)로 분류되었다. FECH 기능 저하는 PPIX 축적 위험을 높이며, 상류 효소 억제도 헴 생성을 저해할 수 있다.",
+        "별도 FECH 단독 평가(PubChem+ChEMBL)에서는 25,407개 분모 중 B 1, C 31, D 3, E 25,372로 나뉘었다. C는 시험 비활성, E는 자료 부족이다. 최종 3개 후보의 FECH는 E로 안전성 미확인 상태이다. 후보별 FECH 활성과 적혈구 PPIX 및 헴 측정이 제안된다."
+      ],
+      "exhibits": [
+        {
+          "figure": {
+            "path": "experiment/heme_pathway/heme_pathway.png",
+            "max_height_mm": 88,
+            "source": [
+              "experiment/heme_pathway/summary.json",
+              "experiment/fech_offtarget/summary.json"
+            ],
+            "caption": "그림 9. 헴 합성 경로 효소의 대조 자료와 후보별 비의도적 억제 근거"
+          }
+        }
+      ]
+    }
+  ],
+  "authoring_model": "Solar Pro 4 (solar-pro4-260806, Upstage)",
+  "references": [
+    "[1] Ducamp S 외. 비토퍼틴에 의한 적혈구계 PPIX 생성 감소. J Clin Invest (2025). https://doi.org/10.1172/JCI181875",
+    "[2] Yeung AK 외. EPP 환자의 비토퍼틴 효과를 조사한 AURORA 무작위 대조시험. J Am Acad Dermatol (2026). https://doi.org/10.1016/j.jaad.2025.12.024",
+    "[3] Oustric V 외. 사람 EPP 세포에서 안티센스 올리고뉴클레오타이드로 FECH 스플라이싱 교정. Am J Hum Genet (2014). https://doi.org/10.1016/j.ajhg.2014.02.010",
+    "[4] Sheridan RP 외. QSAR 학습 이웃의 유사도와 예측 정확도. J Chem Inf Comput Sci (2004). https://doi.org/10.1021/ci049782w",
+    "[5] Lipinski CA 외. 신약 탐색에서 물성·용해도·막 투과도. Adv Drug Deliv Rev (1997). https://doi.org/10.1016/S0169-409X(96)00423-1",
+    "[6] Veber DF 외. 경구 생체이용률에 영향을 주는 분자 특성. J Med Chem (2002). https://doi.org/10.1021/jm020017n",
+    "[7] Delaney JS. ESOL 구조 기반 수용해도 예측. J Chem Inf Comput Sci (2004). https://doi.org/10.1021/ci034243x",
+    "[8] Lyu J 외. 대규모 도킹으로 새로운 화학 골격 탐색. Nature (2019). https://doi.org/10.1038/s41586-019-0917-9"
+  ],
+  "reading_layout": true,
+  "print_identifiers": true
+}

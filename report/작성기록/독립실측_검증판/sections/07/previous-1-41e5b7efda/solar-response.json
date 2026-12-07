@@ -1,0 +1,24 @@
+{
+  "id": "7186c8ac-f629-4339-bb95-af7c77654d3c",
+  "created": 1796643273,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 7741,
+    "completion_tokens": 600,
+    "total_tokens": 8341,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"7. 도킹 검증: 9J8D 예비, 8WFJ 대조검증, 579개 구조 대표 표본과 후보 직접 도킹\",\n  \"paragraphs\": [\n    \"표 3의 9J8D 예비 검증에서 RMSD는 3.776 Å, 대조군 6개 기준 AUROC는 0.667로 자세 오차 ≤2 Å와 판별력 ≥0.75 목표를 모두 충족하지 못했다. 이 단계에서 실제 도킹한 탐색 후보는 5개였다. 8WFJ의 F-1 대조검증 단계에서는 RMSD가 1.520 Å로 자세 재현 기준을 통과했으나, 강약 대조군 4개에서 GNINA와 Vina의 AUROC가 모두 0.500이었고 짝지은 강약 비교 적중은 1/2에 그쳤다. 이 대조검증 단계에서 추가 도킹한 후보는 0개였으며, 도킹 점수는 최종 순위에 사용하지 않았다.\",\n    \"8WFJ 구조 대표 표본은 기존 검증 완료 67개에서 출발해 추가 목표 512개를 도킹했고, 전체 준비 입력 579개 중 추가 검증 완료 512개를 포함해 전체 목표 579개의 도킹·순위 집계를 마쳤다. 고정 ADMET 최종 3개 중 이 탐색 입력 패널에 포함된 후보는 0개였다. 고정 ADMET 최종 후보 3개는 별도로 8WFJ에 직접 도킹했으며, 첫 자세의 CNNaffinity는 고정 순위 순서로 CHEMBL4931612 5.387, CHEMBL4575765 5.776, CHEMBL3717903 5.749였다. 이 도킹 계산은 이미 선발한 후보의 결합 자세 탐색이며 실측 억제 활성과 구분한다.\",\n    \"그림 6 하단의 별도 점검에서 골격 시험 분자들의 동일 GlyT1 실험 내 183쌍 중 모델 순서가 반대인 76쌍을 확인했고, 실측 순서와 RF는 40쌍, Chemprop은 36쌍 일치했다. 여러 쌍이 분자를 공유했으나 두 후보만큼 두 모델이 크게 엇갈린 대조쌍은 0이었다. RF 우선 CHEMBL4575765와 Chemprop 고정 ADMET 1위 CHEMBL4545680은 검색한 공개·과제 기록에서 사람 GlyT1 글리신 흡수 IC₅₀가 미확인 상태이며, 같은 GlyT1 실험으로 두 후보를 비교하면 모델이 갈린 순서를 검증할 수 있다. CHEMBL4575765의 선택성은 사람 GlyT2를 같은 조건에서 함께 측정해 확인했으며, 제안한 실험은 아직 실시 전이다.\"\n  ],\n  \"captions\": [\n    \"표 3. 두 GlyT1 구조의 기준 자세 오차와 강약 대조군 판별력, 각 검증 단계의 후보 도킹 수\"\n  ]\n}",
+  "request_sha256": "41e5b7efdab2f34e05c9ef2ea578a32ff832d1619101cc06677bad6e739caa94"
+}

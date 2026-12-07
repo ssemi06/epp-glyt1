@@ -1,0 +1,12 @@
+{
+  "question": "How often do the unchanged project solubility gates retain Biogen compounds reported at or above 10 micromolar, and how many reported below the threshold are retained?",
+  "assessment": "Retrospective external-data comparison. Choices below were recorded before computing the ADMET-AI comparison. The project gates and their effects on the original ChEMBL pool were already known.",
+  "threshold_log10_mol_L": -5.0,
+  "observed_endpoint": "Biogen reported kinetic aqueous solubility at pH 6.8 converted to mol/L; a reference for this assay only.",
+  "cohort": "Unique comparable parents defined in the companion Biogen audit. Exclude structural overlap with AqSolDB and the training list of the Walters ESOL refit. Retain only unambiguous threshold labels in confusion tables.",
+  "comparators": ["pass all (baseline)", "ESOL Walters RDKit refit", "ADMET-AI Solubility_AqSolDB", "both predicted logS values at or above threshold"],
+  "primary_counts": ["true pass", "false pass", "false reject", "true reject"],
+  "summary_rates": ["fraction of observed passes retained", "fraction of observed failures rejected", "fraction of predicted passes observed to pass"],
+  "candidate_context": "Score the same three fixed finalists and five ESOL-excluded active controls, and check replay against available archived ADMET outputs. Predictions and neighbor data do not establish solubility of an unmeasured candidate.",
+  "scope": "No model retraining, gate tuning, or changes to ChEMBL rankings."
+}

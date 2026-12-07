@@ -549,12 +549,12 @@ def replication_audit(exp):
     for model, value in (("Chemprop", float(cp["test_MAE"]["replicates_at_least_as_extreme"])),
                          ("RandomForest",
                           float(rf_metrics["test_MAE"]["replicates_at_least_as_extreme"]))):
-        require(value == 0, f"{model}의 시험 MAE를 따라온 치환이 있다면 8절 ⑧을 다시 써야 한다")
+        require(value == 0, f"{model}의 시험 MAE를 따라온 치환이 있다면 8절 ⑤를 다시 써야 한다")
 
     cp_ef, rf_ef = float(cp["random_panel_EF_1pct"]["p_value"]), rf_metrics[
         "random_panel_EF_1pct"]["p_value"]
     require(rf_ef < 0.05 <= cp_ef,
-            "선별 주장이 RF에서만 살아남는다는 8절 ⑧의 대비가 더 이상 맞지 않는다")
+            "선별 주장이 RF에서만 살아남는다는 8절 ⑤의 대비가 더 이상 맞지 않는다")
     require(float(cp["random_panel_AUROC"]["observed"]) < 0.5,
             "Chemprop 패널 AUROC가 0.5 아래라는 설명과 값이 어긋난다")
 
@@ -575,16 +575,16 @@ def replication_audit(exp):
     small, full = float(flat["0.2"]["test_spearman_median"]), float(
         flat["1.0"]["test_spearman_median"])
     require(max(small, full) < size,
-            "Chemprop의 순위상관이 기준선을 넘지 못한다는 8절 ⑧의 문장과 값이 어긋난다")
+            "Chemprop의 순위상관이 기준선을 넘지 못한다는 8절 ⑥의 문장과 값이 어긋난다")
 
     return ["",
             f"[2·8절] 두 모델 모두 시험 MAE를 따라온 치환 0/500 — Chemprop "
             f"{float(cp['test_MAE']['observed']):.3f}, RF {rf['observed']['test_MAE']:.3f}",
-            f"[8절 ⑧] 상위 1% 선별은 RF만 — EF p = {rf_ef:.3f} 대 Chemprop {cp_ef:.3f}, "
+            f"[8절 ⑤] 상위 1% 선별은 RF만 — EF p = {rf_ef:.3f} 대 Chemprop {cp_ef:.3f}, "
             f"Chemprop 패널 AUROC {float(cp['random_panel_AUROC']['observed']):.3f}",
             f"[2절] 순위상관의 공짜 바닥 {size:.3f}(중원자수 1변수) — Chemprop {cp_rho:.3f}은 그 "
             f"아래, RF {rf_rho:.3f}의 몫은 위로 {rf_rho - size:.3f}",
-            f"[8절 ⑧] Chemprop 순위상관은 43개 {small:.3f} → 213개 {full:.3f}로 평평하다 — "
+            f"[8절 ⑥] Chemprop 순위상관은 43개 {small:.3f} → 213개 {full:.3f}로 평평하다 — "
             f"자료를 늘려도 기준선을 넘지 않는다"]
 
 

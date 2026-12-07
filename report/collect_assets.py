@@ -22,6 +22,7 @@ ASSETS = (
     ("scaffold_quota/screening_funnel.png", "그림/03_ChEMBL_전수_선별.png"),
     ("gate_justification/gate_justification.pdf", "그림/03b_기준별_제거량과_근거.pdf"),
     ("gate_justification/gate_justification.png", "그림/03b_기준별_제거량과_근거.png"),
+    ("selection_audit/screening_docking_path.png", "그림/03c_선별과_도킹표본.png"),
     ("external_libraries/library_comparison.png", "그림/04_외부_라이브러리_비교.png"),
     ("selection_audit/admet_finalists.pdf", "그림/05_ADMET_최종_후보.pdf"),
     ("selection_audit/admet_finalists.png", "그림/05_ADMET_최종_후보.png"),

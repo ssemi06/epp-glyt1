@@ -1,0 +1,9 @@
+molecule_id,group,source_parents,exact_parent_matches,tc_ge_0_50,tc_ge_0_70,best_tc,tied_best_parents,best_source_ids,source_parent,source_measured_logS_mol_L
+CHEMBL4575765,fixed_finalist,2157,0,0,0,0.35294117647058826,1,Mol480,Cc1nn(C)c2ncc(C(=O)Nc3ccc4c(c3)CCO4)cc12,-4.128816663558723
+CHEMBL4931612,fixed_finalist,2157,0,0,0,0.37142857142857144,1,Mol522,O=C1CN(C(=O)c2cccc(Oc3cccc(C(F)(F)F)c3)c2)CCN1,-3.9704219824625513
+CHEMBL3717903,fixed_finalist,2157,0,0,0,0.42424242424242425,1,Mol1541,Cc1cc(C)n(-c2ccc(CNC(=O)c3ccc4c(c3)CCO4)cn2)n1,-4.9554983205102925
+CHEMBL3643454,external_active_ESOL_excluded,2157,0,0,0,0.25274725274725274,1,Mol1169,CC1(C)CCN(C(=O)NCCOc2cccnc2)C1,-3.821072104403286
+CHEMBL3643474,external_active_ESOL_excluded,2157,0,0,0,0.23655913978494625,1,Mol3208,O=c1c2cc(OCc3ccc(Cl)cc3)ccc2nc2n1CCCCC2,-5.970245301809135
+CHEMBL3643488,external_active_ESOL_excluded,2157,0,0,0,0.24742268041237114,1,Mol351,Cc1nc(CC2CCN(S(=O)(=O)c3cn(C)cn3)CC2)cc(NC2CCCC2)n1,-3.8469561553909926
+CHEMBL3646006,external_active_ESOL_excluded,2157,0,0,0,0.23958333333333334,1,Mol3188,CS(=O)(=O)N1CCc2cc(C(=O)NCCOc3ccc4ccccc4c3)ccc21,-5.969855195600078
+CHEMBL3668280,external_active_ESOL_excluded,2157,0,0,0,0.25,1,Mol3188,CS(=O)(=O)N1CCc2cc(C(=O)NCCOc3ccc4ccccc4c3)ccc21,-5.969855195600078

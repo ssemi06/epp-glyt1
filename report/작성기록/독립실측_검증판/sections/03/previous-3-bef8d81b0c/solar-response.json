@@ -1,0 +1,24 @@
+{
+  "id": "11a4d50d-527e-4df7-931f-0d8941201afd",
+  "created": 1796643395,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 1539,
+    "completion_tokens": 421,
+    "total_tokens": 1960,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "3. ChEMBL 전수 선별: 활성 우선 경로와 고정 ADMET 경로의 단계별 제거\n\nChEMBL 2,921,148개 ID에서 두 모델 점수를 모두 통과한 2,897,798개를 먼저 추리고, 다시 모분자 2,595,427개로 좁혔다. 이후 RF 점수 6.5 이상과 비토퍼틴과의 유사도 0.45 이하를 함께 적용해 다른 골격을 우선했다(그림 3). 이 단계는 활성 예측과 구조적 거리 두기를 동시에 건다.\n\n이웃 유사도 점검은 Sheridan [4]의 근거를 따른다. 프로젝트 문턱 0.30을 적용해 2,528,290개에서 51,247개로 97.97%를 줄였다. 학습 집합의 최근접 유사도 사후 5백분위는 0.631로, 이는 분포 요약이며 0.30은 먼 외삽을 줄이는 실용 하한이다.\n\n물성 문은 Lipinski [5]의 500 Da·logP 5보다 완화된 550 Da와 logP −1~5로 잡았다. Veber [6]의 쥐 경구 흡수 근거를 따라 극성표면적 상한을 140 Å²로 두었고, Delaney [7]의 ESOL 계산법으로 logS −5를 하한으로 삼았다. 51,247개 중 ESOL 단독 미달은 16,888개이며, 여기에는 기존 특허 활성 5개가 포함된다(그림 3).\n\n활성 우선 16,697개와 고정 ADMET 1,571개를 거친 뒤 996개, 다시 3개로 갈라졌다. 별도 후향 시험에서 실측 활성 70개 중 RF 상위 1%에 19개가 들었고, 기존 필터 통과는 2개였다. 이 후보들이 실제 활성이나 ADMET에서 어떤 차이를 보일지는 후속 실험에서 확인될 것이다.\n\n그림 3. 단계별 통과 분자 수와 제외율 분모.",
+  "request_sha256": "bef8d81b0cc6ac6c3e2396df99852ef8c7122e24ed05350b3a337bec819cea99"
+}

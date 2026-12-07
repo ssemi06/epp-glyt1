@@ -1,0 +1,222 @@
+{
+  "rdkit_version": "2025.09.6",
+  "inputs_sha256": {
+    "source/aqsoldb_v1.csv": "7c47e021d03a5720f53cfddb7aef90c8911ea276a36306c839798733d8630332",
+    "evidence.csv": "e1e280616e22d6a6f1a7015d22c3e5ada83b1b98640d3956ba2736522ed9120d"
+  },
+  "scope_sizes": {
+    "all_source_forms": {
+      "source_rows": 9982,
+      "distinct_parents": 9143
+    },
+    "single_component_net_neutral": {
+      "source_rows": 8798,
+      "distinct_parents": 8499
+    }
+  },
+  "inchi_fallback_ids": [
+    "B-1579",
+    "B-1866"
+  ],
+  "thresholds": [
+    0.5,
+    0.7
+  ],
+  "fingerprint": "Morgan radius 2; 2048 bits; achiral",
+  "tie_order": "decreasing Tanimoto then canonical achiral parent SMILES lexicographic",
+  "nearest_table": "Top three distinct parents per query and scope; all eligible source forms of each.",
+  "coverage": [
+    {
+      "molecule_id": "CHEMBL4575765",
+      "group": "fixed_finalist",
+      "source_scope": "all_source_forms",
+      "distinct_source_parents": 9143,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.2708333333333333,
+      "best_source_ids": "B-2432"
+    },
+    {
+      "molecule_id": "CHEMBL4575765",
+      "group": "fixed_finalist",
+      "source_scope": "single_component_net_neutral",
+      "distinct_source_parents": 8499,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.2708333333333333,
+      "best_source_ids": "B-2432"
+    },
+    {
+      "molecule_id": "CHEMBL4931612",
+      "group": "fixed_finalist",
+      "source_scope": "all_source_forms",
+      "distinct_source_parents": 9143,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.41509433962264153,
+      "best_source_ids": "A-497"
+    },
+    {
+      "molecule_id": "CHEMBL4931612",
+      "group": "fixed_finalist",
+      "source_scope": "single_component_net_neutral",
+      "distinct_source_parents": 8499,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.41509433962264153,
+      "best_source_ids": "A-497"
+    },
+    {
+      "molecule_id": "CHEMBL3717903",
+      "group": "fixed_finalist",
+      "source_scope": "all_source_forms",
+      "distinct_source_parents": 9143,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.3673469387755102,
+      "best_source_ids": "F-310"
+    },
+    {
+      "molecule_id": "CHEMBL3717903",
+      "group": "fixed_finalist",
+      "source_scope": "single_component_net_neutral",
+      "distinct_source_parents": 8499,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.3673469387755102,
+      "best_source_ids": "F-310"
+    },
+    {
+      "molecule_id": "CHEMBL3643454",
+      "group": "external_active_ESOL_excluded",
+      "source_scope": "all_source_forms",
+      "distinct_source_parents": 9143,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.2289156626506024,
+      "best_source_ids": "B-3538"
+    },
+    {
+      "molecule_id": "CHEMBL3643454",
+      "group": "external_active_ESOL_excluded",
+      "source_scope": "single_component_net_neutral",
+      "distinct_source_parents": 8499,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.2289156626506024,
+      "best_source_ids": "B-3538"
+    },
+    {
+      "molecule_id": "CHEMBL3643474",
+      "group": "external_active_ESOL_excluded",
+      "source_scope": "all_source_forms",
+      "distinct_source_parents": 9143,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.24691358024691357,
+      "best_source_ids": "B-3538"
+    },
+    {
+      "molecule_id": "CHEMBL3643474",
+      "group": "external_active_ESOL_excluded",
+      "source_scope": "single_component_net_neutral",
+      "distinct_source_parents": 8499,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.24691358024691357,
+      "best_source_ids": "B-3538"
+    },
+    {
+      "molecule_id": "CHEMBL3643488",
+      "group": "external_active_ESOL_excluded",
+      "source_scope": "all_source_forms",
+      "distinct_source_parents": 9143,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.23170731707317074,
+      "best_source_ids": "B-3538"
+    },
+    {
+      "molecule_id": "CHEMBL3643488",
+      "group": "external_active_ESOL_excluded",
+      "source_scope": "single_component_net_neutral",
+      "distinct_source_parents": 8499,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.23170731707317074,
+      "best_source_ids": "B-3538"
+    },
+    {
+      "molecule_id": "CHEMBL3646006",
+      "group": "external_active_ESOL_excluded",
+      "source_scope": "all_source_forms",
+      "distinct_source_parents": 9143,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.22784810126582278,
+      "best_source_ids": "B-3521"
+    },
+    {
+      "molecule_id": "CHEMBL3646006",
+      "group": "external_active_ESOL_excluded",
+      "source_scope": "single_component_net_neutral",
+      "distinct_source_parents": 8499,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.22784810126582278,
+      "best_source_ids": "B-3521"
+    },
+    {
+      "molecule_id": "CHEMBL3668280",
+      "group": "external_active_ESOL_excluded",
+      "source_scope": "all_source_forms",
+      "distinct_source_parents": 9143,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.24489795918367346,
+      "best_source_ids": "A-350"
+    },
+    {
+      "molecule_id": "CHEMBL3668280",
+      "group": "external_active_ESOL_excluded",
+      "source_scope": "single_component_net_neutral",
+      "distinct_source_parents": 8499,
+      "exact_parent_matches": 0,
+      "tc_ge_0_70": 0,
+      "tc_ge_0_50": 0,
+      "tc_0_50_to_lt_0_70": 0,
+      "best_tc": 0.24489795918367346,
+      "best_source_ids": "A-350"
+    }
+  ]
+}

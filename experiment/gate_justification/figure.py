@@ -27,7 +27,6 @@ GATE_TEXT = {
     "train_support": "최근접 학습 유사도 ≥ 0.30",
     "properties": "분자량·지용성·극성·용해도",
 }
-FINALISTS = {"CHEMBL3717903": 0.3056, "CHEMBL4575765": 0.3151, "CHEMBL4931612": 0.3288}
 
 
 def training_similarities():
@@ -44,21 +43,28 @@ def main():
     held = pd.read_csv(HERE / "heldout_similarity_error.csv")
     loo = training_similarities()
     gate = summary["frozen_thresholds"]["min_nearest_train_similarity"]
-    percentiles = summary["applicability_domain"]["loo_nearest_neighbour_percentiles"]
-    p5, p1 = percentiles["p5"], percentiles["p1"]
+    train_min = loo.min()
+    p5 = np.percentile(loo, 5)
+    archived_p5 = summary["applicability_domain"]["loo_nearest_neighbour_percentiles"]["p5"]
+    if not np.isclose(p5, archived_p5):
+        raise ValueError("Training similarities differ from the archived audit.")
+    support = next(s for s in summary["sequential_stages"] if s["stage"] == "nearest_train_support")
+    finalists = pd.read_csv(EXP / "selection_audit/finalist_decisions.csv")
+    finalist_sim = finalists.loc[finalists.scenario.eq("fixed"), "nearest_train_similarity"]
 
     plt.rcParams.update({"font.family": korean_font(), "text.color": INK, "axes.labelcolor": INK,
                          "axes.unicode_minus": False, "font.size": 10, "pdf.fonttype": 42})
     fig, (left, right) = plt.subplots(1, 2, figsize=(13.4, 6.6),
                                       gridspec_kw={"width_ratios": [1.1, 1]})
     fig.subplots_adjust(left=.205, right=.975, top=.775, bottom=.175, wspace=.42)
-    fig.text(.022, .930, "기준 하나가 선별의 98%를 한다 — 그리고 그 기준은 학습 자료가 "
-             "뒷받침하지 않는다", fontsize=15.2, weight="bold")
+    fig.text(.022, .930, f"학습 유사도 기준에서 직전 모분자의 {support['removed_fraction_of_input']:.2%}가 제외됐다",
+             fontsize=15.2, weight="bold")
     fig.text(.022, .873,
-             "순차 퍼널은 먼저 오는 기준에 탈락을 전부 귀속시킨다. 네 기준의 24가지 순서에서 "
-             "생존 집합은 같지만 귀속 수는 아래 폭만큼 달라진다.", fontsize=10.1, color=MUTED)
+             f"학습 유사도 단계에 들어온 {support['input']:,}개 중 {support['removed']:,}개가 제외됐다. "
+             "네 기준의 적용 순서를 바꾸면 각 단계에 귀속되는 탈락 수가 달라진다.", fontsize=10.1, color=MUTED)
     fig.text(.022, .828,
-             "순서와 무관한 값은 '그 기준만 떨어뜨리는 수'뿐이다.", fontsize=10.1, color=MUTED)
+             "왼쪽은 기준별 탈락 수, 오른쪽은 각 분자와 가장 가까운 학습 분자 사이의 유사도를 나타낸다.",
+             fontsize=10.1, color=MUTED)
 
     # 왼쪽 — 순서 의존성과 고유 기여
     order = ["reference", "activity", "properties", "train_support"]
@@ -99,29 +105,32 @@ def main():
     # 오른쪽 — 학습 자료가 지지하는 적용 범위
     bins = np.linspace(0, 1, 41)
     right.hist(loo, bins=bins, color=SAND, edgecolor="white", linewidth=.5, zorder=2,
-               label=f"학습 213개의 LOO 최근접 이웃")
+               label=f"학습 {len(loo)}개 · 자기 자신 제외")
     right.hist(held.nearest_train_similarity, bins=bins, color=TEAL, alpha=.75,
-               edgecolor="white", linewidth=.5, zorder=3, label="보류 92개의 최근접 학습 구조")
+               edgecolor="white", linewidth=.5, zorder=3, label=f"보류 {len(held)}개 · 학습 분자와 비교")
     top = right.get_ylim()[1]
+    text_background = {"facecolor": "white", "edgecolor": "none", "pad": 1}
     right.axvline(gate, color=ROSE, lw=1.6, zorder=5)
-    right.text(gate + .012, top * .62, f"우리 하한 {gate:.2f}", fontsize=9.4, color=ROSE,
+    right.text(gate + .012, top * .62, f"선별 하한 {gate:.2f}", fontsize=9.4, color=ROSE,
                weight="bold")
     right.axvline(p5, color=INK, lw=1.4, ls=(0, (4, 2.2)), zorder=5)
     right.text(p5 - .018, top * .99,
-               f"학습 LOO 5백분위 {p5:.3f}\n문헌이 권하는 자료 기반 하한", fontsize=9.2, color=INK,
-               ha="right", va="top")
-    for mid, value in FINALISTS.items():
+               f"학습 분포의 제5백분위 {p5:.3f}", fontsize=9.2, color=INK,
+               ha="right", va="top", zorder=6, bbox=text_background)
+    for value in finalist_sim:
         right.scatter([value], [top * .055], marker="v", s=40, color=BLUE, zorder=7,
                       edgecolor="white", linewidth=.7)
-    right.text(.345, top * .105, "최종 후보 3개", fontsize=9.3, color=BLUE, weight="bold")
-    right.annotate("", xy=(0, top * .40), xytext=(p1, top * .40),
+    right.text(.345, top * .13, f"최종 후보 {len(finalist_sim)}개", fontsize=9.3, color=BLUE, weight="bold",
+               zorder=6, bbox=text_background)
+    right.annotate("", xy=(0, top * .40), xytext=(train_min, top * .40),
                    arrowprops=dict(arrowstyle="<->", color=MUTED, lw=1.1))
-    right.text(p1 / 2, top * .44, f"학습 분자가 하나도 없는 구간 (< {p1:.2f})", fontsize=9.2,
-               color=MUTED, ha="center")
+    right.text(.01, top * .44, f"학습 관측 최솟값({train_min:.3f}) 미만", fontsize=9.2, color=MUTED,
+               zorder=6, bbox=text_background)
     right.set_xlim(0, 1)
     right.set_xlabel("Morgan r=2 · 2048비트 · 비키랄 Tanimoto", labelpad=7)
     right.set_ylabel("분자 수", labelpad=6)
-    right.legend(loc="upper left", bbox_to_anchor=(0, .88), frameon=False, fontsize=9,
+    right.legend(loc="upper left", bbox_to_anchor=(0, .88), facecolor="white", edgecolor="none",
+                 framealpha=1, fontsize=9,
                  handlelength=1.1, handletextpad=.5, labelspacing=.35)
 
     for axis in (left, right):
@@ -133,15 +142,17 @@ def main():
     left.tick_params(axis="y", length=0, colors=INK)
 
     fig.text(.022, .068,
-             "학습 213개 중 최근접 이웃이 0.30 미만인 분자는 0%다. 자료에서 유도한 하한은 0.63 "
-             "부근이고 우리는 그 절반 아래를 썼다. 최종 후보 3개는 0.306~0.329로 그 사이에 있다.",
+             f"학습 {len(loo)}개의 최근접 유사도 최솟값은 {train_min:.3f}이고 제5백분위는 {p5:.3f}이다. "
+             f"최종 후보 {len(finalist_sim)}개의 최근접 학습 유사도는 {finalist_sim.min():.3f}~{finalist_sim.max():.3f} 범위에 있다.",
              fontsize=9.8, color=INK)
     fig.text(.022, .026,
-             "보류 92개 중 0.30 미만은 1개뿐이라, 하한이 오차를 실제로 가르는지는 이 자료로 "
-             "검증되지 않았다. 동결된 선별을 사후에 감사한 것이며 후보 순위를 바꾸지 않는다.",
+             f"보류 {len(held)}개 중 {gate:.2f} 미만은 {int((held.nearest_train_similarity < gate).sum())}개로, "
+             "해당 문턱 전후의 예측 오차를 비교할 표본이 부족하다.",
              fontsize=9.3, color=MUTED)
     for suffix in ("png", "pdf"):
-        fig.savefig(HERE / f"gate_justification.{suffix}", dpi=200)
+        metadata = {"CreationDate": None, "ModDate": None} if suffix == "pdf" else {}
+        fig.savefig(HERE / f"gate_justification.{suffix}", dpi=200, metadata=metadata)
+    plt.close(fig)
     print(f"저장: {HERE / 'gate_justification.png'}")
 
 

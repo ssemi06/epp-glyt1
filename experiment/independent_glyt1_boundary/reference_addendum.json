@@ -1,0 +1,6 @@
+{
+  "context": "Secondary literature controls identified during the source search, after reviewing the archived results and before scoring these control panels. Preserve the original decision protocol and the original and patent results.",
+  "sources": ["Li et al. 2025, DOI 10.1038/s41467-025-57613-z, wild-type human GlyT1 HEK293F uptake", "PMID 12963052, human JAR glycine uptake"],
+  "eligibility": "Check identity against the original 305, previous validation patents, archived expansion structures, and supplemental US9045445B2 compounds. Flag observed records in the original public target measurement list. Apply the original threshold, fingerprints and weights without retraining. Evaluate each paper separately, retaining a molecule in both single-paper descriptive tables only if both studies independently measured it. Do not pool academic reference panels or add their repeated molecules to a count of unique new candidates.",
+  "interpretation": "Reference ligands deliberately studied in publications, including the transportable competitor sarcosine, differ from a diverse screening set of test inhibitors. Report structural overlap with original data and whether either paper provides eligible examples on both sides of the boundary."
+}

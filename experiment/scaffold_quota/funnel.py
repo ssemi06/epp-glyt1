@@ -1,4 +1,5 @@
 """Extend the archived full-release funnel with the W13 Ro5 and scaffold decisions."""
+import argparse
 import csv
 import gzip
 import io
@@ -51,7 +52,7 @@ def save_release_decisions(parents):
         summary.replace(HERE / summary.name)
 
 
-def main():
+def main(*, figures_only=False):
     archived, labels, _ = load_figure_data()
     before = [row for row in archived if int(row["order"]) <= 10]
     if before[-1]["stage"] != "physicochemical":
@@ -81,22 +82,25 @@ def main():
         panel = [r["molecule_id"] for r in csv.DictReader(stream) if r["scenario"] == "ro5_cap3"]
     if [r["molecule_id"] for r in selected] != panel:
         raise ValueError("Mismatch between the primary scaffold ledger and representative IDs")
-    save_release_decisions(parents)
-    with (HERE / "screening_funnel.csv").open("w", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(rows)
+    if not figures_only:
+        save_release_decisions(parents)
+        with (HERE / "screening_funnel.csv").open("w", encoding="utf-8", newline="") as stream:
+            writer = csv.DictWriter(stream, fieldnames=rows[0], lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(rows)
     with (HERE.parent / "selection_audit/admet_finalists.csv").open(encoding="utf-8-sig",
                                                                     newline="") as stream:
         fixed = sorted((r for r in csv.DictReader(stream) if r["scenario"] == "fixed"),
                        key=lambda r: int(r["panel_rank"]))
     if len(fixed) != 3:
         raise ValueError("Expected three fixed-ADMET finalists")
-    notes = ["Lipinski 단계는 앞 단계의 분자량·지용성 조건에 이미 포함되어 따로 제거하는 분자가 없다.",
+    notes = [f"물성을 통과한 {len(parents):,}개에서 Lipinski 위반 수를 확인한 결과, 추가 제외는 {len(parents) - len(eligible):,}개였다.",
              "보고서의 최종 후보 3개(" + " · ".join(r["molecule_id"] for r in fixed) +
              ")는 같은 통과 모분자에서 갈라지는 고정 ADMET 갈래에서 나온다."]
     draw((rows, labels, selected), output=HERE, footnotes=notes)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--figures-only", action="store_true", help="선별 원장을 보존하고 그림만 다시 생성한다.")
+    main(figures_only=parser.parse_args().figures_only)

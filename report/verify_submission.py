@@ -55,7 +55,8 @@ def check_word(path, manuscript):
             else:
                 tables += 1
     headings = [p.text for p in doc.paragraphs if p.style.name == "Heading 1" and p.text != "참고문헌"]
-    require(headings == [s["heading"] for s in sections] and len(headings) == 7, "Expected seven authored sections")
+    require(headings == [s["heading"] for s in sections] and len(headings) in (7, 9),
+            "Word must include all sections of the authored edition")
     require(doc.core_properties.author == manuscript["authoring_model"], "Word author differs from Solar receipt")
     body_text = [compact(t) for section in sections for t in section["paragraphs"]]
     body = [p for p in doc.paragraphs if p.style.name == "Normal" and compact(p.text) in body_text]
@@ -110,11 +111,13 @@ def check_pdf(path, manuscript, figures, preview_dir):
                     f"Missing or split PDF paragraph/caption: {segment[:60]}")
     require(compact(manuscript["title"]) in pages[0], "First page does not show the title")
     dois = [ref.rsplit(" ", 1)[-1] for ref in manuscript["references"]]
+    bibliography = "".join(pages)["".join(pages).rindex("참고문헌"):]
     for uri in dois:
-        require(uri in urls and uri.removeprefix("https://doi.org/") in pages[-1],
+        require(uri in urls and compact(uri.removeprefix("https://doi.org/")) in bibliography,
                 f"Reference missing visible DOI or active PDF link: {uri}")
+    prose = " ".join(p for section in manuscript["sections"] for p in section["paragraphs"])
     for i, _ in enumerate(dois, 1):
-        require(f"[{i}]" in pages[0], f"Missing first-section citation [{i}]")
+        require(f"[{i}]" in prose, f"Missing body citation [{i}]")
     pdf.close()
     return pages, headings, [dict(path=f, **im) for f, im in zip(figures, images, strict=True)], dois, meta
 
@@ -244,7 +247,8 @@ def main():
     if args.reviewed_pdf_sha256:
         require(args.reviewed_pdf_sha256.lower() == digest(args.pdf), "Visual review was for a different PDF")
         result["visual_review_pdf_sha256"] = digest(args.pdf)
-    archive = REPORT / "작성기록/독립도판/확정/검증결과.json"
+    archive = REPORT / ("작성기록/전수비교_검증결과.json" if len(headings) == 9
+                        else "작성기록/독립도판/확정/검증결과.json")
     if archive.is_file():
         result["previous_edition_verification"] = {"path": archive.relative_to(ROOT).as_posix(), "sha256": digest(archive)}
     out = json.dumps(result, ensure_ascii=False, indent=2) + "\n"

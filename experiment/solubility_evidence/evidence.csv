@@ -1,0 +1,9 @@
+molecule_id,group,parent_connectivity,reported_uptake_IC50_nM,predicted_ESOL_logS,predicted_ADMET_logS,aqsoldb_matched_ids,aqsoldb_reported_logS,chembl_activity_ids,chembl_endpoint_types,chembl_reviewed_solubility_records
+CHEMBL4575765,fixed_finalist,CN1CCC(N(C)C(=O)c2ccc3c(c2)CCO3)CC1,,-3.0002631755110105,-1.219949,,,20208826|20208827|20208828|22996644|23000345|23015720,Inhibition|Percent Effect,0
+CHEMBL4931612,fixed_finalist,CC(=O)N1CCC2(CO)CN(C(=O)c3cccc(C(F)(F)F)c3)CC2C1,,-3.769346179961123,-1.6232512,,,23445964|23587747,Inhibition|Z score,0
+CHEMBL3717903,fixed_finalist,CCCC(CCC)NC(=O)c1ccc2c(c1)CCO2,,-4.0437545076033,-4.3080907,,,16360808|17801071,EC50,0
+CHEMBL3643454,external_active_ESOL_excluded,O=S(=O)(NCCOc1cc2c(cc1F)CCNC2C1(c2ccc(Cl)cc2)CCC1)c1cccnc1,<100.0,-6.710680221180645,,,,17658656|17658771,IC50|Ki,0
+CHEMBL3643474,external_active_ESOL_excluded,Cn1cc(S(=O)(=O)NCCOc2ccc3c(c2)C(C2(c4ccc(Cl)cc4)CCC2)NCC3)cn1,<100.0,-6.011691114795165,,,,17658677,IC50,0
+CHEMBL3643488,external_active_ESOL_excluded,Cn1cnc(S(=O)(=O)NCCOc2ccc3c(c2)C(C2(c4ccc(Cl)cc4)CCC2)NCC3)c1,<100.0,-6.011691114795164,,,,17658691,IC50,0
+CHEMBL3646006,external_active_ESOL_excluded,Cn1cc(S(=O)(=O)NCCOc2ccc3c(c2)C(C2(c4ccc(Cl)cc4)CC2)NCC3)cn1,<100.0,-5.636049453421728,,,,17658724,IC50,0
+CHEMBL3668280,external_active_ESOL_excluded,Cn1cc(S(=O)(=O)NCCOc2ccc3c(c2)C(Cc2ccc(Cl)cc2Cl)C(N)CC3)cn1,<100.0,-6.032589448891919,,,,17688679|17688763,IC50|Ki,0

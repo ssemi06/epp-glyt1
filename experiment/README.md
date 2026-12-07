@@ -2,7 +2,15 @@
 
 첫 실험 후보 CHEMBL4575765와 함께 선정한 두 분자의 구조·측정 이유는 [최종 후보 도판](selection_audit/finalist_decisions.png)과 [후보별 수치](selection_audit/finalist_decisions.csv)에서 확인할 수 있다. [전수 선별](selection_audit/screening_branches.png)은 활성 우선과 고정 ADMET 선발을 함께 보여준다. 출발 분자에 따라 얼마나 다른 골격을 얻었는지는 [네 출발점 동일 횟수 실험](generative/seed_sensitivity/summary.csv)에 정리했다. [보고서](../report/README.md) · [실험 결과 기록](../RESULTS.md) · [재현 방법](../REPRODUCE.md)
 
+**도킹 전 선별과 사후 도킹 확대.** ChEMBL 등록 ID 2,921,148개에서 통과 모분자 24,962개까지 각 조건이 제외한 수와 그 이유를 원자료·원논문에 연결했다. 아래 그림은 이 모집단에서 고정 ADMET 최종 3개와 구조 대표 도킹 579개를 각각 어떻게 골랐는지 보여준다. [선별·도킹 흐름 그림](selection_audit/screening_docking_path.png) · [단계별 문턱과 근거 논문](selection_audit/filter_rationale.md) · [가상 스크리닝 논문의 시각화 사례](gate_justification/README.md#5-논문에서-선별-과정을-어떻게-시각화했나) · [도킹 629개 선정 이력](docking_selection_design/docking_history.md)
+
 ## 과제 지침 대조
+
+후속 점검에서는 고정한 모델로 사람 GlyT1 흡수 IC₅₀의 예측 오차를 학습 유사도 0.30 양쪽에서 비교했다. 최종 후보 3개와 ESOL만 미달한 외부 활성체 5개는 공개 수용해도 실측 자료에서 따로 대조했다. [유사도 경계 검증](independent_glyt1_boundary/README.md) · [용해도 실측 대조](solubility_evidence/README.md)
+
+Biogen pH 6.8 공개 자료의 모분자 2,157개에 원래 10 µM 용해도 기준을 적용했다. ESOL과 ADMET-AI를 모두 요구하면 실측 미달 331개 중 233개를 제외하면서, 실제 기준을 충족한 1,826개 중 405개도 제외했다. 프로젝트 선별군과 같은 구조 4개에서 원 예측과 공개 측정 농도를 대조했다. [두 모델의 선별 효과와 분자별 결과](solubility_evidence/external_gate/README.md) · [비교 그림](solubility_evidence/external_gate/gate_comparison.png)
+
+ChEMBL RF 경로에서 ESOL만 미달한 16,888개를 다시 계산했다. ADMET-AI 용해도 통과는 10,416개, 다섯 고정 ADMET 조건 통과는 54개였다. 골격당 3개를 적용한 뒤 고유 골격이 749개에서 772개로 늘었고 상위 3개와 순위는 모두 유지됐다. [ChEMBL 재평가와 순위 비교](solubility_evidence/chembl_rescue/README.md) · [추가 통과 54개의 예측값](solubility_evidence/chembl_rescue/additional_shortlist.csv)
 
 사람 GlyT1 구조 8WFJ에서 구조 대표성으로 고른 579개와 ADMET·활성 모델의 네 선발 조건에서 상위 3위에 든 고유 후보 10개를 도킹했다. 두 집합의 중복은 0개다. 후자의 10개는 고정 ADMET·RF 후보 3개에 신규 후보 7개를 더한 것이다. 이 10개 중 두 ADMET 기준을 모두 통과한 후보로는 CHEMBL151463의 CNNaffinity가 가장 높았다. [10개 후보 비교와 해석](docking_8wfj_rank_sensitivity/README.md) · [기존 고정 ADMET 후보 3개](docking_8wfj_admet_finalists/README.md) · [579개 탐색 결과](docking_8wfj_expanded/README.md)
 
@@ -139,7 +147,7 @@ W13 15·16장은 Docker Desktop과 GNINA 이미지를 안내한다. 이 PC에서
  
 8WFJ에서 측정한 대조군당 평균을 그대로 적용한 직렬 환산값은 모분자 24,962개에 약 2.3년, 점수화한 2,897,798개 ID에 약 266년이다. 같은 방식으로 ADMET을 전수에 적용하면 약 10.1시간이다. 이 수치는 현재 환경에서 계산 범위를 가늠하기 위한 외삽이다. [계산 전제와 단위](selection_audit/선별_단계_감사.xlsx)
 
-이 PC에서 RF의 직렬·2작업자 경과시간은 같은 2,048개 입력으로 직접 비교했다. 각각 3회 중앙값이 11.46초와 5.52초였다. 도킹 대상을 확대할지는 대조군이 실측 강·약 순서를 구분하는지로 결정했다. [RF 병렬 실측](parallel_benchmark/runs.csv) · [도킹 판정](docking_8wfj/summary.json)
+이 PC에서 RF의 직렬·2작업자 경과시간은 같은 2,048개 입력으로 직접 비교했다. 각각 3회 중앙값이 11.46초와 5.52초였다. 점수를 후보 순위에 쓰는 도킹은 대조군이 실측 강·약을 구분하는지를 기준으로 종료했다. 이후 8WFJ 표본은 구조 대표성과 포켓 내 자세를 조사하기 위해 확대했다. [RF 병렬 실측](parallel_benchmark/runs.csv) · [도킹 판정](docking_8wfj/summary.json)
  
 ### ADMET을 선별 조건에 넣으면 어떤 후보가 남는가
  

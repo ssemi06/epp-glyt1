@@ -1,0 +1,26 @@
+{
+  "PropertyTable": {
+    "Properties": [
+      {
+        "CID": 1088,
+        "SMILES": "CNCC(=O)O",
+        "InChIKey": "FSYKKLYZXJSNPZ-UHFFFAOYSA-N"
+      },
+      {
+        "CID": 6604909,
+        "SMILES": "CN(CC[C@H](C1=CC=C(C=C1)F)OC2=CC=C(C=C2)C3=CC=CC=C3)CC(=O)O",
+        "InChIKey": "FDORQEIHOKEJNX-HSZRJFAPSA-N"
+      },
+      {
+        "CID": 5311285,
+        "SMILES": "CN(CC[C@H](C1=CC=CC=C1)OC2=CC=C(C=C2)C(F)(F)F)CC(=O)O",
+        "InChIKey": "KZWQAWBTWNPFPW-QGZVFWFLSA-N"
+      },
+      {
+        "CID": 155259577,
+        "SMILES": "C[C@H](C(F)(F)F)OC1=C(C=C(C=C1)S(=O)(=O)C)C(=O)N2C[C@@H]3C[C@@]3(C2)C4=NOC(=C4)C(F)(F)F",
+        "InChIKey": "MYHDQTVHHMSLEF-DDBGAENHSA-N"
+      }
+    ]
+  }
+}

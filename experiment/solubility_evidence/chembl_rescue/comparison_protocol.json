@@ -1,0 +1,11 @@
+{
+  "question": "How does replacing the two successive predicted-solubility gates with the existing ADMET-AI gate alone affect the fixed RF route's top three and its scaffold coverage?",
+  "design": "Post-hoc sensitivity analysis prompted by the previous Biogen benchmark. The eligibility ledger, baseline rankings, and earlier no-ESOL ablation were known when this comparison was specified.",
+  "baseline": "Use the archived 24,962 qualified RF-route parents and their existing predictions. Reproduce the fixed ADMET and Ro5 decisions, cap three per scaffold and original final three.",
+  "additional_cohort": "Exactly the 16,888 representative ChEMBL parents excluded only for esol_logS within failed_physicochemical. All remaining original RF, similarity, chemical scope and physicochemical requirements apply. Verify archived Ro5 status.",
+  "alternative": "Combine the disjoint cohorts. Use fixed Solubility_AqSolDB >= -5.0 log10(mol/L), hERG < 0.5, AMES < 0.5, DILI < 0.5 and CYP3A4_Veith < 0.5. Apply the unchanged Ro5 decision and cap three per project scaffold.",
+  "ordering": ["RF predicted pIC50 descending", "nearest RF-training Morgan Tanimoto descending", "numeric ChEMBL ID ascending"],
+  "primary_outputs": ["ADMET solubility passes among 16888", "passes of all five fixed conditions", "parents and unique project scaffolds after the cap compared at the same stage", "old versus alternative top three and the rank of CHEMBL4575765"],
+  "interpretation": "An increase in eligibility is computed at fixed prediction thresholds. It does not measure actual solubility, GlyT1 inhibition or therapeutic benefit. Keep original selection archived.",
+  "secondary": "Check exact standardized connectivity of the extra cohort against the previously evaluated pH 6.8 Biogen parents and distinguish stereochemical matches."
+}

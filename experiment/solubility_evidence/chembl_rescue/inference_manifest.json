@@ -1,0 +1,63 @@
+{
+  "cohort_sha256": "d2687b2502ca8ee624d4e84d02764684fa101ab02663be1c7e1eef0c6f14f4d7",
+  "program_sha256": "b5c09a56bc3f6ac131be62a8ce83f05901c386d9ca8622efa391931f9f24dbc7",
+  "original_manifest_sha256": "fef435e72f26cc3ba0249e077fdcdfc0597a091783743a36d2ca65d94ade1d71",
+  "original_predictions_sha256": "9dd739b4eb2c2fc37be8bdf6abcc8b0f0340630881023b90d7cf5db696bd2f9a",
+  "fixed_gates_sha256": "665a5fd604dc70d158bf030de89a7024a73d9af625e4505889f54be358368e46",
+  "finalist_decisions_sha256": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
+  "weights_sha256": {
+    "admet_classification/model_0.pt": "9a5fb298a6564e8ef739890c90b02e831521073f49eefd2310fb56cdb61a2378",
+    "admet_classification/model_1.pt": "2bf047553eef397060af376e78dd4e990114df8428e05f734c4e4aca284280ca",
+    "admet_classification/model_2.pt": "0e9d7eb3ff0b53bd2f20e43a75e0872c682b0ee27059dd50735c416d97a3fd24",
+    "admet_classification/model_3.pt": "4b35cb5686f23c6e3e5a4c587a5c4dd79b7f1f46be26684260c0b78366145d58",
+    "admet_classification/model_4.pt": "9fdac559e3058b5f7b03780f9c696223d27adb94c78f9eb9aba6154e2dbff492",
+    "admet_regression/model_0.pt": "c709dc4526dc7f6cf39cea64190f63adbb2b95e280d34582c492fc53da64a1a4",
+    "admet_regression/model_1.pt": "57e8011a180cddf8acf66f94f5b123023c3fed503e3870a2f3f6f5300a7f3c82",
+    "admet_regression/model_2.pt": "05e8509fea4ddc4686c521d75ee2fe770113cb93f09a849a6378b0a0e3ce113e",
+    "admet_regression/model_3.pt": "04b265ff444190247b159932ab2225afc844bae9552299bf1ddf99b336c28d71",
+    "admet_regression/model_4.pt": "b58c76493744edfb022e50e531a8ad82453bdf543c2195d878ecfd248795c7c8"
+  },
+  "versions": {
+    "admet-ai": "2.0.1",
+    "chemprop": "2.3.1",
+    "torch": "2.15.0",
+    "rdkit": "2026.3.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "selected_endpoints": [
+    "hERG",
+    "AMES",
+    "DILI",
+    "CYP3A4_Veith",
+    "Solubility_AqSolDB"
+  ],
+  "device": "cpu",
+  "torch_threads": 4,
+  "batch_size": 64,
+  "chunk_size": 512,
+  "run_key": "a7281ac04d5e364be4d0924ace3175521286fc6f7cfbe9d77230b53ed2be2fdd",
+  "predictions_sha256": "90ebe1e63feab3bc875c91ed831a6071d8de5ce2af84bdca32550ec8a4bec0fb",
+  "molecules": 16888,
+  "stored_predictions": 84440,
+  "native_ensemble_sizes": [
+    5,
+    5
+  ],
+  "reference_replay_ids": [
+    "CHEMBL4931612",
+    "CHEMBL4575765",
+    "CHEMBL3717903",
+    "CHEMBL1171829"
+  ],
+  "reference_replay_max_abs_difference": {
+    "hERG": 2.6520233176174912e-08,
+    "AMES": 4.121322616512657e-09,
+    "DILI": 5.6433868411698285e-08,
+    "CYP3A4_Veith": 3.393943787122211e-08,
+    "Solubility_AqSolDB": 2.8625488646127906e-08
+  },
+  "absolute_tolerance": 0.0001,
+  "reused_chunks": 0,
+  "elapsed_seconds": 196.19
+}

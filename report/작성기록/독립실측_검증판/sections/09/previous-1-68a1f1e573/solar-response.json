@@ -1,0 +1,24 @@
+{
+  "id": "f1a562ac-8c48-4ca4-8f0d-429f67d7ef06",
+  "created": 1796643271,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 1750,
+    "completion_tokens": 389,
+    "total_tokens": 2139,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"9. EPP 질환 맥락의 비의도적 효과 점검: 뇌 노출, 피부 감작, 헴 합성 경로\",\n  \"paragraphs\": [\n    \"EPP의 치료 목표는 말초 적혈구 계열에서 헴 합성을 조절하는 것이므로, 뇌 노출과 피부 감작 예측은 추가 측정의 단서로만 읽어야 한다. 최종 후보 3종의 BBB_Martins 점수는 0.899, 0.968, 0.976으로, 비토페르틴의 0.801보다 높고 패널 중앙값 0.910을 기준으로 68.1%가 비토페르틴 위에 놓인다. 그러나 일반 피부 감작 점수로 EPP 광독성이나 환자 광과민성을 예측했다고 단정할 수 없으며, 피부 반응 모델에서 비토페르틴 0.095 대비 후보들은 0.387, 0.616, 0.531로 더 높다.\",\n    \"그림 9는 헴 경로 7종 효소에 대한 ChEMBL 대조와 별도 FECH 단독의 PubChem 자료를 함께 보여준다. 후보별 비의도적 억제 근거에서 finalist는 A~D가 0이고 E만 21건이며, docked와 qualified는 E에 집중되어 각각 4403건, 177847건이다. FECH 단독에서는 qualified 기준 C 31건, E 25372건이 확인되지만, E는 근거 부족, C는 시험 비활성으로 분류되므로 분모와 제공처를 구분해 읽어야 한다. 다음 측정에서는 잔여 FECH와 말초 적혈구 PPIX, 헴·글리신 흡수, 시험 용해도를 함께 확인할 것을 제안한다.\"\n  ],\n  \"captions\": [\n    \"그림 9. 헴 합성 경로 효소의 대조 자료와 후보별 비의도적 억제 근거\"\n  ]\n}",
+  "request_sha256": "68a1f1e5736883efb3289073da084bfc7e630586a73785bc21998fce04d6383e"
+}

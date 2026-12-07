@@ -1,0 +1,9 @@
+molecule_id,group,parent_connectivity,n_biogen_all_rows,n_solubility_rows,source_ids,reported_log10_ug_per_mL
+CHEMBL4575765,fixed_finalist,CN1CCC(N(C)C(=O)c2ccc3c(c2)CCO3)CC1,0,0,,
+CHEMBL4931612,fixed_finalist,CC(=O)N1CCC2(CO)CN(C(=O)c3cccc(C(F)(F)F)c3)CC2C1,0,0,,
+CHEMBL3717903,fixed_finalist,CCCC(CCC)NC(=O)c1ccc2c(c1)CCO2,0,0,,
+CHEMBL3643454,external_active_ESOL_excluded,O=S(=O)(NCCOc1cc2c(cc1F)CCNC2C1(c2ccc(Cl)cc2)CCC1)c1cccnc1,0,0,,
+CHEMBL3643474,external_active_ESOL_excluded,Cn1cc(S(=O)(=O)NCCOc2ccc3c(c2)C(C2(c4ccc(Cl)cc4)CCC2)NCC3)cn1,0,0,,
+CHEMBL3643488,external_active_ESOL_excluded,Cn1cnc(S(=O)(=O)NCCOc2ccc3c(c2)C(C2(c4ccc(Cl)cc4)CCC2)NCC3)c1,0,0,,
+CHEMBL3646006,external_active_ESOL_excluded,Cn1cc(S(=O)(=O)NCCOc2ccc3c(c2)C(C2(c4ccc(Cl)cc4)CC2)NCC3)cn1,0,0,,
+CHEMBL3668280,external_active_ESOL_excluded,Cn1cc(S(=O)(=O)NCCOc2ccc3c(c2)C(Cc2ccc(Cl)cc2Cl)C(N)CC3)cn1,0,0,,

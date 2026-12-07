@@ -1,0 +1,12 @@
+{
+  "design": "Retrospective external evaluation of the original frozen RF and Chemprop models, registered before computing this analysis. The archived measurements were used previously for a separate expanded-model fit and are not new experimental observations.",
+  "target": "Human GlyT1 functional glycine uptake inhibition; accept positive, exact IC50 concentrations with a traceable assay, primary document and standardized structure. Omit binding, bounds and single-concentration activity.",
+  "sources": ["Archived eligibility-audited expansion observations from US9233953B2, CHEMBL1034791, CHEMBL1211224 and PMID18621075", "Separately reported newly source-audited patent US9045445B2, if exact structure and concentration are verified; treat as a new-source supplement, not the archived cohort."],
+  "protect": "Exclude development, validation and test aliases, achiral parent connectivity, documents (crosswalk ChEMBL to PMID/DOI/patent), and assays of all 305 original rows. Exclude the two previously evaluated patents, their assay and molecular identities. Protect all archived expansion connectivities and source documents against a new-source supplement.",
+  "unit": "One achiral parent per assay and source. Exclude every row of any remaining group with duplicated achiral connectivity to avoid conflating stereoisomers or assay contexts. Report their count and ledger.",
+  "similarity": "Maximum achiral Morgan radius-2, 2048-bit Tanimoto against the original 213 training molecules; use frozen library implementation. Do not refit either model.",
+  "boundary": 0.30,
+  "bins": [0.0, 0.2, 0.3, 0.4, 1.0],
+  "outcomes": "For each adjacent interval [0.20,0.30) and [0.30,0.40), and the two remaining intervals, report count, unique documents, Murcko frameworks, MAE in pIC50 for RF and Chemprop, known active count (measured pIC50 >= 6.5), and correctly predicted active count. Include zero-size cells. Report each assay separately and the descriptive pooled result within each cohort. Only compare MAE across the boundary within the same assay when both adjacent bins have observations; no universal breakpoint, model selection or hypothesis test.",
+  "scope": "Do not alter the frozen screening, docking or candidate priorities."
+}

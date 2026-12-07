@@ -55,11 +55,11 @@ def source_line(doc, value):
     doc.add_paragraph("원자료  " + " · ".join(sources), style="Caption")
 
 
-def configure(doc, compact):
+def configure(doc, compact, extended):
     section = doc.sections[0]
     section.page_width, section.page_height = Mm(210), Mm(297)
     section.left_margin = section.right_margin = Mm(18)
-    section.top_margin = section.bottom_margin = Mm(19)
+    section.top_margin = section.bottom_margin = Mm(17 if extended else 19)
     section.footer_distance = Mm(9)
 
     for name, size, bold in (
@@ -227,7 +227,15 @@ def render(input_path, output_path):
     sections = array(report["sections"], "sections")
     compact = any("exhibits" in section for section in sections)
     doc = Document()
-    configure(doc, compact)
+    extended = len(sections) == 9 and report.get("reading_layout")
+    configure(doc, compact, extended)
+    # Keep the nine-section edition's diagrams, legends, and table sources together
+    # at 11 pt. Historical manuscripts retain the dimensions sent to Solar.
+    figure_limits_mm = {
+        "screening_docking_path.png": 139,
+        "finalist_rank_comparison.png": 81, "finalist_selectivity.png": 119,
+        "recovery_by_distance.png": 82, "heme_pathway.png": 69,
+    } if extended else {}
     title = text(report["title"], "title")
     doc.core_properties.title = title
     doc.core_properties.author = text(report["authoring_model"], "authoring_model") if "authoring_model" in report else ""
@@ -282,7 +290,10 @@ def render(input_path, output_path):
             if isinstance(exhibit, dict) and set(exhibit) == {"table"}:
                 insert_table(doc, exhibit["table"])
             elif isinstance(exhibit, dict) and set(exhibit) == {"figure"}:
-                insert_figure(doc, exhibit["figure"], has_table)
+                figure = exhibit["figure"]
+                if limit := figure_limits_mm.get(Path(figure["path"]).name):
+                    figure = {**figure, "max_height_mm": min(limit, figure.get("max_height_mm", limit))}
+                insert_figure(doc, figure, has_table)
             else:
                 raise ValueError("exhibits의 각 항목에는 table 또는 figure 하나가 필요합니다.")
         if references and i + 1 == reference_section:
@@ -292,7 +303,7 @@ def render(input_path, output_path):
             for index, reference in enumerate(references):
                 value = text(reference, "references")
                 if report.get("reading_layout"):
-                    insert_reference(doc, value, index + 1 < len(references),
+                    insert_reference(doc, value, not extended and index + 1 < len(references),
                                      print_identifiers=report.get("print_identifiers", False))
                 else:
                     doc.add_paragraph(value)

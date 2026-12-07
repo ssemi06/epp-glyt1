@@ -1,0 +1,129 @@
+{
+  "original_top3": [
+    "CHEMBL4931612",
+    "CHEMBL4575765",
+    "CHEMBL3717903"
+  ],
+  "alternative_top3": [
+    "CHEMBL4931612",
+    "CHEMBL4575765",
+    "CHEMBL3717903"
+  ],
+  "shared_top3": [
+    "CHEMBL4931612",
+    "CHEMBL4575765",
+    "CHEMBL3717903"
+  ],
+  "original_scaffold_cap": 3,
+  "alternative_scaffold_cap": 3,
+  "thresholds": {
+    "hERG": 0.5,
+    "AMES": 0.5,
+    "DILI": 0.5,
+    "CYP3A4_Veith": 0.5,
+    "Solubility_AqSolDB": -5.0
+  },
+  "extra_cohort_size": 16888,
+  "extra_predicted_above_solubility_cutoff": 10416,
+  "extra_predicted_below_solubility_cutoff": 6472,
+  "extra_all_five_pass": 54,
+  "extra_solubility_pass_but_risk_failure": 10362,
+  "extra_fails_per_endpoint": {
+    "hERG": 13706,
+    "AMES": 1766,
+    "DILI": 13176,
+    "CYP3A4_Veith": 10716,
+    "Solubility_AqSolDB": 6472
+  },
+  "original_input_hashes": {
+    "full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "admet_full/predictions.csv.gz": "9dd739b4eb2c2fc37be8bdf6abcc8b0f0340630881023b90d7cf5db696bd2f9a",
+    "selection_audit/admet_scenario_decisions.csv.gz": "c4c79c0896126e34ecdd5f4937d85d433906484c4b9da55d82a9df5dbc2fad22",
+    "selection_audit/whole_library_model_comparison/parents.csv.gz": "b09e9bad2171e922efc02bf74e49b7e142dad8e210bc5d7ece87a01befd8d6a5",
+    "selection_audit/finalist_decisions.csv": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
+    "selection_audit/admet_gate.json": "665a5fd604dc70d158bf030de89a7024a73d9af625e4505889f54be358368e46",
+    "selection_audit/rank_admet.py": "a77ab35228ac24d7570a02226bd1932266acdfc576c0a3c9c7e9dfff958778c9"
+  },
+  "alternative_inputs_sha256": {
+    "cohort.csv.gz": "d2687b2502ca8ee624d4e84d02764684fa101ab02663be1c7e1eef0c6f14f4d7",
+    "predictions.csv.gz": "90ebe1e63feab3bc875c91ed831a6071d8de5ce2af84bdca32550ec8a4bec0fb",
+    "comparison_protocol.json": "1a8bfb22dfd872dd541e12970797cb4d36e3d3488aa70bd10e67aea4516b01eb"
+  },
+  "stage_counts": [
+    {
+      "stage": "input",
+      "original_n": 24962,
+      "alternative_n": 41850,
+      "alternative_original_n": 24962,
+      "alternative_added_n": 16888,
+      "original_scaffolds": 11891,
+      "alternative_scaffolds": 20023,
+      "alternative_original_scaffolds": 11891,
+      "alternative_added_scaffolds": 9746,
+      "gained_scaffolds": 8132,
+      "lost_scaffolds": 0,
+      "gained_ids": 16888,
+      "lost_ids": 0
+    },
+    {
+      "stage": "admet_solubility",
+      "original_n": 23446,
+      "alternative_n": 33862,
+      "alternative_original_n": 23446,
+      "alternative_added_n": 10416,
+      "original_scaffolds": 11194,
+      "alternative_scaffolds": 16208,
+      "alternative_original_scaffolds": 11194,
+      "alternative_added_scaffolds": 6241,
+      "gained_scaffolds": 5014,
+      "lost_scaffolds": 0,
+      "gained_ids": 10416,
+      "lost_ids": 0
+    },
+    {
+      "stage": "all_five",
+      "original_n": 1571,
+      "alternative_n": 1625,
+      "alternative_original_n": 1571,
+      "alternative_added_n": 54,
+      "original_scaffolds": 749,
+      "alternative_scaffolds": 772,
+      "alternative_original_scaffolds": 749,
+      "alternative_added_scaffolds": 36,
+      "gained_scaffolds": 23,
+      "lost_scaffolds": 0,
+      "gained_ids": 54,
+      "lost_ids": 0
+    },
+    {
+      "stage": "scaffold_cap",
+      "original_n": 996,
+      "alternative_n": 1032,
+      "alternative_original_n": 989,
+      "alternative_added_n": 43,
+      "original_scaffolds": 749,
+      "alternative_scaffolds": 772,
+      "alternative_original_scaffolds": 748,
+      "alternative_added_scaffolds": 35,
+      "gained_scaffolds": 23,
+      "lost_scaffolds": 0,
+      "gained_ids": 43,
+      "lost_ids": 7
+    },
+    {
+      "stage": "top3",
+      "original_n": 3,
+      "alternative_n": 3,
+      "alternative_original_n": 3,
+      "alternative_added_n": 0,
+      "original_scaffolds": 3,
+      "alternative_scaffolds": 3,
+      "alternative_original_scaffolds": 3,
+      "alternative_added_scaffolds": 0,
+      "gained_scaffolds": 0,
+      "lost_scaffolds": 0,
+      "gained_ids": 0,
+      "lost_ids": 0
+    }
+  ]
+}

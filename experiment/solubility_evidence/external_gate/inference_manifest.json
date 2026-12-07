@@ -1,0 +1,40 @@
+{
+  "endpoint": "Solubility_AqSolDB",
+  "unit": "log10 mol/L",
+  "external_parents": 2157,
+  "project_structures": 8,
+  "previous_output_replayed": 3,
+  "max_abs_replay_difference": 1.3201904458526315e-08,
+  "versions": {
+    "admet-ai": "2.0.1",
+    "chemprop": "2.3.1",
+    "torch": "2.15.0",
+    "rdkit": "2026.3.6",
+    "numpy": "2.5.4",
+    "pandas": "3.1.1"
+  },
+  "weights_sha256": {
+    "admet_classification/model_0.pt": "9a5fb298a6564e8ef739890c90b02e831521073f49eefd2310fb56cdb61a2378",
+    "admet_classification/model_1.pt": "2bf047553eef397060af376e78dd4e990114df8428e05f734c4e4aca284280ca",
+    "admet_classification/model_2.pt": "0e9d7eb3ff0b53bd2f20e43a75e0872c682b0ee27059dd50735c416d97a3fd24",
+    "admet_classification/model_3.pt": "4b35cb5686f23c6e3e5a4c587a5c4dd79b7f1f46be26684260c0b78366145d58",
+    "admet_classification/model_4.pt": "9fdac559e3058b5f7b03780f9c696223d27adb94c78f9eb9aba6154e2dbff492",
+    "admet_regression/model_0.pt": "c709dc4526dc7f6cf39cea64190f63adbb2b95e280d34582c492fc53da64a1a4",
+    "admet_regression/model_1.pt": "57e8011a180cddf8acf66f94f5b123023c3fed503e3870a2f3f6f5300a7f3c82",
+    "admet_regression/model_2.pt": "05e8509fea4ddc4686c521d75ee2fe770113cb93f09a849a6378b0a0e3ce113e",
+    "admet_regression/model_3.pt": "04b265ff444190247b159932ab2225afc844bae9552299bf1ddf99b336c28d71",
+    "admet_regression/model_4.pt": "b58c76493744edfb022e50e531a8ad82453bdf543c2195d878ecfd248795c7c8"
+  },
+  "inputs_sha256": {
+    "parents.csv": "235d7cb3f85dbb66e35a786d902c01a6207d643aed0a51535a6fda271f181daf",
+    "evidence.csv": "e1e280616e22d6a6f1a7015d22c3e5ada83b1b98640d3956ba2736522ed9120d",
+    "comparison_protocol.json": "47d163bf761705046e3e11effac7e50675f2e889368e673d6d1beb07b217b3b1",
+    "finalist_decisions.csv": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
+    "heldout_replay.csv": "4a0b917bd04335a8b904b4b5573896ad99c3115abf74a6886396fb992621942e"
+  },
+  "outputs_sha256": {
+    "admet_predictions.csv": "c9c984dffeca70c9a334fc741ec4abec813db4d5a6cebb0d349387793beba8c2",
+    "project_model_comparison.csv": "e98a2330cb624cfb7beeb34d54f6d6c24f539e8a7a657ebe913633a59c849bc1"
+  },
+  "inference_source_sha256": "4c2c0448563400d03a47d4a243a53f727e99dc5b699a4a8e8be8d89e56e58c8a"
+}

@@ -14,13 +14,13 @@
 
 ## Solar 원고에서 Word 파일 만들기
 
-덕성여대 AIMy 계정에서는 `AIMY_API_KEY`로 [Mindlogic 게이트웨이](https://docs.mindlogic.ai/docs/general/gateway/getting-started/models)를 사용할 수 있다. 이 프로젝트의 [집필 프로그램](../../../report/generate_report.py)은 로컬 스킬·근거 원본과 도표를 한 요청에 담아 AIMy의 `solar-pro4`로 보낸다. 초고 요청과 응답을 기록하고, 같은 새 세션에서 나온 각 절의 주제와 실험 원자료를 사용해 Solar가 본문과 캡션을 집필한다. [절별 검산 기준](section_review.json)이 각 요청의 방향을 정한다. 초고와 절별 집필의 실제 요청·응답·해시가 기록되며, 최종 본문은 일곱 개 절별 응답에서 온다. 여러 응답을 한 문서로 조판한 기록은 `section-completion.json`이다. 인증값은 Windows 사용자 환경 변수 또는 현재 프로세스에서 읽는다. 새 폴더는 기존 집필 기록을 보존한다. 확인용 재집필에는 이전 원고나 교정 문장을 주지 않는다. 5절은 같은 기준 파일의 `print_layout`에 저장한 인쇄 교정 지시를 사용한다. 두 그림을 같은 쪽에서 읽을 수 있게 문단과 캡션을 줄이며, 두 선별군의 분모와 순위는 그대로 담는다.
+기말보고서는 [집필 프로그램](../../../report/generate_report.py)이 로컬 스킬·실험값·도표를 Solar Pro 4에 전달해 작성한다. 기본 AIMy 경로는 `AIMY_API_KEY`, Upstage 공식 경로는 `UPSTAGE_API_KEY` 또는 `--key-env`에 지정한 이름을 사용한다. 독립 실측 대조 자료가 있는 현재 판은 Solar가 제목과 아홉 절의 주제를 정한 뒤 각 절의 본문과 캡션을 쓴다. 8절은 기존 거리별 회수 분석과 신규 실측 대조, 9절은 EPP 질환 맥락의 주의점을 담는다. [절별 검산 기준](section_review.json)과 첫 요청에 고정한 현 판의 실험값을 사용한다. 요청·응답의 해시와 `section-completion.json`으로 각 절의 원문을 추적할 수 있다. 과거 7절 판은 해당 작성기록으로 재조판할 수 있다.
 
 ```powershell
-python -X utf8 report/generate_report.py generate --records report/재현기록 --docx report/EPP_GlyT1_재현본.docx
+python -X utf8 report/generate_report.py generate --provider upstage --key-env upstage --records report/재현기록 --docx report/EPP_GlyT1_재현본.docx --pdf report/EPP_GlyT1_재현본.pdf
 ```
 
-Upstage 공식 계정으로 집필할 때는 위 명령에 `--provider upstage`를 붙인다. 기본 키 변수는 `UPSTAGE_API_KEY`이고, 다른 이름으로 저장했다면 `--key-env`에 그 변수 이름을 쓴다. 보관한 응답은 `generate`를 `render`로 바꾸고 `--records`에 기록 폴더를 지정해 키 없이 다시 조판할 수 있다.
+키를 다른 이름으로 저장했다면 `--key-env`에 그 환경 변수 이름을 지정한다. `--pdf`는 Windows에서는 Microsoft Word와 pywin32, 다른 운영체제에서는 LibreOffice를 사용해 출력한다. 보관한 응답은 `generate`를 `render`로 바꾸고 `--records`에 기록 폴더를 지정해 키 없이 재조판할 수 있다.
 
 제출본은 한 절의 도표를 `exhibits` 배열 순서대로 배치한다. 모델 오차와 자원 결정은 두 도판에 담고 최종 후보 구조 및 선택성은 같은 세 후보 ID로 연결한다. `reading_layout`은 후보 문단의 첫머리를 강조하고 `print_identifiers`는 마지막 참고문헌 DOI를 인쇄한다. 실제 Word와 PDF에서 본문 인용과 그림 번호를 확인한다.
 
@@ -73,4 +73,4 @@ python skill/sync_registered.py --check
 
 ## 그림 3·6·7과 순위 민감도 재현
 
-`experiment/selection_audit/rank_admet.py --check`는 분석 환경의 pandas 3.1.1에서 RF 선별군의 고정·중앙값 판정과 12개 조건을 대조한다. 전수 선별 모델을 교차한 표는 `experiment/selection_audit/whole_library_model_comparison/verify_ranks.py`, 같은 실험 측정쌍은 그 아래 `paired_uptake/review.py --check`로 검산한다. Windows, 맑은 고딕, RDKit 2025.09.6 및 Matplotlib 3.11.0에서 `experiment/selection_audit/figure_finalist_decisions.py --whole-library --check`로 제출용 그림 6을 다시 그려 비교한다. 초기 후보 도판은 `--whole-library`를 생략해 검산한다. 이번 집필 입력은 `report-input-20261203-review` 태그에 있다.
+`experiment/selection_audit/rank_admet.py --check`는 분석 환경의 pandas 3.1.1에서 RF 선별군의 고정·중앙값 판정과 12개 조건을 대조한다. 전수 선별 모델을 교차한 표는 `experiment/selection_audit/whole_library_model_comparison/verify_ranks.py`, 같은 실험 측정쌍은 그 아래 `paired_uptake/review.py --check`로 검산한다. Windows, 맑은 고딕, RDKit 2025.09.6 및 Matplotlib 3.11.0에서 `experiment/selection_audit/figure_finalist_decisions.py --whole-library --check`로 제출용 그림 6을 다시 그려 비교한다. 초기 후보 도판은 `--whole-library`를 생략해 검산한다. 전수 비교판의 집필 입력은 `report-input-20261203-review` 태그에 있다. 후속 실측 대조를 추가한 판의 요청·응답과 절별 영수증은 `report/작성기록/독립실측_검증판/`에 있다.

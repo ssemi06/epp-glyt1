@@ -1,0 +1,3 @@
+source,record,molecule_id,document_id,assay_id,smiles,nM,parent_connectivity,scaffold,in_original_305,in_previous_patent_records,in_expansion_source_audit,in_original_glyt1_target_measurements_any_endpoint,disposition
+Li2025,Fig2g,CID1088,10.1038/s41467-025-57613-z,WT_GlyT1_HEK293F,CNCC(=O)O,96810.0,CNCC(=O)O,ACYCLIC,False,False,False,True,included
+Li2025,Fig3f,CID155259577,10.1038/s41467-025-57613-z,WT_GlyT1_HEK293F,C[C@@H](Oc1ccc(S(C)(=O)=O)cc1C(=O)N1C[C@@H]2C[C@]2(c2cc(C(F)(F)F)on2)C1)C(F)(F)F,161.8,CC(Oc1ccc(S(C)(=O)=O)cc1C(=O)N1CC2CC2(c2cc(C(F)(F)F)on2)C1)C(F)(F)F,O=C(c1ccccc1)N1CC2CC2(c2ccon2)C1,True,False,False,True,prior_connectivity

@@ -1,0 +1,27 @@
+{
+  "scope": "ChEMBL 37 RF path, sole failed physicochemical criterion ESOL, all Ro5 pass",
+  "order": "numeric ChEMBL ID ascending",
+  "rdkit": "2026.03.6",
+  "rf_shards_verified": 354,
+  "rf_run_signature": "2f46bbff8433ed43f2a97a18273f5df77cd4299697107f29a6001e85629e4702",
+  "rescue_parents": 16888,
+  "baseline_parents": 24962,
+  "parent_union": 41850,
+  "shared_parent_connectivities": 0,
+  "shared_ids": 0,
+  "rescue_scaffolds": 9746,
+  "rescue_ro5_violation_counts": {
+    "0": 15488,
+    "1": 1400
+  },
+  "inputs_sha256": {
+    "full_library/selection/id_decisions.csv.gz": "6dd702df544f051a115489314bc9ef5aefada7e1a64ebaf713baac7efda9b112",
+    "full_library/results/score_manifest.json": "efa8b52c16dc993998720656fca0a5337c9566938fc6c04e540070ee222e27d8",
+    "ro5_audit/id_ro5.csv.gz": "54a8ac0e177307d00c761feb17b98eb2f0e8d8a5caac330fc9d3de332631282d",
+    "full_library/selection/qualified.csv.gz": "7af613172406cce7d4b969e8470dedcb4afdf062fb25f162db71274ef9a62427",
+    "filter_ablation/esol_summary.json": "6655400856692f43b7b44446063b17d8687322a5d0f56457f272ce43a34b216a",
+    "screen.py": "1d4266a40d8b3fd06f713155ff1fdc53a9708f5c5f241a9e4c06ee6743ea1950",
+    "screening/protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29"
+  },
+  "cohort_csv_gz_sha256": "d2687b2502ca8ee624d4e84d02764684fa101ab02663be1c7e1eef0c6f14f4d7"
+}

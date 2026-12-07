@@ -1,0 +1,72 @@
+{
+  "assay": "Biogen pH 6.8 kinetic solubility",
+  "cutoff_log10_mol_per_L": -5.0,
+  "conversion": "log10(mol/L) = reported_log10(ug/mL) - 3 - log10(MW in g/mol of the provided structure)",
+  "source_rows": 3521,
+  "measured_rows": 2173,
+  "source_dispositions": {
+    "in_primary_parent_group": 2157,
+    "multifragment_or_nonzero_net_charge": 6,
+    "no_reported_solubility": 1348,
+    "shared_AqSolDB_or_refit_connectivity": 10
+  },
+  "parents": 2157,
+  "parents_with_multiple_records": 0,
+  "parents_with_observations_straddling_cutoff": 0,
+  "aqsol_rows": 9982,
+  "aqsol_parent_keys": 9143,
+  "refit_rows": 1144,
+  "refit_parent_keys": 1115,
+  "measured_rows_matching_aqsol": 10,
+  "measured_rows_matching_refit": 4,
+  "measured_rows_matching_both": 4,
+  "screened_structure_set_size": 8,
+  "possible_matches_all_rows": 0,
+  "possible_matches_solubility_rows": 0,
+  "threshold_counts": {
+    "TP": 1487,
+    "FP": 159,
+    "FN": 339,
+    "TN": 172
+  },
+  "observed_pass_fraction": {
+    "n": 1826,
+    "of": 2157,
+    "fraction": 0.8465461288827074
+  },
+  "positive_predictive_value": {
+    "n": 1487,
+    "of": 1646,
+    "fraction": 0.9034021871202916
+  },
+  "missed_observed_pass": {
+    "n": 339,
+    "of": 1826,
+    "fraction": 0.18565169769989048
+  },
+  "specificity": {
+    "n": 172,
+    "of": 331,
+    "fraction": 0.5196374622356495
+  },
+  "observed_fail_in_predicted_fail": {
+    "n": 172,
+    "of": 511,
+    "fraction": 0.33659491193737767
+  },
+  "input_sha256": {
+    "ADME_public_set_3521.csv": "2cfabc2667740c224487876c33b23124159ef43294e0f9e4d926cb6276c95a3b",
+    "delaney.csv": "c12da8daa5b6867794c925b7df64d4c883f3f9bc1799a5ae9113bc3f586b3899",
+    "aqsoldb_v1.csv": "7c47e021d03a5720f53cfddb7aef90c8911ea276a36306c839798733d8630332",
+    "evidence.csv": "e1e280616e22d6a6f1a7015d22c3e5ada83b1b98640d3956ba2736522ed9120d",
+    "protocol.json": "a93ef38f49153c3348d3268a72631e0eb48008c3055fd981e933390f8b9a3d29",
+    "screen.py": "1d4266a40d8b3fd06f713155ff1fdc53a9708f5c5f241a9e4c06ee6743ea1950",
+    "chemistry.py": "2cf6f935588b9aaebc895f0f32b73bb9f0cfd6c1a2a8606b634b8c3ae5945ef3"
+  },
+  "original_urls": {
+    "ADME_public_set_3521.csv": "https://raw.githubusercontent.com/molecularinformatics/Computational-ADME/685c9c828b23d8672572c21f82bb7e0780dfba2f/ADME_public_set_3521.csv",
+    "delaney.csv": "https://raw.githubusercontent.com/PatWalters/solubility/d1536c58afe5e0e7ac4c96e2ffef496d5b98664b/delaney.csv",
+    "aqsoldb_v1.csv": "https://dataverse.harvard.edu/api/access/datafile/3407241?format=original"
+  },
+  "rdkit": "2025.09.6"
+}

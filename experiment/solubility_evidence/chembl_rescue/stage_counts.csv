@@ -1,0 +1,6 @@
+stage,original_n,alternative_n,alternative_original_n,alternative_added_n,original_scaffolds,alternative_scaffolds,alternative_original_scaffolds,alternative_added_scaffolds,gained_scaffolds,lost_scaffolds,gained_ids,lost_ids
+input,24962,41850,24962,16888,11891,20023,11891,9746,8132,0,16888,0
+admet_solubility,23446,33862,23446,10416,11194,16208,11194,6241,5014,0,10416,0
+all_five,1571,1625,1571,54,749,772,749,36,23,0,54,0
+scaffold_cap,996,1032,989,43,749,772,748,35,23,0,43,7
+top3,3,3,3,0,3,3,3,0,0,0,0,0

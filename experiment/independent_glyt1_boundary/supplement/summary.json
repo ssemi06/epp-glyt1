@@ -1,0 +1,84 @@
+{
+  "cohort": "same_program_secondary_patent",
+  "input_rows": 210,
+  "included_parents": 167,
+  "assays": 1,
+  "documents": 1,
+  "dispositions": {
+    "included": 167,
+    "prior_connectivity": 37,
+    "duplicate_achiral_parent": 6
+  },
+  "intervals": [
+    {
+      "source": "all",
+      "band": "[0,0.20)",
+      "parents": 0,
+      "documents": 0,
+      "assays": 0,
+      "scaffolds": 0,
+      "observed_active": 0,
+      "RF_MAE": null,
+      "RF_active_recovered": 0,
+      "Chemprop_MAE": null,
+      "Chemprop_active_recovered": 0
+    },
+    {
+      "source": "all",
+      "band": "[0.20,0.30)",
+      "parents": 0,
+      "documents": 0,
+      "assays": 0,
+      "scaffolds": 0,
+      "observed_active": 0,
+      "RF_MAE": null,
+      "RF_active_recovered": 0,
+      "Chemprop_MAE": null,
+      "Chemprop_active_recovered": 0
+    },
+    {
+      "source": "all",
+      "band": "[0.30,0.40)",
+      "parents": 0,
+      "documents": 0,
+      "assays": 0,
+      "scaffolds": 0,
+      "observed_active": 0,
+      "RF_MAE": null,
+      "RF_active_recovered": 0,
+      "Chemprop_MAE": null,
+      "Chemprop_active_recovered": 0
+    },
+    {
+      "source": "all",
+      "band": "[0.40,1]",
+      "parents": 167,
+      "documents": 1,
+      "assays": 1,
+      "scaffolds": 26,
+      "observed_active": 132,
+      "RF_MAE": 0.546860882502946,
+      "RF_active_recovered": 132,
+      "Chemprop_MAE": 0.5919588628911125,
+      "Chemprop_active_recovered": 132
+    }
+  ],
+  "same_assay_adjacent": [],
+  "source_sha256": {
+    "independent_glyt1_boundary/protocol.json": "ddb3a328c61f3686a37d1eabef2ff1052747b1f8bddf710e934e449289783f64",
+    "data_expansion/uptake_audit.csv": "aa660d3b6a9b1a04bfe8085443246ab84ab792b0537d997149f20a9b32981d1f",
+    "data/curated.csv": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515",
+    "week2_validation/predictions.csv": "2ae863c6f96ac7eb3cadc119ab455ceb5a2c6e6de8492816d8fdfa2d5dc5c434",
+    "data/measurement_audit.csv": "a96b2453181d6d6bebfc208acacdb08009eb03b61af9a0d861b4cd73cf817293",
+    "data/target_structures.csv": "9dc789fabdafc832f1d4e907ddf4e791c477e3981873a233cc2c3bdc0013f977",
+    "independent_glyt1_boundary/chembl_documents.json": "0a1d3b7a106bfff3e04cba9da2708eacebd757c45f1115c425e8b1e559b3297f",
+    "model_results/splits.csv": "c66d623f52237d0bc5d9fd4da434f9dddefcbbb96129325745950bfd3478625b",
+    "model_results/selection.json": "e0efebbb70ec97930b7a04f49d54500b1ef1171c7d2eccca1d8d0e258178a025",
+    "model_results/random_forest.joblib": "d4bb59fb4b853d7d3174459b331aac5237ea4a7096c6e55c641682b8d919d5d5",
+    "model_results/chemprop.pt": "c260c81fe912408d3c2ab97e4162b3f7d8fce4e8f9d42aa6bfa726c4c31c476b",
+    "model_protocol.json": "3228bda9901508e36058c9d83c3a536ef690cd13a46a955fb8d54bd9664b5e08",
+    "full_library/select_features.py": "0b4ac3761e68a65d2a0cb7ed776cba0dacdfe5552fa884cdebc1000664e86816",
+    "independent_glyt1_boundary/supplement/patent_uptake.csv": "61063c1ba50c9c1ffff223c72c47a59b19745381a5d95036c5edb6235c6c63d1"
+  },
+  "scored_sha256": "eae06739266e20caee3b154dc47d40cbe5270c0cc4a80b381ef4696544e5ccd0"
+}

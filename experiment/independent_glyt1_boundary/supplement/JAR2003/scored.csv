@@ -1,0 +1,2 @@
+source,record,molecule_id,document_id,assay_id,smiles,nM,parent_connectivity,scaffold,in_original_305,in_previous_patent_records,in_expansion_source_audit,in_original_glyt1_target_measurements_any_endpoint,disposition,nearest_train_similarity,nearest_train_id,RF,Chemprop,pIC50,band
+JAR2003,sarcosine,CID1088,PMID12963052,JAR_14C,CNCC(=O)O,37500.0,CNCC(=O)O,ACYCLIC,False,False,False,True,included,0.16666666666666666,CHEMBL204286,7.079615977354266,5.9049093161608175,4.425968732272281,"[0,0.20)"
