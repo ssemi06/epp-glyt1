@@ -1,0 +1,112 @@
+{
+  "question": "Does the frozen Random Forest read structure at all, or is its held-out performance reachable by a model trained on shuffled labels?",
+  "status": "completed_under_the_frozen_protocol_and_amendment_01",
+  "protocol_sha256": "ad8252a92810f17fae064b8b4274865d9b3f902d684f1961d2a747ec34e72e86",
+  "amendment_01_sha256": "6072f792c7796271d6e68ba4a7017b1db5ac8a63b357afbd06a9ebe70d6fd66c",
+  "permutations": 500,
+  "random_panel_scored": 30069,
+  "random_panel_dropped": 1,
+  "amendment_02_sha256": "58510c1e3b96baab3dc775c1c9988480d9b0880ae1cd27c229f958de64da4d2d",
+  "replay_check": {
+    "structures": 30069,
+    "reproduced_exactly": 30067,
+    "disagreeing": 2,
+    "max_abs_pIC50": 0.16762128038597446,
+    "disagreeing_ids": [
+      "CHEMBL300496",
+      "CHEMBL4862404"
+    ],
+    "disagreeing_actives": 0
+  },
+  "stored_random_panel_AUROC": 0.587580538398899,
+  "train_median_pIC50": 7.124938737,
+  "train_median_invariant_under_permutation": true,
+  "train_median_MAE": {
+    "validation": 0.840426282326087,
+    "test": 1.5900729294130431
+  },
+  "observed": {
+    "validation_MAE": 0.7809674661629428,
+    "validation_RMSE": 0.9890314545772159,
+    "test_MAE": 0.9814933237504072,
+    "test_RMSE": 1.0746398172217098,
+    "test_spearman": 0.8805353398297767,
+    "random_panel_AUROC": 0.5875814908115985,
+    "random_panel_EF_1pct": 27.114902705268154,
+    "random_panel_top1pct_hits": 19,
+    "random_panel_top1pct_k": 301
+  },
+  "primary_endpoint": "test_MAE",
+  "primary_p_value": 0.001996007984031936,
+  "alpha": 0.05,
+  "primary_verdict": "signal_detected",
+  "per_metric": {
+    "random_panel_AUROC": {
+      "observed": 0.5875814908115985,
+      "null_median": 0.4848890201101942,
+      "null_p5": 0.2674218664431672,
+      "null_p95": 0.7130086955279461,
+      "null_min": 0.13922940288485808,
+      "null_max": 0.8466358402422938,
+      "replicates_at_least_as_extreme": 133,
+      "p_value": 0.26746506986027946,
+      "direction": "higher_is_better"
+    },
+    "random_panel_EF_1pct": {
+      "observed": 27.114902705268154,
+      "null_median": 1.4271001423825345,
+      "null_p5": 0.0,
+      "null_p95": 11.416801139060276,
+      "null_min": 0.0,
+      "null_max": 28.54200284765069,
+      "replicates_at_least_as_extreme": 2,
+      "p_value": 0.005988023952095809,
+      "direction": "higher_is_better"
+    },
+    "test_MAE": {
+      "observed": 0.9814933237504072,
+      "null_median": 1.6029178829690047,
+      "null_p5": 1.3995449951857328,
+      "null_p95": 1.828285446383059,
+      "null_min": 1.141001068185029,
+      "null_max": 2.145017404796478,
+      "replicates_at_least_as_extreme": 0,
+      "p_value": 0.001996007984031936,
+      "direction": "lower_is_better"
+    },
+    "test_RMSE": {
+      "observed": 1.0746398172217098,
+      "null_median": 1.7674399131264438,
+      "null_p5": 1.5515661231168645,
+      "null_p95": 2.020623698890873,
+      "null_min": 1.3776731206377988,
+      "null_max": 2.393355058920082,
+      "replicates_at_least_as_extreme": 0,
+      "p_value": 0.001996007984031936,
+      "direction": "lower_is_better"
+    },
+    "test_spearman": {
+      "observed": 0.8805353398297767,
+      "null_median": -0.0023128160848649316,
+      "null_p5": -0.5615363266313064,
+      "null_p95": 0.5405143702972739,
+      "null_min": -0.7888244726779328,
+      "null_max": 0.7537930183791786,
+      "replicates_at_least_as_extreme": 0,
+      "p_value": 0.001996007984031936,
+      "direction": "higher_is_better"
+    },
+    "validation_MAE": {
+      "observed": 0.7809674661629428,
+      "null_median": 0.9051330978416904,
+      "null_p5": 0.7653725421183637,
+      "null_p95": 1.0511252882413296,
+      "null_min": 0.7033946786344508,
+      "null_max": 1.1108133721056896,
+      "replicates_at_least_as_extreme": 42,
+      "p_value": 0.08582834331337326,
+      "direction": "lower_is_better"
+    }
+  },
+  "runtime_seconds": 947.1
+}

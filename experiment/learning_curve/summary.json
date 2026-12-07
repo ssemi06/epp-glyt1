@@ -1,0 +1,78 @@
+{
+  "question": "Would more training data have helped, and if so, more measurements or more distinct chemistry?",
+  "status": "completed_under_the_frozen_protocol",
+  "protocol_sha256": "5b5ddaa18c2ce0272c0782a4c7f0e1695207598778d7b0133055754f0854981a",
+  "repeats": 25,
+  "fractions": [
+    0.2,
+    0.4,
+    0.6,
+    0.8,
+    1.0
+  ],
+  "frozen_test_MAE_reproduced_at_fraction_1": true,
+  "frozen_test_MAE": 0.9814933237504072,
+  "slope": {
+    "molecules": {
+      "test_MAE_at_20pct": 1.2946085357357506,
+      "test_MAE_at_100pct": 0.9814933237504073,
+      "improvement": 0.3131152119853433,
+      "scaffolds_at_20pct": 26.0,
+      "molecules_at_20pct": 43.0
+    },
+    "scaffolds": {
+      "test_MAE_at_20pct": 1.3604361531390536,
+      "test_MAE_at_100pct": 0.9814933237504077,
+      "improvement": 0.378942829388646,
+      "scaffolds_at_20pct": 17.0,
+      "molecules_at_20pct": 46.0
+    }
+  },
+  "diversity_gap_at_matched_fraction": {
+    "0.2": {
+      "molecules_arm_scaffolds": 26.0,
+      "scaffolds_arm_scaffolds": 17.0,
+      "molecules_arm_test_MAE": 1.2946085357357506,
+      "scaffolds_arm_test_MAE": 1.3604361531390536,
+      "gap": 0.06582761740330301
+    },
+    "0.4": {
+      "molecules_arm_scaffolds": 43.0,
+      "scaffolds_arm_scaffolds": 31.0,
+      "molecules_arm_test_MAE": 1.1783441349528128,
+      "scaffolds_arm_test_MAE": 1.3570859936318125,
+      "gap": 0.17874185867899972
+    },
+    "0.6": {
+      "molecules_arm_scaffolds": 58.0,
+      "scaffolds_arm_scaffolds": 48.0,
+      "molecules_arm_test_MAE": 1.0716944667099213,
+      "scaffolds_arm_test_MAE": 1.2007886784055553,
+      "gap": 0.12909421169563395
+    },
+    "0.8": {
+      "molecules_arm_scaffolds": 68.0,
+      "scaffolds_arm_scaffolds": 62.0,
+      "molecules_arm_test_MAE": 1.0421857186317647,
+      "scaffolds_arm_test_MAE": 1.034427273481085,
+      "gap": -0.007758445150679583
+    },
+    "1.0": {
+      "molecules_arm_scaffolds": 79.0,
+      "scaffolds_arm_scaffolds": 79.0,
+      "molecules_arm_test_MAE": 0.9814933237504073,
+      "scaffolds_arm_test_MAE": 0.9814933237504077,
+      "gap": 3.3306690738754696e-16
+    }
+  },
+  "label_reproducibility": {
+    "molecules": 9,
+    "measurements": 19,
+    "spread_median": 0.4999967279999993,
+    "spread_min": 0.0,
+    "spread_max": 1.5999916690000004,
+    "half_spread_median": 0.24999836399999964,
+    "caveat": "This count is small, so the spread is reported as an observation with its n stated, never as an estimated noise floor with an interval."
+  },
+  "runtime_seconds": 259.2
+}

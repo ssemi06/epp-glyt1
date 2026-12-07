@@ -414,6 +414,57 @@ def limits(exp):
     return lines
 
 
+def model_is_not_noise(exp):
+    """2·8절 — 라벨을 섞은 모델과 자료를 줄인 모델이 어디까지 따라오는가."""
+    y = json.loads((exp / "y_randomization/summary.json").read_text(encoding="utf-8"))
+    metric = y["per_metric"]
+    require(y["primary_endpoint"] == "test_MAE", "주 평가지표는 test_MAE여야 한다")
+    require(y["primary_verdict"] == "signal_detected", "시험 MAE는 귀무분포 밖이어야 한다")
+    require(metric["test_MAE"]["replicates_at_least_as_extreme"] == 0,
+            "섞은 모델이 시험 MAE를 따라오면 안 된다")
+    require(metric["test_spearman"]["replicates_at_least_as_extreme"] == 0,
+            "섞은 모델이 시험 순위 상관을 따라오면 안 된다")
+    require(metric["random_panel_AUROC"]["p_value"] > 0.05,
+            "회수 AUROC는 귀무분포 안에 있어야 한다 — 선별 근거로 쓰지 않는다")
+    require(metric["validation_MAE"]["p_value"] > 0.05,
+            "검증 MAE는 귀무분포 안에 있어야 한다 — 모델 선정 근거로 쓰지 않는다")
+    lines = [f"y-무작위화 {y['permutations']}회 · 시험 MAE {y['observed']['test_MAE']:.3f} 대 "
+             f"귀무 {metric['test_MAE']['null_median']:.3f} "
+             f"[{metric['test_MAE']['null_p5']:.3f}, {metric['test_MAE']['null_p95']:.3f}] · "
+             f"따라온 모델 0개 (p = {metric['test_MAE']['p_value']:.3f})",
+             f"  순위 상관 {y['observed']['test_spearman']:.3f} 대 귀무 최댓값 "
+             f"{metric['test_spearman']['null_max']:.3f} · 따라온 모델 0개",
+             f"  검증 MAE {y['observed']['validation_MAE']:.3f} · 따라온 모델 "
+             f"{metric['validation_MAE']['replicates_at_least_as_extreme']}개 "
+             f"(p = {metric['validation_MAE']['p_value']:.3f}) — 모델 선정 근거로 쓰지 않는다",
+             f"  회수 AUROC {y['observed']['random_panel_AUROC']:.3f} · 따라온 모델 "
+             f"{metric['random_panel_AUROC']['replicates_at_least_as_extreme']}개 "
+             f"(p = {metric['random_panel_AUROC']['p_value']:.3f}) · 섞은 모델 최댓값 "
+             f"{metric['random_panel_AUROC']['null_max']:.3f} — 선별 근거로 쓰지 않는다",
+             f"  상위 1% 농축 {y['observed']['random_panel_EF_1pct']:.1f}배 "
+             f"({y['observed']['random_panel_top1pct_hits']}/"
+             f"{y['observed']['random_panel_top1pct_k']}) · 따라온 모델 "
+             f"{metric['random_panel_EF_1pct']['replicates_at_least_as_extreme']}개 "
+             f"(p = {metric['random_panel_EF_1pct']['p_value']:.3f})"]
+
+    curve = json.loads((exp / "learning_curve/summary.json").read_text(encoding="utf-8"))
+    require(curve["frozen_test_MAE_reproduced_at_fraction_1"],
+            "비율 1.0에서 동결된 시험 MAE를 재현해야 한다")
+    gaps = curve["diversity_gap_at_matched_fraction"]
+    worst = max(gaps, key=lambda key: gaps[key]["gap"])
+    row = gaps[worst]
+    require(row["gap"] > 0, "같은 분자 수에서 골격이 적은 쪽이 나빠야 한다")
+    lines.append(f"학습 곡선 · 같은 분자 수에서 골격 {int(row['molecules_arm_scaffolds'])}개 "
+                 f"{row['molecules_arm_test_MAE']:.3f} 대 "
+                 f"{int(row['scaffolds_arm_scaffolds'])}개 "
+                 f"{row['scaffolds_arm_test_MAE']:.3f} · 차이 {row['gap']:.3f} "
+                 f"(비율 {worst}) · 213개에서도 곡선이 내려가는 중")
+    spread = curve["label_reproducibility"]
+    lines.append(f"  라벨 재현성 · 반복 측정 분자 {spread['molecules']}개뿐 · 범위 중앙값 "
+                 f"{spread['spread_median']:.2f} pIC50 — 잡음 바닥으로 쓰지 않는다")
+    return lines
+
+
 def disease_context(exp):
     """9절 — 질환 맥락의 선언된 사후 주석."""
     lines = []
@@ -512,6 +563,7 @@ def main():
         output += docked_total(exp)
         output += gate_audit(exp)
         output += limits(exp)
+        output += model_is_not_noise(exp)
         output += disease_context(exp)
     except (OSError, ValueError, KeyError, csv.Error, ArithmeticError, EOFError) as error:
         print(f"검산 실패: {error}", file=sys.stderr)
