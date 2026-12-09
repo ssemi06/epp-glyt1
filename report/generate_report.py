@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import csv
+from functools import lru_cache
 import hashlib
 import json
 import math
@@ -666,6 +667,11 @@ def docking_review_rule(rule, evidence):
             "caption_notes": ["두 GlyT1 구조의 기준 자세 오차와 강약 대조군 판별력, 각 검증 단계의 후보 도킹 수"]}
 
 
+@lru_cache(maxsize=1)
+def reproduction_review():
+    return json.loads(read(SKILL / "references/reproduction_review.json"))
+
+
 def section_issues(number, section, figures, docking=None, validation=None):
     if not isinstance(section, dict):
         return ["Return one section object"]
@@ -678,8 +684,12 @@ def section_issues(number, section, figures, docking=None, validation=None):
     body = " ".join(paragraphs)
     if not section.get("heading", "").startswith(f"{number}."):
         return ["절 제목에 지정 번호 필요"]
-    issues = [f"{fig} 캡션 및 본문 인용 필요" for fig, caption in zip(figures, captions, strict=True)
-              if not isinstance(caption, str) or not caption.startswith(fig) or not re.search(fig.replace(" ", r"\s*"), body)]
+    issues = [f"본문에 {fig}을(를) 번호로 인용한다." for fig in figures
+              if not re.search(fig.replace(" ", r"\s*"), body)]
+    if any(not isinstance(caption, str) or not caption.startswith(fig)
+           for fig, caption in zip(figures, captions, strict=True)):
+        issues.append("captions 배열 각 칸의 시작 번호와 순서를 그대로 지킨다: " + " → ".join(figures)
+                      + ". 본문 언급 순서에 맞춰 캡션 순서를 바꾸지 않는다.")
     for phrase in ("열 이름", "지시사항", "밝힌다", "써야", "원고에", "문장에는", "쓰지 않는다", "1.0위",
                    "document_macro", "CYP3A4_Veith", "Solubility_AqSolDB", "두려운", "2,3329", "시나리오="):
         if phrase in body:
@@ -759,6 +769,10 @@ def section_issues(number, section, figures, docking=None, validation=None):
                         not re.search(r"0\s*/\s*5|5.{0,25}(?:0|하나도|한 건도|한 쌍도|모두 놓|모두 틀)", body)):
         issues.append("문헌 한 편씩 보류한 RF의 69/74와 GlyT2 우세 0/5를 명시.")
     if validation:
+        for check in reproduction_review().get(str(number), []):
+            if (("pattern" in check and re.search(check["pattern"], body)) or
+                    ("required_pattern" in check and not re.search(check["required_pattern"], body))):
+                issues.append(check["feedback"])
         citations = {3: (4, 5, 6, 7), 7: (8,)}.get(number, ())
         missing = [f"[{n}]" for n in citations if f"[{n}]" not in body]
         if missing:
@@ -842,6 +856,7 @@ def review_sections(folder, provider, key_env):
         section = draft["sections"][idx-1]
         area = folder / "sections" / f"{idx:02d}"
         layout_prompt = rule.get("print_layout")
+        errors = []
         # Replaying an interrupted job preserves previously authenticated sections.
         if (area / "solar-response.json").is_file():
             recorded = json.loads(read(area / "solar-response.json"))
@@ -858,11 +873,12 @@ def review_sections(folder, provider, key_env):
                 and user_input.get("요청") == layout_prompt["request"]
                 and user_input.get("추가_검산", [])[:len(layout_prompt["checks"])] == layout_prompt["checks"]
             )
+            errors = section_issues(idx, saved_section, rule["figs"], docking, validation)
             if (matches_layout and user_input.get("문단별_실험_노트") == rule["paragraph_notes"] and user_input.get("캡션별_도표내용") == rule["caption_notes"]
                     and (idx != 7 or user_input.get("도킹_원자료") == docking)
                     and (idx != 3 or user_input.get("선별_판단근거") == screening)
                     and user_input.get("주제") == section["heading"]
-                    and not section_issues(idx, saved_section, rule["figs"], docking, validation)):
+                    and not errors):
                 return
         guide = ("너는 한국어 과학 보고서의 저자다. 검산된 관찰 메모로 완결된 본문을 새로 쓴다. "
                  "연구자의 선택과 판단이 드러나게 자연스럽게 써라. 그림에 있는 모든 수를 외우듯 나열할 필요는 없다. "
@@ -924,18 +940,30 @@ def review_sections(folder, provider, key_env):
             guide = layout_prompt["system"]
             material["요청"] = layout_prompt["request"]
             layout_checks = layout_prompt["checks"]
-        errors = []
+        if len(rule["figs"]) > 1:
+            layout_checks = [*layout_checks, "각 도표 번호를 본문에서 한 번 이상 인용한다. captions 배열은 다음 번호와 내용의 순서다: "
+                             + " / ".join(f"{label}. {note}" for label, note in
+                                          zip(rule["figs"], rule["caption_notes"], strict=True))]
+        if validation:
+            layout_checks = [*layout_checks, *(entry["instruction"] for entry in
+                             reproduction_review().get(str(idx), []) if "instruction" in entry)]
+        corrections = list(errors)
         for attempt in range(1, 4):
             if (area / "solar-request.json").exists():
                 failed = area / f"previous-{attempt}-{file_sha(area / 'solar-request.json')[:10]}"
-                failed.mkdir(exist_ok=True)
+                previous = failed
+                suffix = 1
+                while failed.exists():
+                    suffix += 1
+                    failed = previous.with_name(f"{previous.name}-{suffix}")
+                failed.mkdir()
                 for filename in ("solar-request.json", "solar-response.json"):
                     old = area / filename
                     if old.is_file():
                         old.replace(failed / filename)
             req = {"model":primary_request["model"], "temperature":0, "messages":[
                   {"role":"system","content":guide},
-                  {"role":"user","content":json.dumps({**material, "추가_검산":[*layout_checks, *errors]},ensure_ascii=False)}]}
+                  {"role":"user","content":json.dumps({**material, "추가_검산":[*layout_checks, *corrections]},ensure_ascii=False)}]}
             if validation:
                 req["response_format"] = {"type": "json_object"}
             receipt = call_solar(area,req,key,endpoint,service)
@@ -946,6 +974,7 @@ def review_sections(folder, provider, key_env):
                 errors = [f"JSON 형식 확인: {exc}"]
             if not errors:
                 return
+            corrections.extend(error for error in errors if error not in corrections)
         raise ValueError(f"Section {idx} failed validation: {errors}")
 
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -1103,7 +1132,7 @@ def export_pdf(docx, pdf):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("generate", "finish", "render"))
-    parser.add_argument("--records", type=Path, default=ROOT / "report/작성기록/독립실측_검증판")
+    parser.add_argument("--records", type=Path, help="작성 기록 폴더. render 기본값은 현재 제출판의 기록")
     parser.add_argument("--docx", type=Path, default=ROOT / f"report/{STEM}.docx")
     parser.add_argument("--pdf", type=Path, help="조판한 DOCX를 열어 PDF로도 내보낼 경로")
     parser.add_argument("--feedback", type=Path)
@@ -1111,6 +1140,10 @@ if __name__ == "__main__":
     parser.add_argument("--key-env", help="선택한 서비스의 API 키를 보관한 환경 변수 이름")
     parser.add_argument("--base", type=Path, help="검토를 마친 전체 집필 응답으로부터 지정한 문단만 다시 집필")
     args = parser.parse_args()
+    if args.records is None:
+        if args.action != "render":
+            parser.error("새 집필 또는 집필 재개에는 --records로 작업 기록 폴더를 지정하세요.")
+        args.records = ROOT / "report/작성기록/8절도판_검증판"
     if args.action == "generate":
         generate(args.records, args.feedback, args.base, args.provider, args.key_env)
     if args.action in ("generate", "finish") and not args.base:

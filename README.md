@@ -44,7 +44,7 @@
 | 실험별 재실행·검산 명령 | [재현 방법](REPRODUCE.md) |
 | ChEMBL 292만 개의 선별 과정과 실행 코드 | [전수 탐색 노트북](experiment/full_library/whole_release.ipynb) · [단계별 분자·골격 수](experiment/scaffold_quota/screening_funnel.csv) · [W13 과제 지침 대조](experiment/README.md#과제-지침-대조) |
 | 보고서에 넣을 그림과 표 | [쪽별 자료 목록](report/README.md) · [그림 폴더](report/그림/) · [표 폴더](report/표/) |
-| 완성된 보고서 | [PDF](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [Word](report/EPP_GlyT1_가상스크리닝_보고서.docx) · [최종 Solar 원고](report/작성기록/독립실측_검증판/manuscript.json) · [절별 응답 기록](report/작성기록/독립실측_검증판/section-completion.json) · [이전판 독립 세션과 비교](report/작성기록/전수비교_독립재현/비교결과.json) |
+| 완성된 보고서 | [PDF](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [Word](report/EPP_GlyT1_가상스크리닝_보고서.docx) · [최종 Solar 원고](report/작성기록/8절도판_검증판/manuscript.json) · [9개 절의 응답 기록](report/작성기록/8절도판_검증판/section-completion.json) · [제출 Word·PDF 검증](report/작성기록/8절도판_검증판/검증결과.json) · [새 Solar 세션과 후보·도표 대조](report/작성기록/8절도판_독립재현/비교결과.json) |
 | 보고서를 새로 작성하거나 검산하는 방법 | [Solar Pro 4 보고서 작성 스킬](skill/epp-glyt1-report/SKILL.md) · [새 세션용 요청문과 Word 조판 방법](skill/epp-glyt1-report/references/production.md) |
 | ADMET으로 후보를 줄인 결과 | [두 기준의 단계별 수](experiment/selection_audit/admet_scenario_counts.csv) · [기준별 상위 후보](experiment/selection_audit/admet_scenario_candidates.csv) · [단계별 감사 워크북](experiment/selection_audit/선별_단계_감사.xlsx) |
 | 원자료·학습 모델·도킹·후속 실험 | [주제별 실험 폴더 안내](experiment/README.md) |
@@ -125,7 +125,9 @@ ROADMAP.md    과제 항목별 진행 기록과 보고서 구성안
 
 ## 재현 빠른 시작
 
-새 가상환경에서 저장소 루트에 실행한다(설치에 Git 필요). 노트북 기본 설정은 저장된 집계표를 검산하고 그림을 다시 그린다. `rebuild=True`로 바꾸면 구조 파일 확인부터 점수화·선발·ADMET 예측까지 다시 실행한다.
+**보고서를 채점할 때**는 현재 12쪽 제출판의 기록을 확인한 뒤 독립된 복제본에서 Solar Pro 4로 새 원고를 작성한다. 두 원고의 후보·단계별 수·도표를 원자료와 대조하는 명령을 한곳에 모았다. [채점자 재현 안내](REPRODUCE.md#보고서-독립-재현)
+
+실험 노트북을 실행하려면 새 가상환경에서 아래 명령을 저장소 루트에 입력한다(설치에 Git 필요). 기본 설정은 저장된 집계표를 검산하고 그림을 다시 그린다. `rebuild=True`로 바꾸면 구조 파일 확인부터 점수화·선발·ADMET 예측까지 다시 실행한다.
 
 ```powershell
 python -m pip install -r experiment/requirements.txt

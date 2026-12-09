@@ -1,0 +1,24 @@
+{
+  "id": "6133e4a9-931b-4de3-a7f2-682b77663967",
+  "created": 1796654926,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 23902,
+    "completion_tokens": 235,
+    "total_tokens": 24137,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"title\": \"FECH 결핍형 적혈구생성 프로토포르피린증(EPP)의 GlyT1 가상 스크리닝: ChEMBL 전수 선별과 후보 검증\",\n  \"sections\": [\n    {\"heading\": \"1. 질환·표적: FECH 결핍형 EPP와 사람 GlyT1\"},\n    {\"heading\": \"2. 모델: RF와 Chemprop의 골격 단위 검증과 자원\"},\n    {\"heading\": \"3. ChEMBL 전수 선별: 기준과 단계별 제거\"},\n    {\"heading\": \"4. 구조 탐색: 단일 출발점과 외부 라이브러리의 추가 골격\"},\n    {\"heading\": \"5. 최종 후보: 고정 ADMET와 활성 우선 경로의 세 분자\"},\n    {\"heading\": \"6. 선택성: GlyT1·GlyT2 예측과 문헌 대조\"},\n    {\"heading\": \"7. 도킹: 8WFJ 자세 재현과 대조군 판별\"},\n    {\"heading\": \"8. 독립 실측을 포함한 검증: 거리별 회수, 예측구간, 라벨 섞기\"},\n    {\"heading\": \"9. EPP의 비의도적 효과: 뇌 노출, 피부 감작, 헴 경로\"}\n  ]\n}",
+  "request_sha256": "403b1729e9bae75ae73305e1a35f4650dac38971ece6b4e67f43c685ffd458d7"
+}

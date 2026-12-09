@@ -1,0 +1,24 @@
+{
+  "id": "71d459ed-7285-4379-9e73-5129dc3270ef",
+  "created": 1796654931,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 595,
+    "completion_tokens": 325,
+    "total_tokens": 920,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"9. EPP의 비의도적 효과: 뇌 노출, 피부 감작, 헴 경로\",\n  \"paragraphs\": [\n    \"EPP 후보의 목표 조직은 말초 적혈구 계열이다. 뇌혈관장벽 통과 예측 점수는 비토퍼틴이 0.801이고, 최종 세 후보는 0.899~0.976 범위로 예측된다. 일반 피부 감작 예측은 후보군이 0.387~0.616, 비토퍼틴이 0.095로 나타났다. EPP 광과민성에 대한 직접 측정은 아직 수행되지 않았다.\",\n    \"그림 10의 ChEMBL 헴 경로 분석에서는 7개 효소와 최종 후보 3개를 조합한 21건 모두 E, 즉 근거 부족으로 분류되었다. FECH 기능 저하는 PPIX 축적 위험을 높이며, 상류 효소 억제 역시 헴 생성을 저해할 수 있다.\",\n    \"별도 FECH 단독 평가(PubChem+ChEMBL)에서는 25,407개 분모 중 B 1건, C 31건, D 3건, E 25,372건으로 집계되었다. C는 시험 비활성, E는 자료 부족에 해당한다. 최종 3개 후보의 FECH 결과는 모두 E로 안전성 확인이 되지 않은 상태다. 후보별 FECH 활성과 적혈구 내 PPIX 및 헴 측정이 향후 제안된다.\"\n  ],\n  \"captions\": [\n    \"그림 10. 헴 합성 경로 효소의 대조 자료와 후보별 비의도적 억제 근거\"\n  ]\n}",
+  "request_sha256": "e580b2a5198e145e065dff4c74985d3433c06e83854dae0fba07454c53b08d90"
+}

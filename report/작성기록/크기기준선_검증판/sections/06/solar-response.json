@@ -1,0 +1,24 @@
+{
+  "id": "93746169-76e4-41ae-bde3-489980dc283f",
+  "created": 1796807626,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 658,
+    "completion_tokens": 402,
+    "total_tokens": 1060,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"6. GlyT1·GlyT2 선택성 예측과 문헌 대조\",\n  \"paragraphs\": [\n    \"그림 7은 두 수송체 선택성 Δ = pIC₅₀(GlyT1)−pIC₅₀(GlyT2)를 예측 분포로 보여주며, 양수는 GlyT1 우세 예측을 뜻한다. CHEMBL4575765에 대해 RF는 +1.48, 단일작업 Chemprop은 +0.68, 다중작업 Chemprop은 +0.64를 예측했다. 이 분자의 최근접 학습 분자와의 구조 닮음(Tanimoto)은 0.315로 적용 하한 0.30을 간신히 통과했으므로 선택성의 크기는 실측이 필요하다. 개별 분자의 예측 오차 구간은 산출하지 않았으며, 그림 7 전체 분포의 분모는 24,962개 모분자이고 그중 ADMET 세 후보만 강조되어 있다.\",\n    \"별도 문헌 4편 74쌍을 대조한 결과, 양쪽 정확한 농도가 있는 쌍은 1쌍뿐이었다. RF의 방향 적중은 GlyT1 우세 68/69, GlyT2 우세 2/5였다. RF 총 적중은 70/74로, 항상 GlyT1로 예측한 단순 기준 69/74와 한 쌍만 차이 났다. 문헌 한 편씩 보류한 RF는 69/74로 항상 GlyT1 기준과 총 적중이 같았고 GlyT2 우세 적중은 0/5였으며, 두 개발 자료와 동시에 독립인 비교쌍은 0개였다.\",\n    \"첫 후보의 두 수송체 IC₅₀ 실측은 아직 없으므로, 선택성의 크기와 방향은 후보 수준의 실험 가설로 남는다.\"\n  ],\n  \"captions\": [\n    \"그림 7. 두 표적의 예측 분포와 측정쌍, 세 후보의 선택성, 다수 방향 기준선과 RF의 방향 적중 수\"\n  ]\n}",
+  "request_sha256": "258522968f665f6b268b4ec23dcc6adda3e5135bc439d62284dd2d4931341a71"
+}

@@ -1,0 +1,24 @@
+{
+  "id": "bd778665-5030-4ded-8e9c-01064a25750f",
+  "created": 1796655477,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 2135,
+    "completion_tokens": 451,
+    "total_tokens": 2586,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"8. 독립 실측을 포함한 검증: 거리별 회수, 예측구간, 라벨 섞기\",\n  \"paragraphs\": [\n    \"그림 8은 기존 후향 자료에서 최근접 학습 유사도 구간별 활성 회수를 보여준다. 활성 또는 배경 표본이 부족한 구간이 포함되어 있다. 표 4의 보관 자료 183개는 원래 모델에서 보류되었고 별도 확장 학습에 쓰였다. 전체 0.30 양쪽 RF MAE는 0.59에서 0.71로 증가했다. 양쪽 표본이 있는 두 실험을 각각 보면 RF 오차는 0.85에서 0.70으로, 0.55에서 0.39로 방향이 반대였다. 합산값으로 0.30을 정당화하기 어렵다.\",\n    \"Albany 특허 문서에서 중복을 제외한 167개는 모두 0.40 이상이며 분포는 표 4에 있다. 앞선 개발 논문 두 편과 일부 연구진이 겹친다. 이 자료는 0.30의 양쪽 오차나 독립 연구기관 성능 검증에 사용할 수 없다.\",\n    \"그림 9는 같은 치환 500개와 같은 축소 자료를 두 모델에 돌린 결과다. 라벨 치환 0/500에서 p=0.002였고, 학습 확대 시 시험 오차가 감소했다. RF 빈 지문 6.798은 활성 하한 6.5를 초과한다. 비토퍼틴은 RF 상위 0.078%이지만 DILI 점수 0.963이며, 90% 예측구간 16개 모두 6.5를 포함한다.\",\n    \"고정 최종 3개와 이전 ESOL 탈락 활성 5개에 대해 AqSolDB와 ChEMBL에서 실측 수용해도는 0건이다. 시험 조건에서 용해도와 흡수 억제를 동시에 측정할 필요가 있다.\"\n  ],\n  \"captions\": [\n    \"그림 8. 최근접 학습 유사도 구간별 활성 회수\",\n    \"그림 9. 치환 500회와 축소 자료의 시험 MAE·순위상관 변화\",\n    \"표 4. 0.30 양쪽 구간의 모분자 수와 RF·Chemprop 평균절대오차\"\n  ]\n}",
+  "request_sha256": "e17ff864ebe19e7b7de5117f52924d7d8ea9cb09efda69633fda8b9bf7b129e7"
+}

@@ -1,4 +1,7 @@
-"""Check the submitted Word/PDF against the recorded Solar manuscript and its source files."""
+"""Check one Solar run's Word/PDF against its own receipts and project sources.
+
+Use check_independent_run.py to compare the scientific conclusions of two runs.
+"""
 
 import argparse
 import csv
@@ -86,7 +89,11 @@ def check_pdf(path, manuscript, figures, preview_dir):
         page_text = page.get_text()
         require(len(compact(page_text)) > 30 and "\ufffd" not in page_text,
                 f"Page {number} is empty or contains a replacement character")
-        pages.append(compact(page_text))
+        # Word exports the page number as a separate text block. Exclude only that
+        # footer so a paragraph can flow across pages without losing any body text.
+        blocks = page.get_text("blocks", flags=pymupdf.TEXTFLAGS_TEXT)
+        body_text = "".join(b[4] for b in blocks if not (b[1] > h * 0.9 and b[4].strip() == str(number)))
+        pages.append(compact(body_text))
         urls.update(link["uri"] for link in page.get_links() if link.get("uri"))
         spans = [s for block in page.get_text("dict", flags=pymupdf.TEXTFLAGS_TEXT)["blocks"]
                  for line in block.get("lines", []) for s in line["spans"] if s["text"].strip()]
@@ -100,18 +107,21 @@ def check_pdf(path, manuscript, figures, preview_dir):
         if preview_dir:
             page.get_pixmap(matrix=pymupdf.Matrix(1.35, 1.35)).save(preview_dir / f"page-{number:02}.png")
     require(len(images) == len(figures), "PDF image count differs from the Word image count")
+    document_text = "".join(pages)
     headings = {}
     for section in manuscript["sections"]:
         title = section["heading"]
         matches = [i for i, text in enumerate(pages, 1) if compact(title) in text]
         require(len(matches) == 1, f"Missing or ambiguous section in PDF: {title}")
         headings[title] = matches[0]
-        for segment in [*section["paragraphs"], *(v[k]["caption"] for v in section["exhibits"] for k in v)]:
-            require(any(compact(segment) in text for text in pages),
-                    f"Missing or split PDF paragraph/caption: {segment[:60]}")
+        for paragraph in section["paragraphs"]:
+            require(compact(paragraph) in document_text, f"Missing PDF paragraph: {paragraph[:60]}")
+        for exhibit in section["exhibits"]:
+            caption = next(iter(exhibit.values()))["caption"]
+            require(any(compact(caption) in text for text in pages), f"Missing or split PDF caption: {caption[:60]}")
     require(compact(manuscript["title"]) in pages[0], "First page does not show the title")
     dois = [ref.rsplit(" ", 1)[-1] for ref in manuscript["references"]]
-    bibliography = "".join(pages)["".join(pages).rindex("참고문헌"):]
+    bibliography = document_text[document_text.rindex("참고문헌"):]
     for uri in dois:
         require(uri in urls and compact(uri.removeprefix("https://doi.org/")) in bibliography,
                 f"Reference missing visible DOI or active PDF link: {uri}")
@@ -231,9 +241,16 @@ def main():
             "Current writing skill differs from the skill supplied to Solar")
     figures, tables, sources = check_word(args.docx, manuscript)
     pages, headings, placements, doi, pdf_meta = check_pdf(args.pdf, manuscript, figures, args.preview_dir)
+    if records.is_relative_to(ROOT):
+        record_location = {"records": records.relative_to(ROOT).as_posix()}
+    elif args.output and records.is_relative_to(args.output.resolve().parent):
+        record_location = {"records": records.relative_to(args.output.resolve().parent).as_posix(),
+                           "records_relative_to": "verification_json_directory"}
+    else:
+        record_location = {"records": records.as_posix()}
     result = {
         "authoring_model": manuscript["authoring_model"], "receipt_id": receipt["id"],
-        "records": records.relative_to(ROOT).as_posix(), "current_skill_sha256": digest(SKILL / "SKILL.md"),
+        **record_location, "current_skill_sha256": digest(SKILL / "SKILL.md"),
         "solar_section_receipts": section_receipts(records, manuscript),
         "pages": len(pages), "page_size": "A4", "body_font_pt": 11, "figures": len(figures), "tables": tables,
         "pdf_metadata": {k: pdf_meta[k] for k in ("title", "author", "creator")},

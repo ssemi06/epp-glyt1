@@ -4,27 +4,52 @@
 
 ## 보고서 독립 재현
 
-로컬 제출 묶음 `EPP_GlyT1_전수비교_2026-12-03.bundle`을 받은 경우, 묶음이 있는 폴더에서 아래 명령으로 제출 저장소를 연다. `report-input-20261203-review` 태그는 최종 집필에 사용한 스킬, 원자료와 그림을 보존한다. 이 시점의 트리에는 기존 제출 원고와 Solar 응답이 없다. 교수는 새 복제본에서 새 원고를 집필하고, 단계별 수와 후보 결론을 제출 원고와 대조할 수 있다.
+### 1. 제출 파일과 작성 기록 확인
+
+받은 저장소의 루트에서 PowerShell을 연다. 2026년 12월 7일에는 공개 GitHub 저장소가 없어 로컬 복제본으로 검증했다. GitHub에 제출한 뒤에는 교수에게 전달한 주소에서 새로 복제해 같은 절차를 실행한다. 이 판의 제출물은 본문 11pt의 A4 12쪽, 그림 10개, 표 4개다. 초기 요청 및 9개 절의 Solar 응답은 `report/작성기록/8절도판_검증판/`에 있다. [제출 PDF](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [제출 시점의 검증 기록](report/작성기록/8절도판_검증판/검증결과.json)
 
 ```powershell
-git clone .\EPP_GlyT1_전수비교_2026-12-03.bundle EPP_GlyT1_제출본
-Set-Location EPP_GlyT1_제출본
-git clone --branch report-input-20261203-review . ..\EPP_GlyT1_독립입력
+python -m pip install requests python-docx==1.2.0 PyMuPDF
+$reference = "report/작성기록/8절도판_검증판"
+$submittedDocx = "report/EPP_GlyT1_가상스크리닝_보고서.docx"
+python -X utf8 report/verify_submission.py --records $reference
 ```
 
-Python에 `requests`와 `python-docx`를 설치한다. 다음 명령은 Upstage 공식 Solar Pro 4에 독립 집필을 요청한다. 인증값은 사용자의 `UPSTAGE_API_KEY`에서 읽는다. 키를 다른 이름으로 보관한 경우 생성 명령 끝에 `--key-env 변수이름`을 붙인다. 실행할 때마다 비어 있는 기록 폴더를 사용한다.
+이 검사는 API 키 없이 저장된 응답을 조판한다. 제출 파일에서 원고 JSON 전체, Word 내부 파일 28개, 인용 원자료 27개, DOI 링크 8개를 대조한다. 새 Solar 응답을 받아 검증하려면 이어서 2–3단계를 실행한다.
+
+### 2. 동일한 커밋에서 독립 집필
+
+제출 원고와 과거 작성 기록을 작업 폴더에서 제외한 별도 복제본을 만든다. 새 응답과 Word는 그 복제본 밖에 저장한다. 아래 명령은 같은 PowerShell 창에서 이어서 실행한다.
 
 ```powershell
-$inputProject = (Resolve-Path ..\EPP_GlyT1_독립입력).Path
-$newOutput = Join-Path (Resolve-Path ..).Path ('EPP_GlyT1_재현_' + [Guid]::NewGuid().ToString('N').Substring(0,8))
+$submittedCommit = git rev-parse HEAD
+$runArea = Join-Path ([System.IO.Path]::GetTempPath()) ("EPP_GlyT1_" + [Guid]::NewGuid().ToString("N"))
+$inputProject = Join-Path $runArea "input"
+$newOutput = Join-Path $runArea "output"
+New-Item -ItemType Directory -Path $newOutput -Force | Out-Null
+git clone --no-checkout . $inputProject
+git -C $inputProject sparse-checkout set --no-cone "/*" "!/report/작성기록/" "!/report/*.docx" "!/report/*.pdf"
+git -C $inputProject checkout --detach $submittedCommit
 python -X utf8 "$inputProject/skill/epp-glyt1-report/scripts/check_evidence.py"
-python -X utf8 "$inputProject/report/generate_report.py" generate --provider upstage --records "$newOutput/records" --docx "$newOutput/독립원고.docx"
-python -X utf8 report/check_independent_run.py --clone "$inputProject" --reference report/작성기록/전수비교_제출판 --reference-docx report/EPP_GlyT1_가상스크리닝_보고서.docx --fresh "$newOutput/records" --fresh-docx "$newOutput/독립원고.docx" --output "$newOutput/비교결과.json"
 ```
 
-초고 응답을 받은 뒤 한 절이 서식·사실 검사를 통과하지 못하면 같은 명령에서 `generate`를 `finish`로 바꾸고 기존 기록·출력 경로를 그대로 지정한다. 이 명령은 수락된 절을 보존하고 검사를 통과하지 못한 절을 Solar에 다시 요청한다.
+Upstage 공식 API는 `UPSTAGE_API_KEY`에서 인증값을 읽는다. 다른 이름에 저장한 경우 `--key-env`에 환경 변수 이름을 지정한다. 아래 명령은 이전 응답을 전달하지 않고 스킬과 실험 근거를 Solar Pro 4에 보내 새로 집필한다.
 
-비교기는 두 최초 집필 요청의 해시와 7개 절의 실험 근거를 비교한다. 수락된 응답 ID 16개가 모두 다른지, 원고 문단·표·그림이 각 Word에 들어갔는지도 검사한다. 첫 실험 후보와 핵심 수치는 새 문장에서 확인하고, 각 실험의 선별 수와 표의 근거도 원자료에 대조한다. 저장된 응답만 조판하는 방법은 [집필·조판 안내](skill/epp-glyt1-report/references/production.md)에 있다. [독립 집필 재현 결과](report/작성기록/전수비교_독립재현/비교결과.json)
+```powershell
+python -X utf8 "$inputProject/report/generate_report.py" generate --provider upstage --records "$newOutput/records" --docx "$newOutput/독립원고.docx"
+```
+
+초고 응답을 받은 뒤 한 절이 사실·서식 검사에서 멈추면 같은 명령의 `generate`를 `finish`로 바꿔 해당 실행을 이어간다. PDF도 내보내려면 `--pdf "$newOutput/독립원고.pdf"`를 추가한다. Windows에서 PDF 내보내기에는 Microsoft Word와 `pywin32`가 필요하다.
+
+### 3. 두 원고를 원자료와 대조
+
+```powershell
+python -X utf8 report/check_independent_run.py --clone $inputProject --reference $reference --reference-docx $submittedDocx --fresh "$newOutput/records" --fresh-docx "$newOutput/독립원고.docx" --output "$newOutput/비교결과.json"
+```
+
+두 세션의 제목과 문장은 달라질 수 있다. 각 세션의 최초 응답과 9개 절의 수락 응답 ID가 서로 다른지, 두 Word에 같은 표 수치·그림·원자료가 들어 있는지 확인한다. 고정 ADMET 상위 세 후보는 CHEMBL4931612, CHEMBL4575765, CHEMBL3717903 순이다. 첫 검토 후보 CHEMBL4575765의 RF 순위는 고정 기준 2위, 중앙값 기준 1위다. 등록 ID 2,921,148개, 두 모델 평가 2,897,798개, 물성 통과 24,962개도 원자료에 대조한다. [후보·순위](experiment/selection_audit/finalist_decisions.csv) · [선별 원장 집계](experiment/scaffold_quota/screening_funnel.csv)
+
+**보관한 독립 집필 결과**는 11쪽이며 제출판은 12쪽이다. 독립본은 로컬 커밋 `715dc5f`에서 집필한 뒤 별도 복제본에서 스킬의 보완 지침으로 5·8절만 Solar가 다시 작성했다. 두 판의 수락 응답 ID 20개는 모두 고유했다. 비교기는 후보와 선별 분모, 표의 값, 그림 원본과 원자료가 일치함을 확인했다. 새 API 호출 없이 이 결과를 읽으려면 두 원고의 비교 JSON과 절별 보완 기록을 연다. [비교 결과](report/작성기록/8절도판_독립재현/비교결과.json) · [재검토 입력·기록](report/작성기록/8절도판_독립재현/재검토기록.json) · [독립 원고 PDF](report/작성기록/8절도판_독립재현/독립원고.pdf)
 
 ## 실험 환경
 

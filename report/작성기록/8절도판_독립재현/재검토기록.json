@@ -1,0 +1,55 @@
+{
+  "initial_input_commit": "715dc5f0fb395ef24ede58a233057e0ecc2d31b8",
+  "review_inputs_local_snapshot": "af371a8fb783069e8e1b8b6e17dd206a2188c753",
+  "review_files_sha256": {
+    "report/generate_report.py": "448b3779d0098a825588472db4e325a05f25aeefecac380e1f58eac219c9566e",
+    "skill/epp-glyt1-report/references/reproduction_review.json": "8b121caa313c31a80f749aaa8423b2d29e5aebc3573a5bf947ae1d3e64fb428c"
+  },
+  "input_checkout_exclusions": [
+    "report/작성기록/",
+    "report/*.docx",
+    "report/*.pdf"
+  ],
+  "checkout_check": true,
+  "initial_wire_request_sha256": "403b1729e9bae75ae73305e1a35f4650dac38971ece6b4e67f43c685ffd458d7",
+  "initial_independent_outputs_sha256": {
+    "독립원고.docx": "6a004d461f7c99f61f7c78c93ba23e6922243c93a11e9fbcc780c6659c496d6f",
+    "독립원고.pdf": "44f829ee174e39d3e8fd785be7a5a2a5201435341891217fa66f9a5cca53907a"
+  },
+  "accepted_independent_outputs_sha256": {
+    "독립원고.docx": "9c1fd9a1f3fe891fc13fe77e6860ed457eadddd7cb1959df9793741a8054fb9d",
+    "독립원고.pdf": "e9290b283d0129df9dfd60551dd8c46eecc6b58ed41fbe81f4e205e5abe7b380"
+  },
+  "accepted_sections_changed_in_review": [
+    {
+      "section": 5,
+      "initial_response": "sections/05/previous-1-01e09277b7/solar-response.json",
+      "initial_id": "755162b2-6eee-4b9c-ad32-763492885f64",
+      "initial_sha256": "f93ac8673c2f45790f6d039d3b4ea9e4717e83389639744838a0e95f5eb6fd95",
+      "accepted_response": "sections/05/solar-response.json",
+      "accepted_id": "559439d5-fb16-493a-be38-b1bd671ea002",
+      "accepted_sha256": "4f56093a78fdfcdee7cad53524ed84525f00b9d2dcd71ee255fbcab1684db173"
+    },
+    {
+      "section": 8,
+      "initial_response": "sections/08/previous-1-42f56cb275/solar-response.json",
+      "initial_id": "f37dcc01-33f0-4230-9fff-17b4dbc60957",
+      "initial_sha256": "0dd8137424110c90be20ad3e26a5013dbacfda8ecbb2dad4cf47d4378c6474c2",
+      "accepted_response": "sections/08/solar-response.json",
+      "accepted_id": "bd778665-5030-4ded-8e9c-01064a25750f",
+      "accepted_sha256": "8cfa2d0593b2eb24887c8094b79b1ff7750ed9de661711390c0d5cd371a6a344"
+    }
+  ],
+  "accepted_sections_retained": 7,
+  "notes": [
+    "새 세션은 독립 입력 커밋의 스킬과 실험 자료로 집필했다. 제출 원고와 이전 응답은 입력 작업 폴더에서 제외했다.",
+    "5절에서 집필 지시가 본문에 들어갔다. 8절에서 그림 8의 0.30 미만 구간 표본이 적다고 서술했지만 무작위 배경의 해당 구간은 29,350개, 다음 구간은 676개다.",
+    "두 절을 Solar에 돌려보냈고 숫자·분모, 캡션 순서, 본문 인용도 점검했다. 각 절의 최초와 최종 응답을 연결했고, 다른 일곱 절은 최초 수락 응답을 유지했다.",
+    "검토 입력 커밋은 로컬 시험의 임시 사본이다. 배포용 저장소에서는 위 두 파일의 SHA-256으로 검토에 사용한 버전을 확인한다."
+  ],
+  "evidence": [
+    "experiment/recovery_by_distance/recovery_by_distance.csv",
+    "experiment/independent_glyt1_boundary/by_source_and_band.csv",
+    "experiment/chemprop_replication/null_comparison.csv"
+  ]
+}
