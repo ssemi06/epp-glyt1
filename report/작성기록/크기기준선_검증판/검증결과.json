@@ -165,9 +165,9 @@
       "path": "experiment/recovery_by_distance/recovery_by_distance.png",
       "page": 9,
       "bounds_pt": [
-        72.1,
+        82.4,
         393.1,
-        523.2,
+        512.8,
         625.5
       ]
     },
@@ -178,16 +178,16 @@
         51.0,
         48.2,
         544.2,
-        364.7
+        442.7
       ]
     },
     {
       "path": "experiment/heme_pathway/heme_pathway.png",
       "page": 11,
       "bounds_pt": [
-        113.4,
+        104.2,
         230.1,
-        481.8,
+        491.0,
         425.7
       ]
     }
@@ -257,8 +257,8 @@
     "manuscript_sha256": "3ee2393a67434c90841cb6b5ecbe0065c8f12c6cde1299aca7bad0b60bdae3a1"
   },
   "sha256": {
-    "EPP_GlyT1_가상스크리닝_보고서.docx": "888d31100eb386f4412b2adf6c590c1f4f36e23842cc3303ca6bca62cdc15d32",
-    "EPP_GlyT1_가상스크리닝_보고서.pdf": "040e5f30d1d1eafa0982f7e8c51c2d82ceb5e78c4c22112845157da3386f1d6a"
+    "EPP_GlyT1_가상스크리닝_보고서.docx": "aa4f9788f61fc7391242832e5fa61ddc74c7352de7a93cd9dbfc7e956a5c771e",
+    "EPP_GlyT1_가상스크리닝_보고서.pdf": "358f9b26a64ff876f91b80b13b0c82860a78c56f7f352d1e932c6ad099f827d6"
   },
   "previous_edition_verification": {
     "path": "report/작성기록/전수비교_검증결과.json",
