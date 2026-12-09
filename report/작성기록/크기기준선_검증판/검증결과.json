@@ -155,9 +155,9 @@
       "path": "experiment/selection_audit/finalist_selectivity.png",
       "page": 7,
       "bounds_pt": [
-        111.4,
+        85.0,
         278.1,
-        483.9,
+        510.3,
         615.4
       ]
     },
@@ -249,7 +249,7 @@
   "embedded_figures_match_source_png": true,
   "finalist_panel_sha256": {
     "experiment/selection_audit/finalist_rank_comparison.png": "afa7e1149690bb962e3f048ff91e0bfdf32413b51db4929a14f6cd40033b404e",
-    "experiment/selection_audit/finalist_selectivity.png": "8ce82bbfce169265f0aa244a941f64eeef7054fdac8cf1e7287d8a3b71f4e041"
+    "experiment/selection_audit/finalist_selectivity.png": "5d8c28c44cf85a9fdc277da71e6897653454d97658ade4e033b11a261e255388"
   },
   "saved_response_replay": {
     "manuscript_json_byte_identical": true,
@@ -257,8 +257,8 @@
     "manuscript_sha256": "3ee2393a67434c90841cb6b5ecbe0065c8f12c6cde1299aca7bad0b60bdae3a1"
   },
   "sha256": {
-    "EPP_GlyT1_가상스크리닝_보고서.docx": "aa4f9788f61fc7391242832e5fa61ddc74c7352de7a93cd9dbfc7e956a5c771e",
-    "EPP_GlyT1_가상스크리닝_보고서.pdf": "358f9b26a64ff876f91b80b13b0c82860a78c56f7f352d1e932c6ad099f827d6"
+    "EPP_GlyT1_가상스크리닝_보고서.docx": "e25c50623d6939bf5f9310ddf478315b6ee0d85e6723095b3ce59575c4111813",
+    "EPP_GlyT1_가상스크리닝_보고서.pdf": "8db126e03809aca9907c4c750c6513b4b88fd1ee9b93d29d5d210bf9c740d9f9"
   },
   "previous_edition_verification": {
     "path": "report/작성기록/전수비교_검증결과.json",
