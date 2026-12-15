@@ -1,6 +1,6 @@
 # 실험 폴더 안내
 
-첫 실험 후보 CHEMBL4575765와 함께 선정한 두 분자의 구조·측정 이유는 [최종 후보 도판](selection_audit/finalist_decisions.png)과 [후보별 수치](selection_audit/finalist_decisions.csv)에서 확인할 수 있다. [전수 선별](selection_audit/screening_branches.png)은 활성 우선과 고정 ADMET 선발을 함께 보여준다. 출발 분자에 따라 얼마나 다른 골격을 얻었는지는 [네 출발점 동일 횟수 실험](generative/seed_sensitivity/summary.csv)에 정리했다. [보고서](../report/README.md) · [실험 결과 기록](../RESULTS.md) · [재현 방법](../REPRODUCE.md)
+첫 실험 후보 CHEMBL4575765와 함께 선정한 두 분자의 구조·측정 이유는 [최종 후보 도판](selection_audit/finalist_decisions.png)과 [후보별 수치](selection_audit/finalist_decisions.csv)에서 확인할 수 있다. [전수 선별](selection_audit/screening_branches.png)은 활성 우선과 고정 ADMET 선발을 함께 보여준다. 출발 분자에 따라 얼마나 다른 골격을 얻었는지는 [네 출발점 동일 횟수 실험](generative/seed_sensitivity/summary.csv)에 정리했다. [보고서](../report/README.md) · [프로젝트 안내·재현 절차](../README.md)
 
 **도킹 전 선별과 사후 도킹 확대.** ChEMBL 등록 ID 2,921,148개에서 통과 모분자 24,962개까지 각 조건이 제외한 수와 그 이유를 원자료·원논문에 연결했다. 아래 그림은 이 모집단에서 고정 ADMET 최종 3개와 구조 대표 도킹 579개를 각각 어떻게 골랐는지 보여준다. [선별·도킹 흐름 그림](selection_audit/screening_docking_path.png) · [단계별 문턱과 근거 논문](selection_audit/filter_rationale.md) · [가상 스크리닝 논문의 시각화 사례](gate_justification/README.md#5-논문에서-선별-과정을-어떻게-시각화했나) · [도킹 629개 선정 이력](docking_selection_design/docking_history.md)
 
@@ -131,7 +131,7 @@ W13 15·16장은 Docker Desktop과 GNINA 이미지를 안내한다. 이 PC에서
 | 최종후보 | 활성 우선 세 후보의 실제 예측값과 각 ADMET 조건의 위반 항목 |
 | 데이터_출처 | 사용한 13개 데이터·도구의 주소와 로컬 근거 경로 |
  
-워크북의 32개 수식에는 계산값이 함께 저장돼 있어 시트를 열 때 바로 확인할 수 있다. [워크북 생성 코드](selection_audit/build_workbook.py) · [ADMET 후보 재선발 코드](selection_audit/rank_admet.py) · [재현·검산 명령](../REPRODUCE.md#선별-단계-감사-워크북과-admet-비교)
+워크북의 32개 수식에는 계산값이 함께 저장돼 있어 시트를 열 때 바로 확인할 수 있다. [워크북 생성 코드](selection_audit/build_workbook.py) · [ADMET 후보 재선발 코드](selection_audit/rank_admet.py) · [재현·검산 명령](../README.md#재현-및-검산-절차)
 
 ### 모델별 적용 범위와 계산 비용
  

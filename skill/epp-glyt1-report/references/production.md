@@ -2,11 +2,11 @@
 
 ## 새 세션에서 시작
 
-압축을 풀거나 복제한 뒤 `experiment`, `skill`, `report`, `opencode.json`이 나란히 있는 폴더에서 시작한다. Windows에서는 탐색기로 이 폴더를 열고 ‘터미널에서 열기’를 선택할 수 있다. OpenCode는 루트의 `opencode.json`에서 `./skill`을 찾는다. 다른 환경에서는 `skill/epp-glyt1-report/SKILL.md`를 직접 읽힌다. OpenCode에서 수업용 계정을 연결한 뒤 `/models`에서 실제 Solar Pro 4를 선택한다. 프로젝트 복사본만 사용하는 새 세션에 아래처럼 요청한다.
+압축을 풀거나 복제한 뒤 `experiment`, `skill`, `report`가 나란히 있는 저장소 루트에서 시작한다. 에이전트 환경에서는 단일 스킬 원본 `skill/epp-glyt1-report/SKILL.md`를 직접 읽힌다. Solar Pro 4(`solar-pro4-260806`) 새 세션에 아래처럼 요청한다.
 
 > epp-glyt1-report 스킬을 읽고 실험 원본을 검산해 주세요. 활성 우선 원 실험과 후속 ADMET 선별을 구분한 한국어 기말보고서를 작성해 주세요. 후보별 구조와 선정 근거를 담고, 11pt 본문과 전체 20쪽 이내 조건을 확인한 뒤 report/에 DOCX를 저장해 주세요.
 
-자료 점검만 수행할 경우 마지막 요청은 “단계별 수, 후보 ID와 근거 파일을 출력해 주세요”로 바꾼다. 저장된 결과로 보고서를 재생성할 때 전수 모델을 새로 학습하거나 도킹을 다시 실행할 필요는 없다. 원실험부터 재실행하도록 요청받으면 [실험 재현 방법](../../../REPRODUCE.md)을 따른다.
+자료 점검만 수행할 경우 마지막 요청은 “단계별 수, 후보 ID와 근거 파일을 출력해 주세요”로 바꾼다. 저장된 결과로 보고서를 재생성할 때 전수 모델을 새로 학습하거나 도킹을 다시 실행할 필요는 없다. 원실험부터 재실행하도록 요청받으면 [README 재현 절차](../../../README.md#재현-및-검산-절차)를 따른다.
 
 후보 선정값 자체를 다시 확인할 경우에는 [실험 분석 환경](../../../experiment/requirements.txt)에서 `python experiment/selection_audit/rank_admet.py --check`를 실행한다. 반올림 전 항목값에 고정·중앙값 기준을 다시 적용해 저장한 시나리오별 후보 및 전체 결정 행과 대조한다.
 
@@ -79,19 +79,14 @@ python -X utf8 -c "import pymupdf; d=pymupdf.open('report/EPP_GlyT1_가상스크
 
 - **그림 9 라벨 겹침 — 처리함.** `experiment/chemprop_replication/figure.py`의 `null_panel`에 `value_sides`를 더해 패널 ②의 관측값 라벨을 기준선(중원자수 1변수 0.776) 반대쪽으로 5pt씩 밀었다(RF 0.881 오른쪽, Chemprop 0.730 왼쪽). PNG·PDF를 다시 렌더링하고 `report/collect_assets.py`로 복사했다. 라벨 위치만 바뀌었고 수치는 그대로다. 보고서를 다시 생성할 때 이 그림이 들어간다.
 - **그림 2의 선택성 소요 시간 — 처리함.** `single_task.py`와 `multitask.py`가 단계별 경과시간을 각각 `single_runtime.json`·`multitask_runtime.json`에 적도록 하고(동결된 summary JSON은 다른 감사의 해시 입력이라 건드리지 않았다) 프로젝트 계산 환경에서 두 실행을 다시 돌렸다. GlyT2 단일작업 67.969초(학습 27.3 + 적용 40.6), Chemprop 다중작업 16.603초(학습 8.2 + 비교 0.03 + 적용 8.4)다. 재실행 결과물 45개는 모두 이전과 바이트 단위로 같아 6절 선택성 수치는 그대로다. `build.py`가 이 값을 읽어 `execution.csv`를 채우고, 그림 2의 선택성 행은 "85초 · 두 모델 학습·적용 경과", 실행 기록 그림은 "17초"와 "1분 08초"로 바뀌었다.
-## 스킬을 고친 뒤
+## 스킬 배치
 
-`skill/`이 원본이다. OpenCode는 `opencode.json`의 `skills.paths`로 원본을 직접 읽지만, 다른 에이전트를 위해 같은 내용을 `.opencode/skills/`와 `.agents/skills/`에도 둔다. 지침을 고쳤으면 저장소 루트에서 아래를 실행해 등록본을 맞춘다. `--check`는 복사하지 않고 원본과 사본이 같은지만 확인하며, 다르면 어긋난 파일 경로를 알리고 종료코드 1로 끝난다.
-
-```powershell
-python skill/sync_registered.py
-python skill/sync_registered.py --check
-```
+`skill/epp-glyt1-report/`가 유일한 스킬 원본이다. 지침이나 근거를 수정할 때는 이 폴더만 갱신한다.
 
 ## 그림 3·6·7과 순위 민감도 재현
 
 `experiment/selection_audit/rank_admet.py --check`는 분석 환경의 pandas 3.1.1에서 RF 선별군의 고정·중앙값 판정과 12개 조건을 대조한다. 전수 선별 모델을 교차한 표는 `experiment/selection_audit/whole_library_model_comparison/verify_ranks.py`, 같은 실험 측정쌍은 그 아래 `paired_uptake/review.py --check`로 검산한다. Windows, 맑은 고딕, RDKit 2025.09.6 및 Matplotlib 3.11.0에서 `experiment/selection_audit/figure_finalist_decisions.py --whole-library --check`로 제출용 그림 6을 다시 그려 비교한다. 초기 후보 도판은 `--whole-library`를 생략해 검산한다.
 
-현재 제출판은 10개 절, 그림 11개, 표 4개로 구성된 본문 11pt A4 17쪽 보고서(`solar-pro4-260806` 작성)다. [최종 제출본 작성 기록](../../../report/작성기록/최종제출본_SolarPro4_응답기록/최종원고_manuscript.json)과 [최종 원고 JSON](../../../report/manuscript.json)으로 제출 원고를 추적할 수 있다. 교수자용 [독립 집필 절차](../../../REPRODUCE.md)는 제출 원고와 과거 작성 기록을 제외한 새 복제본에서 시작한다. 두 원고에서 실험 우선 후보, 조건별 순위, 단계별 분자 수, 각 표의 값과 그림 출처를 대조한다. 표현과 전체 쪽수는 집필마다 달라질 수 있으며, 형식은 두 파일에서 각각 검사한다.
+현재 제출판은 10개 절, 그림 11개, 표 4개로 구성된 본문 11pt A4 17쪽 보고서(`solar-pro4-260806` 작성)다. [최종 제출본 작성 기록](../../../report/작성기록/최종제출본_SolarPro4_응답기록/최종원고_manuscript.json)과 [최종 원고 JSON](../../../report/manuscript.json)으로 제출 원고를 추적할 수 있다. 교수자용 [독립 집필 절차](../../../README.md#재현-및-검산-절차)는 제출 원고와 작성 기록을 제외한 새 복제본에서 시작한다. 두 원고에서 실험 우선 후보, 조건별 순위, 단계별 분자 수, 각 표의 값과 그림 출처를 대조한다. 표현과 전체 쪽수는 집필마다 달라질 수 있으며, 형식은 두 파일에서 각각 검사한다.
 
 첫 독립 집필에서 발견한 집필 지시 혼입과 그림 8의 표본 해석 오류는 [절별 검산 지침](reproduction_review.json)으로 점검한다. 그림 8의 무작위 배경 표본 수는 표 4의 별도 실측 분모와 구분한다. `finish`는 기준을 벗어난 절의 검토 의견을 Solar에 전하고 해당 절의 이전 응답을 함께 보관한다. [그림 8의 구간별 원자료](../../../experiment/recovery_by_distance/recovery_by_distance.csv)
