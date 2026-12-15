@@ -457,6 +457,6 @@
     "data/assay_audit.csv": "40a293775647755387d8e276ad37d5aa6bce98ebd7cbbbdc7f3a32b8e3ada76d",
     "data/curated.csv": "2e591308d446cb2ef772fc338d34c0435f0ad7871695a85f400dcba4d231b515",
     "selection_audit/whole_library_model_comparison/parents.csv.gz": "b09e9bad2171e922efc02bf74e49b7e142dad8e210bc5d7ece87a01befd8d6a5",
-    "selection_audit/whole_library_model_comparison/paired_uptake/public_sources_2026-12-03.json.gz": "e1571b54f1b61755cac16026176b3a2834b98a945233cba5204f1adc3cee8b06"
+    "selection_audit/whole_library_model_comparison/paired_uptake/public_sources_snapshot.json.gz": "e1571b54f1b61755cac16026176b3a2834b98a945233cba5204f1adc3cee8b06"
   }
 }

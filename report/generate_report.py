@@ -1224,7 +1224,7 @@ if __name__ == "__main__":
     if args.records is None:
         if args.action != "render":
             parser.error("새 집필 또는 집필 재개에는 --records로 작업 기록 폴더를 지정하세요.")
-        args.records = ROOT / "report/작성기록/8절도판_검증판"
+        args.records = ROOT / "report/작성기록/최종제출본_SolarPro4_응답기록"
     if args.action == "generate":
         generate(args.records, args.feedback, args.base, args.provider, args.key_env)
     if args.action in ("generate", "finish") and not args.base:

@@ -21,7 +21,7 @@ from glyt2_selectivity.lead_measurements.check import SOURCES, load_rows, parent
 
 TARGET = "CHEMBL2337"
 CANDIDATES = {"a": "CHEMBL4575765", "b": "CHEMBL4545680"}
-SNAPSHOT = HERE / "public_sources_2026-12-03.json.gz"
+SNAPSHOT = HERE / "public_sources_snapshot.json.gz"
 CONTROL = "CHEMBL213394"
 
 

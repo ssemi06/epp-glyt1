@@ -92,6 +92,6 @@ python skill/sync_registered.py --check
 
 `experiment/selection_audit/rank_admet.py --check`는 분석 환경의 pandas 3.1.1에서 RF 선별군의 고정·중앙값 판정과 12개 조건을 대조한다. 전수 선별 모델을 교차한 표는 `experiment/selection_audit/whole_library_model_comparison/verify_ranks.py`, 같은 실험 측정쌍은 그 아래 `paired_uptake/review.py --check`로 검산한다. Windows, 맑은 고딕, RDKit 2025.09.6 및 Matplotlib 3.11.0에서 `experiment/selection_audit/figure_finalist_decisions.py --whole-library --check`로 제출용 그림 6을 다시 그려 비교한다. 초기 후보 도판은 `--whole-library`를 생략해 검산한다.
 
-현재 제출판은 9개 절, 그림 10개, 표 4개로 구성된 12쪽 보고서다. [제출판 작성 기록](../../../report/작성기록/8절도판_검증판/검증결과.json)에 연결된 Solar 응답으로 원고를 재조판할 수 있다. 교수자용 [독립 집필 절차](../../../REPRODUCE.md)는 제출 원고와 과거 작성 기록을 제외한 새 복제본에서 시작한다. 두 원고에서 실험 우선 후보, 조건별 순위, 단계별 분자 수, 각 표의 값과 그림 출처를 대조한다. 표현과 전체 쪽수는 집필마다 달라질 수 있으며, 형식은 두 파일에서 각각 검사한다.
+현재 제출판은 10개 절, 그림 11개, 표 4개로 구성된 본문 11pt A4 17쪽 보고서(`solar-pro4-260806` 작성)다. [최종 제출본 작성 기록](../../../report/작성기록/최종제출본_SolarPro4_응답기록/최종원고_manuscript.json)과 [최종 원고 JSON](../../../report/manuscript.json)으로 제출 원고를 추적할 수 있다. 교수자용 [독립 집필 절차](../../../REPRODUCE.md)는 제출 원고와 과거 작성 기록을 제외한 새 복제본에서 시작한다. 두 원고에서 실험 우선 후보, 조건별 순위, 단계별 분자 수, 각 표의 값과 그림 출처를 대조한다. 표현과 전체 쪽수는 집필마다 달라질 수 있으며, 형식은 두 파일에서 각각 검사한다.
 
 첫 독립 집필에서 발견한 집필 지시 혼입과 그림 8의 표본 해석 오류는 [절별 검산 지침](reproduction_review.json)으로 점검한다. 그림 8의 무작위 배경 표본 수는 표 4의 별도 실측 분모와 구분한다. `finish`는 기준을 벗어난 절의 검토 의견을 Solar에 전하고 해당 절의 이전 응답을 함께 보관한다. [그림 8의 구간별 원자료](../../../experiment/recovery_by_distance/recovery_by_distance.csv)

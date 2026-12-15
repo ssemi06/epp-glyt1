@@ -20,7 +20,7 @@ from chemistry import standardize_smiles
 
 LEAD = "CHEMBL4575765"
 CID = "53523837"
-SNAPSHOT = HERE / "public_sources_2026-12-03.json.gz"
+SNAPSHOT = HERE / "public_sources_snapshot.json.gz"
 SOURCES = [
     ("data/raw/glyt1_activities.json.gz", "ChEMBL 사람 GlyT1 표적", "canonical_smiles"),
     ("followup/glyt2_snapshot.json.gz", "GlyT2 조회 및 같은 문헌의 비교 표적", "canonical_smiles"),

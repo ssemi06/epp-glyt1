@@ -8,6 +8,7 @@
 | 탐색 모집단 | ChEMBL 37 고유 화합물 ID **2,921,148개 전체** · REINVENT4 단일·네 출발 구조 실험 · 외부 라이브러리 4종 |
 | 활성 예측 | 랜덤 포레스트(순위 결정) · Chemprop D-MPNN(교차 확인) |
 | 고정 ADMET 기준 상위 3종 | CHEMBL4931612 · **CHEMBL4575765** · CHEMBL3717903 |
+| 최종 보고서 | [PDF](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [Word](report/EPP_GlyT1_가상스크리닝_보고서.docx) (17쪽, 본문 11pt, 10개 절, `solar-pro4-260806` 작성) |
 | 실행 환경 | Python 3.14.6, **CPU 전용** |
 
 ## 핵심 결론과 반례
@@ -44,7 +45,7 @@
 | 실험별 재실행·검산 명령 | [재현 방법](REPRODUCE.md) |
 | ChEMBL 292만 개의 선별 과정과 실행 코드 | [전수 탐색 노트북](experiment/full_library/whole_release.ipynb) · [단계별 분자·골격 수](experiment/scaffold_quota/screening_funnel.csv) · [W13 과제 지침 대조](experiment/README.md#과제-지침-대조) |
 | 보고서에 넣을 그림과 표 | [쪽별 자료 목록](report/README.md) · [그림 폴더](report/그림/) · [표 폴더](report/표/) |
-| 완성된 보고서 | [PDF](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [Word](report/EPP_GlyT1_가상스크리닝_보고서.docx) · [최종 Solar 원고](report/작성기록/8절도판_검증판/manuscript.json) · [9개 절의 응답 기록](report/작성기록/8절도판_검증판/section-completion.json) · [제출 Word·PDF 검증](report/작성기록/8절도판_검증판/검증결과.json) · [새 Solar 세션과 후보·도표 대조](report/작성기록/8절도판_독립재현/비교결과.json) |
+| 완성된 보고서 | [PDF](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [Word](report/EPP_GlyT1_가상스크리닝_보고서.docx) (17쪽, 본문 11pt, `solar-pro4-260806` 작성) · [최종 원고 JSON](report/manuscript.json) · [최종 작성 기록](report/작성기록/최종제출본_SolarPro4_응답기록/) |
 | 보고서를 새로 작성하거나 검산하는 방법 | [Solar Pro 4 보고서 작성 스킬](skill/epp-glyt1-report/SKILL.md) · [새 세션용 요청문과 Word 조판 방법](skill/epp-glyt1-report/references/production.md) |
 | ADMET으로 후보를 줄인 결과 | [두 기준의 단계별 수](experiment/selection_audit/admet_scenario_counts.csv) · [기준별 상위 후보](experiment/selection_audit/admet_scenario_candidates.csv) · [단계별 감사 워크북](experiment/selection_audit/선별_단계_감사.xlsx) |
 | 원자료·학습 모델·도킹·후속 실험 | [주제별 실험 폴더 안내](experiment/README.md) |
@@ -110,22 +111,22 @@
 
 ## 저장소 구조
 
+제출 규격 핵심 3폴더는 다음과 같다.
+
 ```
-experiment/   계산 결과·코드·원자료 (주제별 폴더 안내: experiment/README.md)
-skill/        Solar Pro 4 집필 지침, 원자료 검산기, Word 조판기 (원본)
-.opencode/    에이전트가 읽는 스킬 등록본. skill/sync_registered.py로 갱신한다
-.agents/      같은 등록본 (OpenCode 외 에이전트용)
-report/       최종 PDF·DOCX, 그림과 표, Solar 원본 응답과 독립 재현 기록
-RESULTS.md    실험별 결과와 해석
-REPRODUCE.md  실험별 재실행·검산 명령
-ROADMAP.md    과제 항목별 진행 기록과 보고서 구성안
+experiment/   딥러닝·가상 스크리닝 계산 결과, 코드, 원자료 (주제별 안내: experiment/README.md)
+skill/        Solar Pro 4 집필 지침(SKILL.md), 근거 자료(evidence.md), 검산·조판 스크립트
+report/       최종 제출 보고서(PDF·DOCX, 17쪽·본문 11pt·solar-pro4-260806 작성), 도표 자산, 작성 기록
 ```
+
+- **최종 제출 보고서**: [report/EPP_GlyT1_가상스크리닝_보고서.pdf](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [report/EPP_GlyT1_가상스크리닝_보고서.docx](report/EPP_GlyT1_가상스크리닝_보고서.docx) (17쪽, 본문 11pt, 10개 절, `solar-pro4-260806` 작성)
+- 보조 등록본·문서: `.opencode/`·`.agents/`(에이전트 스킬 등록본, `skill/sync_registered.py` 동기화), `RESULTS.md`, `REPRODUCE.md`, `ROADMAP.md`
 
 로컬 작업 폴더에서는 `기말과제/과제 설명/`에 과제 안내문 `딥러닝.txt`와 W13 실습 발표자료가 있고, `기말과제/`에 초기 인수인계 문서가 있다.
 
 ## 재현 빠른 시작
 
-**보고서를 채점할 때**는 현재 12쪽 제출판의 기록을 확인한 뒤 독립된 복제본에서 Solar Pro 4로 새 원고를 작성한다. 두 원고의 후보·단계별 수·도표를 원자료와 대조하는 명령을 한곳에 모았다. [채점자 재현 안내](REPRODUCE.md#보고서-독립-재현)
+**보고서를 채점할 때**는 현재 17쪽 제출판(본문 11pt, `solar-pro4-260806` 작성)의 기록을 확인한 뒤 독립된 복제본에서 Solar Pro 4로 새 원고를 작성한다. 두 원고의 후보·단계별 수·도표를 원자료와 대조하는 절차는 [채점자 재현 안내](REPRODUCE.md#보고서-독립-재현)에 정리했다.
 
 실험 노트북을 실행하려면 새 가상환경에서 아래 명령을 저장소 루트에 입력한다(설치에 Git 필요). 기본 설정은 저장된 집계표를 검산하고 그림을 다시 그린다. `rebuild=True`로 바꾸면 구조 파일 확인부터 점수화·선발·ADMET 예측까지 다시 실행한다.
 
