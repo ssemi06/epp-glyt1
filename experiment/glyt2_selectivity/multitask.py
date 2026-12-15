@@ -5,6 +5,7 @@ import copy
 import json
 from pathlib import Path
 import sys
+import time
 
 import numpy as np
 import pandas as pd
@@ -26,6 +27,7 @@ PATENTS = EXP / "week2_validation/predictions.csv"
 QUALIFIED = EXP / "full_library/selection/qualified.csv.gz"
 WEIGHTS = HERE / "multitask.pt"
 SUMMARY = HERE / "multitask_summary.json"
+HERE_RUNTIME = HERE / "multitask_runtime.json"
 LABELS = ["glyt1_pIC50", "glyt2_pIC50"]
 
 
@@ -156,6 +158,18 @@ def train():
     print(f"Multitask fit: {len(tasks)} graphs, selected epoch {bundle['epoch']}", flush=True)
 
 
+def record_elapsed(stages):
+    """Wall-clock seconds for the stages just run. Kept beside the frozen summary, not inside it,
+    so the recorded input hashes of earlier audits stay valid."""
+    path = HERE_RUNTIME
+    previous = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    stages = {**previous.get("elapsed_seconds", {}), **stages}
+    path.write_text(json.dumps({
+        "scope": "프로젝트 계산 환경(CPU)에서 각 단계의 경과시간(초). 뒤 단계는 저장된 체크포인트를 다시 읽는다.",
+        "elapsed_seconds": stages,
+        "total_elapsed_seconds": round(sum(stages.values()), 3),
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
 def compare():
     source = pd.read_csv(HERE / "single_predictions.csv")
     held = pd.read_csv(HERE / "multitask_predictions.csv")
@@ -230,9 +244,10 @@ if __name__ == "__main__":
     stage = parser.parse_args().stage
     torch.set_num_threads(2)
     torch.use_deterministic_algorithms(True)
-    if stage in ("all", "train"):
-        train()
-    if stage in ("all", "compare"):
-        compare()
-    if stage in ("all", "score"):
-        score()
+    timings = {}
+    for name, step in (("train", train), ("compare", compare), ("score", score)):
+        if stage in ("all", name):
+            started = time.perf_counter()
+            step()
+            timings[name] = round(time.perf_counter() - started, 3)
+    record_elapsed(timings)

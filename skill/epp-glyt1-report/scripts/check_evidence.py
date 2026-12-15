@@ -203,6 +203,110 @@ def models(exp):
             f"· 순위 모델 {frozen}", f"MAE (pIC50, 중앙값/RF/Chemprop) · {' · '.join(output)}"]
 
 
+def finalist_ids(exp):
+    return [row["molecule_id"] for row in rows(exp / "selection_audit/finalist_decisions.csv", "molecule_id", "scenario")
+            if row["scenario"] == "fixed"]
+
+
+def sidelined_models(exp):
+    """The three comparison models run on the same split but never used to rank a candidate."""
+    base = exp / "model_comparison"
+    recorded = {(row["split"], row["model"]): row["MAE"] for row in rows(base / "b6/metrics.csv", "split", "model", "MAE")}
+    for row in rows(base / "metrics.csv", "split", "model", "MAE"):
+        match(base / "metrics.csv", f"{row['split']}/{row['model']}",
+              float(recorded[(row["split"], row["model"])]), float(row["MAE"]))
+    graded = ("TrainMedian", "RandomForest", "Chemprop", "ChemBERTa-2", "AttentiveFP")
+    held = list(rows(base / "heldout_predictions.csv", "split", "pIC50", *graded))
+    light = list(rows(base / "b6/split_predictions.csv", "split", "pIC50", "lightgbm_pic50"))
+    for split in ("validation", "test"):
+        samples = [row for row in held if row["split"] == split]
+        for model in graded:
+            mae = mean(abs(float(row[model]) - float(row["pIC50"])) for row in samples)
+            match(base / "b6/metrics.csv", f"{model}/{split}", float(recorded[(split, model)]), mae)
+        reduced = [row for row in light if row["split"] == split]
+        require(len(reduced) == len(samples), f"LightGBM {split} 분할 분자 수가 다릅니다")
+        mae = mean(abs(float(row["lightgbm_pic50"]) - float(row["pIC50"])) for row in reduced)
+        match(base / "b6/metrics.csv", f"LightGBM/{split}", float(recorded[(split, "LightGBM")]), mae)
+    order = ("RandomForest", "Chemprop", "ChemBERTa-2", "AttentiveFP", "LightGBM")
+    columns = ("RF_rank", "Chemprop_rank", "ChemBERTa-2_rank", "AttentiveFP_rank", "lightgbm_score_rank")
+    wanted = finalist_ids(exp)
+    ranks = {row["molecule_id"]: row for row in rows(base / "b6/qualified_ranks.csv.gz", "molecule_id", *columns)
+             if row["molecule_id"] in set(wanted)}
+    require(len(ranks) == len(wanted), f"후보 순위 누락: {sorted(set(wanted) - set(ranks))}")
+    patents = {row["model"]: row for row
+               in rows(base / "patent_metrics.csv", "model", "scope", "n", "sensitivity", "specificity")
+               if row["scope"] == "pooled"}
+    require(len({row["n"] for row in patents.values()}) == 1, "특허 분류의 분모가 모델마다 다릅니다")
+    return [
+        "대조 모델 MAE (pIC50) · " + " · ".join(
+            f"{split} " + "/".join(f"{float(recorded[(split, model)]):.3f}" for model in order)
+            for split in ("validation", "test")) + " (RF/Chemprop/ChemBERTa-2/AttentiveFP/LightGBM)",
+        "순위 결정에 쓰지 않은 세 모델의 후보 순위 (통과 모분자 중) · " + " · ".join(
+            f"{mid} " + "/".join(ranks[mid][column] for column in columns) for mid in wanted),
+        "외부 특허 49개 분류 (민감도/특이도) · " + " · ".join(
+            f"{model} {float(patents[model]['sensitivity']):.2f}/"
+            + ("—" if not patents[model]["specificity"] else f"{float(patents[model]['specificity']):.2f}")
+            for model in patents),
+    ]
+
+
+def synthesis_access(exp):
+    """Synthetic accessibility: what the two scores keep, and where the finalists sit."""
+    base = exp / "synthetic_accessibility"
+    cohort = indexed(base / "summary.csv", "cohort", "parents", "ra_at_least_050", "ra_at_least_090",
+                     "scscore_p75", "joint_pass")
+    gates = {(row["cohort"], row["scenario"]): row for row
+             in rows(base / "gate_summary.csv", "cohort", "scenario", "retained", "original_top3_retained")}
+    wanted = set(finalist_ids(exp))
+    seen, passed_050, passed_090, finalists = 0, 0, 0, {}
+    for row in rows(base / "qualified_scores.csv.gz", "cohort", "molecule_id", "scscore", "rascore", "sa_score"):
+        if row["cohort"] != "chembl":
+            continue
+        seen += 1
+        passed_050 += float(row["rascore"]) >= 0.50
+        passed_090 += float(row["rascore"]) >= 0.90
+        if row["molecule_id"] in wanted:
+            finalists[row["molecule_id"]] = row
+    chembl = cohort["chembl"]
+    match(base / "summary.csv", "chembl/parents", int(chembl["parents"]), seen)
+    match(base / "summary.csv", "chembl/ra_at_least_050", int(chembl["ra_at_least_050"]), passed_050)
+    match(base / "summary.csv", "chembl/ra_at_least_090", int(chembl["ra_at_least_090"]), passed_090)
+    match(base / "gate_summary.csv", "chembl/ra_050", int(gates[("chembl", "ra_050")]["retained"]), passed_050)
+    require(len(finalists) == len(wanted), f"합성 접근성 점수 누락: {sorted(wanted - set(finalists))}")
+    q75 = float(chembl["scscore_p75"])
+    over = [mid for mid, row in finalists.items() if float(row["scscore"]) > q75]
+    return [
+        f"합성 접근성 · ChEMBL 통과 {seen}개 중 RAscore ≥0.50 {passed_050}개({passed_050 / seen:.1%}) · "
+        f"≥0.90 {passed_090}개 · SCScore 75백분위 {q75:.2f} · 생성물 ra_050_sc_q75 잔존 "
+        f"{gates[('reinvent', 'ra_050_sc_q75')]['retained']}/{gates[('reinvent', 'baseline')]['retained']}개",
+        "최종 후보 (RAscore/SCScore/SAscore) · " + " · ".join(
+            f"{mid} {float(row['rascore']):.4f}/{float(row['scscore']):.2f}/{float(row['sa_score']):.2f}"
+            for mid, row in finalists.items())
+        + f" · SCScore 75백분위 초과 {len(over)}개",
+    ]
+
+
+def docking_engines(exp):
+    """Both docking engines on the same controls: pose reproduced, activity not separated."""
+    base = exp / "docking_engine_comparison"
+    summary = record(base / "summary.json")
+    for row in rows(base / "metrics.csv", "method", "auc", "matched_wins", "matched_pairs", "functional_pass"):
+        method = summary["methods"][row["method"]]
+        match(base / "metrics.csv", f"{row['method']}/auc", float(row["auc"]), float(method["auc"]))
+        match(base / "metrics.csv", f"{row['method']}/matched_wins", int(row["matched_wins"]), int(method["matched_wins"]))
+        require(row["functional_pass"] == "False" and not method["functional_pass"],
+                f"{base}: {row['method']}의 사전 기준 판정이 기록과 다릅니다")
+    structural = summary["structural"]
+    require(structural["vina_pass"] and structural["gnina_pass"], f"{base}: 자세 재현 판정이 기록과 다릅니다")
+    worst = max(method["auc"] for method in summary["methods"].values())
+    require(worst < summary["minimum_control_auc"], f"{base}: AUROC가 사전 기준을 넘었다면 본문을 고쳐야 합니다")
+    return [f"도킹 엔진 비교 {summary['receptor']} · 대조군 {summary['control_count']}개 · AUROC "
+            + "/".join(f"{name} {method['auc']:.2f}" for name, method in summary["methods"].items())
+            + f" · 짝지은 강약 {summary['methods']['vina']['matched_wins']}/{summary['methods']['vina']['matched_pairs']}"
+            + f" · 엔진간 순위상관 {summary['between_engine_spearman']:.2f}"
+            + f" · 기준 리간드 RMSD Vina {structural['vina_top_rmsd_A']:.2f} Å, GNINA {structural['gnina_top_rmsd_A']:.2f} Å"]
+
+
 def docking(exp):
     week, follow = exp / "week3_docking", exp / "docking_8wfj"
     old_path, new_path = week / "summary.json", follow / "summary.json"
@@ -667,6 +771,180 @@ def docked_total(exp):
             f"({passes[prior] / groups[prior] * 100:.1f}%) — 반드시 같이 쓴다"]
 
 
+def lead_optimization(exp):
+    """10절 — 말초 제한을 겨냥한 트랙 설계와 트랙별 단일 병목(무결함 시드 대조 포함)."""
+    folder = exp / "lead_optimization"
+    summary_path = folder / "summary.json"
+    summary = record(summary_path)
+    truth = {"True": True, "False": False}
+    gates = ("tc_seed", "tc_train", "mw", "logp", "esol", "tpsa", "rascore", "scscore",
+             "bbb", "fixed_admet5", "rf_activity", "rf_selectivity")
+    steps = ((1, "1_novel_dedup"), (2, "2_distance"), (3, "3_physchem"),
+             (4, "4_synthesis"), (5, "5_admet"), (6, "6_activity_selectivity"))
+    tracks = sorted(summary["funnel"])
+    require(tracks == ["track1_bitopertin", "track2_mpo", "track3_clean_seed"],
+            "두 설계 트랙과 무결함 시드 대조 트랙이 모두 있어야 한다")
+
+    scored = list(rows(folder / "scored_all.csv", "molecule_id", "track", "seed_id",
+                       "DILI", "scscore", "BBB_Martins", "tpsa_A2",
+                       *(f"pass_{name}" for name in gates),
+                       *(f"pass_step{number}" for number, _ in steps),
+                       *(f"cum_step{number}" for number, _ in steps)))
+    funnel_path = folder / "funnel_ab.csv"
+    funnel = {}
+    for row in rows(funnel_path, "track", "stage_key", "count"):
+        key = (row["track"], row["stage_key"])
+        require(key not in funnel, f"{funnel_path}: 중복된 단계 {key}")
+        funnel[key] = int(row["count"])
+
+    # 누적 생존을 원자료에서 동결된 1~6단계 순서 그대로 다시 세어 요약·깔때기와 맞춘다.
+    for track in tracks:
+        alive = [row for row in scored if row["track"] == track]
+        match(summary_path, f"{track}/0_raw_draws",
+              summary["funnel"][track]["0_raw_draws"], summary["tracks"][track]["draws"])
+        for number, stage in steps:
+            alive = [row for row in alive if truth[row[f"pass_step{number}"]]]
+            for row in alive:
+                require(truth[row[f"cum_step{number}"]],
+                        f"{folder}: {row['molecule_id']}의 cum_step{number} 기록이 재계산과 다르다")
+            match(summary_path, f"{track}/{stage}", summary["funnel"][track][stage], len(alive))
+            match(funnel_path, f"{track}/{stage}", funnel[(track, stage)], len(alive))
+        require(summary["funnel"][track]["5_admet"] == 0
+                and summary["funnel"][track]["6_activity_selectivity"] == 0,
+                f"{track}: 엄격 기준 통과 0개라는 보고가 원자료와 다르다")
+
+    # 10절의 도킹은 선언된 사후 주석이므로 표 3의 8WFJ 전체 실행 수에 섞이면 안 된다.
+    counted = {job["id"] for path in sorted(exp.glob("docking_8wfj*/**/gnina_runs.json"))
+               for job in record(path)["jobs"] if job.get("id")}
+    local = {job["id"] for job in record(folder / "docking_8wfj/gnina_runs.json")["jobs"]
+             if job.get("id")}
+    require(local and not (counted & local),
+            "10절 도킹이 표 3의 8WFJ 전체 실행 수에 섞여 들어갔다")
+
+    survival = {track: "→".join(str(summary["funnel"][track][stage]) for _, stage in steps)
+                for track in tracks}
+    budgets = [summary["tracks"][track]["draws"] for track in tracks]
+    require(len(set(budgets)) == 1, "세 트랙의 생성 예산이 같아야 비교가 성립한다")
+    lines = [f"목적 지향 설계 · 같은 예산 {budgets[0]:,}회 × 3트랙 · "
+             f"엄격 기준 최종 통과 " + " · ".join(f"0/{n:,}" for n in budgets)
+             + " — 사후 임계값 완화 없음",
+             f"단계별 생존 · Track 1 {survival['track1_bitopertin']} · "
+             f"Track 2 {survival['track2_mpo']} · "
+             f"Track 3 {survival['track3_clean_seed']} (1단계→6단계)"]
+
+    index = {row["molecule_id"]: row for row in scored}
+    pocket = indexed(folder / "docking_8wfj_check.csv", "molecule_id", "track",
+                     "shared_native_residues", "native_pocket_residues", "meets_pocket_geometry")
+    seeds = indexed(folder / "seeds.csv", "seed_id", "seed_name", "BBB_Martins", "DILI",
+                    "scscore", "tpsa_A2")
+    # 각 트랙 대표의 병목은 하나뿐이어야 한다. 둘 이상이면 "단일 병목" 서술을 쓸 수 없다.
+    for name, expected in (("LO_T1_0640", "pass_fixed_admet5"), ("LO_T2_0813", "pass_scscore")):
+        row = index[name]
+        failed = [f"pass_{gate}" for gate in gates if not truth[row[f"pass_{gate}"]]]
+        require(failed == [expected], f"{name}의 병목이 하나가 아니다: {failed}")
+        geometry = pocket[name]
+        require(truth[geometry["meets_pocket_geometry"]],
+                f"{name}의 8WFJ 포켓 기하가 통과가 아니다")
+        seed = seeds[row["seed_id"]]
+        bottleneck = (f"DILI {float(row['DILI']):.3f} (시드 {float(seed['DILI']):.3f})"
+                      if expected == "pass_fixed_admet5" else
+                      f"SCScore {float(row['scscore']):.2f} > 3.90 "
+                      f"(시드 {float(seed['scscore']):.2f})")
+        lines.append(
+            f"{name} · 시드 {seed['seed_name']} · BBB {float(seed['BBB_Martins']):.3f}→"
+            f"{float(row['BBB_Martins']):.3f} · TPSA {float(seed['tpsa_A2']):.1f}→"
+            f"{float(row['tpsa_A2']):.1f} · 8WFJ 포켓 {geometry['shared_native_residues']}/"
+            f"{geometry['native_pocket_residues']} 통과(사후 주석) · 단일 병목 {bottleneck}")
+
+    # Track 3 — 출발 결함이 없는 시드로도 통과자가 없다는 대조. 병목은 합성 복잡도 하나다.
+    t3_seeds = indexed(folder / "seeds_track3.csv", "seed_id", "seed_name",
+                       "BBB_Martins", "DILI", "scscore", "tpsa_A2", "pass_fixed_admet5")
+    require(sorted(t3_seeds) == ["CHEMBL3717903", "CHEMBL5005384"],
+            "Track 3 시드는 CHEMBL3717903과 CHEMBL5005384여야 한다")
+    for seed_id, seed in t3_seeds.items():
+        require(truth[seed["pass_fixed_admet5"]],
+                f"Track 3 시드 {seed_id}가 고정 ADMET 5종을 통과하지 않는다")
+    require(float(t3_seeds["CHEMBL3717903"]["scscore"]) <= 3.90,
+            "Track 3의 무결함 시드 CHEMBL3717903이 SCScore 3.90을 넘는다")
+    t3_pocket = [row for row in rows(folder / "docking_8wfj_check.csv", "molecule_id")
+                 if row["molecule_id"].startswith("LO_T3_")]
+    require(not t3_pocket, "Track 3은 도킹하지 않기로 선언했는데 포켓 기하 판정이 있다")
+
+    t3_step3 = [row for row in scored
+                if row["track"] == "track3_clean_seed" and truth[row["cum_step3"]]]
+    require(t3_step3, "Track 3의 3단계 생존자가 없으면 병목을 한 조건으로 말할 수 없다")
+    require(all(not truth[row["pass_scscore"]] for row in t3_step3),
+            "Track 3의 3단계 생존자 중 SCScore를 통과한 것이 있다")
+    only_scscore = [row for row in t3_step3
+                    if [f"pass_{gate}" for gate in gates if not truth[row[f"pass_{gate}"]]]
+                    == ["pass_scscore"]]
+    scores = sorted(float(row["scscore"]) for row in t3_step3)
+    lines.append(
+        f"Track 3(무결함 시드) · 시드 CHEMBL3717903(SCScore "
+        f"{float(t3_seeds['CHEMBL3717903']['scscore']):.2f} · DILI "
+        f"{float(t3_seeds['CHEMBL3717903']['DILI']):.3f}) + CHEMBL5005384(BBB "
+        f"{float(t3_seeds['CHEMBL5005384']['BBB_Martins']):.3f}) · 8WFJ 도킹 없음 · "
+        f"3단계 생존 {len(t3_step3)}개가 모두 SCScore {scores[0]:.2f}~{scores[-1]:.2f} > 3.90에서 탈락 "
+        f"(그중 {len(only_scscore)}개는 탈락 조건이 SCScore 하나뿐)")
+
+    runtime = summary["runtime"]
+    lines.append(f"소요 시간 · 생성 {runtime['generation_wall_seconds']:.0f}초 · "
+                 f"채점·필터 {runtime['scoring_and_filtering_wall_seconds']:.0f}초 · "
+                 f"8WFJ 도킹 {runtime['docking_8wfj_wall_seconds']:.0f}초 · "
+                 f"Track 3 생성 {runtime['track3_generation_wall_seconds']:.0f}초 · "
+                 f"Track 3 채점·필터 {runtime['track3_scoring_and_filtering_wall_seconds']:.0f}초")
+    return lines
+
+
+def structure_pocket(exp):
+    """5절 — 최종 3후보·비토퍼틴의 구조 기술자와 8WFJ 포켓 접촉(기하 관찰 한정)."""
+    path = exp / "candidate_comparison/structure_pocket_profile.json"
+    data = record(path)
+    require(data["reference_contact_count"] == 17,
+            f"{path}: 기준 리간드 접촉 잔기 수가 17개가 아니다")
+    mols = data["molecules"]
+    core = mols["CHEMBL4575765"]["murcko_scaffold"], mols["CHEMBL3717903"]["murcko_scaffold"]
+    require(core[0] != core[1],
+            "두 후보의 Murcko 골격이 같아졌다면 '골격이 갈린다'는 5절 서술을 다시 써야 한다")
+    require(mols["CHEMBL1171829"]["pocket"]["status"] == "not docked",
+            "비토퍼틴에 8WFJ 자세가 생겼다면 5절의 포켓 비교 범위를 다시 써야 한다")
+    lines = []
+    for mid in ("CHEMBL4931612", "CHEMBL4575765", "CHEMBL3717903", "CHEMBL1171829"):
+        rec = mols[mid]
+        pocket = rec["pocket"]
+        shared = (f"8WFJ 공유 잔기 {pocket['shared_native_residues']}/17"
+                  f"{'(기준 충족)' if pocket.get('meets_frozen_shared_rule') else '(기준 미달)'}"
+                  if "shared_native_residues" in pocket else "8WFJ 자세 없음")
+        lines.append(
+            f"[5절] {mid} · TPSA {rec['tpsa_A2']:.2f} · HBD {rec['hbd']} · HBA {rec['hba']} · "
+            f"RotB {rec['rotatable_bonds']} · Fsp3 {rec['fraction_csp3']:.3f} · "
+            f"지방족 3차 아민 {rec['tertiary_aliphatic_amines']} · {shared} · "
+            f"Murcko {rec['murcko_scaffold']}")
+    lines.append("[5절] 포켓 접촉은 기하 관찰뿐이다 — 8WFJ 대조군 AUROC 0.50이므로 활성 근거가 아니다")
+    return lines
+
+
+def ensemble_posthoc(exp):
+    """2절 — RF+Chemprop 단순 평균을 사후에 재집계한 결과(새 학습 없음)."""
+    path = exp / "model_comparison/ensemble_check.json"
+    data = record(path)
+    test = data["splits"]["test"]
+    patent = data["patent_pooled"]
+    require(test["n"] == 46, f"{path}: 시험 집합이 46개가 아니다")
+    require(patent["RF+Chemprop_mean"]["n"] == 49, f"{path}: 외부 특허가 49개가 아니다")
+    mean, rf, chemprop = test["RF+Chemprop_mean"], test["RF"], test["Chemprop"]
+    require(mean["MAE"] > rf["MAE"] and mean["spearman_rho"] < rf["spearman_rho"],
+            "단순 평균이 시험 집합에서 RF를 이겼다면 '앙상블을 안 쓴 이유' 서술을 다시 써야 한다")
+    require(patent["RF+Chemprop_mean"]["specificity"] < patent["Chemprop"]["specificity"],
+            "단순 평균의 특허 특이도가 Chemprop 이상이면 같은 서술을 다시 써야 한다")
+    return [f"[2절 사후] RF+Chemprop 단순 평균 · 시험 MAE {mean['MAE']:.3f} "
+            f"(RF {rf['MAE']:.3f} · Chemprop {chemprop['MAE']:.3f}) · "
+            f"시험 순위상관 {mean['spearman_rho']:.3f} (RF {rf['spearman_rho']:.3f}) · "
+            f"외부 특허 특이도 {patent['RF+Chemprop_mean']['specificity']:.2f} "
+            f"(RF {patent['RF']['specificity']:.2f} · Chemprop {patent['Chemprop']['specificity']:.2f}) "
+            f"— 새 학습 없이 저장된 예측만 재집계, 순위 규칙은 그대로"]
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root", type=Path, help="다른 EPP_GlyT1 프로젝트의 루트")
@@ -679,7 +957,12 @@ def main():
     try:
         parents, output = selection(exp)
         output += admet(exp, parents)
+        output += structure_pocket(exp)
         output += models(exp)
+        output += ensemble_posthoc(exp)
+        output += sidelined_models(exp)
+        output += synthesis_access(exp)
+        output += docking_engines(exp)
         output += expansion(exp)
         output += seed_comparison(exp)
         output += docking(exp)
@@ -690,6 +973,7 @@ def main():
         output += attribution_audit(exp)
         output += replication_audit(exp)
         output += disease_context(exp)
+        output += lead_optimization(exp)
     except (OSError, ValueError, KeyError, csv.Error, ArithmeticError, EOFError) as error:
         print(f"검산 실패: {error}", file=sys.stderr)
         return 1

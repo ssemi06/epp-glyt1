@@ -1,0 +1,24 @@
+{
+  "id": "0d7ceb32-deea-446b-aa83-02991c1a7a2e",
+  "created": 1796921228,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 1751,
+    "completion_tokens": 569,
+    "total_tokens": 2320,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"3. ChEMBL 전수 선별: 활성 우선·고정 ADMET·골격당 3개\",\n  \"paragraphs\": [\n    \"ChEMBL 등록 ID 2,921,148에서 구조를 처리해 두 모델로 점수를 낸 ID 2,897,798로 좁힌 뒤, 기준약·기측정 분자·범위 밖 구조·중복을 제외해 모분자 2,595,427개를 남겼다(그림 3). 이후 RF 예측 pIC₅₀≥6.5, 비토퍼틴과 다른 골격, 유사도≤0.45를 적용했다. 이 단계별 수는 우리가 적용한 순서에서의 값이며, 순서를 바꾸면 각 기준에 귀속되는 수가 달라지고 생존 집합만 같다.\",\n    \"이웃 유사도 점검 근거로 Sheridan(2004) [4]을 참고했고, 프로젝트 문턱 0.30을 적용해 2,528,290개에서 51,247개로 97.97% 줄였다. 학습 5백분위 0.631은 사후 요약값이며, 0.30은 먼 외삽을 줄이는 실용 하한으로 해석한다.\",\n    \"Lipinski(1997) [5]의 500 Da·logP 5 대신 이번 범위는 550 Da와 logP −1~5로 완화했고, Veber(2002) [6]의 쥐 경구 흡수 기준 극성표면적 상한 140 Å²를 적용했다. Delaney(2004) [7]의 ESOL 계산법으로 logS≥−5를 하한으로 두었으며, 전수에서 ESOL만 미달한 분자는 16,888개였다. 별도 실측 활성 특허 46개 재현에서는 5개가 ESOL만 미달했고, 두 모집단은 구별한다.\",\n    \"24,962개에서 활성 우선 16,697개와 고정 ADMET 1,571개를 거쳐 996개, 다시 골격당 3개 제한으로 3개가 갈라졌다. 별도 후향 시험에서는 실측 활성 70개 중 RF 상위 1%에 19개, 기존 필터 통과는 2개였다. 비토퍼틴과 다른 골격을 유지한 후보가 실제 활성·물성에서 어떤 차이를 보일지는 후속 실측으로 확인할 수 있을 것이다.\"\n  ],\n  \"captions\": [\n    \"그림 3. ChEMBL ID에서 통과 모분자와 세 8WFJ 도킹 표본으로 이어지는 단계별 수. 제외율의 분모는 각 직전 단계이며, 단계별 수는 이 적용 순서에서의 값이고 순서를 바꾸면 귀속이 달라진다(생존 집합은 동일).\"\n  ]\n}",
+  "request_sha256": "877a01cfbe1bf19fb284dc9af51eb38c2faeae183077bbae67aa2a722eccb31e"
+}

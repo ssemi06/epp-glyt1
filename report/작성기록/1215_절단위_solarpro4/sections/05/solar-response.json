@@ -1,0 +1,26 @@
+{
+ "id": "44092f0a-8846-4458-8b0a-312b4d6be2a1",
+ "created": 1797316988,
+ "model": "solar-pro4-260806",
+ "usage": {
+  "prompt_tokens": 13034,
+  "completion_tokens": 1842,
+  "total_tokens": 14876,
+  "prompt_tokens_details": {
+   "cached_tokens": 7840,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "provider": "Upstage",
+ "api_endpoint": "https://api.upstage.ai/v1/chat/completions",
+ "finish_reason": "stop",
+ "elapsed_seconds": 30.073,
+ "content": "{\n \"heading\": \"5. 어느 세 분자를 왜 먼저 확인하는가?\",\n \"paragraphs\": [\n    \"고정 ADMET 다섯 조건을 모두 통과한 세 후보 중 두 기준에서 공통으로 남은 유일한 분자는 CHEMBL4575765다. 고정 기준에서는 hERG·AMES·DILI·CYP3A4 예측 점수가 각각 0.5 미만이고 예측 수용해도 logS가 −5 이상인 분자를 골랐으며, 중앙값 기준은 같은 항목의 임계값을 통과 모분자 24,962개의 항목별 중앙값으로 바꾼 민감도 분석이다. 중앙값 기준을 처음 적용하기 전에는 이 정의를 먼저 밝혀, 읽는 사람이 무엇과 비교한 순위인지 알 수 있게 한다. 중앙값 기준에서는 1,785개 통과 후 1,048개 모분자와 776개 골격이 남았고, 고정 기준과 중앙값 기준의 상위 3개 교집합에 CHEMBL4575765만 남았다. 이 분자는 고정 ADMET에서 RF 선별·RF 정렬 2위, RF 선별·Chemprop 정렬 243위, Chemprop 선별·Chemprop 정렬 245위로, 243과 245는 정렬 모델이 같고 선별 모델만 다른 값이므로 서로 바꿔 쓰지 않는다. [그림 5]는 이 세 후보의 전체 구조를, [그림 6]은 두 선발군의 순위를 함께 보여 준다.\",\n    \"세 후보는 구조가 서로 닮았으면서도 골격이 갈린다. CHEMBL4575765와 CHEMBL3717903은 다이하이드로벤조퓨란-카복사마이드를 공유하지만, 아마이드 질소 쪽이 다르다. CHEMBL4575765는 질소에 N-메틸피페리딘 고리가 붙어 고리계가 둘이 되므로 Murcko 골격이 카보닐과 아마이드까지 남기고, CHEMBL3717903은 질소에 가지 달린 알킬 사슬만 붙어 고리계가 하나뿐이라 아마이드 전체가 비고리 치환기로 떨어져 다이하이드로벤조퓨란만 남는다. 같은 코어가 두 골격으로 세어지는 것은 치환기 차이가 아니라 고리계 수의 차이다. CHEMBL4931612만 이환식 피롤로피리딘에 하이드록시메틸과 트리플루오로메틸벤조일이 붙은 다른 골격이다. 구조 특징은 구조식에서 읽고, 값과 독성의 인과관계는 추론하지 않는다.\",\n    \"구조에서 읽히는 경향은 예측값과 이어진다. 세 후보의 TPSA는 32.8~60.9 Å²로 비토퍼틴의 79.8 Å²보다 낮고, 그중 CHEMBL4575765는 가장 낮은 32.8 Å²에 양성자화되는 N-메틸피페리딘을 하나 갖는다. 작고 덜 극성이며 염기성 질소가 있는 구조는 BBB_Martins 분류기가 중추 약물 쪽으로 읽는 특징들이며, 실제로 세 후보의 BBB 예측은 0.899, 0.968, 0.976으로 모두 비토퍼틴의 0.801보다 높다. 반대 축에서는 CHEMBL4931612가 이환식 옥타하이드로피롤로피리딘에 입체중심 2개를 가져 SCScore가 4.46으로 가장 높고, 고리 하나에 사슬뿐인 CHEMBL3717903이 3.87로 가장 낮다. 통과군 75백분위 3.90을 두 후보가 넘으므로, 이 값은 합성 접근성의 경향이지 측정된 투과율이나 합성 난이도가 아니다.\",\n    \"포켓 접촉은 기하 관찰에 그친다. 보관된 GNINA 상위 자세에서 ALX-5407의 접촉 잔기 17개와 겹치는 수는 CHEMBL3717903이 9개, CHEMBL4575765가 7개, CHEMBL4931612가 2개이며, 사전 확정 기준(공유 잔기 9개 이상)을 적용하면 세 후보 중 통과는 CHEMBL3717903 하나뿐이다. 같은 기준의 배경 통과율은 589개 중 459개(77.9%)다. 비토퍼틴에는 8WFJ 자세가 없어 대조군 4개에 들어가지 않았으므로 포켓 비교는 후보 세 개 사이에서만 할 수 있고, 8WFJ 대조군의 강·약 판별 AUROC가 0.50이므로 접촉 잔기 수를 결합이나 활성의 근거로 쓰지 않으며 이 값은 후보 순위에 들어가지 않았다. 다음 측정은 CHEMBL4575765의 사람 GlyT1 글리신 흡수 IC₅₀를 먼저 확인하고, 나머지 두 후보는 각각 변이원성 예측 경계, 수용해도와 대사효소 억제 예측을 확인하는 순서로 연결한다.\"\n ],\n \"exhibits\": [\n  {\n   \"figure\": {\n    \"path\": \"experiment/selection_audit/report_candidate_panels_labeled.png\",\n    \"caption\": \"그림 5. 고정 ADMET 다섯 조건을 모두 통과한 세 후보의 전체 구조와 부분구조 관찰 지점. CHEMBL4575765와 CHEMBL3717903은 다이하이드로벤조퓨란-카복사마이드를 공유하고 아마이드 질소 쪽에서 갈리며, CHEMBL4931612는 이환식 피롤로피리딘 골격이다.\",\n    \"source\": [\n     \"experiment/candidate_comparison/candidates.csv\",\n     \"experiment/selection_audit/admet_finalists.csv\"\n    ]\n   }\n  },\n  {\n   \"figure\": {\n    \"path\": \"experiment/selection_audit/finalist_rank_comparison.png\",\n    \"caption\": \"그림 6. 고정 ADMET 세 후보의 선별 모델과 정렬 모델별 순위. 첫 후보 CHEMBL4575765는 RF 선별·RF 정렬 2위, RF 선별·Chemprop 정렬 243위, Chemprop 선별·Chemprop 정렬 245위로, 243과 245는 정렬 모델이 같고 선별 모델만 다른 값이다.\",\n    \"source\": [\n     \"experiment/selection_audit/finalist_decisions.csv\",\n     \"experiment/selection_audit/whole_library_model_comparison/comparison.csv\"\n    ]\n   }\n  },\n  {\n   \"table\": {\n    \"headers\": [\n     \"분자\",\n     \"MW\",\n     \"cLogP\",\n     \"TPSA (Å²)\",\n     \"HBD\",\n     \"HBA\",\n     \"RotB\",\n     \"Fsp³\",\n     \"입체중심\",\n     \"지방족 3차 아민\",\n     \"Murcko 골격\"\n    ],\n    \"rows\": [\n     [\n      \"CHEMBL4931612\",\n      \"370.37\",\n      \"2.01\",\n      \"60.85\",\n      \"1\",\n      \"3\",\n      \"2\",\n      \"0.556\",\n      \"2\",\n      \"0\",\n      \"O=C(c1ccccc1)N1CC2CCNCC2C1\"\n     ],\n     [\n      \"CHEMBL4575765\",\n      \"274.36\",\n      \"1.79\",\n      \"32.78\",\n      \"0\",\n      \"3\",\n      \"2\",\n      \"0.562\",\n      \"0\",\n      \"1\",\n      \"O=C(NC1CCNCC1)c1ccc2c(c1)CCO2\"\n     ],\n     [\n      \"CHEMBL3717903\",\n      \"261.37\",\n      \"3.32\",\n      \"38.33\",\n      \"1\",\n      \"2\",\n      \"6\",\n      \"0.562\",\n      \"0\",\n      \"0\",\n      \"c1ccc2c(c1)CCO2\"\n     ],\n     [\n      \"비토퍼틴\",\n      \"543.46\",\n      \"3.94\",\n      \"79.81\",\n      \"0\",\n      \"6\",\n      \"5\",\n      \"0.429\",\n      \"1\",\n      \"1\",\n      \"O=C(c1ccccc1)N1CCN(c2ccccn2)CC1\"\n     ]\n    ],\n    \"caption\": \"표 2. 세 후보와 비토퍼틴의 RDKit 기술자와 Murcko 골격. CHEMBL4575765는 TPSA 32.78 Å²로 가장 낮고 지방족 3차 아민을 하나 가지며, CHEMBL4931612는 입체중심 2개로 SCScore가 가장 높다.\",\n    \"source\": [\n     \"experiment/candidate_comparison/structure_pocket_profile.json\",\n     \"experiment/candidate_comparison/structure_pocket_profile.py\"\n    ]\n   }\n  }\n ]\n}",
+ "request_sha256": "889751df5af45357e4738bee697cc211bcb4741cb9f6535355dd6e95adf4ccf5"
+}

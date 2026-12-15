@@ -1,0 +1,36 @@
+{
+  "id": "cee53e96-b4aa-454c-9b99-8720e773fdf4",
+  "created": 1797314900,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 9441,
+    "completion_tokens": 612,
+    "total_tokens": 10053,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "api_endpoint": "https://api.upstage.ai/v1/chat/completions",
+  "elapsed_seconds": 11.97,
+  "finish_reason": "stop",
+  "content": "{\n  \"2:paragraphs:2#0\": \"모집단 2,595,427개에서 네 기준이 순서대로 걸러낸 수는 각각 0개, 26,285개, 1,504,727개, 2,595,421개이며, 같은 기준만 떨어뜨리는 수는 0개, 1,504,727개, 26,285개, 6개다.\",\n  \"7:paragraphs:8#0\": \"공개 학습 자료 305개와 도메인 한계 때문에 예측만으로 고활성을 보장할 수는 없으나, 학습 유사도 하한·고정 ADMET 다섯 조건·비토퍼틴 비유사와 다른 골격·RAscore 0.999 이상(다만 SCScore 3.87~4.46은 통과군 중·상위권)을 동시에 만족한 세 후보를 1차 가설 검증 패널로, 그중 두 ADMET 기준(고정·중앙값) 상위 3개의 교집합에 유일하게 남은 CHEMBL4575765를 최우선 측정 대상으로 제안한다.\",\n  \"8:paragraphs:4#0\": \"헴 합성 경로 점검의 분모 25,407개는 RF 선별 24,962개와 Chemprop 선별 20,603개의 합집합(겹침 20,158 + Chemprop 전용 445)이므로, 앞 절의 24,962개와 다른 집단이며 수가 바뀌는 자리에는 이 집단 한 구절을 함께 적는다.\",\n  \"8:paragraphs:6#0\": \"A 기능적 억제 IC₅₀·Ki 양성, B 단일 농도 1차 양성, C 비활성 명시, D 유사체에 A·B, E 근거 부족이다.\",\n  \"9:paragraphs:6#0\": \"이 세 후보 제안의 적용 범위는 공개 학습 자료 305개와 도메인 한계 안에서 예측만으로 고활성을 보장할 수 없는 1차 가설 검증 패널이며, 그중 두 ADMET 기준 상위 3개의 교집합에 유일하게 남은 CHEMBL4575765를 최우선 측정 대상으로 둔다.\",\n  \"9:figure:caption#0\": \"패널 A에는 세 트랙의 생성물 분포를 BBB(가로, 낮을수록 유리)와 RF 예측 pIC₅₀(세로)에 놓고 출발 시드 5종의 위치, BBB 0.50 기준선, RF 7.50 하한선, 두 파레토 대표의 위치를 함께 표시하며, 그림 안 글자로 엄격 기준 통과가 0/2,048씩 세 번임을 나타낸다.\",\n  \"9:figure:caption#1\": \"패널 B에는 Track 1·2 대표 2종의 2D 구조와 시드 대비 변화(BBB·TPSA·RF·SCScore)와 단일 병목을 표시하며, 하단 주석에는 11개가 전부 SCScore에서 멈춘다는 점만 적는다.\"\n}",
+  "patched_sentences": {
+    "2:paragraphs:2#0": "모집단 2,595,427개에서 네 기준이 순서대로 걸러낸 수와 그 기준만 떨어뜨리는 수를 함께 적는다.",
+    "7:paragraphs:8#0": "999 이상(SCScore는 통과군 중·상위권)을 동시에 만족한 세 후보를 1차 가설 검증 패널로 제안하고, 두 ADMET 기준 상위 3개의 교집합에 유일하게 남은 CHEMBL4575765를 최우선 측정 대상으로 적는다.",
+    "8:paragraphs:4#0": "분모 25,407개는 앞 절의 24,962개와 다른 집단이므로 수가 바뀌는 자리에서 한 구절로 밝힌다.",
+    "8:paragraphs:6#0": "A~E 등급의 정의를 한 줄로 묶는다.",
+    "9:paragraphs:6#0": "범위를 한 줄로 밝힌다.",
+    "9:figure:caption#0": "50 하한선, 두 파레토 대표의 위치를 함께 표시하고, 엄격 기준 통과가 0/2,048씩 세 번이라는 것을 그림 안에 글자로 적는다.",
+    "9:figure:caption#1": "패널 B에는 Track 1·2 대표 2종의 2D 구조와 시드 대비 변화(BBB·TPSA·RF·SCScore)와 단일 병목을 적는다."
+  },
+  "base_sha256": "3e0418b623fb227178da0ffddef42a2a9339c39d33dad8c6476cbed06f5f397a",
+  "request_sha256": "f88c10c781b4f34b7a5a01dbc51a4bb5c9d6a1c7208653c0f00108bf417b20c1"
+}

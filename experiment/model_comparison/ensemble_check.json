@@ -1,0 +1,77 @@
+{
+  "cutoff_pIC50": 6.5,
+  "splits": {
+    "validation": {
+      "n": 46,
+      "scaffolds": 17,
+      "RF": {
+        "MAE": 0.7809674661629428,
+        "RMSE": 0.9890314545772159,
+        "spearman_rho": 0.34629498305033396
+      },
+      "Chemprop": {
+        "MAE": 0.7862127325501831,
+        "RMSE": 0.9623182274052569,
+        "spearman_rho": 0.2659964847544239
+      },
+      "RF+Chemprop_mean": {
+        "MAE": 0.7780530278395187,
+        "RMSE": 0.9631845848555577,
+        "spearman_rho": 0.3432729965553266
+      }
+    },
+    "test": {
+      "n": 46,
+      "scaffolds": 17,
+      "RF": {
+        "MAE": 0.9814933237504072,
+        "RMSE": 1.0746398172217098,
+        "spearman_rho": 0.8805353398297767
+      },
+      "Chemprop": {
+        "MAE": 1.0629092807554772,
+        "RMSE": 1.1744917044390646,
+        "spearman_rho": 0.7300872679162695
+      },
+      "RF+Chemprop_mean": {
+        "MAE": 1.0208435496950932,
+        "RMSE": 1.1165067416983037,
+        "spearman_rho": 0.8262357770125243
+      }
+    }
+  },
+  "patent_pooled": {
+    "RF": {
+      "n": 49,
+      "tp": 46,
+      "fn": 0,
+      "tn": 0,
+      "fp": 3,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "balanced_accuracy": 0.5
+    },
+    "Chemprop": {
+      "n": 49,
+      "tp": 37,
+      "fn": 9,
+      "tn": 3,
+      "fp": 0,
+      "sensitivity": 0.8043478260869565,
+      "specificity": 1.0,
+      "balanced_accuracy": 0.9021739130434783
+    },
+    "RF+Chemprop_mean": {
+      "n": 49,
+      "tp": 43,
+      "fn": 3,
+      "tn": 0,
+      "fp": 3,
+      "sensitivity": 0.9347826086956522,
+      "specificity": 0.0,
+      "balanced_accuracy": 0.4673913043478261
+    }
+  },
+  "verdict": "The plain average does not beat the frozen single model on either axis it would have had to win: test MAE 1.021 vs RF 0.981, test Spearman 0.826 vs RF 0.881, external-patent specificity 0.00 vs Chemprop 1.00. Averaging inherits RF's permissive calls.",
+  "protocol_note": "Declared post-hoc. The single-model ranking rule was frozen in model_protocol.json before the test split was read; no ranking, candidate list or figure was recomputed."
+}

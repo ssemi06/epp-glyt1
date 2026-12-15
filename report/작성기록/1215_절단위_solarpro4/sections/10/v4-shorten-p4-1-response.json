@@ -1,0 +1,27 @@
+{
+ "id": "9ba47cf0-a428-4895-857e-b19c0fedd347",
+ "created": 1797318564,
+ "model": "solar-pro4-260806",
+ "usage": {
+  "prompt_tokens": 10159,
+  "completion_tokens": 410,
+  "total_tokens": 10569,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "provider": "Upstage",
+ "api_endpoint": "https://api.upstage.ai/v1/chat/completions",
+ "finish_reason": "stop",
+ "elapsed_seconds": 10.955,
+ "temperature": 0.1,
+ "content": "{\"paragraph\":\"Track 3은 출발 결함이 없는 시드 2종으로 같은 파이프라인·같은 예산·같은 여섯 단계를 돌린 대조다. CHEMBL3717903은 DILI 0.443과 SCScore 3.872로 Track 1·2를 막은 두 조건을 모두 통과하는 유일한 1차 후보이고, CHEMBL5005384는 BBB가 0.709로 다섯 시드 중 가장 낮으며 고정 ADMET 5종을 통과하지만 SCScore는 4.270으로 3.90을 넘는다. 두 시드를 무결함으로 뭉뚱그리지 않는다. 결과는 또 0/2,048이고, 3단계를 넘은 11개는 전부 CHEMBL5005384 쪽에서 나왔으며 4단계 SCScore ≤ 3.90에서 걸린다. 2단계를 넘은 215개 중 TPSA 90~135를 만족하는 11개와 SCScore ≤ 3.90을 만족하는 34개의 교집합은 0개다. CHEMBL3717903 갈래는 542개에서 62개로 줄어든 뒤 3단계 TPSA에서 전멸해, SCScore에 닿기도 전에 말초 제한 조건 하나에서 막힌다. 단순 유사도 기반 생성만으로는 말초 제한(TPSA 90~135 Å², BBB < 0.50)과 합성 접근성(SCScore ≤ 3.90)을 동시에 달성하지 못했고, 시드를 바꿔도 달라지지 않았다. Track 1·2의 생성은 199.6초, 채점·필터는 40.9초, 8WFJ 도킹은 2,304.1초였고, Track 3은 생성 94.9초, 채점·필터 34.5초이며 도킹은 없다(그림 11).\"}",
+ "request_sha256": "6552c4c95fa3c9c902e7aa59d4812e55a8d0a5cd51e4812383173d855c849f8a"
+}

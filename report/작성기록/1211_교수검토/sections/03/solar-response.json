@@ -1,0 +1,24 @@
+{
+  "id": "59c44443-f22f-4071-864c-d26e1498e10e",
+  "created": 1796920632,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 1808,
+    "completion_tokens": 520,
+    "total_tokens": 2328,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"3. ChEMBL 전수 선별과 고정 ADMET 경로\",\n  \"paragraphs\": [\n    \"ChEMBL 등록 ID 2,921,148에서 구조를 처리해 두 모델로 점수를 낸 ID 2,897,798을 얻고, 기준약·기측정 분자·범위 밖 구조·중복을 제외한 모분자는 2,595,427개였다(그림 3). 이후 RF pIC₅₀≥6.5, 비토퍼틴과 다른 골격, 유사도≤0.45를 적용했다. Sheridan(2004) [4]의 이웃 유사도 점검 근거를 따라 0.30을 프로젝트 문턱으로 삼아 2,528,290개에서 51,247개로 97.97%를 줄였고, 학습 5백분위 0.631은 사후 요약값이다.\",\n    \"Lipinski(1997) [5]의 500 Da·logP 5와 달리 이번 범위는 550 Da와 logP −1~5로 넓혔다. Veber(2002) [6]의 쥐 경구 흡수에서 극성표면적 상한 140 Å²를 적용했고, Delaney(2004) [7]의 ESOL 계산법으로 −5를 하한으로 두었다. 전수에서 ESOL만 미달한 분자는 16,888개였다. 별도 실측 활성 특허 46개 재현에서는 5개가 ESOL만 미달했으며, 두 수의 모집단은 구별된다.\",\n    \"24,962개에서 활성 우선 16,697개와 고정 ADMET 1,571개를 거쳐 996개, 다시 3개로 갈라졌다. 별도 후향 시험에서는 실측 활성 70개 중 RF 상위 1%에 19개, 기존 필터 통과는 2개였다. 단계별 제거 수는 적용 순서에서의 값이며 순서를 바꾸면 각 기준에 귀속되는 수가 달라지고 생존 집합만 같다. 물성 조건은 이 순서에서 26,285개지만 맨 앞에 놓으면 1,504,727개로 57배이며, 순서와 무관한 값은 그 기준만 떨어뜨리는 수뿐이다.\"\n  ],\n  \"captions\": [\n    \"그림 3. ChEMBL ID에서 통과 모분자와 세 8WFJ 도킹 표본으로 이어지는 단계별 수\"\n  ]\n}",
+  "request_sha256": "779ee1a4105f1470c967e90a973f6bec5530691f6b2949be892d360933a7ab5a"
+}

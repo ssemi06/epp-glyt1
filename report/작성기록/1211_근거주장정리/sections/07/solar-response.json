@@ -1,0 +1,24 @@
+{
+  "id": "76e54d1c-5ab2-4a3d-84b0-7b76b0d2a00a",
+  "created": 1796922695,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 7697,
+    "completion_tokens": 548,
+    "total_tokens": 8245,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"7. 도킹 검증과 후보 도킹의 역할\",\n  \"paragraphs\": [\n    \"8WFJ 수용체의 기준 리간드 자세는 GNINA에서 RMSD 1.52 Å, Vina에서 1.45 Å으로 두 엔진 모두 2 Å 재현 기준을 통과했다. 그러나 강·약 대조군 4개로 평가한 AUROC는 GNINA와 Vina 모두 0.50이었고, 짝지은 강·약 비교는 1/2, 두 엔진 점수의 순위상관은 1.00이었다. 자세 재현은 되지만 활성 판별은 되지 않으며, 엔진을 바꿔도 달라지지 않았다. 이 검증 단계에서 기준 미달로 F-1의 예정된 후보 도킹은 시작하지 않고 종료했으며, 이후 다른 질문으로 탐색을 확대했다(표 3).\",\n    \"첫 67개 분자는 RF 예측 IC₅₀ 1위 값의 2배 이내에 들었고 24개 골격에 걸쳐 있었다. 그러나 미선정 분자 중 Tc≥0.50 이웃이 있는 비율은 1.43%에 불과했다. 미선정 분자의 절반에 대표를 제공하려고 512개를 추가해 총 579개를 준비했고, 실제 대표율은 50.02%였다. 구조 대표와 활성 회수는 서로 다른 문제이며, 이는 Lyu 등[8]의 논의와 연결된다(표 3).\",\n    \"579개 밖의 고정 ADMET 최종 후보는 3개였고, 네 선발안에서 신규로 7개가 추가되었다. RF와 Chemprop의 순위가 엇갈린 분자는 40개였다. 이들을 합쳐 고유 후보는 629개가 되었다. 마지막 40개 중 사전 포켓 기준을 통과한 분자는 35/40(87.5%)였고, 보관해둔 자세를 같은 기준으로 사후 대조한 결과는 459/589(77.9%)였다.\",\n    \"CHEMBL4545680은 Chemprop으로 정렬했을 때 고정 ADMET 1위였으나, RF로 정렬한 패널에는 포함되지 않았다. 별도 동일 실험 183쌍에서 순위가 엇갈린 76쌍 중 RF가 40쌍, Chemprop이 36쌍이었다. CHEMBL4575765와 CHEMBL4545680의 GlyT1 흡수 실측값은 아직 확인되지 않았으며, 두 후보의 사람 GlyT1 및 GlyT2 흡수 IC₅₀는 후속 측정으로 확인할 예정이다.\"\n  ],\n  \"captions\": [\n    \"표 3. 두 GlyT1 구조의 기준 자세 오차와 강약 대조군 판별력, 각 검증 단계의 후보 도킹 수\"\n  ]\n}",
+  "request_sha256": "90d5a0abf6676c624f9bcf911d2253d90b1c47374c98121e8621c5f78f633d26"
+}

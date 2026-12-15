@@ -1,0 +1,45 @@
+{
+  "id": "bd146ccb-381b-44a1-ba7d-226c96b11f4b",
+  "created": 1797314869,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 9736,
+    "completion_tokens": 612,
+    "total_tokens": 10348,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "api_endpoint": "https://api.upstage.ai/v1/chat/completions",
+  "elapsed_seconds": 10.032,
+  "finish_reason": "stop",
+  "content": "{\n  \"1:paragraphs:1#0\": \"Chemprop의 시험 순위상관은 0.730으로 중원자수 기준선 0.776보다 낮다.\",\n  \"1:paragraphs:3#0\": \"세 대조 모델은 전수에 쓰지 않았고 통과 모분자 24,962개와 외부 특허 49개에만 적용한 사후 비교이며, 순위 규칙은 이미 미리 고정했으므로 규칙을 바꾸지 않았다.\",\n  \"2:paragraphs:2#0\": \"모집단 2,595,427개에서 네 기준이 순서대로 걸러낸 수와 그 기준만 떨어뜨리는 수를 함께 적는다.\",\n  \"4:paragraphs:0#0\": \"\",\n  \"5:paragraphs:0#0\": \"선택성 Δ를 낸 세 모델은 단일작업 RF, 단일작업 Chemprop, 다중작업 Chemprop이다.\",\n  \"7:paragraphs:0#0\": \"\",\n  \"7:paragraphs:2#0\": \"외부 특허 46개는 문서 2건·어세이 2건(같은 양수인, 같은 CHO 사람 GlyT1c 프로토콜)에서 나왔다는 한계가 있다.\",\n  \"7:paragraphs:6#0\": \"이 결론은 RF에 한정한다.\",\n  \"7:paragraphs:8#0\": \"RAscore 0.999 이상(SCScore는 통과군 중·상위권)을 동시에 만족한 세 후보를 1차 가설 검증 패널로 제안하고, 두 ADMET 기준 상위 3개의 교집합에 유일하게 남은 CHEMBL4575765를 최우선 측정 대상으로 적는다.\",\n  \"8:paragraphs:3#0\": \"구조로 구분되지 않으므로 분자별 예측 대상에서 제외했고, EPP의 용량 설계는 PPIX를 충분히 낮추되 빈혈을 만들지 않는 범위를 찾는 문제가 된다.\",\n  \"8:paragraphs:4#0\": \"분모 25,407개는 앞 절의 24,962개와 다른 집단이므로 수가 바뀌는 자리에서 한 구절로 밝힌다.\",\n  \"8:paragraphs:6#0\": \"A~E 등급의 정의를 한 줄로 묶는다.\",\n  \"9:paragraphs:4#0\": \"Track 3이 반박하는 범위는 결함 없는 시드에서도 통과자가 0개였고, 그 갈래는 SCScore에 닿기도 전에 TPSA 90~135에서 전멸한 지점까지다.\",\n  \"9:paragraphs:6#0\": \"범위를 한 줄로 밝힌다.\",\n  \"9:figure:caption#0\": \"50 하한선, 두 파레토 대표의 위치를 함께 표시하고, 엄격 기준 통과가 0/2,048씩 세 번이라는 것을 그림 안에 글자로 적는다.\",\n  \"9:figure:caption#1\": \"패널 B에는 Track 1·2 대표 2종의 2D 구조와 시드 대비 변화(BBB·TPSA·RF·SCScore)와 단일 병목을 적는다.\"\n}",
+  "patched_sentences": {
+    "1:paragraphs:1#0": "730은 그 기준선보다 낮다고 쓴다.",
+    "1:paragraphs:3#0": "세 대조 모델은 전수에 쓰지 않았고 통과 모분자 24,962개와 외부 특허 49개에만 적용한 사후 비교이며, 순위 규칙은 이미 미리 고정했으므로 규칙을 바꾸지 않았다는 것을 같이 쓴다.",
+    "2:paragraphs:2#0": "모집단 2,595,427개에서 네 기준이 순서대로 걸러낸 수와 그 기준만 떨어뜨리는 수를 함께 쓴다.",
+    "4:paragraphs:0#0": "후속 우선 검증 제안에는 고정 기준 후보 구조 그림을 쓴다.",
+    "5:paragraphs:0#0": "선택성 Δ를 낸 세 모델의 이름(단일작업 RF, 단일작업 Chemprop, 다중작업 Chemprop)을 본문에서 밝힌다.",
+    "7:paragraphs:0#0": "일곱 점검을 한 절에 모아 쓴다.",
+    "7:paragraphs:2#0": "외부 특허 46개가 문서 2건·어세이 2건(같은 양수인, 같은 CHO 사람 GlyT1c 프로토콜)에서 나왔다는 한계를 반드시 함께 적는다.",
+    "7:paragraphs:6#0": "이 결론은 RF에 한정해 쓴다.",
+    "7:paragraphs:8#0": "999 이상(SCScore는 통과군 중·상위권)을 동시에 만족한 세 후보를 1차 가설 검증 패널로 제안하고, 두 ADMET 기준 상위 3개의 교집합에 유일하게 남은 CHEMBL4575765를 최우선 측정 대상으로 적는다.",
+    "8:paragraphs:3#0": "구조로 구분되지 않으므로 분자별 예측 대상에서 제외했고, EPP의 용량 설계가 'PPIX를 충분히 낮추되 빈혈을 만들지 않는' 범위를 찾는 문제가 된다는 점만 쓴다.",
+    "8:paragraphs:4#0": "분모 25,407개는 앞 절의 24,962개와 다른 집단이므로 수가 바뀌는 자리에서 한 구절로 밝힌다.",
+    "8:paragraphs:6#0": "A~E 등급의 정의를 한 줄로 묶는다.",
+    "9:paragraphs:4#0": "그러니 Track 3이 반박하는 범위를 정확히 적는다.",
+    "9:paragraphs:6#0": "범위를 한 줄로 밝힌다.",
+    "9:figure:caption#0": "50 하한선, 두 파레토 대표의 위치를 함께 표시하고, 엄격 기준 통과가 0/2,048씩 세 번이라는 것을 그림 안에 글자로 적는다.",
+    "9:figure:caption#1": "패널 B에는 Track 1·2 대표 2종의 2D 구조와 시드 대비 변화(BBB·TPSA·RF·SCScore)와 단일 병목을 적는다."
+  },
+  "base_sha256": "8548d54f2d2cdf9d338c70c52304e59d4024cd4d20d5dc62966157e9ad2cdeaa",
+  "request_sha256": "a1b8d4239c8450badd268807359ea456cd1e7a10ccfc950ea44314734bc8a987"
+}

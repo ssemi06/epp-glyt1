@@ -1,0 +1,436 @@
+{
+  "experiment": "EPP peripheral-restricted GlyT1 lead optimization A/B pipeline",
+  "tracks": {
+    "track1_bitopertin": {
+      "seed_ids": [
+        "CHEMBL1171829"
+      ],
+      "draws": 2048
+    },
+    "track2_mpo": {
+      "seed_ids": [
+        "CHEMBL4575765",
+        "CHEMBL4931612"
+      ],
+      "draws_per_seed": 1024,
+      "draws": 2048
+    },
+    "track3_clean_seed": {
+      "seed_ids": [
+        "CHEMBL3717903",
+        "CHEMBL5005384"
+      ],
+      "draws_per_seed": 1024,
+      "draws": 2048,
+      "role": "clean-seed control: both seeds already clear the gate that blocked Tracks 1 and 2",
+      "docking_8wfj": "not run (declared out of scope for this control track)"
+    }
+  },
+  "seeds": [
+    {
+      "track": "track1_bitopertin",
+      "seed_id": "CHEMBL1171829",
+      "seed_name": "BITOPERTIN",
+      "mw_da": 543.461,
+      "logP": 3.935,
+      "esol_logS": -6.3765,
+      "tpsa_A2": 79.81,
+      "rascore": 1.0,
+      "scscore": 4.3071,
+      "tc_train": 0.5185,
+      "BBB_Martins": 0.8008,
+      "pass_fixed_admet5": false,
+      "rf_glyt1_pic50": 7.799,
+      "rf_glyt2_pic50": 6.3088,
+      "rf_delta_glyt1_glyt2": 1.4902,
+      "chemprop_glyt1_pic50": 7.6905,
+      "chemprop_glyt2_pic50": 6.4662,
+      "chemprop_delta_glyt1_glyt2": 1.2243,
+      "activity_threshold_rf": 7.5
+    },
+    {
+      "track": "track2_mpo",
+      "seed_id": "CHEMBL4575765",
+      "seed_name": "CHEMBL4575765",
+      "mw_da": 274.364,
+      "logP": 1.7877,
+      "esol_logS": -3.0003,
+      "tpsa_A2": 32.78,
+      "rascore": 1.0,
+      "scscore": 4.0732,
+      "tc_train": 0.3151,
+      "BBB_Martins": 0.9681,
+      "pass_fixed_admet5": true,
+      "rf_glyt1_pic50": 7.7703,
+      "rf_glyt2_pic50": 6.2877,
+      "rf_delta_glyt1_glyt2": 1.4826,
+      "chemprop_glyt1_pic50": 7.1506,
+      "chemprop_glyt2_pic50": 6.4677,
+      "chemprop_delta_glyt1_glyt2": 0.6829,
+      "activity_threshold_rf": 7.5
+    },
+    {
+      "track": "track2_mpo",
+      "seed_id": "CHEMBL4931612",
+      "seed_name": "CHEMBL4931612",
+      "mw_da": 370.371,
+      "logP": 2.0083,
+      "esol_logS": -3.7693,
+      "tpsa_A2": 60.85,
+      "rascore": 0.9995,
+      "scscore": 4.4568,
+      "tc_train": 0.3288,
+      "BBB_Martins": 0.8989,
+      "pass_fixed_admet5": true,
+      "rf_glyt1_pic50": 7.7773,
+      "rf_glyt2_pic50": 6.5498,
+      "rf_delta_glyt1_glyt2": 1.2275,
+      "chemprop_glyt1_pic50": 7.5723,
+      "chemprop_glyt2_pic50": 6.4674,
+      "chemprop_delta_glyt1_glyt2": 1.1048,
+      "activity_threshold_rf": 7.5
+    },
+    {
+      "track": "track3_clean_seed",
+      "seed_id": "CHEMBL3717903",
+      "seed_name": "CHEMBL3717903",
+      "mw_da": 261.365,
+      "logP": 3.3201,
+      "esol_logS": -4.0438,
+      "tpsa_A2": 38.33,
+      "rascore": 0.9999,
+      "scscore": 3.8724,
+      "tc_train": 0.3056,
+      "BBB_Martins": 0.9762,
+      "pass_fixed_admet5": true,
+      "rf_glyt1_pic50": 7.7541,
+      "rf_glyt2_pic50": 6.0702,
+      "rf_delta_glyt1_glyt2": 1.6839,
+      "chemprop_glyt1_pic50": 6.5479,
+      "chemprop_glyt2_pic50": 6.4681,
+      "chemprop_delta_glyt1_glyt2": 0.0797,
+      "activity_threshold_rf": 7.5
+    },
+    {
+      "track": "track3_clean_seed",
+      "seed_id": "CHEMBL5005384",
+      "seed_name": "CHEMBL5005384",
+      "mw_da": 320.389,
+      "logP": 0.385,
+      "esol_logS": -2.2373,
+      "tpsa_A2": 62.24,
+      "rascore": 0.9999,
+      "scscore": 4.2704,
+      "tc_train": 0.3418,
+      "BBB_Martins": 0.7092,
+      "pass_fixed_admet5": true,
+      "rf_glyt1_pic50": 7.7295,
+      "rf_glyt2_pic50": 6.1743,
+      "rf_delta_glyt1_glyt2": 1.5552,
+      "chemprop_glyt1_pic50": 6.3403,
+      "chemprop_glyt2_pic50": 6.467,
+      "chemprop_delta_glyt1_glyt2": -0.1268,
+      "activity_threshold_rf": 7.5
+    }
+  ],
+  "thresholds_frozen_no_posthoc_relaxation": {
+    "step1": "RDKit valid, standardized FragmentParent+Uncharger, deduplicated by connectivity within track, not seed duplicate, not in ChEMBL 37",
+    "step2_track1": "0.45 <= tc_seed <= 0.75 and tc_train >= 0.30",
+    "step2_track2": "0.50 <= tc_seed <= 0.80 and tc_train >= 0.30",
+    "step3": "MW <= 550, -1 <= logP <= 5, ESOL >= -5, 90 <= TPSA <= 135",
+    "step4": "RAscore >= 0.80, SCScore <= 3.90",
+    "step5": "BBB_Martins < 0.50 and fixed ADMET 5 (hERG<0.50, AMES<0.50, DILI<0.50, CYP3A4_Veith<0.50, Solubility_AqSolDB>=-5.0)",
+    "step6": "RF GlyT1 pIC50 >= max(7.50, seed_rf - 0.50) and RF delta(GlyT1-GlyT2) >= 0.50 (Chemprop reported alongside)",
+    "step2_track3": "0.50 <= tc_seed <= 0.80 and tc_train >= 0.30 (identical to Track 2)"
+  },
+  "funnel": {
+    "track1_bitopertin": {
+      "0_raw_draws": 2048,
+      "1a_rdkit_valid": 2027,
+      "1b_standardized": 2027,
+      "1c_unique_connectivity": 1244,
+      "1_novel_dedup": 1233,
+      "2_distance": 876,
+      "3_physchem": 29,
+      "4_synthesis": 3,
+      "5_admet": 0,
+      "6_activity_selectivity": 0
+    },
+    "track2_mpo": {
+      "0_raw_draws": 2048,
+      "1a_rdkit_valid": 1950,
+      "1b_standardized": 1950,
+      "1c_unique_connectivity": 1141,
+      "1_novel_dedup": 1139,
+      "2_distance": 378,
+      "3_physchem": 4,
+      "4_synthesis": 0,
+      "5_admet": 0,
+      "6_activity_selectivity": 0
+    },
+    "track3_clean_seed": {
+      "0_raw_draws": 2048,
+      "1a_rdkit_valid": 1986,
+      "1b_standardized": 1986,
+      "1c_unique_connectivity": 872,
+      "1_novel_dedup": 869,
+      "2_distance": 215,
+      "3_physchem": 11,
+      "4_synthesis": 0,
+      "5_admet": 0,
+      "6_activity_selectivity": 0
+    }
+  },
+  "track2_by_seed": {
+    "CHEMBL4575765": {
+      "step1": 704,
+      "step2": 158,
+      "step3": 1,
+      "step4": 0,
+      "step5": 0,
+      "step6": 0
+    },
+    "CHEMBL4931612": {
+      "step1": 435,
+      "step2": 220,
+      "step3": 3,
+      "step4": 0,
+      "step5": 0,
+      "step6": 0
+    }
+  },
+  "diagnostics": {
+    "track1_bitopertin": {
+      "step1_dedup_detail": {
+        "raw_draws": 2048,
+        "rdkit_valid": 2027,
+        "standardized": 2027,
+        "unique_connectivities": 1244,
+        "seed_duplicates": 1,
+        "chembl37_duplicates_excl_seed": 10,
+        "chembl37_duplicates_total": 11,
+        "step1_pass": 1233
+      },
+      "step2_tc_seed_only": 910,
+      "step2_tc_train_only": 1197,
+      "step2_both": 876,
+      "step2_tc_seed_dropped_by_tc_train": 34,
+      "among_step4_passers": {
+        "n": 3,
+        "pass_bbb_lt_0_50": 1,
+        "pass_fixed_admet5": 0,
+        "pass_step5_both": 0,
+        "bbb_min": 0.4325,
+        "bbb_median": 0.6723,
+        "rf_pic50_max": 7.8538,
+        "rf_pic50_median": 7.6853
+      },
+      "among_step5_passers": {
+        "n": 0,
+        "pass_rf_activity": 0,
+        "pass_rf_selectivity": 0,
+        "pass_step6_both": 0,
+        "pass_chemprop_activity_ge_7_50": 0,
+        "pass_chemprop_selectivity_ge_0_50": 0
+      }
+    },
+    "track2_mpo": {
+      "step1_dedup_detail": {
+        "raw_draws": 2048,
+        "rdkit_valid": 1950,
+        "standardized": 1950,
+        "unique_connectivities": 1141,
+        "seed_duplicates": 2,
+        "chembl37_duplicates_excl_seed": 0,
+        "chembl37_duplicates_total": 2,
+        "step1_pass": 1139
+      },
+      "step2_tc_seed_only": 991,
+      "step2_tc_train_only": 432,
+      "step2_both": 378,
+      "step2_tc_seed_dropped_by_tc_train": 613,
+      "among_step4_passers": {
+        "n": 0,
+        "pass_bbb_lt_0_50": 0,
+        "pass_fixed_admet5": 0,
+        "pass_step5_both": 0,
+        "bbb_min": null,
+        "bbb_median": null,
+        "rf_pic50_max": null,
+        "rf_pic50_median": null
+      },
+      "among_step5_passers": {
+        "n": 0,
+        "pass_rf_activity": 0,
+        "pass_rf_selectivity": 0,
+        "pass_step6_both": 0,
+        "pass_chemprop_activity_ge_7_50": 0,
+        "pass_chemprop_selectivity_ge_0_50": 0
+      }
+    },
+    "track3_clean_seed": {
+      "step1_dedup_detail": {
+        "raw_draws": 2048,
+        "rdkit_valid": 1986,
+        "standardized": 1986,
+        "unique_connectivities": 872,
+        "seed_duplicates": 2,
+        "chembl37_duplicates_excl_seed": 1,
+        "chembl37_duplicates_total": 3,
+        "step1_pass": 869
+      },
+      "step2_tc_seed_only": 702,
+      "step2_tc_train_only": 261,
+      "step2_both": 215,
+      "step2_tc_seed_dropped_by_tc_train": 487,
+      "among_step4_passers": {
+        "n": 0,
+        "pass_bbb_lt_0_50": 0,
+        "pass_fixed_admet5": 0,
+        "pass_step5_both": 0,
+        "bbb_min": null,
+        "bbb_median": null,
+        "rf_pic50_max": null,
+        "rf_pic50_median": null
+      },
+      "among_step5_passers": {
+        "n": 0,
+        "pass_rf_activity": 0,
+        "pass_rf_selectivity": 0,
+        "pass_step6_both": 0,
+        "pass_chemprop_activity_ge_7_50": 0,
+        "pass_chemprop_selectivity_ge_0_50": 0
+      }
+    }
+  },
+  "pareto": {
+    "track1_bitopertin": {
+      "pareto_source": "fallback_step4_passers",
+      "pool_size": 3,
+      "pareto_size": 2,
+      "selected_for_docking_count": 2,
+      "selected_for_docking_ids": [
+        "LO_T1_0640",
+        "LO_T1_0888"
+      ]
+    },
+    "track2_mpo": {
+      "pareto_source": "fallback_step3_passers",
+      "pool_size": 4,
+      "pareto_size": 3,
+      "selected_for_docking_count": 3,
+      "selected_for_docking_ids": [
+        "LO_T2_0813",
+        "LO_T2_0841",
+        "LO_T2_0879"
+      ]
+    },
+    "track3_clean_seed": {
+      "pareto_source": "fallback_step3_passers",
+      "pool_size": 11,
+      "pareto_size": 2,
+      "selected_for_docking_count": 0,
+      "selected_for_docking_ids": []
+    }
+  },
+  "docking_8wfj": {
+    "status": "complete",
+    "receptor": "8WFJ",
+    "engine": "GNINA v1.1",
+    "pocket_rule": {
+      "heavy_atom_contact_max_A": 4,
+      "native_contact_residues_expected": 17,
+      "min_shared_native_residues": 9,
+      "min_protein_ligand_heavy_distance_A": 2,
+      "max_box_overrun_A": 0.01
+    },
+    "scoring_rank_policy": "Pocket geometry pass/fail annotation only; no docking-score ranking performed.",
+    "by_track": {
+      "track1_bitopertin": {
+        "pareto_source": "fallback_step4_passers",
+        "docked_attempted": 2,
+        "assessed": 2,
+        "meets_pocket_geometry": 1,
+        "failed_pocket_geometry": 1,
+        "unassessable": 0,
+        "molecules": [
+          {
+            "molecule_id": "LO_T1_0640",
+            "meets_pocket_geometry": true,
+            "shared_native_residues": 15,
+            "closest_protein_ligand_heavy_A": 2.7007,
+            "max_box_overrun_A": 0.0,
+            "geometry_note": "PASS_POCKET_GEOMETRY"
+          },
+          {
+            "molecule_id": "LO_T1_0888",
+            "meets_pocket_geometry": false,
+            "shared_native_residues": 8,
+            "closest_protein_ligand_heavy_A": 2.7739,
+            "max_box_overrun_A": 0.0,
+            "geometry_note": "FAIL(shared_residues<9)"
+          }
+        ]
+      },
+      "track2_mpo": {
+        "pareto_source": "fallback_step3_passers",
+        "docked_attempted": 3,
+        "assessed": 3,
+        "meets_pocket_geometry": 1,
+        "failed_pocket_geometry": 2,
+        "unassessable": 0,
+        "molecules": [
+          {
+            "molecule_id": "LO_T2_0813",
+            "meets_pocket_geometry": true,
+            "shared_native_residues": 17,
+            "closest_protein_ligand_heavy_A": 2.9468,
+            "max_box_overrun_A": 0.0,
+            "geometry_note": "PASS_POCKET_GEOMETRY"
+          },
+          {
+            "molecule_id": "LO_T2_0841",
+            "meets_pocket_geometry": false,
+            "shared_native_residues": 5,
+            "closest_protein_ligand_heavy_A": 2.8958,
+            "max_box_overrun_A": 0.0,
+            "geometry_note": "FAIL(shared_residues<9)"
+          },
+          {
+            "molecule_id": "LO_T2_0879",
+            "meets_pocket_geometry": false,
+            "shared_native_residues": 7,
+            "closest_protein_ligand_heavy_A": 2.8174,
+            "max_box_overrun_A": 0.0,
+            "geometry_note": "FAIL(shared_residues<9)"
+          }
+        ]
+      }
+    }
+  },
+  "runtime": {
+    "generation_wall_seconds": 199.61,
+    "scoring_and_filtering_wall_seconds": 40.91,
+    "docking_8wfj_wall_seconds": 2304.13,
+    "track3_generation_wall_seconds": 94.85,
+    "track3_scoring_and_filtering_wall_seconds": 34.45
+  },
+  "track3_by_seed": {
+    "CHEMBL3717903": {
+      "step1": 542,
+      "step2": 62,
+      "step3": 0,
+      "step4": 0,
+      "step5": 0,
+      "step6": 0
+    },
+    "CHEMBL5005384": {
+      "step1": 327,
+      "step2": 153,
+      "step3": 11,
+      "step4": 0,
+      "step5": 0,
+      "step6": 0
+    }
+  }
+}

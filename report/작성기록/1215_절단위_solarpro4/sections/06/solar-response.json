@@ -1,0 +1,26 @@
+{
+ "id": "89974ecf-6ec0-43e9-aa66-bddb4197d4b1",
+ "created": 1797317110,
+ "model": "solar-pro4-260806",
+ "usage": {
+  "prompt_tokens": 12809,
+  "completion_tokens": 728,
+  "total_tokens": 13537,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "provider": "Upstage",
+ "api_endpoint": "https://api.upstage.ai/v1/chat/completions",
+ "finish_reason": "stop",
+ "elapsed_seconds": 24.45,
+ "content": "{\n  \"heading\": \"6. 선택성과 도킹으로 무엇을 말할 수 있는가\",\n  \"paragraphs\": [\n    \"두 사람 글리신 수송체(GlyT1·GlyT2)를 다시 비교하면 선택성의 방향을 가늠할 수 있다. Δ는 pIC₅₀(GlyT1) − pIC₅₀(GlyT2)로 정의했고 양수가 GlyT1 쪽 우세를 뜻한다. 이 절의 선택성 예측은 단일작업 RF, 단일작업 Chemprop, 다중작업 Chemprop 세 모델이 각각 낸 Δ를 사용했으며, 그림 7에는 고정 ADMET 최종 세 후보의 Δ와 문헌 대조쌍의 방향을 함께 표시했다. 통과 구조 24,962개 중 세 모델의 Δ가 모두 양수인 구조는 20,473개, 모두 음수인 구조는 1개다. 첫 측정 대상 CHEMBL4575765의 RF·단일 Chemprop·다중 Chemprop Δ는 각각 +1.48, +0.68, +0.64이며, 이 후보의 최근접 학습 유사도는 0.315로 선별 하한 0.30을 넘는다. 모분자 전체에서 세 모델의 Δ 순위 간 Spearman 상관은 0.05~0.68로, 방향이 일치해도 선택성의 크기를 확정할 수는 없다.\",\n    \"도킹으로 활성의 우열을 판단할 수 있는지는 8WFJ에서 직접 확인했다. 8WFJ 극저온 전자현미경 구조에 결합한 ALX-5407의 자세는 1.520 Å로 재현했지만, 강·약 활성 대조군 4개의 AUROC는 0.50이고 지정한 두 쌍 중 한 쌍을 맞혔을 뿐이어서, 도킹 점수는 후보 선발 순위에 사용하지 않았다. 이후 탐색은 F-1 종료 뒤 추가로 설계했으며, 별도 구조 탐색 67개와 골격 다양성을 기준으로 고른 512개를 합친 계획 규모 579개 중 고정 ADMET 기준 통과는 30개, 위반은 549개이고 고정 ADMET 최종 3개와의 교집합은 0개다. RF와 Chemprop의 순위가 가장 크게 엇갈린 모분자 40개를 같은 기하 조건으로 도킹하면 35개가 통과하지만(87.5%), 같은 기준을 보관된 모든 자세에 적용한 배경 통과율이 589개 중 459개(77.9%)이므로 배경과 구분되지 않는다. 실측 대조는 두 표적 IC₅₀ 쌍 74개(문헌 4편)이며 두 값이 모두 확정된 쌍은 1개, 나머지는 한쪽 한계값이다. 방향별 RF 적중은 GlyT1 우세 68/69, GlyT2 우세 2/5로 전체 70/74이며, 우선 후보의 두 수송체 IC₅₀를 같은 조건에서 측정해 방향을 판단한다.\"\n  ],\n  \"exhibits\": [\n    {\n      \"figure\": {\n        \"path\": \"experiment/selection_audit/finalist_selectivity.png\",\n        \"caption\": \"그림 7. 고정 ADMET 최종 세 후보의 Δ(pIC₅₀ GlyT1 − pIC₅₀ GlyT2)와 문헌 대조쌍 74개의 방향을 함께 표시한 선택성 그림이다. Δ가 양수인 쪽이 GlyT1 우세이며, 후보 예측과 문헌 실측 대조쌍은 서로 다른 집단이다.\",\n        \"source\": [\n          \"experiment/selection_audit/finalist_decisions.csv\",\n          \"experiment/glyt2_selectivity/summary.json\"\n        ]\n      }\n    }\n  ]\n}",
+ "request_sha256": "98c69bb9624be40e3d32ff98dcb7dde95e9af14cc4def438b9db9bedf31bc58f"
+}

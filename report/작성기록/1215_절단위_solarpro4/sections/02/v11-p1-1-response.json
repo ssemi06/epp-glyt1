@@ -1,0 +1,27 @@
+{
+ "id": "499de7ac-f103-4e19-917c-9ba7531f3dde",
+ "created": 1797319491,
+ "model": "solar-pro4-260806",
+ "usage": {
+  "prompt_tokens": 10283,
+  "completion_tokens": 290,
+  "total_tokens": 10573,
+  "prompt_tokens_details": {
+   "cached_tokens": 7840,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "provider": "Upstage",
+ "api_endpoint": "https://api.upstage.ai/v1/chat/completions",
+ "finish_reason": "stop",
+ "elapsed_seconds": 3.749,
+ "temperature": 0.1,
+ "content": "{\"paragraph\":\"사람 글리신 수송체 1(GlyT1) 억제를 위한 첫 실험 후보를 고르기 전에, 그 선택을 떠받치는 예측 모델을 정리한다. 활성은 사람 GlyT1 글리신 흡수 억제 pIC₅₀(−log₁₀[IC₅₀/M])로, 305개 구조를 Murcko 골격 단위로 학습 213개·검증 46개·시험 46개로 나누어 평가했다. Random Forest(RF)와 Chemprop의 검증 MAE는 각각 0.781과 0.786이고, Chemprop−RF 차이는 +0.005다. 이 차이는 두 모델이 검증에서 구분되지 않는다는 뜻이며, RF를 고른 것은 검증 오차가 구분되지 않으면 RF를 채택한다는 실험 전 사전에 확정한 규칙 때문이다. 두 모델을 평균하지 않은 이유도 같은 자리에서 확인한다. 순위 규칙은 시험 분할을 읽기 전에 사전 확정했고, 사후에 저장된 예측만으로 RF와 Chemprop의 단순 평균을 재집계해 보니 시험 MAE 1.021(RF 0.981), 순위 상관 0.826(RF 0.881), 외부 특허 49개 분류 특이도 0.00(Chemprop 1.00)으로 어느 축에서도 단일 모델을 이기지 못했으며 새 학습도 후보 순위 재계산도 없었다. 그림 1은 이 분할별 오차를 보여 준다.\"}",
+ "request_sha256": "262327f200d030a32fc9b595ae2d2df289b5a196c09cddf197db8ea8c15f0d08"
+}

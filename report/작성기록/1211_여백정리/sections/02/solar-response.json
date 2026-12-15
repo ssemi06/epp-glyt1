@@ -1,0 +1,24 @@
+{
+  "id": "5e632555-e5a7-425a-95fd-02f095119e93",
+  "created": 1796921499,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 1574,
+    "completion_tokens": 810,
+    "total_tokens": 2384,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"2. 예측 모델과 골격 단위 검증\",\n  \"paragraphs\": [\n    \"GlyT1 흡수 억제 pIC₅₀ 예측을 위해 골격 중복 없이 문헌에서 수집한 305개 분자를 학습 213개, 검증 46개, 시험 46개로 나누어 평가했다. 그림 1의 검증 MAE에서 랜덤 포레스트(RF)가 0.781, Chemprop이 0.786으로 가장 낮아 RF를 선택했다. 검증 46분자와 17골격에서 두 모델의 MAE 차이는 +0.005였고, 95% 짝지은 골격 재표집 구간은 −0.068~+0.141로 우열을 확정하기 어려웠다. 시험 MAE는 RF 0.981, Chemprop 1.063이었으며, 시험 문헌 9편은 모두 학습 자료에 등장했다. 개발 259분자에서 문헌을 한 편씩 보류한 전체 MAE는 학습 중앙값 기준선 0.907, RF 0.932, Chemprop 1.009였다.\",\n    \"같은 골격 분할에서 대조 모델의 검증 MAE는 LightGBM 0.676, RF 0.781, Chemprop 0.786, ChemBERTa-2 0.802, AttentiveFP 0.822였고, 시험 MAE는 RF 0.981, Chemprop 1.063, ChemBERTa-2 1.147, LightGBM 1.160, AttentiveFP 1.490이었다. 검증에서 가장 낮았던 LightGBM은 시험에서 RF보다 0.18 나빠, 검증 MAE로 동결한 순위 규칙을 자료를 본 뒤 바꾸지 않았다. 대조 세 종은 통과 모분자 24,962개와 외부 특허 49개에만 적용한 사후 비교였다. 최종 세 후보의 24,962개 안 순위는 RF가 109~114위, ChemBERTa-2가 130~14,935위, LightGBM이 893~3,486위, AttentiveFP가 4,190~22,672위, Chemprop이 701~19,634위 범위로, 상위 목록은 모델을 바꾸면 남지 않는다.\",\n    \"합성 접근성 채점에서는 RAscore ≥ 0.5가 24,962개 중 24,351개(97.6%) 통과했고, 최종 세 후보는 RAscore 0.999 이상, SCScore 4.46·4.07·3.87로 통과군 75백분위 3.90을 두 후보가 넘었다. 생성물 482개는 같은 두 조건에서 15개만 남았다. 도킹 엔진 비교에서는 8WFJ 같은 대조군 4개에서 Vina와 GNINA의 AUROC가 모두 0.50, 짝 비교 둘 다 1/2, 두 엔진 점수의 순위상관은 1.00이었다. 자세 재현 RMSD 비교는 7절에서 다루고 이 절에서는 되풀이하지 않는다. 계산 자원 측면에서 RF와 Chemprop의 전수 예측은 완료했고, 전수 CPU 시간은 표본 기반으로 추정했다. 동일 2,048개 표본에서 RF 단일 및 2프로세스 실측을 수행했으며, GNINA 기본 앙상블은 메모리 부족으로 3건이 발생해 단일 CNN으로 대체했다(그림 2).\"\n  ],\n  \"captions\": [\n    \"그림 1. 검증·시험·문헌 보류에서 모델별 GlyT1 활성 예측 오차와 검증 MAE 차이의 구간\",\n    \"그림 2. 12개 계산 항목의 적용 범위, CPU 시간의 추정과 실측, 자원 제약에 따른 선택\"\n  ]\n}",
+  "request_sha256": "38ec60ef6337ebd4db6b0c3f6d53236648caa0c46ab2202cfac671d3cf38a6f4"
+}

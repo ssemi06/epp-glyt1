@@ -1,0 +1,38 @@
+{
+  "method": "REINVENT4 pretrained Mol2Mol multinomial sampling (identical prior & CachedDecoder to 01_generate.py)",
+  "track": "track3_clean_seed",
+  "source_commit": "0f075b349ed22015e0406350c6f426701bb0815d",
+  "prior_file": "pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior",
+  "prior_sha256": "3bdf03adb4e77f21a1d344adcb8b2e18f06004cf9b9f276e412c5a7c4468ea31",
+  "seed_base": 20261121,
+  "batch_size": 64,
+  "temperature": 1.0,
+  "total_draws": 2048,
+  "track_draws": {
+    "track3_clean_seed": 2048
+  },
+  "per_seed_checks": {
+    "CHEMBL3717903": {
+      "identical_tokens": true,
+      "max_hidden_error": 4.5299530029296875e-06,
+      "max_nll_error": 2.86102294921875e-06,
+      "wall_seconds": 43.39,
+      "num_draws": 1024
+    },
+    "CHEMBL5005384": {
+      "identical_tokens": true,
+      "max_hidden_error": 7.867813110351562e-06,
+      "max_nll_error": 1.9073486328125e-06,
+      "wall_seconds": 44.97,
+      "num_draws": 1024
+    }
+  },
+  "total_wall_seconds": 94.85,
+  "python": "3.14.6",
+  "versions": {
+    "torch": "2.15.0",
+    "numpy": "2.5.4",
+    "rdkit": "2026.3.6"
+  },
+  "raw_generated_sha256": "bd7c3a2c5dbad73ca43fce29954941ecc6b4560d6f7273349a842a90aa9f5b30"
+}

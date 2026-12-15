@@ -1,0 +1,24 @@
+{
+  "id": "1fe2c02b-dc8e-4e42-abfd-e10d25e1aa63",
+  "created": 1796918455,
+  "model": "solar-mini-4-5-261203",
+  "usage": {
+    "prompt_tokens": 1043,
+    "completion_tokens": 495,
+    "total_tokens": 1538,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\"heading\":\"9. EPP 맥락의 비의도적 효과: 뇌 노출·피부 감작·헴 경로 사후 주석\",\"paragraphs\":[\"EPP 후보의 목표 조직은 말초 적혈구 계열이다. 뇌혈관장벽 통과 예측 점수는 비토퍼틴 0.801, 최종 세 후보 0.899~0.976이었다. 일반 피부 감작 예측은 후보 0.387~0.616, 비토퍼틴 0.095였다. EPP 광과민성 직접 측정은 아직 수행되지 않았으므로 그 효과는 앞으로 확인해야 한다.\",\"그림 10의 ChEMBL 헴 경로 7개 효소×최종 후보 3개=21건은 모두 E(근거 부족)였다. FECH 기능 저하는 PPIX 축적 위험을 낳고, 상류 효소 억제도 헴 생성을 저해할 수 있다. 등급 정의는 A 기능적 억제 IC₅₀ 또는 Ki의 양성값, B 단일 농도 1차 양성, C 비활성 명시, D Tanimoto 0.70 이상 유사체에 A 또는 B, E 근거 부족이며 A와 B는 합치지 않는다.\",\"별도 FECH 단독(PubChem+ChEMBL) 분석에서는 25,407개 중 B 1·C 31·D 3·E 25,372였다. C는 시험 비활성, E는 자료 부족이며, 최종 3개 FECH E는 안전성 미확인이다. 후보별 FECH 활성과 적혈구 PPIX 및 헴 측정을 제안한다.\",\"공개 학습 자료 305개와 학습 화학과의 거리 때문에 예측만으로 고활성을 보장할 수는 없다. 그래도 학습 유사도 하한 0.30, 고정 ADMET 다섯 조건, 비토퍼틴 비유사와 다른 골격, RAscore 0.999 이상(SCScore 3.87~4.46은 통과군 중·상위권)을 동시에 만족한 분자가 세 개이며, 이들을 1차 가설 검증 패널로 제안한다. 고정·중앙값 두 ADMET 기준 상위 3개의 교집합에 남은 분자는 CHEMBL4575765 하나이므로 최우선 측정 대상으로 적는다. 첫 측정은 CHEMBL4575765의 사람 GlyT1·GlyT2 흡수 IC₅₀다.\"],\"captions\":[\"그림 10. 헴 합성 경로 효소의 대조 자료와 후보별 비의도적 억제 근거\"]}",
+  "request_sha256": "d78fbb2c78ac00a6d5e31afacc7149bcdcb5188ab0e93cd87bacfedb77e42f79"
+}

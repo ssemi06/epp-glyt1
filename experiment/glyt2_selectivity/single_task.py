@@ -4,6 +4,7 @@ import itertools
 import json
 from pathlib import Path
 import sys
+import time
 
 import joblib
 import numpy as np
@@ -27,6 +28,7 @@ RF = OUT / "single_forest.joblib"
 NETWORK = OUT / "single_chemprop.pt"
 SPLITS = OUT / "single_splits.csv"
 SUMMARY = OUT / "single_summary.json"
+HERE_RUNTIME = OUT / "single_runtime.json"
 FIELDS = ["molecule_id", "smiles", "scaffold", "document_id", "assay_id", "pIC50"]
 METHODS = ("TrainMedian", "RandomForest", "Chemprop")
 
@@ -148,6 +150,18 @@ def score_population(rows, forest, net, checkpoint, selected, reference):
     return scored
 
 
+def record_elapsed(stages):
+    """Wall-clock seconds for the stages just run. Kept beside the frozen summary, not inside it,
+    so the recorded input hashes of earlier audits stay valid."""
+    path = HERE_RUNTIME
+    previous = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+    stages = {**previous.get("elapsed_seconds", {}), **stages}
+    path.write_text(json.dumps({
+        "scope": "프로젝트 계산 환경(CPU)에서 각 단계의 경과시간(초). 뒤 단계는 저장된 체크포인트를 다시 읽는다.",
+        "elapsed_seconds": stages,
+        "total_elapsed_seconds": round(sum(stages.values()), 3),
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
 def score():
     summary = json.loads(SUMMARY.read_text(encoding="utf-8"))
     for path in [model.PROTOCOL_PATH, CURATED, SPLITS, RF, NETWORK]:
@@ -187,7 +201,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=["train", "score", "all"], default="all", nargs="?")
     args = parser.parse_args()
-    if args.action in ("train", "all"):
-        train()
-    if args.action in ("score", "all"):
-        score()
+    timings = {}
+    for name, stage in (("train", train), ("score", score)):
+        if args.action in (name, "all"):
+            started = time.perf_counter()
+            stage()
+            timings[name] = round(time.perf_counter() - started, 3)
+    record_elapsed(timings)

@@ -248,7 +248,12 @@ def render(input_path, output_path):
         raise ValueError("references_after_section에는 1부터 마지막 절까지의 번호가 필요합니다.")
     for i, section in enumerate(sections):
         heading = doc.add_heading(text(section["heading"], "heading"), level=1)
-        heading.paragraph_format.page_break_before = i > 0
+        # 절마다 쪽을 넘기면 앞 쪽 하단이 크게 비어 인쇄물이 성글어진다. 본문은 이어 흐르게 두고
+        # 제목이 쪽 끝에 홀로 남지 않도록 다음 문단과 붙인다. 쪽을 꼭 넘겨야 하는 절만 따로 지정한다.
+        heading.paragraph_format.page_break_before = bool(section.get("page_break_before", False))
+        heading.paragraph_format.keep_with_next = True
+        if i > 0 and not heading.paragraph_format.page_break_before:
+            heading.paragraph_format.space_before = Pt(18)
         paragraphs = array(section["paragraphs"], "paragraphs")
         if "exhibits" in section:
             exhibits = array(section["exhibits"], "exhibits")

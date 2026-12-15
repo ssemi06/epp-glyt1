@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import csv
 from functools import lru_cache
+import gzip
 import hashlib
 import json
 import math
@@ -69,7 +70,7 @@ def exhibits():
          {"figure": {"path": "experiment/model_selection_summary/model_resources.png",
                      "source": ["experiment/model_selection_summary/execution.csv",
                                 "experiment/model_selection_summary/unused.csv"],
-                     "width_mm": 174, "page_break_before": True}}],
+                     "width_mm": 174}}],
         [figure("experiment/selection_audit/screening_branches.png",
                 ["experiment/scaffold_quota/screening_funnel.csv",
                  "experiment/selection_audit/admet_scenario_counts.csv",
@@ -80,8 +81,9 @@ def exhibits():
          {"table": seed_table()}],
         [figure("experiment/selection_audit/report_candidate_panels_labeled.png", ["experiment/candidate_comparison/candidates.csv", "experiment/selection_audit/admet_finalists.csv"], 71),
          figure("experiment/selection_audit/finalist_rank_comparison.png",
-                ["experiment/selection_audit/finalist_decisions.csv", "report/표/05_전수_후보순위.csv",
-                 "report/표/05_동일실험_측정쌍.csv"], 89)],
+                ["experiment/selection_audit/finalist_decisions.csv",
+                 "experiment/selection_audit/whole_library_model_comparison/comparison.csv",
+                 "experiment/selection_audit/whole_library_model_comparison/paired_uptake/same_assay_pairs.csv"], 89)],
         [figure("experiment/selection_audit/finalist_selectivity.png",
                 ["experiment/selection_audit/finalist_decisions.csv", "experiment/glyt2_selectivity/summary.json",
                  "experiment/glyt2_selectivity/pair_document_evaluation.csv"], 138)],
@@ -110,6 +112,57 @@ def selected_rows(path, fields, **filters):
     with (ROOT / path).open(encoding="utf-8-sig", newline="") as stream:
         return [{key: row[key] for key in fields} for row in csv.DictReader(stream)
                 if all(row[key] == value for key, value in filters.items())]
+
+
+def sidelined_models(fixed):
+    """Figure 2 lists these; the ranking never used them. Keep their results in the frozen evidence."""
+    base = "experiment/model_comparison/"
+    mae = {}
+    for row in selected_rows(base + "b6/metrics.csv", ["split", "model", "MAE"]):
+        mae.setdefault(row["split"], {})[row["model"]] = round(float(row["MAE"]), 3)
+    columns = {"RF_rank": "RandomForest", "Chemprop_rank": "Chemprop", "ChemBERTa-2_rank": "ChemBERTa-2",
+               "AttentiveFP_rank": "AttentiveFP", "lightgbm_score_rank": "LightGBM"}
+    wanted = {row["molecule_id"] for row in fixed}
+    ranks, access = {}, {}
+    with gzip.open(ROOT / (base + "b6/qualified_ranks.csv.gz"), "rt", encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["molecule_id"] in wanted:
+                ranks[row["molecule_id"]] = {label: int(row[column]) for column, label in columns.items()}
+    with gzip.open(ROOT / "experiment/synthetic_accessibility/qualified_scores.csv.gz", "rt",
+                   encoding="utf-8-sig", newline="") as stream:
+        for row in csv.DictReader(stream):
+            if row["cohort"] == "chembl" and row["molecule_id"] in wanted:
+                access[row["molecule_id"]] = {"RAscore": round(float(row["rascore"]), 5),
+                                              "SCScore": round(float(row["scscore"]), 2)}
+    pool, = [row for row in selected_rows("experiment/synthetic_accessibility/summary.csv",
+             ["cohort", "parents", "ra_at_least_050", "ra_at_least_090", "scscore_p75"]) if row["cohort"] == "chembl"]
+    generated = {row["scenario"]: row["retained"] for row
+                 in selected_rows("experiment/synthetic_accessibility/gate_summary.csv",
+                                  ["cohort", "scenario", "retained"]) if row["cohort"] == "reinvent"}
+    return {"대조_모델_사후비교": {
+                "적용범위": "ChemBERTa-2·AttentiveFP·LightGBM은 같은 골격 분할로 학습한 뒤 통과 모분자 24,962개와 외부 특허 49개에만 적용했다. 전수 점수화와 순위 결정에는 쓰지 않았다.",
+                "같은_분할_MAE": mae, "최종후보_순위_24962개중": ranks,
+                "외부_특허_49개_분류": selected_rows(base + "patent_metrics.csv",
+                                            ["model", "n", "sensitivity", "specificity"], scope="pooled"),
+                "읽는_법": "검증 MAE가 가장 낮은 모델은 LightGBM(0.676)이고 시험 MAE가 가장 낮은 모델은 RF(0.981)다. 순위 규칙은 RF·Chemprop의 검증 MAE로 동결한 뒤 자료를 보고 바꾸지 않았다. 최종 세 후보의 상위 순위는 RF에서만 남는다."},
+            "합성_접근성": {
+                "채점_범위": "SCScore·RAscore·SAscore로 ChEMBL·생성물·외부 라이브러리 25,685행(고유 25,637개)을 채점",
+                "ChEMBL_통과군": pool, "생성물_잔존": generated, "최종_후보_점수": access,
+                "읽는_법": "RAscore ≥0.5는 통과군 24,962개 중 24,351개를 남겨 거른 조건이 아니다. 최종 세 후보는 RAscore 0.999 이상이지만 SCScore는 통과군 75백분위 3.90을 두 후보가 넘는다. 생성물에서는 같은 두 조건이 482개를 15개로 줄인다."}}
+
+
+def engine_comparison():
+    """The second docking engine on the same controls."""
+    summary = json.loads(read(ROOT / "experiment/docking_engine_comparison/summary.json"))
+    structural = summary["structural"]
+    return {"수용체": summary["receptor"], "대조군": summary["control_count"],
+            "AUROC": {name: method["auc"] for name, method in summary["methods"].items()},
+            "짝지은_강약": {name: f"{method['matched_wins']}/{method['matched_pairs']}"
+                        for name, method in summary["methods"].items()},
+            "기준리간드_RMSD_Å": {"Vina": round(structural["vina_top_rmsd_A"], 3),
+                              "GNINA": round(structural["gnina_top_rmsd_A"], 3)},
+            "엔진간_순위상관": summary["between_engine_spearman"],
+            "읽는_법": "두 엔진 모두 자세 재현 2 Å 기준은 통과하고 활성 판별 기준 0.75에는 미달했다. 엔진을 바꾸는 것으로는 해결되지 않는다."}
 
 
 def exploratory_docking(fixed, original):
@@ -382,7 +435,8 @@ def evidence_for_writing():
                   "재표집_방향": "Chemprop−RF, 95% 구간, 동일 분할의 고정된 모델", "모델": "Morgan 지문 RF, Chemprop D-MPNN",
                   "시험_문헌_중복": selected_rows(scope+"model_results/split_context.csv",
                                            ["documents","documents_also_in_train"], split="test"),
-                  "자원": "RF·Chemprop 전수 예측 완료. 전수 CPU 시간만 추정. 12개 계산 항목. 기본 GNINA 3건 메모리 부족, 단일 CNN 사용."},
+                  "자원": "RF·Chemprop 전수 예측 완료. 전수 CPU 시간만 추정. 12개 계산 항목. 기본 GNINA 3건 메모리 부족, 단일 CNN 사용.",
+                  **sidelined_models(fixed)},
         "3_선별": {"ChEMBL_버전":37, "전체_ID":count("all_release_ids"), "구조식_없음":inventory["ids_without_canonical_smiles"],
                  "선별_판단근거": screening_rationale(),
                  "표준화_등_실패":count("with_canonical_smiles") - count("both_models_scored"),
@@ -429,6 +483,7 @@ def evidence_for_writing():
                   "별도_8WFJ_탐색": exploratory_docking(fixed, original),
                   **completed_finalist_docking(fixed),
                   **docking_rationale(),
+                  "엔진_비교": engine_comparison(),
                   "도킹점수_최종순위_사용":False, "첫_실험_ID":first["molecule_id"]}}
 
 
@@ -504,7 +559,8 @@ def make_request(feedback):
                 continue
             boundary_sources.append(path)
             for cell in checks[key]["intervals"]:
-                if cell["band"] in ("[0.20,0.30)", "[0.30,0.40)"):
+                # Every band with parents, so no row is all dashes and the band the prose cites is visible.
+                if cell["band"] != "all" and cell["parents"]:
                     errors = ["—" if cell[name] is None else f"{cell[name]:.2f}" for name in ("RF_MAE", "Chemprop_MAE")]
                     boundary_rows.append([label, cell["band"], str(cell["parents"]), *errors])
         layout.extend([
@@ -512,7 +568,7 @@ def make_request(feedback):
                          "source": ["experiment/recovery_by_distance/recovery_by_distance.csv",
                                     "experiment/independent_glyt1_boundary/summary.json"]}},
              {"figure": {"path": "experiment/chemprop_replication/chemprop_replication.png",
-                         "width_mm": 174, "page_break_before": True,
+                         "width_mm": 174,
                          "source": ["experiment/chemprop_replication/null_comparison.csv",
                                     "experiment/chemprop_replication/curve_summary.csv",
                                     "experiment/chemprop_replication/posthoc_baselines.json"]}},
@@ -690,21 +746,31 @@ def section_issues(number, section, figures, docking=None, validation=None):
            for fig, caption in zip(figures, captions, strict=True)):
         issues.append("captions 배열 각 칸의 시작 번호와 순서를 그대로 지킨다: " + " → ".join(figures)
                       + ". 본문 언급 순서에 맞춰 캡션 순서를 바꾸지 않는다.")
+    # 그림 3만 예외다. 단계별 수를 그 기준의 고유한 몫으로 읽지 않도록 캡션이 순서 경고를 달고 다녀야 한다.
+    if number == 3 and validation and "순서" not in " ".join(c for c in captions if isinstance(c, str)):
+        issues.append("그림 3 캡션은 짧은 명사구 뒤에 순서 경고 한 문장을 덧붙인다: "
+                      "\"단계별 수는 이 적용 순서에서의 값이고 순서를 바꾸면 귀속이 달라진다(생존 집합은 동일).\" "
+                      "이 캡션만 두 문장을 허용한다.")
     for phrase in ("열 이름", "지시사항", "밝힌다", "써야", "원고에", "문장에는", "쓰지 않는다", "1.0위",
                    "document_macro", "CYP3A4_Veith", "Solubility_AqSolDB", "두려운", "2,3329", "시나리오="):
         if phrase in body:
             issues.append("문서 작성 지시·내부 필드명·부정확한 숫자 표기를 논문 본문에서 제거")
-    if len(body) > (600 if number == 5 else 1100 if number in (8, 9) else 850):
+    # 2절은 그림 2의 계산 네 가지를 문단을 나눠 결산하고, 8절은 예측구간 16개의 구성을
+    # 괄호 안 이름까지 밝히므로 12월 11일 검토 의견에 따라 두 절의 상한을 넓혔다.
+    # 3절은 단계별 수에 적용 순서 경고를 덧붙이므로 상한을 넓혔다.
+    if len(body) > (660 if number == 5 else 1400 if number == 2 else 1300 if number == 8
+                    else 1100 if number == 9 else 980 if number in (3, 4, 7) else 850):
         issues.append("본문이 너무 깁니다. 중복되는 정의·후보·숫자를 제거하고, 3개의 짧은 문단으로 요약하세요.")
     if any(phrase in body for phrase in ("세 근거를 함께 인용", "표적은 적혈구", "문헌에 없는 골격", "중앙값 기준에서만 CYP3A4와 용해도를 제외",
                                          "각 후보의 특징과 독성 예측", "고정 ADMET 세 후보의 전체 모분자 분포", "판별력이 있음을 보였다")):
         issues.append("대상 질환/표적 단백질, ChEMBL 대조 범위, 탈락 주체와 자료의 집단을 관찰값 그대로 구별하세요.")
     if number == 6 and any(t in body for t in ("신뢰 구간을 크게 벗어나", "신뢰 구간 내", "신뢰구간 내", "안전성 확보")):
         issues.append("0.315는 구조 유사도값이다. 이 후보의 예측 신뢰구간은 계산하지 않았다.")
-    if number == 5 and "서로 다른" not in body and "다른 골격" not in body:
+    # 어간으로 받는다. "서로 다른"만 받으면 이 검사의 교정 문구("서로 다르고")를 그대로 써도 통과하지 못한다.
+    if number == 5 and "서로 다르" not in body and "다른 골격" not in body:
         issues.append("활성 우선 세 후보는 전체 골격이 서로 다르고 두 부분구조만 공유한다.")
     if number == 1 and ("GlyT2" not in paragraphs[0] or "FECH" in paragraphs[0]):
-        issues.append("첫 문단은 CHEMBL4575765의 두 순위와 GlyT1·GlyT2의 후속 실험만 다룬다. FECH 대안 구조는 마지막 문단에서 별도로 기술.")
+        issues.append("첫 문단은 CHEMBL4575765의 두 순위, EPP·GlyT1의 짧은 풀이, GlyT1·GlyT2의 후속 실험을 다룬다. FECH 대안 구조는 마지막 문단에서 별도로 기술.")
     if number == 1 and (not all(c in body for c in ("[1]","[2]","[3]")) or
                           re.search(r"측정되었다|측정됐다|실측했다|실측하였다|같은 조건으로 측정했다", body)):
         issues.append("후보 실측은 아직 미수행: 미래형으로 명확하게. 비토퍼틴 세포·임상과 대안 각각 [1], [2], [3] 인용")
@@ -733,6 +799,13 @@ def section_issues(number, section, figures, docking=None, validation=None):
     if number == 1 and ("CHEMBL4575765" not in paragraphs[0].split(". ", 1)[0] or not section.get("title")
                         or not all(x in paragraphs[0] for x in ("2위","1위"))):
         issues.append("첫 문단 처음에 CHEMBL4575765와 두 기준에서의 2위·1위를 밝히고 title 키에 제목을 둠")
+    # 첫 문단은 가장 많이 읽히는 자리다. 질환·기전·표적을 두 번 풀면 독자가 같은 줄을 다시 읽는다.
+    if number == 1:
+        lead = re.sub(r"\s+", "", paragraphs[0])
+        repeated = next((lead[i:i + 16] for i in range(len(lead) - 15) if lead.count(lead[i:i + 16]) > 1), None)
+        if repeated:
+            issues.append(f"첫 문단이 같은 구절을 두 번 쓴다: \"{repeated}\". 후보를 제시한 문장을 "
+                          "다시 풀어 쓰지 말고, 질환·기전·표적은 첫 문단에서 각각 한 번만 설명한다.")
     if number == 1 and re.search(r"표\s*1", paragraphs[0]):
         issues.append("표 1에는 두 단백질 구조만 있다. 첫 후보 순위를 다룬 첫 문단의 표 1 인용을 빼고 두 단백질을 비교하는 문단에서 인용한다.")
     if number == 1 and not re.search("후보|예측|선별|가상|탐색", section.get("title") or ""):
@@ -803,7 +876,8 @@ def review_sections(folder, provider, key_env):
     if validation:
         if len(draft["sections"]) != 9 or not disease:
             raise ValueError("독립 실험을 포함한 집필의 초고에는 9개 절이 필요합니다.")
-        plan[2]["caption_notes"] = ["ChEMBL ID에서 통과 모분자와 세 8WFJ 도킹 표본으로 이어지는 단계별 수. 제외율의 분모는 각 직전 단계."]
+        plan[2]["caption_notes"] = ["ChEMBL ID에서 통과 모분자와 세 8WFJ 도킹 표본으로 이어지는 단계별 수. 제외율의 분모는 각 직전 단계. "
+                                    "단계별 수는 이 적용 순서에서의 값이고 순서를 바꾸면 귀속이 달라진다(생존 집합은 동일)."]
         plan.extend([
             {"figs": ["그림 8", "그림 9", "표 4"], "paragraph_notes": [
                 ["기존 골격 분할·후향 분석의 거리별 결과(그림 8)와 새 독립 표본을 명확히 구별한다. 새 분석의 실측 출처, 단위, 구조·문서 중복 제외, 유사도 0.30 양측 표본과 오차, 측정값 형태 및 독립성 한계에서 주요 결과를 선택한다."],
@@ -811,7 +885,7 @@ def review_sections(folder, provider, key_env):
                 ["표 4의 평균절대오차(MAE) 단위는 pIC₅₀. 빈 지문 예측, 비토퍼틴 회수·DILI와 90% 예측구간을 한계와 함께 간결하게 연결한다."]],
              "caption_notes": ["기존 후향 자료에서 최근접 학습 유사도 구간별 활성 회수. 활성 또는 배경 표본이 부족한 구간 포함.",
                                "같은 치환 500개와 같은 축소 자료를 두 모델에 돌린 결과. 시험 MAE·순위상관의 귀무분포와 중원자수 기준선, 자료량에 따른 두 지표의 변화.",
-                               "비중복 실측 자료에서 0.30 양쪽 구간의 모분자 수와 RF·Chemprop 평균절대오차(pIC₅₀). 대시는 표본 없음."]},
+                               "비중복 실측 자료에서 최근접 학습 유사도 구간별 모분자 수와 RF·Chemprop 평균절대오차(pIC₅₀). 모분자가 있는 구간만 싣는다."]},
             {"figs": ["그림 10"], "paragraph_notes": [
                 ["EPP 목표는 말초 적혈구 계열. BBB 점수와 피부 감작 예측은 추가 측정의 단서다. 일반 피부 감작 점수로 EPP 광독성이나 환자 광과민성을 예측했다고 단정할 수 없다."],
                 ["그림 10은 헴 경로 7종의 ChEMBL 대조. 별도 FECH 단독은 PubChem도 포함. E는 근거 부족, C는 시험 비활성. 분모와 제공처를 구분한다. 잔여 FECH·말초 적혈구 PPIX 및 헴·글리신 흡수·시험 용해도를 확인할 다음 측정을 제안한다."]], "caption_notes": ["헴 합성 경로 효소의 대조 자료와 후보별 비의도적 억제 근거"]},
@@ -834,15 +908,18 @@ def review_sections(folder, provider, key_env):
                     ["24,962개에서 활성 우선 16,697개와 고정 ADMET 1,571→996개→3개가 갈라짐. 별도 후향 시험은 실측 활성 70개 중 RF 상위 1%에 19개, 기존 필터 통과 2개."]]
             elif idx == 7:
                 rule["paragraph_notes"] = [
-                    ["표 3. 9J8D에서는 실측 강·약 대조군 6개와 별도의 예비 후보 5개를 도킹했다. 8WFJ에서는 원래 리간드 RMSD 1.52 Å, 실측 대조군 4개의 강·약 AUROC 0.50. 기준 미달로 F-1의 예정된 후보 도킹을 시작하지 않고 종료했다. 이후 다른 질문으로 탐색을 확대했다."],
+                    ["표 3. 9J8D에서는 실측 강·약 대조군 6개와 별도의 예비 후보 5개를 도킹했다. 8WFJ에서는 원래 리간드 RMSD 1.52 Å, 실측 대조군 4개의 강·약 AUROC 0.50. 기준 미달로 F-1의 예정된 후보 도킹을 시작하지 않고 종료했다. 이후 다른 질문으로 탐색을 확대했다.",
+                     "같은 대조군 4개를 AutoDock Vina로도 도킹했다. Vina의 AUROC도 0.50, 짝지은 강·약 비교 1/2이고 두 엔진 점수의 순위상관은 1.00이다. 기준 리간드 자세는 Vina 1.45 Å, GNINA 1.52 Å로 둘 다 2 Å 기준을 통과했다. 자세 재현은 되고 활성 판별은 안 되며, 엔진을 바꿔도 같았다."],
                     ["첫 67개는 RF 1위 예측 IC₅₀의 2배 이내, 24골격. 미선정 분자의 1.43%에만 Tc≥0.50 이웃. 미선정의 절반에 대표를 제공하도록 512개 추가해 579개. 실제 대표율 50.02%. 구조 대표와 활성 회수 구별 Lyu 등 [8]."],
                     ["579개 밖의 고정 ADMET 최종 3개, 네 선발안에서 신규 7개, RF–Chemprop 순위 엇갈림 40개. 고유합 629개. 마지막 40개의 사전 포켓 기준 통과 35/40(87.5%), 보관해둔 자세의 같은 기준 사후 대조 459/589(77.9%)."],
-                    ["별도 동일 실험 183쌍에서 엇갈린 76쌍, RF 40·Chemprop 36. CHEMBL4575765와 CHEMBL4545680의 GlyT1 흡수 실측값 미확인. 두 후보의 사람 GlyT1 및 GlyT2 흡수 IC₅₀는 후속 측정."]]
+                    ["CHEMBL4545680은 Chemprop으로 정렬했을 때의 고정 ADMET 1위다. RF로 정렬한 패널에는 들어오지 않는다.",
+                     "별도 동일 실험 183쌍에서 엇갈린 76쌍, RF 40·Chemprop 36. CHEMBL4575765와 CHEMBL4545680의 GlyT1 흡수 실측값 미확인. 두 후보의 사람 GlyT1 및 GlyT2 흡수 IC₅₀는 후속 측정."]]
             elif idx == 8:
                 archive = validation["새_독립_검증"]
                 notes = [
                     [f"그림 8은 기존 알려진 활성의 거리층별 회수. 새 표 4 보관 자료 {archive['included_parents']}개는 원래 모델에서 보류됐고 별도 확장 학습에 쓰였다. 전체 0.30 양쪽 RF MAE 0.59→0.71 pIC₅₀. 양쪽 표본이 있는 두 실험을 각각 보면 RF 오차 0.85→0.70(10·26개), 0.55→0.39(106·2개)로 방향이 반대다. 합산값으로 0.30을 정당화하기 어렵다."],
-                    ["두 모델 모두 실제 시험 오차를 따라온 라벨 치환 0/500(p=0.002), 학습 확대 시 시험 오차 감소. RF 빈 지문 6.798이 활성 하한 6.5 초과. 비토퍼틴 RF 상위 0.078%지만 DILI 점수 0.963. 90% 예측구간 16개 모두 6.5 포함."]]
+                    ["두 모델 모두 실제 시험 오차를 따라온 라벨 치환 0/500(p=0.002), 학습 확대 시 시험 오차 감소. RF 빈 지문 예측 6.798이 활성 하한 6.5를 넘는다 — 구조 특징이 하나도 켜지지 않아도 기본 예측이 문턱 위이므로 6.5만으로는 활성을 장담할 수 없다. 비토퍼틴 RF 상위 0.078%지만 DILI 점수 0.963.",
+                    "90% 예측구간 16개는 후보 4개(고정 ADMET 세 후보와 Chemprop 정렬 1위 CHEMBL4545680) × 구간 방법 2종(분자 절대·골격 절대) × 모델 2종(RF·Chemprop)이며 16개 모두 활성 하한 6.5를 포함했다. 어느 조합에서도 활성 여부를 가릴 수 없다."]]
                 if patent := validation.get("별도_신규특허_검증"):
                     notes.insert(1, [f"Albany 특허 문서에서 중복 제외 후 {patent['included_parents']}개. 분포는 표 4, 모두 0.40 이상. 앞선 개발 논문 두 편과 일부 연구진이 겹친다. 0.30의 양쪽 오차나 독립 연구기관 성능 검증에는 사용할 수 없다."])
                 if "공개_용해도_실측_대조" in validation:
@@ -852,7 +929,9 @@ def review_sections(folder, provider, key_env):
                 rule["paragraph_notes"] = [
                     ["EPP 후보의 목표 조직은 말초 적혈구 계열. 뇌혈관장벽 통과 예측 점수는 비토퍼틴 0.801, 최종 세 후보 0.899~0.976. 일반 피부 감작 예측은 후보 0.387~0.616, 비토퍼틴 0.095. EPP 광과민성 직접 측정은 미수행."],
                     ["그림 10의 ChEMBL 헴 경로 7개 효소×최종 후보 3개 = 21건 모두 E(근거 부족). FECH 기능 저하는 PPIX 축적 위험. 상류 효소 억제도 헴 생성을 저해할 수 있음."],
-                    ["별도 FECH 단독(PubChem+ChEMBL), 25,407개 분모 B 1·C 31·D 3·E 25,372. C는 시험 비활성, E는 자료 부족. 최종 3개 FECH E는 안전성 미확인. 후보별 FECH 활성·적혈구 PPIX와 헴 측정을 제안."]]
+                    ["동결한 등급 정의: A는 기능적 억제 IC₅₀ 또는 Ki의 양성값, B는 단일 농도 1차 양성, C는 비활성 명시, D는 Tanimoto 0.70 이상 유사체에 A 또는 B, E는 근거 부족. A와 B는 합치지 않는다.",
+                     "별도 FECH 단독(PubChem+ChEMBL), 25,407개 분모 B 1·C 31·D 3·E 25,372. C는 시험 비활성, E는 자료 부족. 최종 3개 FECH E는 안전성 미확인. 후보별 FECH 활성·적혈구 PPIX와 헴 측정을 제안."],
+                    ["공개 학습 자료 305개와 학습 화학과의 거리 때문에 예측만으로 고활성을 보장할 수는 없다. 그래도 학습 유사도 하한 0.30, 고정 ADMET 다섯 조건, 비토퍼틴 비유사와 다른 골격, RAscore 0.999 이상(SCScore 3.87~4.46은 통과군 중·상위권)을 동시에 만족한 분자가 세 개이며, 이들을 1차 가설 검증 패널로 제안한다. 고정·중앙값 두 ADMET 기준 상위 3개의 교집합에 남은 분자는 CHEMBL4575765 하나이므로 최우선 측정 대상으로 적는다. 첫 측정은 CHEMBL4575765의 사람 GlyT1·GlyT2 흡수 IC₅₀다."]]
         section = draft["sections"][idx-1]
         area = folder / "sections" / f"{idx:02d}"
         layout_prompt = rule.get("print_layout")
@@ -897,7 +976,9 @@ def review_sections(folder, provider, key_env):
         }
         if idx == 1:
             guide += ' 첫 절은 title을 포함한 JSON {"title":"전체 논문 제목","heading":"1. 첫 절 제목","paragraphs":[],"captions":[]}으로 출력한다. glycine과 heme은 첫 언급에 영문을 괄호 안에 쓴다.'
-            material["첫_문단"] = ("첫 문장을 고유명사 CHEMBL4575765로 시작한다. 첫 문단에는 두 수송체의 후속 측정과 RF 순위만 담는다. "
+            material["첫_문단"] = ("첫 문장은 EPP(적혈구생성 프로토포르피린증)에서 사람 글리신 수송체 1(GlyT1)을 억제할 첫 실험 후보로 "
+                                 "CHEMBL4575765를 제시하는 데까지만 쓰고, 이유와 첫 검증 질문은 다음 문장에 나눈다. 질환과 표적의 짧은 풀이, 두 수송체의 후속 측정, "
+                                 "RF 순위를 첫 문단에 담고 FECH는 넣지 않는다. "
                                  "고정 기준 2위, 중앙값 기준 1위, 두 상위 세 목록에 공동 포함된 유일한 분자. "
                                  "표 1에는 GlyT1 야생형과 FECH 변이의 구조 정보만 있다. 두 단백질을 비교하는 마지막 문단에서 표 1을 인용한다. "
                                  "각 문헌 [1] [2] [3]은 관련 문장 말미에 표기. title은 ChEMBL과 GlyT1 억제 후보 선별을 담은 짧은 전체 제목.")

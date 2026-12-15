@@ -1,0 +1,31 @@
+track,stage_key,stage_label,count,step_retention_rate,cumulative_rate_from_raw
+track1_bitopertin,0_raw_draws,Raw Mol2Mol draws,2048,1.0,1.0
+track1_bitopertin,1a_rdkit_valid,RDKit valid SMILES,2027,0.989746,0.989746
+track1_bitopertin,1b_standardized,Standardized parent SMILES,2027,1.0,0.989746
+track1_bitopertin,1c_unique_connectivity,Unique connectivity within track,1244,0.613715,0.607422
+track1_bitopertin,1_novel_dedup,"Step 1: Valid, standardized, seed & ChEMBL37 deduplicated",1233,0.991158,0.602051
+track1_bitopertin,2_distance,"Step 2: Distance (T1 0.45<=tc_seed<=0.75 / T2,T3 0.50<=tc_seed<=0.80 & tc_train>=0.30)",876,0.710462,0.427734
+track1_bitopertin,3_physchem,"Step 3: Physchem (MW<=550, -1<=logP<=5, ESOL>=-5, 90<=TPSA<=135)",29,0.033105,0.01416
+track1_bitopertin,4_synthesis,"Step 4: Synthesis (RAscore>=0.80, SCScore<=3.90)",3,0.103448,0.001465
+track1_bitopertin,5_admet,Step 5: ADMET (BBB_Martins<0.50 + fixed ADMET 5 gates),0,0.0,0.0
+track1_bitopertin,6_activity_selectivity,"Step 6: Activity & Selectivity (RF pIC50>=max(7.50,seed_rf-0.50), RF delta>=0.50)",0,0.0,0.0
+track2_mpo,0_raw_draws,Raw Mol2Mol draws,2048,1.0,1.0
+track2_mpo,1a_rdkit_valid,RDKit valid SMILES,1950,0.952148,0.952148
+track2_mpo,1b_standardized,Standardized parent SMILES,1950,1.0,0.952148
+track2_mpo,1c_unique_connectivity,Unique connectivity within track,1141,0.585128,0.557129
+track2_mpo,1_novel_dedup,"Step 1: Valid, standardized, seed & ChEMBL37 deduplicated",1139,0.998247,0.556152
+track2_mpo,2_distance,"Step 2: Distance (T1 0.45<=tc_seed<=0.75 / T2,T3 0.50<=tc_seed<=0.80 & tc_train>=0.30)",378,0.33187,0.18457
+track2_mpo,3_physchem,"Step 3: Physchem (MW<=550, -1<=logP<=5, ESOL>=-5, 90<=TPSA<=135)",4,0.010582,0.001953
+track2_mpo,4_synthesis,"Step 4: Synthesis (RAscore>=0.80, SCScore<=3.90)",0,0.0,0.0
+track2_mpo,5_admet,Step 5: ADMET (BBB_Martins<0.50 + fixed ADMET 5 gates),0,0.0,0.0
+track2_mpo,6_activity_selectivity,"Step 6: Activity & Selectivity (RF pIC50>=max(7.50,seed_rf-0.50), RF delta>=0.50)",0,0.0,0.0
+track3_clean_seed,0_raw_draws,Raw Mol2Mol draws,2048,1.0,1.0
+track3_clean_seed,1a_rdkit_valid,RDKit valid SMILES,1986,0.969727,0.969727
+track3_clean_seed,1b_standardized,Standardized parent SMILES,1986,1.0,0.969727
+track3_clean_seed,1c_unique_connectivity,Unique connectivity within track,872,0.439074,0.425781
+track3_clean_seed,1_novel_dedup,"Step 1: Valid, standardized, seed & ChEMBL37 deduplicated",869,0.99656,0.424316
+track3_clean_seed,2_distance,"Step 2: Distance (T1 0.45<=tc_seed<=0.75 / T2,T3 0.50<=tc_seed<=0.80 & tc_train>=0.30)",215,0.247411,0.10498
+track3_clean_seed,3_physchem,"Step 3: Physchem (MW<=550, -1<=logP<=5, ESOL>=-5, 90<=TPSA<=135)",11,0.051163,0.005371
+track3_clean_seed,4_synthesis,"Step 4: Synthesis (RAscore>=0.80, SCScore<=3.90)",0,0.0,0.0
+track3_clean_seed,5_admet,Step 5: ADMET (BBB_Martins<0.50 + fixed ADMET 5 gates),0,0.0,0.0
+track3_clean_seed,6_activity_selectivity,"Step 6: Activity & Selectivity (RF pIC50>=max(7.50,seed_rf-0.50), RF delta>=0.50)",0,0.0,0.0

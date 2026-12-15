@@ -78,6 +78,11 @@ ASSETS = (
     ("adr_profile/endpoint_comparison.csv", "표/09_항목별_비토퍼틴_대조.csv"),
     ("heme_pathway/heme_pathway.pdf", "그림/09c_헴_경로_오프타깃.pdf"),
     ("heme_pathway/heme_pathway.png", "그림/09c_헴_경로_오프타깃.png"),
+    ("lead_optimization/lead_optimization.pdf", "그림/10_말초제한_목적설계.pdf"),
+    ("lead_optimization/lead_optimization.png", "그림/10_말초제한_목적설계.png"),
+    ("lead_optimization/funnel_ab.csv", "표/10_트랙별_단계_생존.csv"),
+    ("lead_optimization/pareto_front.csv", "표/10_완화풀_파레토.csv"),
+    ("lead_optimization/docking_8wfj_check.csv", "표/10_8WFJ_포켓_기하.csv"),
 )
 
 PRINT_ASSET = None  # 그림이 전폭 한 단으로 들어가므로 2단 인쇄본을 만들지 않는다

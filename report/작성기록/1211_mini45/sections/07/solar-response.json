@@ -1,0 +1,24 @@
+{
+  "id": "0ef63cc7-9b04-4bc5-97cf-d4b2a0367596",
+  "created": 1796918455,
+  "model": "solar-mini-4-5-261203",
+  "usage": {
+    "prompt_tokens": 7746,
+    "completion_tokens": 545,
+    "total_tokens": 8291,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\"heading\":\"7. 도킹: 자세 재현과 활성 판별의 분리\",\"paragraphs\":[\"9J8D에서는 실측 강·약 대조군 6개와 별도의 예비 후보 5개를 도킹했다. 8WFJ에서는 원래 리간드 RMSD가 1.52 Å이고 실측 대조군 4개의 강·약 AUROC가 0.50이었다. 기준 미달로 F-1의 예정된 후보 도킹을 시작하지 않고 종료했으며, 이후 다른 질문으로 탐색을 확대했다(표 3).\",\"같은 대조군 4개를 AutoDock Vina로도 도킹했다. Vina의 AUROC도 0.50, 짝지은 강·약 비교는 1/2이고 두 엔진 점수의 순위상관은 1.00이다. 기준 리간드 자세는 Vina 1.45 Å, GNINA 1.52 Å로 둘 다 2 Å 기준을 통과했다. 자세 재현은 되고 활성 판별은 안 되며, 엔진을 바꿔도 같았다(표 3).\",\"첫 67개는 RF 1위 예측 IC₅₀의 2배 이내이면서 24골격이었다. 미선정 분자의 1.43%에만 Tc≥0.50 이웃이 있었고, 미선정의 절반에 대표를 제공하도록 512개를 추가해 579개가 되었으며 실제 대표율은 50.02%였다. 구조 대표와 활성 회수를 구별한 Lyu 등 [8]의 논의를 따랐다(표 3).\",\"579개 밖의 고정 ADMET 최종 3개, 네 선발안에서 신규 7개, RF–Chemprop 순위가 엇갈린 40개를 더해 고유합 629개였다. 마지막 40개의 사전 포켓 기준 통과는 35/40(87.5%)이고, 보관해둔 자세의 같은 기준 사후 대조는 459/589(77.9%)였다. CHEMBL4545680은 Chemprop으로 정렬했을 때의 고정 ADMET 1위이지만 RF로 정렬한 패널에는 들어오지 않는다. 별도 동일 실험 183쌍에서 엇갈린 76쌍은 RF 40·Chemprop 36이었고, CHEMBL4575765와 CHEMBL4545680의 GlyT1 흡수 실측값은 확인되지 않았다. 두 후보의 사람 GlyT1 및 GlyT2 흡수 IC₅₀는 후속 측정으로 확인할 예정이다(표 3).\"],\"captions\":[\"표 3. 두 GlyT1 구조의 기준 자세 오차와 강약 대조군 판별력, 각 검증 단계의 후보 도킹 수\"]}",
+  "request_sha256": "6f83f874304750ae51beef538590b98aa39e2b586d6cddf851e03c0c0ccfe5a1"
+}

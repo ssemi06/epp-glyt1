@@ -9,5 +9,5 @@ ChemBERTa-2,사전학습 SMILES Transformer로 활성 예측 비교,"원래 골�
 AttentiveFP,그래프 attention 모델로 활성 예측 비교,"원래 골격 분할 305개 학습·평가 · 통과 모분자 24,962개 적용",CPU PyTorch Geometric,18.1867363,학습 1회,,,model_comparison/b3/manifest.json,
 LightGBM,RDKit 기술자 기반 활성 예측 비교,"기술자 38개 · 원래 분할과 통과 모분자 24,962개, 특허 49개 적용",CPU 그래디언트 부스팅,109.219,모델 적합 1회,,,model_comparison/b6/model_manifest.json|model_comparison/b6/evaluation_manifest.json,
 SCScore · RAscore,합성 접근성 평가,"ChEMBL·생성물·외부 라이브러리 25,685행 · 고유 구조 25,637개",CPU · RDKit 2026.03.6,67.82,두 신경망과 SAscore 일괄 채점,,,synthetic_accessibility/score_manifest.json,
-Chemprop 다중작업 (GlyT1+GlyT2),두 표적 동시 학습으로 선택성 예측,"학습 그래프 253개 (GlyT1 213 · GlyT2 40) · 통과 모분자 24,962개 적용",CPU D-MPNN,,경과시간 미기록,,,glyt2_selectivity/multitask_summary.json,
-GlyT2 단일작업 (RandomForest),두 번째 표적의 억제 예측,"사람 GlyT2 흡수 IC50 구조로 학습 · 통과 모분자 24,962개 적용",CPU · torch 스레드 2개,,경과시간 미기록,,,glyt2_selectivity/single_summary.json,
+Chemprop 다중작업 (GlyT1+GlyT2),두 표적 동시 학습으로 선택성 예측,"학습 그래프 253개 (GlyT1 213 · GlyT2 40) · 통과 모분자 24,962개 적용",CPU D-MPNN,16.603,학습·보류 비교·전수 적용의 실측 경과시간 합,,,glyt2_selectivity/multitask_summary.json,
+GlyT2 단일작업 (RandomForest),두 번째 표적의 억제 예측,"사람 GlyT2 흡수 IC50 구조로 학습 · 통과 모분자 24,962개 적용",CPU · torch 스레드 2개,67.969,학습과 전수 적용의 실측 경과시간 합,,,glyt2_selectivity/single_summary.json,

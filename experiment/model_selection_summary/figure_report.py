@@ -89,10 +89,13 @@ def draw_resources():
     extra_models = ("ChemBERTa-2", "AttentiveFP", "LightGBM")
     train_times = " / ".join(f"{float(data[key]['elapsed_s']):.0f}" for key in extra_models)
     gnina_minutes, gnina_seconds = divmod(round(float(data["GNINA"]["elapsed_s"])), 60)
+    selectivity_seconds = sum(float(data[key]["elapsed_s"]) for key
+                              in ("GlyT2 단일작업 (RandomForest)", "Chemprop 다중작업 (GlyT1+GlyT2)"))
     rows = [
         ("전수 활성", "RF · Chemprop", rf["scope_ko"], f"{estimates}시간", "전수 CPU 추정"),
         ("활성 대조", " · ".join(extra_models), qualified, f"{train_times}초", "각 모델 학습 1회"),
-        ("선택성", "GlyT2 단일 RF · GlyT1/2 다중 Chemprop", qualified, "시간 미기록", ""),
+        ("선택성", "GlyT2 단일 RF · GlyT1/2 다중 Chemprop", qualified,
+         f"{selectivity_seconds:.0f}초", "두 모델 학습·적용 경과"),
         ("약물성·독성", "ADMET-AI", data["ADMET-AI"]["scope_ko"], seconds("ADMET-AI"), "일괄 예측"),
         ("구조 생성", "REINVENT4 Mol2Mol", data["REINVENT4"]["scope_ko"], seconds("REINVENT4"), "분자 생성"),
         ("합성 접근성", "SCScore · RAscore", data["SCScore · RAscore"]["scope_ko"].split(" · ")[-1],

@@ -1,0 +1,24 @@
+{
+  "id": "af1c5693-4051-4779-91d0-bc79dae98522",
+  "created": 1796921258,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 987,
+    "completion_tokens": 442,
+    "total_tokens": 1429,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"title\": \"ChEMBL 기반 사람 GlyT1 억제 후보 선별과 EPP 표적 타당성\",\n  \"heading\": \"1. 질환·표적: FECH 결핍형 EPP와 사람 GlyT1\",\n  \"paragraphs\": [\n    \"적혈구생성 프로토포르피린증(EPP, erythropoietic protoporphyria)에서 적혈구 전구세포의 글리신(glycine) 공급을 줄이기 위해 사람 글리신 수송체 1(GlyT1)을 억제할 첫 실험 후보로 CHEMBL4575765를 제시한다. EPP는 페로킬라테이스(FECH) 결핍으로 적혈구계에 프로토포르피린 IX(PPIX)가 축적되는 질환이며, 글리신은 헴(heme) 합성에 쓰이는 아미노산이고 사람 GlyT1은 적혈구 전구세포에 글리신을 공급한다. CHEMBL4575765는 고정 ADMET 기준 2위, 중앙값 기준 1위로 두 상위 3개 목록에 공통인 유일한 분자이며, 랜덤 포레스트(RF) 선별에서 이 순위를 얻었다. 첫 검증 질문은 CHEMBL4575765가 사람 GlyT1과 GlyT2의 글리신 흡수 IC₅₀를 같은 조건에서 비교할 때 GlyT1 선택성을 보이는지로 잡는다.\",\n    \"비토퍼틴(bitopertin) 투여 후 환자 유래 세포의 PPIX 감소 [1]와 AURORA 무작위시험에서 위약 대비 전혈 유리 PPIX 감소 [2]는 GlyT1 억제가 EPP의 PPIX 부담을 낮출 가능성을 뒷받침하지만, CHEMBL4575765의 효과는 아직 실측 전이다. 표 1에는 사람 GlyT1 야생형과 FECH E343K 변이의 구조 및 결합 물질 정보만 정리되어 있어, 두 단백질의 구조적 비교는 이 표 1을 근거로 한다. 환자세포의 FECH 스플라이싱 교정 [3]과 저분자 효소 활성 회복은 서로 다른 접근이며, GlyT1 억제와는 별개의 전략이다.\"\n  ],\n  \"captions\": [\n    \"표 1. 사람 GlyT1 야생형과 FECH E343K 변이의 구조 및 결합 물질\"\n  ]\n}",
+  "request_sha256": "57d2b7487c37a969831cb3db53157db37b524a4449e0795b09769b60018ef449"
+}

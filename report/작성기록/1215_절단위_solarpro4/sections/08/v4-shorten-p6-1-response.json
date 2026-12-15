@@ -1,0 +1,27 @@
+{
+ "id": "d1acf70c-63a9-4087-b7ac-7a46deb1211e",
+ "created": 1797318522,
+ "model": "solar-pro4-260806",
+ "usage": {
+  "prompt_tokens": 10918,
+  "completion_tokens": 336,
+  "total_tokens": 11254,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "provider": "Upstage",
+ "api_endpoint": "https://api.upstage.ai/v1/chat/completions",
+ "finish_reason": "stop",
+ "elapsed_seconds": 5.236,
+ "temperature": 0.1,
+ "content": "{\n  \"paragraph\": \"학습 213개의 pIC₅₀만 서로 섞어 같은 설정으로 500번 다시 학습한 결과, 시험 MAE 0.981과 순위 상관 0.881은 500개 중 하나도 따라오지 못했다(p = 0.002). 검증 MAE는 42개(p = 0.086), 회수 패널 AUROC 0.588은 133개(p = 0.267)가 따라왔고 섞은 모델이 AUROC 0.847까지 올라간다. 상위 1% 농축(EF 27.1배)만 2개(p = 0.006)로 살아남는데, 그 상위 적중 19개 중 18개가 학습과 가까운 골격 시험 출신이다. 같은 치환 500개를 Chemprop에도 돌렸고, 구조를 읽는다는 결론은 재현되지만 선별 주장은 재현되지 않는다. Chemprop의 시험 MAE 1.063도 500개 중 0개(p = 0.002)인 반면, 같은 패널 상위 1%에서 Chemprop은 활성 1개(EF 1.43, p = 0.090)를 건지고 AUROC는 0.413이다. 시험 46개에서 중원자수 한 변수만 쓴 선형회귀가 순위 상관 0.776을 내므로, RF의 0.881은 그 위로 0.104이고 Chemprop의 0.730은 그 아래다(그림 9).\"\n}",
+ "request_sha256": "44be4265d825e0066202c9625295dadd82c78357215d560ce9d95ce0069062e5"
+}

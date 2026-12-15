@@ -1,0 +1,24 @@
+{
+  "id": "18f52927-66ac-4eea-9a09-c88546a66657",
+  "created": 1796921495,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 993,
+    "completion_tokens": 587,
+    "total_tokens": 1580,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"heading\": \"4. 구조 다양성 탐색과 외부 라이브러리\",\n  \"paragraphs\": [\n    \"단일 출발 분자 CHEMBL1314552를 기준으로 REINVENT4 Mol2Mol 생성을 2,048회 수행했고, 선별을 통과한 모분자는 482개, 고유 골격은 231개였다. 이 231개 중 ChEMBL 37에 미등재된 골격은 217개이며, 이 수치는 ChEMBL 37과 대조한 결과일 뿐 전 문헌의 화학적 신규성이나 GlyT1 억제 활성은 아직 검증되지 않았다. 그림 4는 DrugBank 승인약, COCONUT, Enamine, ZINC20을 외부 표본으로 삼아 통과한 고유 골격 202개 중 ChEMBL과 원래 단일 출발점 생성물 양쪽에 없던 골격이 102개임을 보여준다. 서로 다른 표본 크기를 모분자 1,000개로 맞춘 기대 골격 수도 함께 비교했다.\",\n    \"표 2는 추가 실험으로 네 출발점 각 256회를 돌린 결과를 담는다. 중복을 제거한 통과 골격은 99개, ChEMBL에 없는 골격은 81개, 그중 원 단일 출발점 전체 생성물에도 없는 골격은 42개였다. 새로 더한 골격은 CHEMBL4931612에서 13개, CHEMBL4575765에서 29개였다. 넓힌 골격은 2차 확장 풀로 확보했고, 1차 실측 패널은 전수 ADMET 41개 항목을 같은 조건으로 계산한 ChEMBL 통과군 24,962개에서 뽑았다. 생성·외부 구조에는 사람 GlyT1 실측이 없고, 합성 접근성 두 조건에서 생성물 482개 중 15개(3.1%)만 남으며, 외부·생성 구조의 구매·확보 경로는 이번 과제에서 확인하지 않았기 때문이다. 사후 신규 목록 상위는 GEN001336(RF 예측 8.434, RAscore 0.896)과 GEN000014(RF 8.411, RAscore 0.9998)이며, 생성 통과 482개 중 시드보다 RF 예측이 높은 것은 46개였다. 외부 신규 선도 102개의 상위는 COCONUT CNP0524307(RF 7.511)이고, 모두 예측값이며 활성 실측이 아니다.\"\n  ],\n  \"captions\": [\n    \"그림 4. 네 외부 표본의 통과·추가 골격과 선별 전 모분자 1,000개당 기대 골격\",\n    \"표 2. 같은 횟수로 생성한 네 출발점의 통과 골격과 두 비교군에서의 신규성\"\n  ]\n}",
+  "request_sha256": "480511976c6b4b5b4a60ab03556008ad038b56413ee38f269d7b8b1f789f0770"
+}

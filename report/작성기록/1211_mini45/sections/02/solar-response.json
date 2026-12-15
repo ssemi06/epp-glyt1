@@ -1,0 +1,24 @@
+{
+  "id": "17fe6a2e-fbb1-4889-97a5-bba59ec32be9",
+  "created": 1796918453,
+  "model": "solar-mini-4-5-261203",
+  "usage": {
+    "prompt_tokens": 1485,
+    "completion_tokens": 655,
+    "total_tokens": 2140,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\"heading\": \"2. 모델 검증과 자원\", \"paragraphs\": [\"검증 46분자와 17골격에서 Chemprop과 RF의 MAE 차이는 +0.005에 그쳤고, 95% 짝지은 골격 재표집 구간은 −0.068~+0.141이어서 우열을 가릴 수 없었다(그림 1). 그래서 검증 MAE가 작은 RF(0.781)를 Chemprop(0.786)보다 먼저 택했다. 시험에서는 RF 0.981, Chemprop 1.063이었고, 시험 문헌 9편은 모두 학습 자료에 있었다. 개발 259분자에서 15편을 한 편씩 보류한 전체 MAE는 학습 중앙값 기준선 0.907, RF 0.932, Chemprop 1.009였다.\", \"같은 골격 분할에서 LightGBM은 검증 MAE 0.676으로 가장 낮았지만 시험에서는 RF보다 0.18 나빴다. 대조 세 종은 전수에 쓰지 않고 통과 모분자 24,962개와 외부 특허 49개에만 적용한 사후 비교이며, 순위 규칙은 자료를 보기 전에 RF·Chemprop의 검증 MAE로 동결해 바꾸지 않았다. 최종 세 후보의 24,962개 안 순위는 RF 109~114위, ChemBERTa-2 130~14,935위, LightGBM 893~3,486위, AttentiveFP 4,190~22,672위, Chemprop 701~19,634위여서 상위 목록은 모델을 바꾸면 남지 않는다.\", \"합성 접근성 채점 25,685행에서 RAscore ≥ 0.5는 24,962개 중 24,351개(97.6%)가 통과했고, 최종 세 후보는 RAscore 0.999 이상, SCScore 4.46·4.07·3.87로 통과군 75백분위 3.90을 두 후보가 넘었다. 생성물 482개는 같은 두 조건에서 15개만 남았다. 도킹 엔진 비교에서는 대조군 4개에서 Vina와 GNINA의 AUROC가 모두 0.50, 짝 비교가 둘 다 1/2, 두 엔진 점수의 순위상관이 1.00이었다.\", \"계산 자원은 12개 항목의 적용 규모와 제약을 그림 2에 정리했고, RF와 Chemprop은 전수 예측을 마쳤으나 전수 CPU 시간은 표본으로 추정했다. 동일 2,048개 표본의 RF 단일·2프로세스 실측과 GNINA 기본 앙상블의 메모리 부족 3건에 따른 단일 CNN 선택을 두 문장으로 결산한다.\"], \"captions\": [\"그림 1. 검증·시험·문헌 보류에서 모델별 GlyT1 활성 예측 오차와 검증 MAE 차이의 구간\", \"그림 2. 12개 계산 항목의 적용 범위, CPU 시간의 추정과 실측, 자원 제약에 따른 선택\"]}",
+  "request_sha256": "74a521d6af76b9ed0e30ecaff39a6d140e21e852a29130f76b3080f03ff4ea29"
+}

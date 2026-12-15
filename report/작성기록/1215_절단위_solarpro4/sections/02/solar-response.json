@@ -1,0 +1,26 @@
+{
+ "id": "65185b2b-48b6-4c3a-b445-8a56e608164c",
+ "created": 1797316771,
+ "model": "solar-pro4-260806",
+ "usage": {
+  "prompt_tokens": 12627,
+  "completion_tokens": 1003,
+  "total_tokens": 13630,
+  "prompt_tokens_details": {
+   "cached_tokens": 0,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "provider": "Upstage",
+ "api_endpoint": "https://api.upstage.ai/v1/chat/completions",
+ "finish_reason": "stop",
+ "elapsed_seconds": 25.642,
+ "content": "{\n \"heading\": \"2. 어떤 모델이 어떤 결정을 했는가?\",\n \"paragraphs\": [\n    \"사람 글리신 수송체 1(GlyT1) 억제 활성을 예측하기 위해 두 모델을 비교했다. 활성은 사람 GlyT1 글리신 흡수 억제 pIC₅₀(−log₁₀[IC₅₀/M])로, 305개 구조를 Murcko 골격 단위로 학습 213개·검증 46개·시험 46개로 나누었다. 검증 MAE는 RF 0.781, Chemprop 0.786으로 차이가 0.005에 불과했고, 골격 단위로 짝지은 재표집 95% 구간은 −0.068~+0.141이었다. 이 차이는 두 모델이 검증에서 구분되지 않는다는 뜻이며, 그림 1은 이 분할별 오차를 보여 준다.\",\n    \"검증 MAE 차이 0.005로 RF를 골랐다는 사실만 쓰면 그 차이가 의미 있다고 읽히므로, 두 실험이 독립적으로 반대를 가리킨다는 점을 함께 적는다. 라벨을 섞은 모델 500개 중 42개가 검증 MAE 0.781을 따라왔고(p = 0.086), 귀무 산포는 0.703~1.111이었다. 학습 자료를 5배(43 → 213) 늘려도 검증 MAE는 0.842 → 0.781로 0.061밖에 움직이지 않았고, 학습 43개 모델의 0.842는 중앙값 기준선 0.840과 사실상 같았다. 따라서 검증 분할에서는 두 모델을 가릴 수 없었고, RF를 쓴 것은 사전에 확정한 규칙(동점이면 RF)을 따른 결과다.\",\n    \"시험 집합에서는 RF가 Chemprop보다 나았으나(MAE 0.981 대 1.063) 시험은 선정 이후에 한 번만 읽었다. 라벨을 섞은 500개 중 시험 MAE 0.981이나 순위 상관 0.881을 따라온 것은 하나도 없었고(p = 0.002, 가능한 최솟값), 섞은 모델의 순위 상관 최댓값은 0.754로 분포가 겹치지 않았다. 같은 검정을 Chemprop에도 그대로 돌렸고, 치환 500개는 시드까지 같아 RF가 쓴 것과 동일하며, Chemprop의 시험 MAE 1.063도 0/500(p = 0.002)이었다. 두 모델이 구조를 읽는다는 것은 둘 다 통과한 사실이다.\",\n    \"두 모델을 평균하지 않은 이유는 시험 분할을 읽기 전에 순위 규칙을 사전 확정했고, 사후에 저장된 예측만으로 단순 평균을 재집계해 보니 바꿀 이유도 없었기 때문이다. 시험 46개에서 단순 평균의 MAE는 1.021(RF 0.981 · Chemprop 1.063), 순위 상관은 0.826(RF 0.881)으로 두 지표 모두 RF보다 나빴고, 외부 특허 49개 분류에서는 특이도 0.00(민감도 0.935)으로 Chemprop의 특이도 1.00을 잃었다. 평균이 RF의 관대한 판정을 그대로 물려받았기 때문이다. 검증 MAE만 0.778로 RF의 0.781보다 0.003 낮았지만, 이 폭은 라벨을 섞은 500개의 귀무 산포 안이라 아무것도 뜻하지 않는다. 새로 학습한 모델은 없고 후보 순위도 다시 계산하지 않았다. 그림 2는 이 절에서 결산한 계산 자원과 적용 범위를 보여 준다.\"\n  ],\n \"exhibits\": [\n  {\n   \"figure\": {\n    \"path\": \"experiment/model_selection_summary/model_selection.png\",\n    \"caption\": \"그림 1. 학습·검증·시험 분할의 MAE와 검증 MAE의 짝지은 재표집 95% 구간을 보여 준다. 검증 MAE 차이는 0.005이고 구간은 −0.068~+0.141이므로 두 모델은 검증에서 구분되지 않는다.\",\n    \"source\": [\n     \"experiment/model_selection_summary/performance.csv\",\n     \"experiment/model_comparison/paired_mae.csv\"\n    ]\n   }\n  },\n  {\n   \"figure\": {\n    \"path\": \"experiment/model_selection_summary/model_resources.png\",\n    \"caption\": \"그림 2. RF·Chemprop 전수 적용, 물성 통과군과 기준물질의 ADMET-AI, 소규모 대조군의 GNINA, 추가 구조 생성의 REINVENT4 등 계산 항목별 적용 범위와 자원을 보여 준다. 그림 2에 이름을 올린 계산은 이 절에서 모두 결산한다.\",\n    \"source\": [\n     \"experiment/model_selection_summary/execution.csv\",\n     \"experiment/model_selection_summary/unused.csv\"\n    ]\n   }\n  }\n ],\n \"tables\": []\n}",
+ "request_sha256": "6f38ebddfb8e9f8f3a39ec8e482d17712dac187de698fa3d32622c13b4c818a5"
+}

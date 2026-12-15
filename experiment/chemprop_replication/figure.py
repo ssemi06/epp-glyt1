@@ -39,7 +39,8 @@ def strip(axes, y, values, color, width=0.30):
     axes.plot([np.median(values)], [y], marker="|", markersize=9, color=color, alpha=0.75)
 
 
-def null_panel(axes, title, metric, rf_null, cp_null, rf_cmp, cp_cmp, limits, pstat_x=None):
+def null_panel(axes, title, metric, rf_null, cp_null, rf_cmp, cp_cmp, limits, pstat_x=None, value_sides=None):
+    # value_sides pushes an observed label away from a baseline that runs between the two models.
     rows = {"RandomForest": (1.0, rf_null[metric].to_numpy(float), rf_cmp),
             "Chemprop": (0.0, cp_null[metric].to_numpy(float), cp_cmp)}
     for key, (y, values, cmp) in rows.items():
@@ -47,8 +48,11 @@ def null_panel(axes, title, metric, rf_null, cp_null, rf_cmp, cp_cmp, limits, ps
         strip(axes, y, values, color)
         axes.plot([cmp["observed"]], [y], marker="D", markersize=5.6, color=color,
                   markeredgecolor="white", markeredgewidth=0.9, zorder=5)
-        axes.annotate(f"{cmp['observed']:.3f}", (cmp["observed"], y + 0.33),
-                      ha="center", fontsize=8.0, color=color, weight="bold")
+        side = (value_sides or {}).get(key, "center")
+        shift = {"left": 5.0, "right": -5.0}.get(side, 0.0)
+        axes.annotate(f"{cmp['observed']:.3f}", (cmp["observed"], y + 0.33), ha=side,
+                      xytext=(shift, 0), textcoords="offset points",
+                      fontsize=8.0, color=color, weight="bold")
         stat = (f"{int(cmp['replicates_at_least_as_extreme'])}/500 · "
                 f"p = {cmp['p_value']:.3f}")
         if pstat_x is None:
@@ -102,7 +106,8 @@ def main():
 
     null_panel(bottom, "② 시험 순위상관 — 같은 500개의 치환", "test_spearman",
                rf_null, cp_null, rf_cmp.loc["test_spearman"], cp_cmp.loc["test_spearman"],
-               (-0.95, 1.22), pstat_x=-0.92)
+               (-0.95, 1.22), pstat_x=-0.92,
+               value_sides={"RandomForest": "left", "Chemprop": "right"})
     bottom.axvline(size_rho, color=INK, linestyle="--", linewidth=1.1)
     bottom.annotate(f"중원자수만 세면 {size_rho:.3f}", (size_rho, 1.60), ha="right",
                     fontsize=7.4, color=INK, weight="bold", xytext=(-4, 0),

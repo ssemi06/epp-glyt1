@@ -1,0 +1,9 @@
+{
+  "scope": "프로젝트 계산 환경(CPU)에서 각 단계의 경과시간(초). 뒤 단계는 저장된 체크포인트를 다시 읽는다.",
+  "elapsed_seconds": {
+    "train": 8.219,
+    "compare": 0.027,
+    "score": 8.357
+  },
+  "total_elapsed_seconds": 16.603
+}

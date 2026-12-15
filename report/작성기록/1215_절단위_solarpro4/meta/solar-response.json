@@ -1,0 +1,26 @@
+{
+ "id": "e1b073a1-a294-43d4-a482-5bd86910a420",
+ "created": 1797317606,
+ "model": "solar-pro4-260806",
+ "usage": {
+  "prompt_tokens": 9636,
+  "completion_tokens": 597,
+  "total_tokens": 10233,
+  "prompt_tokens_details": {
+   "cached_tokens": 7840,
+   "audio_tokens": 0
+  },
+  "completion_tokens_details": {
+   "reasoning_tokens": 0,
+   "audio_tokens": 0,
+   "accepted_prediction_tokens": 0,
+   "rejected_prediction_tokens": 0
+  }
+ },
+ "provider": "Upstage",
+ "api_endpoint": "https://api.upstage.ai/v1/chat/completions",
+ "finish_reason": "stop",
+ "elapsed_seconds": 11.202,
+ "content": "{\n  \"title\": \"적혈구생성 프로토포르피린증(EPP)에서 사람 글리신 수송체 1(GlyT1) 억제를 위한 ChEMBL 가상 스크리닝과 말초 표적 목적 지향 설계\",\n  \"references\": [\n    \"[1] Ducamp S 외. 비토퍼틴으로 적혈구계 PPIX 생성 감소(환자 유래 적혈모세포). J Clin Invest 2025. doi:10.1172/JCI181875 · PMID 40663422\",\n    \"[2] Yeung AK 외. EPP 환자 대상 비토퍼틴 무작위 위약 대조 2상 AURORA. J Am Acad Dermatol 2026. doi:10.1016/j.jaad.2025.12.024 · PMID 41390126\",\n    \"[3] Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. Adv Drug Deliv Rev 23:3-25 (1997). doi:10.1016/S0169-409X(96)00423-1\",\n    \"[4] Veber DF, Johnson SR, Cheng H-Y, Smith BR, Ward KW, Kopple KD. J Med Chem 45(12):2615-2623 (2002). doi:10.1021/jm020017n\",\n    \"[5] Martin YC, Kofron JL, Traphagen LM. J Med Chem 45(19):4350-4358 (2002). PMID 12213076\",\n    \"[6] Bemis GW, Murcko MA. J Med Chem 39(15):2887-2893 (1996). PMID 8709122\",\n    \"[7] Delaney JS. J Chem Inf Comput Sci 44(3):1000-1005 (2004). doi:10.1021/ci034243x\",\n    \"[8] Sahigara F, Ballabio D, Todeschini R, Consonni V. J Cheminform 5:27 (2013). doi:10.1186/1758-2946-5-27\",\n    \"[9] Swanson K 외. Bioinformatics 40(7):btae416 (2024). doi:10.1093/bioinformatics/btae416\"\n  ]\n}",
+ "request_sha256": "fbbc5770d45b9a0007085b9615df26cd09863e31054155ff9271f3135074cc80"
+}

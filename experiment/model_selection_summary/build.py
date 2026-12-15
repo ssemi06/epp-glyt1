@@ -130,6 +130,8 @@ def execution():
     b6_eval = record("model_comparison/b6/evaluation_manifest.json")
     sa = record("synthetic_accessibility/score_manifest.json")
     gl2, gl2_multi = record("glyt2_selectivity/single_summary.json"), record("glyt2_selectivity/multitask_summary.json")
+    gl2_time = record("glyt2_selectivity/single_runtime.json")
+    gl2_multi_time = record("glyt2_selectivity/multitask_runtime.json")
     if b2["model"] != "ChemBERTa-2" or b3["model"] != "AttentiveFP":
         raise ValueError("Auxiliary model manifests do not identify the expected architectures")
     if gl2["qualified_molecules"] != admet["qualified"]:
@@ -176,11 +178,13 @@ def execution():
         ("Chemprop 다중작업 (GlyT1+GlyT2)", "두 표적 동시 학습으로 선택성 예측",
          f"학습 그래프 {gl2_multi['training_graphs']}개 (GlyT1 {gl2_multi['glyt1_training_labels']} · "
          f"GlyT2 {gl2_multi['glyt2_training_labels']}) · {qualified_scope} 적용",
-         "CPU D-MPNN", None, "경과시간 미기록",
+         "CPU D-MPNN", gl2_multi_time["total_elapsed_seconds"],
+         "학습·보류 비교·전수 적용의 실측 경과시간 합",
          None, None, "glyt2_selectivity/multitask_summary.json"),
         (f"GlyT2 단일작업 ({gl2['selected_model']})", "두 번째 표적의 억제 예측",
          f"사람 GlyT2 흡수 IC50 구조로 학습 · {qualified_scope} 적용",
-         f"CPU · torch 스레드 {gl2['torch_threads']}개", None, "경과시간 미기록",
+         f"CPU · torch 스레드 {gl2['torch_threads']}개", gl2_time["total_elapsed_seconds"],
+         "학습과 전수 적용의 실측 경과시간 합",
          None, None, "glyt2_selectivity/single_summary.json"),
     ]
     fields = ["model", "role_ko", "scope_ko", "resource_ko", "elapsed_s", "elapsed_scope_ko",
