@@ -7,7 +7,7 @@
 | 항목 | 내용 |
 |---|---|
 | 보고서 파일 | [EPP_GlyT1_가상스크리닝_보고서.pdf](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [EPP_GlyT1_가상스크리닝_보고서.docx](report/EPP_GlyT1_가상스크리닝_보고서.docx) |
-| 문서 사양 | A4 **17쪽** · 본문 **11pt** (`맑은 고딕`) · 10개 절 · 그림 11개 · 표 4개 |
+| 문서 사양 | A4 **14쪽** · 본문 **11pt** (`맑은 고딕`) · 10개 절 · 그림 11개 · 표 4개 |
 | 작성 모델 | `solar-pro4-260806` (100% Solar Pro 4 작성) |
 | 원고 · 응답 기록 | [manuscript.json](report/manuscript.json) · [최종제출본_SolarPro4_응답기록](report/작성기록/최종제출본_SolarPro4_응답기록/) · [핵심결론_원자료대조.json](report/작성기록/핵심결론_원자료대조.json) |
 
@@ -52,14 +52,14 @@ report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 �
 
 ## 재현 및 검산 절차
 
-### 1. 보고서 근거 · 도표 자산 · 최종 원고 검산 (API 키 불필요)
+### 1. 보고서 근거 · 도표 자산 · 핵심 결론 검산 (API 키 불필요)
 
-저장소 루트에서 원자료 집계, 도표 자산 동기화, 최종 원고 감사를 검증한다.
+저장소 루트에서 원자료 집계, 도표 자산 동기화, 핵심 결론과 반례 수치를 검증한다.
 
 ```powershell
 python -X utf8 skill/epp-glyt1-report/scripts/check_evidence.py
 python -X utf8 report/collect_assets.py --check
-python -X utf8 "report/작성기록/최종제출본_SolarPro4_응답기록/최종원고_검증.py"
+python -X utf8 report/check_counterexamples.py --check report/작성기록/핵심결론_원자료대조.json
 ```
 
 ### 2. Solar Pro 4 기반 보고서 독립 재현

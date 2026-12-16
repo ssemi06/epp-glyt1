@@ -227,7 +227,8 @@ def render(input_path, output_path):
     sections = array(report["sections"], "sections")
     compact = any("exhibits" in section for section in sections)
     doc = Document()
-    extended = len(sections) == 9 and report.get("reading_layout")
+    # 10절 판도 아홉 절 판과 같은 여백·도판 한계를 쓴다.
+    extended = len(sections) >= 9 and report.get("reading_layout")
     configure(doc, compact, extended)
     # Keep the nine-section edition's diagrams, legends, and table sources together
     # at 11 pt. Historical manuscripts retain the dimensions sent to Solar.

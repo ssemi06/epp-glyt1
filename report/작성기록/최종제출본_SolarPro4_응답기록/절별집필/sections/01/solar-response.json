@@ -1,0 +1,24 @@
+{
+  "id": "233837d6-f9a5-4f2d-b158-6b05ff1be369",
+  "created": 1797392514,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 1141,
+    "completion_tokens": 398,
+    "total_tokens": 1539,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"title\": \"ChEMBL 기반 GlyT1 억제 후보 선별과 EPP 표적 근거\",\n  \"heading\": \"1. 질환과 표적: EPP에서 GlyT1을 억제하는 이유\",\n  \"paragraphs\": [\n    \"CHEMBL4575765는 적혈구생성 프로토포르피린증(EPP)에서 사람 글리신 수송체 1(GlyT1)을 억제할 첫 실험 후보로 제시된다. EPP는 적혈구계에 프로토포르피린 IX(PPIX)가 쌓이는 병이며, 글리신(glycine)은 헴(heme) 합성에 쓰이는 아미노산이다. 사람 GlyT1은 적혈구 전구세포에 글리신을 공급하므로, 이 수송체를 차단하면 적혈구계의 글리신 유입을 줄일 수 있다. 첫 검증 질문은 CHEMBL4575765가 사람 GlyT1과 GlyT2의 글리신 흡수 IC₅₀를 같은 조건에서 어떻게 달리 보이는지 비교하는 것이다. 랜덤 포레스트(RF) 선별에서 이 분자는 고정 ADMET 기준 2위, 중앙값 기준 1위로 두 상위 3개 목록에 공통인 유일한 분자였다.\",\n    \"EPP에서는 페로킬라테이스(FECH) 결핍으로 적혈구계에 PPIX가 축적된다. 비토퍼틴(bitopertin) 투여 후 환자 유래 세포의 PPIX 감소가 보고되었고 [1], AURORA 무작위시험에서도 위약 대비 전혈 유리 PPIX 감소가 확인되었다 [2]. 그러나 CHEMBL4575765의 효과는 아직 실측되지 않았다. 표 1에는 사람 GlyT1 야생형과 FECH E343K 변이의 구조 및 결합 물질 정보만 있으며, 환자세포의 FECH 스플라이싱 교정과 저분자 효소 활성 회복은 서로 다른 접근이다.\"\n  ],\n  \"captions\": [\n    \"표 1. 사람 GlyT1 야생형과 FECH E343K 변이의 구조 및 결합 물질\"\n  ]\n}",
+  "request_sha256": "516c4e716fc60feca1be15eca0d0af98c5ece3b23fbe395d27b0f046125fcbe2"
+}

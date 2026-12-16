@@ -29,10 +29,12 @@ RANK_COMPARISON = "experiment/selection_audit/whole_library_model_comparison/"
 STEM = "EPP_GlyT1_가상스크리닝_보고서"
 # Raw inputs are selected at the field/row level in evidence_for_writing.
 REFERENCES = [
-    "[1] Ducamp S 외. 비토퍼틴에 의한 적혈구계 PPIX 생성 감소. J Clin Invest (2025). https://doi.org/10.1172/JCI181875",
-    "[2] Yeung AK 외. EPP 환자의 비토퍼틴 효과를 조사한 AURORA 무작위 대조시험. J Am Acad Dermatol (2026). https://doi.org/10.1016/j.jaad.2025.12.024",
-    "[3] Oustric V 외. 사람 EPP 세포에서 안티센스 올리고뉴클레오타이드로 FECH 스플라이싱 교정. Am J Hum Genet (2014). https://doi.org/10.1016/j.ajhg.2014.02.010",
+    "[1] Ducamp S 외. 비토퍼틴으로 적혈구계 PPIX 생성 감소(환자 유래 적혈모세포). J Clin Invest 2025. doi:10.1172/JCI181875 · PMID 40663422",
+    "[2] Yeung AK 외. EPP 환자 대상 비토퍼틴 무작위 위약 대조 2상 AURORA. J Am Acad Dermatol 2026. doi:10.1016/j.jaad.2025.12.024 · PMID 41390126",
 ]
+# 7절 판에서만 쓰는 대안 표적 문헌이다. 10절 판의 [3]~[9]는 선별 기준의 원저다.
+LEGACY_ALTERNATIVE_TARGET = ("[3] Oustric V 외. 사람 EPP 세포에서 안티센스 올리고뉴클레오타이드로 FECH 스플라이싱 교정. "
+                             "Am J Hum Genet (2014). https://doi.org/10.1016/j.ajhg.2014.02.010")
 
 
 def read(path):
@@ -87,10 +89,16 @@ def exhibits():
         [figure("experiment/selection_audit/finalist_selectivity.png",
                 ["experiment/selection_audit/finalist_decisions.csv", "experiment/glyt2_selectivity/summary.json",
                  "experiment/glyt2_selectivity/pair_document_evaluation.csv"], 138)],
-        [{"table": {"headers": ["수용체·검증 단계", "기준 리간드 RMSD", "대조군 AUROC (분자 수)", "해당 단계의 후보 도킹"],
-                    "rows": [["9J8D · 초기", "3.776 Å", "0.667 (6개)", "5개"],
-                             ["8WFJ · F-1 대조검증", "1.520 Å", "0.500 (4개)", "0개"]],
-                    "source": ["experiment/week3_docking/summary.json", DOCK]}}],
+        [{"table": {"headers": ["시점과 질문", "더한 후보", "8WFJ 누계", "기준 자세·판정"],
+                    "rows": [["9J8D · 초기 대조검증", "예비 5개", "9J8D 별도", "RMSD 3.776 Å · 대조군 AUROC 0.667(6개)"],
+                             ["8WFJ · F-1 대조검증", "0개", "0개", "RMSD 1.520 Å · 대조군 AUROC 0.500(4개)"],
+                             ["RF 상위 근접군", "67개", "67개", "RF 1위 예측의 2배 이내 · 24골격"],
+                             ["구조 대표 표본 보강", "512개", "579개", "미선정 절반에 대표 제공 · 대표율 50.02%"],
+                             ["선발 후보·시나리오 비교", "3개 + 7개", "589개", "고정 ADMET 최종 3개와 신규 7개"],
+                             ["RF–Chemprop 순위 엇갈림", "40개", "629개", "사전 기하 기준 35/40 · 배경 459/589"]],
+                    "source": ["experiment/week3_docking/summary.json", DOCK,
+                               "experiment/docking_selection_design/docking_history.md",
+                               "experiment/docking_8wfj_disagreement/background_rate.csv"]}}],
     ]
 
 
@@ -535,7 +543,28 @@ def additional_sections():
         "ChEMBL_헴_효소7종": {key: val["grades"] for key, val in heme.items()},
         "ChEMBL_PubChem_FECH": {key: val["grades"] for key, val in fech.items()},
     }
-    return {"8_검증": checks, "9_질환별_점검": disease}
+    design = {}
+    lead = exp / "lead_optimization/summary.json"
+    if lead.is_file():
+        plan = json.loads(read(lead))
+        columns = ["seed_id", "seed_name", "tpsa_A2", "scscore", "rascore", "BBB_Martins", "DILI",
+                   "pass_fixed_admet5", "pass_bbb"]
+        seeds = (selected_rows("experiment/lead_optimization/seeds.csv", columns)
+                 + selected_rows("experiment/lead_optimization/seeds_track3.csv", columns))
+        representatives = selected_rows(
+            "experiment/lead_optimization/pareto_front.csv",
+            ["molecule_id", "track", "seed_id", "pareto_source", "tpsa_A2", "scscore", "BBB_Martins",
+             "DILI", "rf_glyt1_pic50", "rf_delta_glyt1_glyt2", "pass_step5", "pass_step6"],
+            selected_for_docking="True")
+        pocket = {track: {key: value for key, value in body.items() if key != "molecules"}
+                  for track, body in plan["docking_8wfj"]["by_track"].items()}
+        design = {"트랙": plan["tracks"], "사전확정_임계값": plan["thresholds_frozen_no_posthoc_relaxation"],
+                  "사후_임계값_완화": "없음", "단계별_생존": plan["funnel"],
+                  "Track2_시드별": plan["track2_by_seed"], "Track3_시드별": plan["track3_by_seed"],
+                  "시드_5종": seeds, "도킹한_대표": representatives, "8WFJ_포켓기하": pocket,
+                  "파레토_대표의_성격": "5단계 통과자가 0개여서 마지막으로 생존자가 있던 단계까지 되짚어 고른 대표. 기준 통과자가 아니므로 후보가 아니다.",
+                  "적용_범위": "로컬 CPU 자원 제약으로 사전학습 Mol2Mol 샘플링에 한정. 다목적 RL(BBB·DILI·SCScore 동시 보상)은 후속 과제."}
+    return {"8_검증": checks, "9_질환별_점검": disease, "10_목적지향설계": design}
 
 
 def make_request(feedback):
@@ -545,9 +574,6 @@ def make_request(feedback):
     references = list(REFERENCES)
     if supplements:
         bundle.update(supplements)
-        layout[2][0]["figure"].update(path="experiment/selection_audit/screening_docking_path.png",
-                                     source=["experiment/scaffold_quota/screening_funnel.csv",
-                                             "experiment/docking_selection_design/docking_history.md"])
         checks = supplements["8_검증"]
         boundary_rows = []
         boundary_sources = []
@@ -574,16 +600,27 @@ def make_request(feedback):
                                     "experiment/chemprop_replication/posthoc_baselines.json"]}},
              {"table": {"headers": ["실측 자료", "학습 유사도", "모분자 수", "RF MAE", "Chemprop MAE"],
                         "rows": boundary_rows, "source": boundary_sources}}],
-            [{"figure": {"path": "experiment/heme_pathway/heme_pathway.png", "max_height_mm": 88,
-                         "source": ["experiment/heme_pathway/summary.json", "experiment/fech_offtarget/summary.json"]}}],
+            [{"figure": {"path": "experiment/brain_exposure/brain_exposure.png", "max_height_mm": 88,
+                         "source": ["experiment/brain_exposure/summary.json",
+                                    "experiment/adr_profile/summary.json"]}}],
         ])
+        if bundle.get("10_목적지향설계"):
+            layout.append([{"figure": {"path": "experiment/lead_optimization/lead_optimization.png",
+                                       "width_mm": 174,
+                                       "source": ["experiment/lead_optimization/funnel_ab.csv",
+                                                  "experiment/lead_optimization/pareto_front.csv",
+                                                  "experiment/lead_optimization/docking_8wfj_check.csv"]}}])
         references.extend([
-            "[4] Sheridan RP 외. QSAR 학습 이웃의 유사도와 예측 정확도. J Chem Inf Comput Sci (2004). https://doi.org/10.1021/ci049782w",
-            "[5] Lipinski CA 외. 신약 탐색에서 물성·용해도·막 투과도. Adv Drug Deliv Rev (1997). https://doi.org/10.1016/S0169-409X(96)00423-1",
-            "[6] Veber DF 외. 경구 생체이용률에 영향을 주는 분자 특성. J Med Chem (2002). https://doi.org/10.1021/jm020017n",
-            "[7] Delaney JS. ESOL 구조 기반 수용해도 예측. J Chem Inf Comput Sci (2004). https://doi.org/10.1021/ci034243x",
-            "[8] Lyu J 외. 대규모 도킹으로 새로운 화학 골격 탐색. Nature (2019). https://doi.org/10.1038/s41586-019-0917-9",
+            "[3] Lipinski CA, Lombardo F, Dominy BW, Feeney PJ. Adv Drug Deliv Rev 23:3-25 (1997). doi:10.1016/S0169-409X(96)00423-1",
+            "[4] Veber DF, Johnson SR, Cheng H-Y, Smith BR, Ward KW, Kopple KD. J Med Chem 45(12):2615-2623 (2002). doi:10.1021/jm020017n",
+            "[5] Martin YC, Kofron JL, Traphagen LM. J Med Chem 45(19):4350-4358 (2002). PMID 12213076",
+            "[6] Bemis GW, Murcko MA. J Med Chem 39(15):2887-2893 (1996). PMID 8709122",
+            "[7] Delaney JS. J Chem Inf Comput Sci 44(3):1000-1005 (2004). doi:10.1021/ci034243x",
+            "[8] Sahigara F, Ballabio D, Todeschini R, Consonni V. J Cheminform 5:27 (2013). doi:10.1186/1758-2946-5-27",
+            "[9] Swanson K 외. Bioinformatics 40(7):btae416 (2024). doi:10.1093/bioinformatics/btae416",
         ])
+    else:
+        references.append(LEGACY_ALTERNATIVE_TARGET)
     instructions = """독자에게 제출할 최종 연구 결과를 JSON으로 출력하라. 작성·교정·도표배치에 대한 해설을 넣지 않는다.
 형식 {"title":"제목","sections":[{"heading":"1. 절 제목","paragraphs":["본문 문단"],"captions":["표 1. 캡션"]}, ...]}.
 7개 절, 각 절 본문은 2~3개의 짧은 문단, 각각 1~3문장. 한국어 연구 보고서 문체. 제목에 ChEMBL과 GlyT1을 쓴다.
@@ -603,11 +640,12 @@ def make_request(feedback):
     if feedback:
         instructions += "\n추가 집필 요청:\n" + read(feedback)
     if supplements:
-        instructions = ("이 요청에서는 전체 보고서 제목과 9개 절의 제목만 기획한다. 이어지는 절별 요청에서 "
-                        "같은 동결 자료로 본문과 캡션을 직접 집필한다. 절은 질환·표적, 모델, 전수 선별, 구조 탐색, "
-                        "최종 후보, 선택성, 도킹, 독립 실측을 포함한 검증, EPP의 비의도적 효과 순서다. "
+        instructions = ("이 요청에서는 전체 보고서 제목과 10개 절의 제목만 기획한다. 이어지는 절별 요청에서 "
+                        "같은 사전 확정 자료로 본문과 캡션을 직접 집필한다. 절은 질환·표적, 모델, 전수 선별, 구조 탐색, "
+                        "최종 후보, 선택성, 도킹, 독립 실측을 포함한 검증, EPP의 비의도적 효과, "
+                        "말초 표적을 겨냥한 목적 지향 구조 설계 순서다. "
                         "반환 형식은 {\"title\":\"...\",\"sections\":[{\"heading\":\"1. ...\"}, ...]}이다. "
-                        "정확히 9개 항목을 반환한다. 각 항목에는 heading 키 하나만 넣는다.")
+                        "정확히 10개 항목을 반환한다. 각 항목에는 heading 키 하나만 넣는다.")
         if feedback:
             instructions += "\n추가 집필 요청:\n" + read(feedback)
     return {"model": MODEL, "temperature": 0, "messages": [
@@ -720,7 +758,7 @@ def docking_review_rule(rule, evidence):
                              f"첫 자세의 CNNaffinity는 고정 순위 순서로 {scores}. 서로 다른 실험의 분모를 합산하지 않는다. "
                              "이 도킹 계산은 이미 선발한 후보의 결합 자세 탐색이며 실측 억제 활성과 구분한다.")
     return {**rule, "paragraph_notes": paragraphs,
-            "caption_notes": ["두 GlyT1 구조의 기준 자세 오차와 강약 대조군 판별력, 각 검증 단계의 후보 도킹 수"]}
+            "caption_notes": ["두 GlyT1 구조의 기준 자세 오차와 강약 대조군 판별력, 시점별로 더한 후보 수와 8WFJ 누계"]}
 
 
 @lru_cache(maxsize=1)
@@ -728,10 +766,32 @@ def reproduction_review():
     return json.loads(read(SKILL / "references/reproduction_review.json"))
 
 
-def section_issues(number, section, figures, docking=None, validation=None):
+# 집필 요청에 담긴 분자 ID 전부. 본문의 ID는 이 집합 안에 있어야 한다.
+KNOWN_MOLECULE_IDS = set()
+
+
+def packed(text):
+    return re.sub(r"[^0-9A-Za-z가-힣]", "", text)
+
+
+def sentences(text):
+    return [s for s in re.split(r"(?<=다)\.\s*", text) if s.strip()]
+
+
+def echoed_orders(body, instructions=()):
+    """본문 문장이 집필 지시처럼 끝나는지 본다. 연구 서술은 이런 동사로 끝나지 않는다."""
+    return [s.strip()[:40] for s in sentences(body)
+            if re.search(r"(?:쓴다|적는다|결산한다|남긴다)$", s.strip().rstrip("."))]
+
+
+def section_issues(number, section, figures, docking=None, validation=None, instructions=()):
     if not isinstance(section, dict):
         return ["Return one section object"]
     paragraphs = section.get("paragraphs")
+    if isinstance(paragraphs, str):
+        # 문단을 배열 대신 빈 줄로 나눈 한 문자열로 보내는 경우가 있다. 문장은 그대로 두고 형식만 맞춘다.
+        paragraphs = [block.strip() for block in re.split(r"\n\s*\n", paragraphs) if block.strip()]
+        section["paragraphs"] = paragraphs
     captions = section.get("captions")
     if not isinstance(paragraphs, list) or not paragraphs or not all(isinstance(p, str) and p.strip() for p in paragraphs):
         return ["본문 문단 배열 필요"]
@@ -755,12 +815,14 @@ def section_issues(number, section, figures, docking=None, validation=None):
                    "document_macro", "CYP3A4_Veith", "Solubility_AqSolDB", "두려운", "2,3329", "시나리오="):
         if phrase in body:
             issues.append("문서 작성 지시·내부 필드명·부정확한 숫자 표기를 논문 본문에서 제거")
-    # 2절은 그림 2의 계산 네 가지를 문단을 나눠 결산하고, 8절은 예측구간 16개의 구성을
-    # 괄호 안 이름까지 밝히므로 12월 11일 검토 의견에 따라 두 절의 상한을 넓혔다.
-    # 3절은 단계별 수에 적용 순서 경고를 덧붙이므로 상한을 넓혔다.
-    if len(body) > (660 if number == 5 else 1400 if number == 2 else 1300 if number == 8
-                    else 1100 if number == 9 else 980 if number in (3, 4, 7) else 850):
-        issues.append("본문이 너무 깁니다. 중복되는 정의·후보·숫자를 제거하고, 3개의 짧은 문단으로 요약하세요.")
+    # 절별 상한은 SKILL.md의 분량 예산표를 따른다. 값은 17쪽 제출본의 절별 실측 글자 수에
+    # 약 15%의 여유를 둔 것이다. 상한을 실측보다 낮게 잡으면 스킬이 요구하는 필수 결산 항목이
+    # 들어간 절이 그대로 반려되고, 재생성이 끝나지 않는다.
+    limit = {1: 1100, 2: 2400, 3: 2100, 4: 1600, 5: 1800, 6: 900,
+             7: 1400, 8: 3600, 9: 2900, 10: 2200}.get(number, 1100) if validation else (
+             660 if number == 5 else 1400 if number == 2 else 980 if number in (3, 4, 7) else 850)
+    if len(body) > limit:
+        issues.append(f"본문이 너무 깁니다. 중복되는 정의·후보·숫자를 제거하고 {limit}자 이내로 줄이세요.")
     if any(phrase in body for phrase in ("세 근거를 함께 인용", "표적은 적혈구", "문헌에 없는 골격", "중앙값 기준에서만 CYP3A4와 용해도를 제외",
                                          "각 후보의 특징과 독성 예측", "고정 ADMET 세 후보의 전체 모분자 분포", "판별력이 있음을 보였다")):
         issues.append("대상 질환/표적 단백질, ChEMBL 대조 범위, 탈락 주체와 자료의 집단을 관찰값 그대로 구별하세요.")
@@ -771,7 +833,7 @@ def section_issues(number, section, figures, docking=None, validation=None):
         issues.append("활성 우선 세 후보는 전체 골격이 서로 다르고 두 부분구조만 공유한다.")
     if number == 1 and ("GlyT2" not in paragraphs[0] or "FECH" in paragraphs[0]):
         issues.append("첫 문단은 CHEMBL4575765의 두 순위, EPP·GlyT1의 짧은 풀이, GlyT1·GlyT2의 후속 실험을 다룬다. FECH 대안 구조는 마지막 문단에서 별도로 기술.")
-    if number == 1 and (not all(c in body for c in ("[1]","[2]","[3]")) or
+    if number == 1 and (not all(c in body for c in (("[1]", "[2]") if validation else ("[1]", "[2]", "[3]"))) or
                           re.search(r"측정되었다|측정됐다|실측했다|실측하였다|같은 조건으로 측정했다", body)):
         issues.append("후보 실측은 아직 미수행: 미래형으로 명확하게. 비토퍼틴 세포·임상과 대안 각각 [1], [2], [3] 인용")
     if re.search(r"(그림|표)\s*(\d+)[^.()]{0,32}\(\1\s*\2\)",body):
@@ -798,7 +860,9 @@ def section_issues(number, section, figures, docking=None, validation=None):
                 issues.append("별도 탐색의 기존 완료 수·추가 목표·전체 목표와 현재 상태, 고정 ADMET 최종 후보의 포함 여부를 명시한다.")
     if number == 1 and ("CHEMBL4575765" not in paragraphs[0].split(". ", 1)[0] or not section.get("title")
                         or not all(x in paragraphs[0] for x in ("2위","1위"))):
-        issues.append("첫 문단 처음에 CHEMBL4575765와 두 기준에서의 2위·1위를 밝히고 title 키에 제목을 둠")
+        issues.append("첫 문단의 **첫 문장** 안에 CHEMBL4575765가 있어야 한다. 질환 설명을 첫 문장에 두지 말고 "
+                      "\"EPP에서 사람 GlyT1을 억제할 첫 실험 후보로 CHEMBL4575765를 제시한다\" 형태로 시작한 뒤, "
+                      "질환·표적 풀이는 둘째 문장부터 쓴다. 두 기준의 2위·1위도 첫 문단에 넣고 title 키에 제목을 둔다.")
     # 첫 문단은 가장 많이 읽히는 자리다. 질환·기전·표적을 두 번 풀면 독자가 같은 줄을 다시 읽는다.
     if number == 1:
         lead = re.sub(r"\s+", "", paragraphs[0])
@@ -813,6 +877,56 @@ def section_issues(number, section, figures, docking=None, validation=None):
     if any(phrase in body for phrase in ("두 순위를 정수로", "우연에 기대지", "문서에 남아", "판별력이 있음을 보였다",
                                           "두 단계에서 약 97%", "세 최종 후보는 이미다졸", "선택이 우연", "실험에서 같은 조건으로 측정되었다")):
         issues.append("노트에 없는 해석이나 집필 표현을 빼고 예측과 제안을 구별하세요.")
+    unknown = sorted(set(re.findall(r"CHEMBL\d+", body)) - KNOWN_MOLECULE_IDS)
+    if KNOWN_MOLECULE_IDS and unknown:
+        issues.append("근거 자료에 없는 분자 ID를 본문에서 바로잡는다: " + " ".join(unknown)
+                      + ". 숫자를 줄이거나 바꾸지 말고 실험값에 적힌 ID를 그대로 옮긴다.")
+    if validation:
+        required = {2: ("1.021", "0.826", "2.33", "2.70", "3.42", "16,886", "6,338", "0.907", "0.932", "1.00", "Vina"),
+                    3: ("996", "749", "97.4", "6.798"),
+                    5: ("카복사마이드", "고리계", "TPSA", "SCScore", "459", "589"),
+                    7: ("67", "512", "579", "589", "629"),
+                    8: ("0.746", "0.730", "0.776", "84.6", "90.2", "카보닐"),
+                    9: ("CHEMBL5005384", "0.048"),
+                    10: ("876", "378", "15/17", "17/17")}.get(number, ())
+        absent = [token for token in required if token not in body.replace(" ", "")
+                  and token not in body]
+        if absent:
+            issues.append(f"{number}절의 필수 항목을 본문에 적는다: " + " ".join(absent))
+        # 같은 사실을 두 절에서 설명하면 분량만 늘어난다. 자리를 하나로 고정한다.
+        once = {8: ("6.798",), 5: ("1.45", "1.52"), 10: ("1.45", "1.52")}.get(number, ())
+        repeated = [token for token in once if token in body]
+        if repeated:
+            issues.append("이 수치는 다른 절에서 한 번만 설명한다. 이 절에서는 빼고 결론만 남긴다: "
+                          + " ".join(repeated)
+                          + ". 빈 지문 기준선은 3절, 기준 자세 재현은 7절 소관이다.")
+    if validation and number == 1:
+        misplaced = sorted({c for c in re.findall(r"\[\d\]", body)} - {"[1]", "[2]"})
+        if misplaced:
+            issues.append("1절에서 인용할 문헌은 [1]과 [2]뿐이다. " + " ".join(misplaced)
+                          + "은(는) 3절 선별 기준의 원저이므로 1절 문장에 붙이지 않는다.")
+    echoed = echoed_orders(body, instructions)
+    if echoed:
+        issues.append("본문 문장이 집필 지시처럼 끝난다. 지시 동사로 끝나는 아래 문장을 지우고 "
+                      "관찰한 사실을 서술하는 문장으로 바꾼다: " + " / ".join(echoed))
+    banned = [word for word in ("동결", "씨앗", "활성 의견", "무결함 시드", "두 패널 한 장",
+                                "W13", "ro5_cap3", "fallback_step", "08f_", "09c_",
+                                "[L1]", "[L2]", "[L3]", "[L4]", "[L5]", "[L6]", "[L7]")
+              if word in body]
+    if banned:
+        issues.append("금지한 번역투·내부 표기를 본문에서 뺀다: " + ", ".join(banned)
+                      + ". '동결'은 '사전에 확정한', '씨앗'은 '시드', '활성 의견'은 '활성 기록'으로 쓴다.")
+    if number == 10:
+        plain = body.replace(",", "")
+        missing = [token for token in ("0/2048", "LO_T1_0640", "LO_T2_0813", "CHEMBL3717903",
+                                       "CHEMBL5005384", "869", "215", "SCScore", "TPSA")
+                   if token not in plain]
+        if missing:
+            issues.append("10절의 필수 항목을 본문에 적는다: " + " ".join(missing)
+                          + ". 세 트랙의 0/2,048과 사후 완화 없음, 두 대표의 단일 병목, "
+                            "Track 3의 869 → 215 → 11 → 0을 모두 담는다.")
+        if "후보" in body and re.search(r"(?:LO_T1_0640|LO_T2_0813)[^.]{0,40}후보", body):
+            issues.append("파레토 대표 2종은 기준 통과자가 아니므로 후보라고 쓰지 않는다.")
     if number == 3 and "모든 필터의 분모" in body:
         issues.append("모든 필터의 분모는 같지 않습니다. ADMET 분모는 24,962개 모분자입니다.")
     if number == 2 and ("0.907" not in body or "0.932" not in body or "0.981" not in body):
@@ -843,10 +957,12 @@ def section_issues(number, section, figures, docking=None, validation=None):
         issues.append("문헌 한 편씩 보류한 RF의 69/74와 GlyT2 우세 0/5를 명시.")
     if validation:
         for check in reproduction_review().get(str(number), []):
+            if number == 8 and "798" in check.get("required_pattern", ""):
+                continue  # 빈 지문 기준선은 3절에서 한 번만 설명한다.
             if (("pattern" in check and re.search(check["pattern"], body)) or
                     ("required_pattern" in check and not re.search(check["required_pattern"], body))):
                 issues.append(check["feedback"])
-        citations = {3: (4, 5, 6, 7), 7: (8,)}.get(number, ())
+        citations = {3: (3, 4, 5, 6, 7, 8, 9)}.get(number, ())
         missing = [f"[{n}]" for n in citations if f"[{n}]" not in body]
         if missing:
             issues.append("원저를 뒷받침하는 문장 말미에 각 번호를 개별 대괄호로 붙인다: " + " ".join(missing))
@@ -864,6 +980,7 @@ def review_sections(folder, provider, key_env):
     key = get_key(key_env or ("UPSTAGE_API_KEY" if direct else "AIMY_API_KEY"))
     primary = json.loads(read(folder / "solar-response.json"))
     primary_request = json.loads(read(folder / "solar-request.json"))
+    KNOWN_MOLECULE_IDS.update(re.findall(r"CHEMBL\d+", primary_request["messages"][-1]["content"]))
     if primary["request_sha256"] != file_sha(folder / "solar-request.json"):
         raise ValueError("Initial receipt mismatch")
     draft = content_object(primary["content"])
@@ -871,24 +988,45 @@ def review_sections(folder, provider, key_env):
     screening = frozen_section_evidence(primary_request, "3_선별").get("선별_판단근거")
     validation = frozen_section_evidence(primary_request, "8_검증")
     disease = frozen_section_evidence(primary_request, "9_질환별_점검")
+    design = frozen_section_evidence(primary_request, "10_목적지향설계")
     review_file = SKILL / "references/section_review.json"
     plan = json.loads(read(review_file))
     if validation:
-        if len(draft["sections"]) != 9 or not disease:
-            raise ValueError("독립 실험을 포함한 집필의 초고에는 9개 절이 필요합니다.")
-        plan[2]["caption_notes"] = ["ChEMBL ID에서 통과 모분자와 세 8WFJ 도킹 표본으로 이어지는 단계별 수. 제외율의 분모는 각 직전 단계. "
+        if len(draft["sections"]) != 10 or not disease or not design:
+            raise ValueError("독립 실험과 목적 지향 설계를 포함한 집필의 초고에는 10개 절이 필요합니다.")
+        # 이 판의 [3]~[9]는 3절의 선별 기준 원저다. 1절은 [1]과 [2]만 인용한다.
+        first = [list(notes) for notes in plan[0]["paragraph_notes"]]
+        first[-1] = [note.replace(" 교정 [3]과", " 교정과") for note in first[-1]]
+        plan[0] = {**plan[0], "paragraph_notes": first}
+        plan[2]["caption_notes"] = ["ChEMBL 전수에서 활성 우선과 고정 ADMET 두 선발 경로로 갈라지는 분자·골격 수. 제외율의 분모는 각 직전 단계. "
                                     "단계별 수는 이 적용 순서에서의 값이고 순서를 바꾸면 귀속이 달라진다(생존 집합은 동일)."]
         plan.extend([
             {"figs": ["그림 8", "그림 9", "표 4"], "paragraph_notes": [
                 ["기존 골격 분할·후향 분석의 거리별 결과(그림 8)와 새 독립 표본을 명확히 구별한다. 새 분석의 실측 출처, 단위, 구조·문서 중복 제외, 유사도 0.30 양측 표본과 오차, 측정값 형태 및 독립성 한계에서 주요 결과를 선택한다."],
-                ["그림 9는 같은 두 검정을 Chemprop에도 돌린 결과다. 씨앗까지 같은 치환 500개. 시험 MAE에서 따라온 치환은 두 모델 모두 0/500이고 p는 0.002다. 순위상관은 다르다 — 중원자수 한 변수만 쓴 선형회귀가 시험 46개에서 0.776을 내고, Chemprop의 0.730은 그 아래, RF 0.881의 몫은 그 위로 0.104다. 이 맞물림은 시험 46개의 성질이며 학습에서는 0.435, 검증에서는 -0.002다. 상위 1% 선별은 RF만 귀무를 벗어났다(p = 0.006 대 0.090)."],
+                ["그림 9는 같은 두 검정을 Chemprop에도 돌린 결과다. 난수 시드까지 같은 치환 500개. 시험 MAE에서 따라온 치환은 두 모델 모두 0/500이고 p는 0.002다. 순위상관은 다르다 — 중원자수 한 변수만 쓴 선형회귀가 시험 46개에서 0.776을 내고, Chemprop의 0.730은 그 아래, RF 0.881의 몫은 그 위로 0.104다. 이 맞물림은 시험 46개의 성질이며 학습에서는 0.435, 검증에서는 -0.002다. 상위 1% 선별은 RF만 귀무를 벗어났다(p = 0.006 대 0.090)."],
                 ["표 4의 평균절대오차(MAE) 단위는 pIC₅₀. 빈 지문 예측, 비토퍼틴 회수·DILI와 90% 예측구간을 한계와 함께 간결하게 연결한다."]],
              "caption_notes": ["기존 후향 자료에서 최근접 학습 유사도 구간별 활성 회수. 활성 또는 배경 표본이 부족한 구간 포함.",
                                "같은 치환 500개와 같은 축소 자료를 두 모델에 돌린 결과. 시험 MAE·순위상관의 귀무분포와 중원자수 기준선, 자료량에 따른 두 지표의 변화.",
                                "비중복 실측 자료에서 최근접 학습 유사도 구간별 모분자 수와 RF·Chemprop 평균절대오차(pIC₅₀). 모분자가 있는 구간만 싣는다."]},
             {"figs": ["그림 10"], "paragraph_notes": [
-                ["EPP 목표는 말초 적혈구 계열. BBB 점수와 피부 감작 예측은 추가 측정의 단서다. 일반 피부 감작 점수로 EPP 광독성이나 환자 광과민성을 예측했다고 단정할 수 없다."],
-                ["그림 10은 헴 경로 7종의 ChEMBL 대조. 별도 FECH 단독은 PubChem도 포함. E는 근거 부족, C는 시험 비활성. 분모와 제공처를 구분한다. 잔여 FECH·말초 적혈구 PPIX 및 헴·글리신 흡수·시험 용해도를 확인할 다음 측정을 제안한다."]], "caption_notes": ["헴 합성 경로 효소의 대조 자료와 후보별 비의도적 억제 근거"]},
+                ["EPP 목표는 말초 적혈구 계열. 그림 10의 BBB 점수와 피부 감작 예측은 추가 측정의 단서다. 일반 피부 감작 점수로 EPP 광독성이나 환자 광과민성을 예측했다고 단정할 수 없다."],
+                ["헴 경로 7종의 ChEMBL 대조. 별도 FECH 단독은 PubChem도 포함. E는 근거 부족, C는 시험 비활성. 분모와 제공처를 구분한다. 잔여 FECH·말초 적혈구 PPIX 및 헴·글리신 흡수·시험 용해도를 확인할 다음 측정을 제안한다."]],
+             "caption_notes": ["후보와 비토퍼틴의 뇌 노출(BBB)·P-gp 예측과 대안 패널. EPP는 말초 질환이므로 높은 BBB 예측은 장점이 아니다."]},
+            {"figs": ["그림 11"], "paragraph_notes": [
+                ["1~9절의 분자는 ChEMBL 37에 이미 등록된 것 중에서 선별했고, 이 절의 분자는 생성 모델로 새로 만들었다.",
+                 "비토퍼틴을 출발점으로 한 Track 1과 1차 후보 2종(CHEMBL4575765·CHEMBL4931612)을 출발점으로 한 Track 2에 같은 예산 2,048회씩. 사전에 확정한 1~6단계를 그대로 적용했고 사후 임계값 완화는 없다.",
+                 "엄격 기준 최종 통과는 두 트랙 모두 0/2,048이다."],
+                ["LO_T1_0640은 BBB를 0.801에서 0.432로 내리고 6단계까지 통과하지만 시드 비토퍼틴에서 온 DILI 0.948 하나에 걸린다.",
+                 "LO_T2_0813은 BBB를 0.899에서 0.421로 내리고 고정 ADMET 5종을 모두 통과하지만 시드 CHEMBL4931612에서 온 SCScore 4.555 > 3.90 하나에 걸린다.",
+                 "두 대표는 5단계 통과자가 0개여서 생존자가 있던 단계까지 되짚어 고른 것이다. 기준을 통과한 분자가 아니며 1차 실측 패널에 들어가지 않는다."],
+                ["대조 Track 3은 시드가 처음부터 탈락 분자였다는 반론을 막으려고 두었다. 시드 2종에 같은 예산 2,048회와 같은 여섯 단계를 적용했고 8WFJ 도킹만 뺐다.",
+                 "두 시드의 성격은 다르다. CHEMBL3717903은 DILI 0.443·SCScore 3.87로 Track 1·2를 막은 두 조건을 모두 통과하는 유일한 1차 후보이고, CHEMBL5005384는 고정 ADMET 5종을 통과하며 BBB 0.709로 다섯 시드 중 가장 낮지만 SCScore는 4.27로 3.90을 넘는다.",
+                 "3단계의 TPSA 하한 90 Å²가 가장 많이 걸렀다. Track 1은 876에서 29로, Track 2는 378에서 4로, Track 3은 215에서 11로 줄었다.",
+                 "두 대표의 8WFJ 포켓 기하는 15/17과 17/17이고 선언된 사후 주석이다. 7절 표 3의 629개에 합치지 않는다.",
+                 "결과는 또 0/2,048이고 단계별 생존은 869 → 215 → 11 → 0이다. 3단계를 넘은 11개가 전부 4단계 SCScore(4.10~4.76 > 3.90)에서 걸리고 그중 6개는 탈락 조건이 SCScore 하나뿐이다.",
+                 "2단계 생존 215개에서 TPSA 90~135를 만족하는 11개와 SCScore ≤ 3.90을 만족하는 34개의 교집합은 0개다. CHEMBL3717903 갈래는 542 → 62 → 0으로 3단계 TPSA에서 전멸하고 11개는 전부 CHEMBL5005384 갈래에서 나왔다.",
+                 "단순 유사도 기반 생성만으로는 말초 제한(TPSA 90~135 Å², BBB < 0.50)과 합성 접근성(SCScore ≤ 3.90)을 동시에 달성하지 못했고 시드를 바꿔도 달라지지 않았다. 로컬 CPU 자원 제약으로 사전학습 Mol2Mol 샘플링에 한정했으며 다목적 RL은 후속 과제다."]],
+             "caption_notes": ["세 트랙 생성물의 BBB와 RF 예측 pIC₅₀ 분포, 시드 5종의 위치와 두 기준선, 두 대표의 시드 대비 변화와 단일 병목. 엄격 기준 통과는 세 트랙 모두 0/2,048."]},
         ])
     save(folder / "section-start.json", {"primary_request_sha256": primary["request_sha256"], "review_plan_sha256":file_sha(review_file)})
 
@@ -896,21 +1034,58 @@ def review_sections(folder, provider, key_env):
         idx, rule = task
         if idx == 7:
             rule = docking_review_rule(rule, docking)
-        if validation and idx in (3, 7, 8, 9):
+        if validation and idx in (2, 5):
+            rule = dict(rule)
+            if idx == 5 and rule.get("print_layout"):
+                # 10절판 5절은 구조 해석까지 담으므로 인쇄 예산을 네 문단으로 넓힌다.
+                layout = dict(rule["print_layout"])
+                layout["system"] = layout["system"].replace(
+                    "제목, 본문 3문단, 캡션 두 개를", "제목, 본문 4문단, 캡션 두 개를").replace(
+                    "본문 전체 360자 안팎", "본문 전체 900자 안팎").replace(
+                    "네 문장 정도로 압축한다", "문단마다 세 문장 정도로 압축한다")
+                layout["request"] = layout["request"].replace(
+                    "3문단을 합해 최대 380자", "4문단을 합해 최대 1,000자")
+                layout["checks"] = [*layout["checks"],
+                    "구조 해석을 두 문단으로 나눈다. 코어 공유와 Murcko 골격이 갈리는 이유를 한 문단, 구조에서 읽히는 물성 경향과 포켓 접촉 수를 다른 문단에 둔다."]
+                rule["print_layout"] = layout
+            if idx == 2:
+                rule["paragraph_notes"] = [
+                    ["검증 MAE는 RF 0.781, Chemprop 0.786이고 차이는 Chemprop − RF = +0.005, 95% 짝지은 골격 재표집 구간은 −0.068~+0.141이라 우열을 가릴 수 없다. 시험 MAE는 RF 0.981, Chemprop 1.063. 사전에 확정한 규칙대로 RF를 순위 모델로 썼다(그림 1).",
+                     "개발 259분자에서 문헌 15편을 한 편씩 보류한 전체 MAE는 학습 중앙값 기준선 0.907, RF 0.932, Chemprop 1.009다.",
+                     "두 모델을 앙상블하지 않았다. 저장된 예측으로 단순 평균을 사후 재집계하면 시험 MAE 1.021(RF 0.981), 순위 상관 0.826(RF 0.881), 외부 특허 특이도 0.00(Chemprop 1.00)으로 어느 축에서도 단일 모델을 이기지 못한다. 새 학습이나 후보 순위 재계산은 없다."],
+                    ["같은 골격 분할의 대조 모델 세 종: 검증 MAE는 LightGBM 0.676 < RF 0.781 < Chemprop 0.786 < ChemBERTa-2 0.802 < AttentiveFP 0.822이고, 시험 MAE는 LightGBM 1.160으로 RF 0.981보다 나쁘다. 셋은 전수에 쓰지 않고 통과 모분자 24,962개와 외부 특허 49개에만 적용한 사후 비교다.",
+                     "최종 세 후보의 24,962개 안 순위는 RF에서 109·110·114위지만 다른 네 모델에서는 130~22,672위로 흩어진다."],
+                    ["합성 접근성은 SCScore·RAscore·SAscore로 25,685행을 채점했다. RAscore ≥0.5는 통과군 24,962개 중 24,351개(97.6%)를 남겨 거른 조건이 아니다. 최종 세 후보는 RAscore 0.999 이상이지만 SCScore는 4.46·4.07·3.87로 통과군 75백분위 3.90을 두 후보가 넘는다.",
+                     "SAscore는 보조 참고값이다. 통과군 중앙값 2.33·75백분위 2.70에 대해 후보는 3.42·2.22·2.13이다.",
+                     "같은 대조군 4개에서 AutoDock Vina와 GNINA의 AUROC는 모두 0.50이고 두 엔진 점수의 순위상관은 1.00이다. 엔진을 바꿔도 판별력은 생기지 않았다."],
+                    ["전수 적용 CPU는 추정값이다. RF 16,886초, Chemprop 6,338초로 RF가 약 2.7배 비싸다. 표본 49,152행 실측(RF 286.4초, Chemprop 107.5초)에서 환산했다. GNINA 기본 앙상블은 메모리 부족 3건으로 단일 CNN을 썼다(그림 2)."]]
+            else:
+                rule["paragraph_notes"] = [
+                    ["고정 ADMET 다섯 조건을 모두 통과한 세 후보 가운데 CHEMBL4575765는 고정 기준 2위, 같은 항목의 임계값을 선별군 중앙값으로 바꾸면 1위로, 두 상위 3개 목록의 교집합에 남은 유일한 분자다. 같은 RF 선별 모집단을 Chemprop으로 정렬하면 고정 243위·중앙값 309위이고, 선별과 정렬을 모두 Chemprop으로 하면 고정 668개 중 245위·중앙값 930개 중 421위다. 최근접 학습 유사도는 0.315여서 사후 하한 0.32에서는 양쪽 모두 탈락한다. hERG·Ames 등 고정 기준에서 Ames 0.497, 세 후보의 예측 활성 차이 0.023은 시험 MAE 0.981보다 작다(그림 6)."],
+                    ["CHEMBL4575765와 CHEMBL3717903은 다이하이드로벤조퓨란-카복사마이드 코어를 공유하고 아마이드 질소 쪽에서 갈린다. 앞은 N-메틸피페리딘 고리, 뒤는 가지 달린 알킬 사슬이다.",
+                     "두 분자의 Murcko 골격이 갈리는 이유는 치환기가 아니라 고리계 수의 차이다. 앞은 고리계가 둘이어서 연결부인 카보닐·아마이드까지 골격에 남고, 뒤는 고리계가 하나뿐이라 아마이드 전체가 비고리 치환기로 떨어져 다이하이드로벤조퓨란만 남는다.",
+                     "CHEMBL4931612만 이환식 피롤로피리딘에 하이드록시메틸과 트리플루오로메틸벤조일이 붙은 다른 골격이다(그림 5)."],
+                    ["구조에서 읽히는 경향은 물성 예측으로 이어진다. 세 후보의 TPSA는 32.8~60.9 Å²로 비토퍼틴 79.8보다 낮고, CHEMBL4575765는 염기성 3차 아민까지 가져 BBB 예측이 0.968이다.",
+                     "입체중심 2개를 가진 이환식 CHEMBL4931612는 SCScore 4.46으로 가장 높고, 고리 하나에 사슬뿐인 CHEMBL3717903이 3.87로 가장 낮다. 측정값이 아니라 구조에서 읽히는 경향이다."],
+                    ["포켓 접촉은 기하 관찰에 그친다. 보관된 GNINA 상위 자세에서 ALX-5407 접촉 잔기 17개와 겹치는 수는 CHEMBL3717903 9개, CHEMBL4575765 7개, CHEMBL4931612 2개이고, 사전에 확정한 기준 9개 이상을 넘는 것은 첫 하나뿐이다. 같은 기준의 배경 통과율은 589개 중 459개다.",
+                     "대조군 AUROC 0.50이므로 접촉 잔기 수는 활성의 근거가 아니며 후보 순위에 들어가지 않았다. 비토퍼틴에는 8WFJ 자세가 없어 포켓에서 비교하지 않는다."]]
+        if validation and idx in (3, 7, 8, 9, 10):
             # Concentrate the final section requests on facts the final exhibits support.
             # The initial authenticated request keeps the complete experiment snapshot.
             rule = dict(rule)
             if idx == 3:
                 rule["paragraph_notes"] = [
                     ["그림 3. 등록 ID 2,921,148 → 구조를 처리해 두 모델로 점수를 낸 ID 2,897,798 → 기준약·기측정 분자·범위 밖 구조·중복을 제외한 모분자 2,595,427. 이후에 RF pIC₅₀≥6.5, 비토퍼틴과 다른 골격·유사도≤0.45를 적용했다."],
-                    ["Sheridan(2004) [4]은 이웃 유사도를 점검하는 근거. 0.30은 프로젝트 문턱. 2,528,290→51,247(−97.97%). 학습 5백분위 0.631은 사후 요약."],
-                    ["Lipinski(1997) [5]에서 500 Da·logP 5, 이번 범위는 550 Da와 logP −1~5. Veber(2002) [6]의 쥐 경구 흡수에서 극성표면적 상한 140 Å². Delaney(2004) [7]는 ESOL 계산법, −5는 이번 하한. 전수에서 ESOL만 미달 16,888개. 별도의 실측 활성 특허 46개 재현에서는 5개가 ESOL만 미달했다. 두 수의 모집단을 구별한다."],
-                    ["24,962개에서 활성 우선 16,697개와 고정 ADMET 1,571→996개→3개가 갈라짐. 별도 후향 시험은 실측 활성 70개 중 RF 상위 1%에 19개, 기존 필터 통과 2개."]]
+                    ["Martin 등(2002) [5]의 유사도-활성 관찰은 비토퍼틴과 다른 골격·Tanimoto ≤0.45 기준의 근거. 골격 정의는 Bemis·Murcko(1996) [6]. RF와 함께 쓴 Chemprop D-MPNN은 Swanson 등(2024) [9].",
+                     "Sahigara 등(2013) [8]은 적용 영역을 다루고, 0.30은 이 프로젝트가 선언한 허용적 하한. 2,528,290→51,247(−97.97%). 학습 5백분위 0.631은 사후 요약."],
+                    ["Lipinski(1997) [3]에서 500 Da·logP 5, 이번 범위는 550 Da와 logP −1~5. Veber(2002) [4]의 쥐 경구 흡수에서 극성표면적 상한 140 Å². Delaney(2004) [7]는 ESOL 계산법, −5는 이번 하한. 전수에서 ESOL만 미달 16,888개. 별도의 실측 활성 특허 46개 재현에서는 5개가 ESOL만 미달했다. 두 수의 모집단을 구별한다."],
+                    ["24,962개에서 활성 우선 16,697개와 고정 ADMET 1,571개로 갈라진다. 고정 ADMET 경로는 골격당 3개 상한을 적용하면 996개(749골격)가 남고, 그중 상위 3개를 선발했다. 별도 후향 시험은 실측 활성 70개 중 RF 상위 1%에 19개, 기존 필터 통과 2개.",
+                     "RF 활성 기준은 전수의 97.4%를 통과시켰다. 아무 비트도 켜지지 않은 빈 지문의 예측이 6.798로 활성 하한 6.5보다 높기 때문이다."]]
             elif idx == 7:
                 rule["paragraph_notes"] = [
                     ["표 3. 9J8D에서는 실측 강·약 대조군 6개와 별도의 예비 후보 5개를 도킹했다. 8WFJ에서는 원래 리간드 RMSD 1.52 Å, 실측 대조군 4개의 강·약 AUROC 0.50. 기준 미달로 F-1의 예정된 후보 도킹을 시작하지 않고 종료했다. 이후 다른 질문으로 탐색을 확대했다.",
                      "같은 대조군 4개를 AutoDock Vina로도 도킹했다. Vina의 AUROC도 0.50, 짝지은 강·약 비교 1/2이고 두 엔진 점수의 순위상관은 1.00이다. 기준 리간드 자세는 Vina 1.45 Å, GNINA 1.52 Å로 둘 다 2 Å 기준을 통과했다. 자세 재현은 되고 활성 판별은 안 되며, 엔진을 바꿔도 같았다."],
-                    ["첫 67개는 RF 1위 예측 IC₅₀의 2배 이내, 24골격. 미선정 분자의 1.43%에만 Tc≥0.50 이웃. 미선정의 절반에 대표를 제공하도록 512개 추가해 579개. 실제 대표율 50.02%. 구조 대표와 활성 회수 구별 Lyu 등 [8]."],
+                    ["첫 67개는 RF 1위 예측 IC₅₀의 2배 이내, 24골격. 미선정 분자의 1.43%에만 Tc≥0.50 이웃. 미선정의 절반에 대표를 제공하도록 512개 추가해 579개. 실제 대표율 50.02%. 구조 대표성과 활성 회수는 다른 질문이다."],
                     ["579개 밖의 고정 ADMET 최종 3개, 네 선발안에서 신규 7개, RF–Chemprop 순위 엇갈림 40개. 고유합 629개. 마지막 40개의 사전 포켓 기준 통과 35/40(87.5%), 보관해둔 자세의 같은 기준 사후 대조 459/589(77.9%)."],
                     ["CHEMBL4545680은 Chemprop으로 정렬했을 때의 고정 ADMET 1위다. RF로 정렬한 패널에는 들어오지 않는다.",
                      "별도 동일 실험 183쌍에서 엇갈린 76쌍, RF 40·Chemprop 36. CHEMBL4575765와 CHEMBL4545680의 GlyT1 흡수 실측값 미확인. 두 후보의 사람 GlyT1 및 GlyT2 흡수 IC₅₀는 후속 측정."]]
@@ -918,18 +1093,22 @@ def review_sections(folder, provider, key_env):
                 archive = validation["새_독립_검증"]
                 notes = [
                     [f"그림 8은 기존 알려진 활성의 거리층별 회수. 새 표 4 보관 자료 {archive['included_parents']}개는 원래 모델에서 보류됐고 별도 확장 학습에 쓰였다. 전체 0.30 양쪽 RF MAE 0.59→0.71 pIC₅₀. 양쪽 표본이 있는 두 실험을 각각 보면 RF 오차 0.85→0.70(10·26개), 0.55→0.39(106·2개)로 방향이 반대다. 합산값으로 0.30을 정당화하기 어렵다."],
-                    ["두 모델 모두 실제 시험 오차를 따라온 라벨 치환 0/500(p=0.002), 학습 확대 시 시험 오차 감소. RF 빈 지문 예측 6.798이 활성 하한 6.5를 넘는다 — 구조 특징이 하나도 켜지지 않아도 기본 예측이 문턱 위이므로 6.5만으로는 활성을 장담할 수 없다. 비토퍼틴 RF 상위 0.078%지만 DILI 점수 0.963.",
+                    ["두 모델 모두 실제 시험 오차를 따라온 라벨 치환 0/500(p=0.002). 3절에서 설명한 빈 지문 기준선 때문에 활성 문턱만으로는 활성을 장담할 수 없다.",
+                     "같은 패널 상위 1%에서 RF는 실측 활성 19개(p=0.006)를 건졌지만 Chemprop은 1개(p=0.090)에 그쳤고 Chemprop 패널 AUROC는 0.413이다. 선별 능력은 모델을 바꾸면 사라졌다. 비토퍼틴은 RF 상위 0.078%지만 DILI 점수 0.963.",
+                     "학습 213개를 20~100%로 줄여 가며 분자 수와 골격 수 두 갈래로 다시 학습했다. 자료를 늘리면 두 모델의 시험 MAE가 함께 내려가지만, Chemprop의 순위 상관은 43개 0.746에서 213개 0.730으로 평탄해 중원자수 한 변수 기준선 0.776을 끝내 넘지 못한다(그림 9).",
+                     "후보에서 켜진 비트 중 학습에 있던 것이 84.6~90.2%이고 비토퍼틴은 90.0%다. 낯선 것은 조각이 아니라 조합이다. 점수를 올린 기여 1·2위는 네 분자 모두 흔한 지방족 탄소와 카보닐이어서, 상위에 온 이유는 통찰이 아니라 깎일 특징이 없었다는 것이다.",
                     "90% 예측구간 16개는 후보 4개(고정 ADMET 세 후보와 Chemprop 정렬 1위 CHEMBL4545680) × 구간 방법 2종(분자 절대·골격 절대) × 모델 2종(RF·Chemprop)이며 16개 모두 활성 하한 6.5를 포함했다. 어느 조합에서도 활성 여부를 가릴 수 없다."]]
                 if patent := validation.get("별도_신규특허_검증"):
                     notes.insert(1, [f"Albany 특허 문서에서 중복 제외 후 {patent['included_parents']}개. 분포는 표 4, 모두 0.40 이상. 앞선 개발 논문 두 편과 일부 연구진이 겹친다. 0.30의 양쪽 오차나 독립 연구기관 성능 검증에는 사용할 수 없다."])
                 if "공개_용해도_실측_대조" in validation:
                     notes.append(["고정 최종 3개와 이전 ESOL 탈락 활성 5개에 대해 AqSolDB·ChEMBL에서 실측 수용해도 0건. 시험 조건에서 용해도와 흡수 억제 동시 측정 필요."])
                 rule["paragraph_notes"] = notes
-            else:
+            elif idx == 9:
                 rule["paragraph_notes"] = [
-                    ["EPP 후보의 목표 조직은 말초 적혈구 계열. 뇌혈관장벽 통과 예측 점수는 비토퍼틴 0.801, 최종 세 후보 0.899~0.976. 일반 피부 감작 예측은 후보 0.387~0.616, 비토퍼틴 0.095. EPP 광과민성 직접 측정은 미수행."],
+                    ["EPP 후보의 목표 조직은 말초 적혈구 계열. 뇌혈관장벽 통과 예측 점수는 비토퍼틴 0.801, 최종 세 후보 0.899~0.976. 일반 피부 감작 예측은 후보 0.387~0.616, 비토퍼틴 0.095. EPP 광과민성 직접 측정은 미수행.",
+                     "BBB < 0.8 대안 패널은 317개(265골격)이고 1위는 원래 4위였던 CHEMBL5005384다. 이 패널로 바꾸면 포기하는 예측 활성은 0.048 pIC₅₀다. 선별 기준을 바꾸지 않고 사후에 제시한 패널이다(그림 10)."],
                     ["그림 10의 ChEMBL 헴 경로 7개 효소×최종 후보 3개 = 21건 모두 E(근거 부족). FECH 기능 저하는 PPIX 축적 위험. 상류 효소 억제도 헴 생성을 저해할 수 있음."],
-                    ["동결한 등급 정의: A는 기능적 억제 IC₅₀ 또는 Ki의 양성값, B는 단일 농도 1차 양성, C는 비활성 명시, D는 Tanimoto 0.70 이상 유사체에 A 또는 B, E는 근거 부족. A와 B는 합치지 않는다.",
+                    ["사전에 확정한 등급 정의: A는 기능적 억제 IC₅₀ 또는 Ki의 양성값, B는 단일 농도 1차 양성, C는 비활성 명시, D는 Tanimoto 0.70 이상 유사체에 A 또는 B, E는 근거 부족. A와 B는 합치지 않는다.",
                      "별도 FECH 단독(PubChem+ChEMBL), 25,407개 분모 B 1·C 31·D 3·E 25,372. C는 시험 비활성, E는 자료 부족. 최종 3개 FECH E는 안전성 미확인. 후보별 FECH 활성·적혈구 PPIX와 헴 측정을 제안."],
                     ["공개 학습 자료 305개와 학습 화학과의 거리 때문에 예측만으로 고활성을 보장할 수는 없다. 그래도 학습 유사도 하한 0.30, 고정 ADMET 다섯 조건, 비토퍼틴 비유사와 다른 골격, RAscore 0.999 이상(SCScore 3.87~4.46은 통과군 중·상위권)을 동시에 만족한 분자가 세 개이며, 이들을 1차 가설 검증 패널로 제안한다. 고정·중앙값 두 ADMET 기준 상위 3개의 교집합에 남은 분자는 CHEMBL4575765 하나이므로 최우선 측정 대상으로 적는다. 첫 측정은 CHEMBL4575765의 사람 GlyT1·GlyT2 흡수 IC₅₀다."]]
         section = draft["sections"][idx-1]
@@ -952,7 +1131,8 @@ def review_sections(folder, provider, key_env):
                 and user_input.get("요청") == layout_prompt["request"]
                 and user_input.get("추가_검산", [])[:len(layout_prompt["checks"])] == layout_prompt["checks"]
             )
-            errors = section_issues(idx, saved_section, rule["figs"], docking, validation)
+            errors = section_issues(idx, saved_section, rule["figs"], docking, validation,
+                                    user_input.get("추가_검산", []))
             if (matches_layout and user_input.get("문단별_실험_노트") == rule["paragraph_notes"] and user_input.get("캡션별_도표내용") == rule["caption_notes"]
                     and (idx != 7 or user_input.get("도킹_원자료") == docking)
                     and (idx != 3 or user_input.get("선별_판단근거") == screening)
@@ -976,7 +1156,8 @@ def review_sections(folder, provider, key_env):
         }
         if idx == 1:
             guide += ' 첫 절은 title을 포함한 JSON {"title":"전체 논문 제목","heading":"1. 첫 절 제목","paragraphs":[],"captions":[]}으로 출력한다. glycine과 heme은 첫 언급에 영문을 괄호 안에 쓴다.'
-            material["첫_문단"] = ("첫 문장은 EPP(적혈구생성 프로토포르피린증)에서 사람 글리신 수송체 1(GlyT1)을 억제할 첫 실험 후보로 "
+            material["첫_문단"] = ("첫 문장에 반드시 CHEMBL4575765가 들어간다. 첫 문장은 EPP(적혈구생성 프로토포르피린증)에서 "
+                                 "사람 글리신 수송체 1(GlyT1)을 억제할 첫 실험 후보로 "
                                  "CHEMBL4575765를 제시하는 데까지만 쓰고, 이유와 첫 검증 질문은 다음 문장에 나눈다. 질환과 표적의 짧은 풀이, 두 수송체의 후속 측정, "
                                  "RF 순위를 첫 문단에 담고 FECH는 넣지 않는다. "
                                  "고정 기준 2위, 중앙값 기준 1위, 두 상위 세 목록에 공동 포함된 유일한 분자. "
@@ -991,15 +1172,19 @@ def review_sections(folder, provider, key_env):
             material["선별_판단근거"] = screening
             material["근거의_사용"] = "0.30과 사후 5백분위 0.631의 의미를 구분한다. 물성 제한의 이유와 이를 뒷받침한 원저를 저자·연도로 연결한다."
             if validation:
-                material["근거의_사용"] += (" 관련 문장에 Sheridan [4], Lipinski [5], Veber [6], Delaney [7] 각각의 번호를 대괄호로 붙인다. "
+                material["근거의_사용"] += (" 관련 문장에 Lipinski [3], Veber [4], Martin [5], Bemis·Murcko [6], Delaney [7], "
+                                        "Sahigara [8], Swanson [9] 각각의 번호를 대괄호로 붙인다. "
                                         "ESOL 단독 미달 수와 제외된 기존 특허 활성체의 수를 밝힌다.")
         if idx == 7 and docking and "후속_도킹_선정근거" in docking:
             material["근거의_사용"] = ("도킹 원자료의 후속 도킹 선정근거로 67개가 편중된 이유, 대표성 확장, "
                                     "최종 후보·선발 조건·모델 불일치의 서로 다른 추가분과 고유 누계를 설명한다. "
-                                    "구조 대표성의 한계는 Lyu 등(2019)과 연결한다.")
+                                    "구조 대표성의 한계를 활성 회수와 구분해 설명한다.")
             if validation:
-                material["근거의_사용"] += " Lyu는 문헌 [8]이다. 35/40과 459/589를 같이 쓰고 추가 3·7·40개, 누적 629개를 구별한다."
-        if idx in (8, 9):
+                material["근거의_사용"] += " 35/40과 459/589를 같이 쓰고 추가 3·7·40개, 누적 629개를 구별한다."
+        if validation and idx in (2, 5):
+            guide += (" 이 절에는 약 700~1,100자가 필요하다. 문단별 실험 노트의 필수 항목을 모두 담되 문단마다 3~4문장으로 압축한다."
+                      " 앞 절에서 설명한 내용을 다시 요약하지 않는다.")
+        if idx in (8, 9, 10):
             guide += " 이 절에는 약 500~850자로 핵심 수치를 간결하게 해석할 수 있다. 문서별·분자별 근거와 한계를 구분한다."
             if idx == 8:
                 material["구간별_실측"] = {k: v["intervals"] for k, v in validation.items()
@@ -1008,7 +1193,7 @@ def review_sections(folder, provider, key_env):
                 material["새_근거_사용"] = ("원래 모델 개발에서 보류된 보관 자료와 이번에 새로 감사한 특허를 분리한다. "
                     "기존 보관 측정값은 별도 확장 모형에 이미 쓰인 이력, 신규 특허는 Cioffi 계열 연구진과 개발 문헌 겹침을 밝힌다. "
                     "두 구간에 걸치는 단일 실험이 있는지 밝힌다. 공개 용해도는 조회한 8개 구조·두 자료의 범위에서만 해석한다.")
-        if validation and idx in (3, 7, 8, 9):
+        if validation and idx in (3, 7, 8, 9, 10):
             guide = ("독자가 쉽게 읽는 한국어 연구 보고서를 쓴다. 다음 실험 메모를 3~4개 짧은 문단으로 압축한다. "
                      "간결한 제목과 11pt에서 읽기 쉬운 문장으로 쓴다. 고유 명칭은 '비토퍼틴'으로 표기한다. "
                      "구현·집필 용어를 피하고, 후보의 실측되지 않은 효과는 미래형으로만 적는다. "
@@ -1050,7 +1235,8 @@ def review_sections(folder, provider, key_env):
             receipt = call_solar(area,req,key,endpoint,service)
             try:
                 authored = content_object(receipt["content"])
-                errors = section_issues(idx,authored,rule["figs"],docking,validation)
+                errors = section_issues(idx, authored, rule["figs"], docking, validation,
+                                        [*layout_checks, *corrections])
             except (ValueError, TypeError, KeyError) as exc:
                 errors = [f"JSON 형식 확인: {exc}"]
             if not errors:

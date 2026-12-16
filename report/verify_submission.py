@@ -58,7 +58,7 @@ def check_word(path, manuscript):
             else:
                 tables += 1
     headings = [p.text for p in doc.paragraphs if p.style.name == "Heading 1" and p.text != "참고문헌"]
-    require(headings == [s["heading"] for s in sections] and len(headings) in (7, 9),
+    require(headings == [s["heading"] for s in sections] and len(headings) in (7, 9, 10),
             "Word must include all sections of the authored edition")
     require(doc.core_properties.author == manuscript["authoring_model"], "Word author differs from Solar receipt")
     body_text = [compact(t) for section in sections for t in section["paragraphs"]]
@@ -264,7 +264,7 @@ def main():
     if args.reviewed_pdf_sha256:
         require(args.reviewed_pdf_sha256.lower() == digest(args.pdf), "Visual review was for a different PDF")
         result["visual_review_pdf_sha256"] = digest(args.pdf)
-    archive = REPORT / ("작성기록/전수비교_검증결과.json" if len(headings) == 9
+    archive = REPORT / ("작성기록/전수비교_검증결과.json" if len(headings) >= 9
                         else "작성기록/독립도판/확정/검증결과.json")
     if archive.is_file():
         result["previous_edition_verification"] = {"path": archive.relative_to(ROOT).as_posix(), "sha256": digest(archive)}

@@ -1,0 +1,24 @@
+{
+  "id": "acb43b75-c3bc-4db7-9e4b-7427fce59787",
+  "created": 1797392500,
+  "model": "solar-pro4-260806",
+  "usage": {
+    "prompt_tokens": 36866,
+    "completion_tokens": 229,
+    "total_tokens": 37095,
+    "prompt_tokens_details": {
+      "cached_tokens": 0,
+      "audio_tokens": 0
+    },
+    "completion_tokens_details": {
+      "reasoning_tokens": 0,
+      "audio_tokens": 0,
+      "accepted_prediction_tokens": 0,
+      "rejected_prediction_tokens": 0
+    }
+  },
+  "provider": "Upstage",
+  "finish_reason": "stop",
+  "content": "{\n  \"title\": \"FECH 결핍형 적혈구생성 프로토포르피린증(EPP)의 사람 GlyT1 억제제 선별과 검증\",\n  \"sections\": [\n    {\"heading\": \"1. 질환과 표적: EPP에서 GlyT1을 억제하는 이유\"},\n    {\"heading\": \"2. 모델과 결정: RF와 Chemprop의 골격 단위 검증\"},\n    {\"heading\": \"3. ChEMBL 전수 선별: 고정 ADMET와 활성 우선 경로\"},\n    {\"heading\": \"4. 화학 공간 확장: 생성 골격과 외부 라이브러리\"},\n    {\"heading\": \"5. 최종 세 후보: 고정 ADMET 상위 3개\"},\n    {\"heading\": \"6. 선택성: 사람 GlyT1과 GlyT2의 예측 차이\"},\n    {\"heading\": \"7. 도킹: 8WFJ 자세 재현과 대조군 판별\"},\n    {\"heading\": \"8. 자기 점검: 독립 실측과 사후 검증\"},\n    {\"heading\": \"9. 질환 맥락: EPP에서 다시 본 후보\"},\n    {\"heading\": \"10. 목적 지향 구조 설계: 말초 표적을 겨냥한 생성\"}\n  ]\n}",
+  "request_sha256": "ac21b7bb96aee5bfec2d453b830cfc43b742eed91eece9dc2cfabca7f3967e5e"
+}

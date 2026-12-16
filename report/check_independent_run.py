@@ -177,7 +177,7 @@ def read_run(project, records, docx):
     require(re.fullmatch(r"(?:upstage/)?solar-pro-?4(?:-\d{6})?", receipt["model"]),
             "Solar Pro 4 응답 모델을 확인할 수 없음")
     require(receipt["finish_reason"] == "stop", "새 집필 응답이 정상 종료되지 않음")
-    current = len(manifest["sections"]) == 9
+    current = len(manifest["sections"]) >= 9
     if current:
         skill = project / "skill/epp-glyt1-report/SKILL.md"
         require(request["messages"][0]["content"] == skill.read_text(encoding="utf-8-sig"),
@@ -253,7 +253,7 @@ def compare(args):
     clone = args.clone.resolve()
     require(clone != ROOT and Path(git(clone, "rev-parse", "--show-toplevel")).resolve() == clone,
             "별도 복제본의 루트가 필요합니다.")
-    current = len(read_json(args.reference / "manuscript.json")["sections"]) == 9
+    current = len(read_json(args.reference / "manuscript.json")["sections"]) >= 9
     names = git(clone, "ls-tree", "-r", "-z", "--name-only", "HEAD").split("\0")
     forbidden = [n for n in names if n.startswith("report/작성기록/") or
                  re.fullmatch(r"report/[^/]+\.(?:docx|pdf)", n, re.IGNORECASE)]
