@@ -3,13 +3,10 @@
 | 자료 | 이 과제에 반영한 판단 |
 |---|---|
 | W13 교수님 예시 `W13_학생실습_보고서예시포함/skill/screening-report/SKILL.md`, 수업 자료 `과제 설명/딥러닝.txt`와 W13 실습 슬라이드 | 먼저 단계별 수와 실제 후보 행을 대조한다. 필수 원자료가 부족하면 경로를 밝힌다. 새 Solar 세션에서 수치·ID를 다시 얻고 문체 피드백은 스킬에 반영한다. 수업 배포 폴더는 설계 시 참고 자료이며 이 스킬은 프로젝트 안의 실험 파일만으로 검산할 수 있다. |
-| AAAlab [Research Manuscript Protocol](https://github.com/phdgil/AAAlab/blob/5ee2f39935f2dd619f772755d8fa3a3a5476749f/harnesses/research-manuscript-harness/skills/research-manuscript/SKILL.md) | 본문의 주장마다 근거를 정하고, 수치가 달라지면 그 수치를 쓰는 표·캡션·결론을 함께 점검한다. |
-| K-Dense [Scientific Writing](https://github.com/K-Dense-AI/claude-scientific-writer/blob/9820740d252800ecf0b8fc066ffb5bf9659f4a51/skills/scientific-writing/SKILL.md) | 집필 전에 분모·평가변수·단위를 정리하고 작성 후에 인용 논문이 같은 대상과 결과를 다루는지 확인한다. |
-| K-Dense [Peer Review](https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a53281acb9200e/skills/peer-review/SKILL.md) 및 [Scientific Visualization](https://github.com/K-Dense-AI/scientific-agent-skills/blob/c21d13b3cc2894680229ba9959a53281acb9200e/skills/scientific-visualization/SKILL.md) | 최종 결론을 원자료와 한계에 비추어 다시 읽고, 완성 문서의 실제 크기에서 구조·축·범례를 점검한다. 비교군은 색과 함께 글자나 기호로도 식별되게 한다. |
 
-각 공개 자료의 해당 버전을 링크했다. 교수님 실습 예시의 질환, 후보, 수치와 원고는 이 프로젝트의 실험 증거로 쓰지 않는다.
+교수님 실습 예시의 질환, 후보, 수치와 원고는 이 프로젝트의 실험 증거로 쓰지 않는다.
 
-반례 검토에는 K-Dense의 [Scientific Critical Thinking](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-critical-thinking/SKILL.md)과 [Peer Review](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/peer-review/SKILL.md)를 참고했다. 순위가 적용되는 모집단, 기준선의 분모, 문헌 중복, 사후 민감도 조건을 각 도표와 대조했다.
+반례 검토에서는 순위가 적용되는 모집단, 기준선의 분모, 문헌 중복, 사후 민감도 조건을 각 도표와 대조했다.
 
 ## Word 검토 메모
 
