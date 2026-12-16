@@ -17,8 +17,21 @@
 기말보고서는 [집필 프로그램](../../../report/generate_report.py)이 로컬 스킬·실험값·도표를 Solar Pro 4에 전달해 작성한다. 기본 AIMy 경로는 `AIMY_API_KEY`, Upstage 공식 경로는 `UPSTAGE_API_KEY` 또는 `--key-env`에 지정한 이름을 사용한다. 독립 실측 대조 자료가 있는 현재 판은 Solar가 제목과 아홉 절의 주제를 정한 뒤 각 절의 본문과 캡션을 쓴다. 8절은 기존 거리별 회수 분석과 신규 실측 대조, 9절은 EPP 질환 맥락의 주의점을 담는다. [절별 검산 기준](section_review.json)과 첫 요청에 고정한 현 판의 실험값을 사용한다. 요청·응답의 해시와 `section-completion.json`으로 각 절의 원문을 추적할 수 있다. 과거 7절 판은 해당 작성기록으로 재조판할 수 있다.
 
 ```powershell
-python -X utf8 report/generate_report.py generate --provider upstage --key-env upstage --records report/재현기록 --docx report/EPP_GlyT1_재현본.docx --pdf report/EPP_GlyT1_재현본.pdf
+python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY --records report/재현기록 --docx report/EPP_GlyT1_재현본.docx --pdf report/EPP_GlyT1_재현본.pdf
 ```
+
+지정한 문단만 다시 쓸 때는 교정 지시 JSON(`{"5:paragraphs": {"원문": [...], "교정": "..."}}`)을 만들고
+바로 앞 기록 폴더를 `--base`로 준다. 새 기록 폴더를 쓰고 기존 제출본 기록은 덮어쓰지 않는다.
+
+```powershell
+python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY `
+  --base report/작성기록/<직전 기록 폴더> --feedback report/작성기록/<교정지시>.json `
+  --records report/작성기록/<새 기록 폴더> `
+  --docx report/EPP_GlyT1_가상스크리닝_보고서.docx --pdf report/EPP_GlyT1_가상스크리닝_보고서.pdf
+```
+
+**조판은 기록 폴더 안의 `manuscript.json`을 만든다.** 제출본으로 삼을 때는 그 파일을
+`report/manuscript.json`으로 복사해야 `제출본_점검.py`가 같은 원고를 본다.
 
 키를 다른 이름으로 저장했다면 `--key-env`에 그 환경 변수 이름을 지정한다. `--pdf`는 Windows에서는 Microsoft Word와 pywin32, 다른 운영체제에서는 LibreOffice를 사용해 출력한다. 보관한 응답은 `generate`를 `render`로 바꾸고 `--records`에 기록 폴더를 지정해 키 없이 재조판할 수 있다.
 
@@ -64,9 +77,13 @@ python -X utf8 skill/epp-glyt1-report/scripts/render_docx.py manuscript.json rep
 6. 제출 전 도표를 한 번 더 본다. 빈 칸만 있는 표 행이 없는지, 각 도표의 원자료 경로가 `experiment/`를 가리키는지, 라벨이 기준선·점선과 겹치지 않는지(겹치면 본문이 아니라 그림 스크립트에서 가로 오프셋으로 떼어 놓는다), 본문이 인용한 구간과 집단이 표에 실제로 있는지 확인한다. 본문 11pt는 표와 캡션까지 예외 없이 확인하고, 표지와 그림을 포함한 실제 쪽수를 20쪽 이내로 확인한다.
 쪽마다 **하단 빈 공간**도 잰다. 절이 새 쪽에서 시작하고 그림이 제 쪽을 차지하면 하단이 크게 비는데,
 빈 공간이 40%를 넘는 쪽이 두 장 이상이거나 마지막 쪽이 참고문헌 몇 줄만으로 남으면 인쇄물 완성도에서 깎인다.
-13쪽 판의 실측 공백은 `[9, 34, 6, 6, 6, 5, 9, 2, 10, 7, 1, 45, 10]`이다 — 40%를 넘는 쪽은 12쪽 하나뿐이고,
-이는 그림 11이 10절 본문 뒤에 들어가지 못해 생긴다. 이 한 장을 마저 없애려면 그림을 더 줄이지 말고
-10절 본문의 단계별 생존 수치를 도판이나 표로 옮겨 본문을 줄인다.
+현재 14쪽 판의 실측 공백은 `[1, 22, 1, 5, 1, 2, 3, 3, 0, 2, 8, 2, 9, 11]`이다 — 40%를 넘는 쪽은 없고
+가장 큰 2쪽의 22%는 그림 2가 1절 뒤에 들어가지 못해 생긴다. 더 줄여야 하면 그림을
+더 깎지 말고 10절 본문의 단계별 생존 수치를 도판이나 표로 옮겨 본문을 줄인다.
+**행간은 배수가 아니라 고정값으로 준다.** 맑은 고딕 11pt의 «1.0줄»은 Word에서 19pt이므로 배수 `1.20`은
+실제 행간 22.8pt가 되고, 같은 원고가 14쪽에서 16쪽으로 늘어난다. `render_docx.py`의
+`BODY_LINE_SPACING = Pt(18)`이 현재 값이다(13쪽 판은 `Pt(17)`). 문단 하단 간격 5pt, 위아래 여백 13.5mm,
+도표 아래 «원자료» 줄 9.5pt도 같은 파일 한 곳에서 정한다 — 문서 어디에도 9pt 미만 글자를 두지 않는다.
 문장을 줄이거나 도표 배치를 바꿔 꼬리 쪽을 흡수한다. 한 쪽에 큰 공백이 남는다면 대개 바로 다음 그림이
 쪽 높이의 절반을 넘어 들어가지 못한 것이다. 그 그림에 `max_height_mm`를 주어 줄이거나, 줄이면 축·범례가
 읽히지 않는 그림이면 제 쪽을 준다. 쪽별 하단 공백은 아래로 잰다.
@@ -90,6 +107,6 @@ python -X utf8 -c "import pymupdf; d=pymupdf.open('report/EPP_GlyT1_가상스크
 
 `experiment/selection_audit/rank_admet.py --check`는 분석 환경의 pandas 3.1.1에서 RF 선별군의 고정·중앙값 판정과 12개 조건을 대조한다. 전수 선별 모델을 교차한 표는 `experiment/selection_audit/whole_library_model_comparison/verify_ranks.py`, 같은 실험 측정쌍은 그 아래 `paired_uptake/review.py --check`로 검산한다. Windows, 맑은 고딕, RDKit 2025.09.6 및 Matplotlib 3.11.0에서 `experiment/selection_audit/figure_finalist_decisions.py --whole-library --check`로 제출용 그림 6을 다시 그려 비교한다. 초기 후보 도판은 `--whole-library`를 생략해 검산한다.
 
-현재 제출판은 재현성 선언줄과 초록, 10개 절, 그림 11개, 표 4개로 구성된 본문 11pt A4 13쪽 보고서(`solar-pro4-260806` 작성)다. 제목 직후 재현성 선언줄은 `render_docx.py`가 자동으로 넣고, 초록은 원고 JSON의 `abstract` 값이다. [최종 제출본 작성 기록](../../../report/작성기록/최종제출본_SolarPro4_응답기록_발견2건/manuscript.json)과 [최종 원고 JSON](../../../report/manuscript.json)으로 제출 원고를 추적할 수 있다. 교수자용 [독립 집필 절차](../../../README.md#재현-및-검산-절차)는 제출 원고와 작성 기록을 제외한 새 복제본에서 시작한다. 두 원고에서 실험 우선 후보, 조건별 순위, 단계별 분자 수, 각 표의 값과 그림 출처를 대조한다. 표현과 전체 쪽수는 집필마다 달라질 수 있으며, 형식은 두 파일에서 각각 검사한다.
+현재 제출판은 초록과 10개 절, 그림 11개, 표 4개로 구성된 본문 11pt A4 14쪽 보고서(`solar-pro4-260806` 작성)다. 본문 11pt 문단의 글자 수는 초록을 포함해 13,058자이며 상한은 13,200자다. 제목 직후의 재현성 선언줄은 더 이상 넣지 않으며(`render_docx.py`에서 삽입 코드를 제거했고 `제출본_점검.py`가 잔존 여부를 역검사한다), 초록은 원고 JSON의 `abstract` 값이다. [최종 제출본 작성 기록](../../../report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/manuscript.json)과 [최종 원고 JSON](../../../report/manuscript.json)으로 제출 원고를 추적할 수 있다. 교수자용 [독립 집필 절차](../../../README.md#재현-및-검산-절차)는 제출 원고와 작성 기록을 제외한 새 복제본에서 시작한다. 두 원고에서 실험 우선 후보, 조건별 순위, 단계별 분자 수, 각 표의 값과 그림 출처를 대조한다. 표현과 전체 쪽수는 집필마다 달라질 수 있으며, 형식은 두 파일에서 각각 검사한다.
 
 첫 독립 집필에서 발견한 집필 지시 혼입과 그림 8의 표본 해석 오류는 [절별 검산 지침](reproduction_review.json)으로 점검한다. 그림 8의 무작위 배경 표본 수는 표 4의 별도 실측 분모와 구분한다. `finish`는 기준을 벗어난 절의 검토 의견을 Solar에 전하고 해당 절의 이전 응답을 함께 보관한다. [그림 8의 구간별 원자료](../../../experiment/recovery_by_distance/recovery_by_distance.csv)

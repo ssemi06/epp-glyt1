@@ -5,7 +5,6 @@ import json
 import math
 import re
 import sys
-from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
@@ -22,8 +21,65 @@ from docx.shared import Mm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[3]
 FONT = "맑은 고딕"
-SKILL_PATH = "skill/epp-glyt1-report/SKILL.md"
 BRANCH_LABEL = re.compile(r"^(?:활성 우선|고정 ADMET|중앙값 ADMET)\s+(?:[1-3]위(?:인)?\s+CHEMBL\d+|선발|세 후보)")
+# 본문 가독성 — 줄간격과 문단 간격은 한 곳에서만 정한다.
+# 맑은 고딕 11pt의 '1.0줄'은 Word에서 19pt다. 배수로 1.20을 주면 행간이 22.8pt가 되어
+# 같은 원고가 16쪽이 된다. 밀집도를 낮추되 14쪽을 지키려고 고정 18pt를 쓴다
+# (이전 13쪽 판은 고정 17pt였다).
+BODY_LINE_SPACING = Pt(18)
+BODY_SPACE_AFTER = Pt(5)
+ABSTRACT_FILL = "F4F6F8"
+SOURCE_COLOR = "5A6572"
+# 문서 어디에도 9pt 미만 글자를 두지 않는다. 원자료 줄이 가장 작은 글자다.
+SOURCE_SIZE = Pt(9.5)
+# 수치 칸은 오른쪽, 문자열 칸은 왼쪽에 둔다. 대시 한 글자도 수치 칸으로 센다.
+NUMERIC_CELL = re.compile(r"^[−\-+]?[\d,]+(?:\.\d+)?\s*(?:%|배|개|쪽)?$|^[—–-]$")
+
+
+def shade(element, fill):
+    """문단이나 셀 배경에 연한 음영을 깐다."""
+    colour = OxmlElement("w:shd")
+    colour.set(qn("w:val"), "clear")
+    colour.set(qn("w:fill"), fill)
+    element.append(colour)
+
+
+def pad_paragraph(paragraph, fill, space=6):
+    """음영 문단의 글자가 배경 가장자리에 닿지 않도록 같은 색 테두리로 안쪽 여백을 만든다."""
+    properties = paragraph._p.get_or_add_pPr()
+    shade(properties, fill)
+    borders = OxmlElement("w:pBdr")
+    for side in ("top", "left", "bottom", "right"):
+        edge = OxmlElement(f"w:{side}")
+        edge.set(qn("w:val"), "single")
+        edge.set(qn("w:sz"), "2")
+        edge.set(qn("w:space"), str(space))
+        edge.set(qn("w:color"), fill)
+        borders.append(edge)
+    properties.append(borders)
+
+
+def table_frame(table):
+    """표의 위아래를 굵은 선으로 닫고 셀 안쪽 여백을 넉넉히 준다."""
+    properties = table._tbl.tblPr
+    borders = OxmlElement("w:tblBorders")
+    for side, size, colour in (("top", "12", "25333B"), ("bottom", "12", "25333B"),
+                               ("left", "4", "B7C4CA"), ("right", "4", "B7C4CA"),
+                               ("insideH", "4", "C8D3D8"), ("insideV", "4", "C8D3D8")):
+        edge = OxmlElement(f"w:{side}")
+        edge.set(qn("w:val"), "single")
+        edge.set(qn("w:sz"), size)
+        edge.set(qn("w:space"), "0")
+        edge.set(qn("w:color"), colour)
+        borders.append(edge)
+    properties.append(borders)
+    margins = OxmlElement("w:tblCellMar")
+    for side, width in (("top", 60), ("bottom", 60), ("left", 110), ("right", 110)):
+        edge = OxmlElement(f"w:{side}")
+        edge.set(qn("w:w"), str(width))
+        edge.set(qn("w:type"), "dxa")
+        margins.append(edge)
+    properties.append(margins)
 
 
 def text(value, field):
@@ -54,14 +110,23 @@ def source_line(doc, value):
         raise ValueError("원자료 경로가 비었습니다.")
     for source in sources:
         project_file(source.partition("#")[0], "source")
-    doc.add_paragraph("원자료  " + " · ".join(sources), style="Caption")
+    paragraph = doc.add_paragraph(style="Caption")
+    run = paragraph.add_run("원자료  " + " · ".join(sources))
+    run.font.size = SOURCE_SIZE
+    run.font.color.rgb = RGBColor.from_string(SOURCE_COLOR)
+    fmt = paragraph.paragraph_format
+    # 위의 도표·캡션과 한 덩어리로 읽히도록 간격을 조이고 쪽을 넘기지 않게 묶는다.
+    fmt.space_before, fmt.space_after = Pt(1), Pt(7)
+    fmt.line_spacing = Pt(12)
+    fmt.keep_together = True
 
 
 def configure(doc, compact, extended):
     section = doc.sections[0]
     section.page_width, section.page_height = Mm(210), Mm(297)
     section.left_margin = section.right_margin = Mm(18)
-    section.top_margin = section.bottom_margin = Mm(17 if extended else 19)
+    # 줄간격·문단 간격을 넓힌 만큼 위아래 여백을 조여 쪽수가 과하게 늘지 않게 한다.
+    section.top_margin = section.bottom_margin = Mm(13.5 if extended else 19)
     section.footer_distance = Mm(9)
 
     for name, size, bold in (
@@ -84,6 +149,14 @@ def configure(doc, compact, extended):
         if compact:
             fmt.space_after = Pt(2 if name == "Caption" else 3)
             fmt.line_spacing = Pt(13) if name == "Caption" else 1.0
+        if name == "Normal":
+            # 밀집도를 낮춘 본문 기본값. 문단마다 다시 지정하지 않아도 같은 값이 된다.
+            fmt.space_after = BODY_SPACE_AFTER
+            fmt.line_spacing = BODY_LINE_SPACING
+        if name == "Heading 1":
+            # 쪽 하단에 절 제목만 남지 않도록 위를 띄우고 다음 문단과 붙인다.
+            fmt.space_before, fmt.space_after = Pt(14), Pt(6)
+            fmt.keep_with_next, fmt.keep_together = True, True
 
     footer = section.footer.paragraphs[0]
     footer.alignment = WD_ALIGN_PARAGRAPH.CENTER
@@ -101,6 +174,11 @@ def insert_table(doc, data):
     caption.paragraph_format.keep_with_next = True
     table = doc.add_table(rows=0, cols=len(headers))
     table.style = "Table Grid"
+    table_frame(table)
+    # 열마다 정렬을 한 번만 정한다 — 머리글을 뺀 값이 모두 수치면 그 열은 오른쪽에 붙인다.
+    numeric = [all(isinstance(r, list) and len(r) > column and isinstance(r[column], str)
+                   and NUMERIC_CELL.match(r[column].strip()) for r in rows) and bool(rows)
+               for column in range(len(headers))]
     for idx, values in enumerate([headers, *rows]):
         if len(array(values, f"table.rows[{idx}]")) != len(headers):
             raise ValueError(f"표의 {idx}행 열 수가 머리글과 다릅니다.")
@@ -109,18 +187,19 @@ def insert_table(doc, data):
         props.append(OxmlElement("w:cantSplit"))
         if idx == 0:
             props.append(OxmlElement("w:tblHeader"))
-        for cell, value in zip(row.cells, values):
+        for column, (cell, value) in enumerate(zip(row.cells, values)):
             if not isinstance(value, str):
                 raise ValueError(f"표의 {idx}행에 문자열이 아닌 값이 있습니다.")
             p = cell.paragraphs[0]
-            p.paragraph_format.space_after = p.paragraph_format.space_before = Pt(2)
-            p.paragraph_format.line_spacing = 1.05
+            p.paragraph_format.space_before = Pt(3)
+            p.paragraph_format.space_after = Pt(3)
+            p.paragraph_format.line_spacing = 1.12
+            if numeric[column]:
+                p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
             run = p.add_run(value)
             run.bold = idx == 0
             if idx == 0:
-                color = OxmlElement("w:shd")
-                color.set(qn("w:fill"), "E2EBEE")
-                cell._tc.get_or_add_tcPr().append(color)
+                shade(cell._tc.get_or_add_tcPr(), "E2EBEE")
     source_line(doc, data["source"])
 
 
@@ -155,6 +234,10 @@ def insert_figure(doc, data, has_table):
         p = doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER
         p.paragraph_format.keep_with_next = True
+        # 그림이 든 줄에는 본문 줄간격을 쓰지 않는다. 배수 줄간격은 그림 높이까지 늘려
+        # max_height_mm가 뜻하는 높이와 실제 차지하는 높이를 어긋나게 한다.
+        p.paragraph_format.line_spacing = 1.0
+        p.paragraph_format.space_before, p.paragraph_format.space_after = Pt(4), Pt(3)
         if new_page and not y0:
             p.paragraph_format.page_break_before = True
         if split is None:
@@ -216,19 +299,9 @@ def insert_body(doc, paragraph, reading_layout, compact):
         body.add_run(content[label.end():])
     else:
         body = doc.add_paragraph(content)
-    body.paragraph_format.line_spacing = Pt(16 if compact else 17)
-
-
-def insert_provenance(doc, report):
-    """제목 직후 재현성 선언줄. 조판 스크립트가 넣는 메타데이터 한 줄이며 본문이 아니다."""
-    model = report.get("authoring_model", "")
-    found = re.search(r"solar-pro4-\d{6}", model)
-    stamp = report.get("generated_utc") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
-    line = (f"생성 모델 {found.group() if found else model or '미기록'} · 생성 시각 {stamp} · "
-            f"참조 스킬 {SKILL_PATH} · 본문과 캡션은 생성 모델이 작성했으며 사람이 수정하지 않았다.")
-    paragraph = doc.add_paragraph(line, style="Caption")
-    paragraph.paragraph_format.space_after = Pt(8)
-    paragraph.paragraph_format.keep_with_next = True
+    fmt = body.paragraph_format
+    fmt.line_spacing = BODY_LINE_SPACING
+    fmt.space_after = BODY_SPACE_AFTER
 
 
 def insert_abstract(doc, value, compact):
@@ -238,8 +311,11 @@ def insert_abstract(doc, value, compact):
     body.add_run(text(value, "abstract"))
     fmt = body.paragraph_format
     fmt.left_indent = fmt.right_indent = Mm(4)
-    fmt.line_spacing = Pt(16 if compact else 17)
-    fmt.space_after = Pt(10)
+    fmt.line_spacing = BODY_LINE_SPACING
+    fmt.space_before, fmt.space_after = Pt(9), Pt(9)
+    fmt.keep_together = True
+    # 연한 배경으로 1절 본문과 시각적으로 분리한다.
+    pad_paragraph(body, ABSTRACT_FILL)
 
 
 def render(input_path, output_path):
@@ -266,7 +342,6 @@ def render(input_path, output_path):
     doc.core_properties.title = title
     doc.core_properties.author = text(report["authoring_model"], "authoring_model") if "authoring_model" in report else ""
     doc.add_paragraph(title, style="Title")
-    insert_provenance(doc, report)
     if "abstract" in report:
         insert_abstract(doc, report["abstract"], compact)
     if not sections:
@@ -281,8 +356,10 @@ def render(input_path, output_path):
         # 제목이 쪽 끝에 홀로 남지 않도록 다음 문단과 붙인다. 쪽을 꼭 넘겨야 하는 절만 따로 지정한다.
         heading.paragraph_format.page_break_before = bool(section.get("page_break_before", False))
         heading.paragraph_format.keep_with_next = True
+        heading.paragraph_format.keep_together = True
+        heading.paragraph_format.space_after = Pt(6)
         if i > 0 and not heading.paragraph_format.page_break_before:
-            heading.paragraph_format.space_before = Pt(18)
+            heading.paragraph_format.space_before = Pt(14)
         paragraphs = array(section["paragraphs"], "paragraphs")
         if "exhibits" in section:
             exhibits = array(section["exhibits"], "exhibits")
@@ -332,8 +409,11 @@ def render(input_path, output_path):
                 raise ValueError("exhibits의 각 항목에는 table 또는 figure 하나가 필요합니다.")
         if references and i + 1 == reference_section:
             ref_heading = doc.add_heading("참고문헌", level=1)
+            ref_heading.paragraph_format.keep_with_next = True
+            ref_heading.paragraph_format.keep_together = True
+            ref_heading.paragraph_format.space_after = Pt(6)
             if report.get("reading_layout"):
-                ref_heading.paragraph_format.space_before = Pt(8)
+                ref_heading.paragraph_format.space_before = Pt(14)
             for index, reference in enumerate(references):
                 value = text(reference, "references")
                 if report.get("reading_layout"):

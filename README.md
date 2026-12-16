@@ -7,10 +7,10 @@
 | 항목 | 내용 |
 |---|---|
 | 보고서 파일 | [EPP_GlyT1_가상스크리닝_보고서.pdf](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [EPP_GlyT1_가상스크리닝_보고서.docx](report/EPP_GlyT1_가상스크리닝_보고서.docx) |
-| 문서 사양 | A4 **13쪽** · 본문 **11pt** (`맑은 고딕`) · 재현성 선언줄 · 초록 · 10개 절 · 그림 11개 · 표 4개 |
+| 문서 사양 | A4 **14쪽** · 본문 **11pt** (`맑은 고딕`, 행간 고정 18pt) · **제목 직후 재현성 선언줄 없음** · 초록 287자 · 10개 절 **47문단** · 그림 **11개** · 표 **4개** · 참고문헌 **[1]~[9]** · 9pt 미만 글자 0자 |
 | 작성 모델 | `solar-pro4-260806` (100% Solar Pro 4 작성) |
-| 원고 · 응답 기록 | [manuscript.json](report/manuscript.json) · [최종제출본_SolarPro4_응답기록_발견2건](report/작성기록/최종제출본_SolarPro4_응답기록_발견2건/)(제출본과 일치하는 기록) · [핵심결론_원자료대조.json](report/작성기록/핵심결론_원자료대조.json) |
-| 이전 판 기록 | [응답기록_용어통일](report/작성기록/최종제출본_SolarPro4_응답기록_용어통일/)(10절 진단 2건 추가 전) · [응답기록](report/작성기록/최종제출본_SolarPro4_응답기록/) |
+| 원고 · 응답 기록 | [manuscript.json](report/manuscript.json) · [최종제출본_SolarPro4_응답기록_결함교정_함축](report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/)(제출본과 일치하는 기록) · [핵심결론_원자료대조.json](report/작성기록/핵심결론_원자료대조.json) |
+| 이전 판 기록 | [응답기록_가독성_양성대조_2차](report/작성기록/최종제출본_SolarPro4_응답기록_가독성_양성대조_2차/)(3·5절 양성 대조·강건성 추가) · [응답기록_발견2건](report/작성기록/최종제출본_SolarPro4_응답기록_발견2건/) · [응답기록_용어통일](report/작성기록/최종제출본_SolarPro4_응답기록_용어통일/) · [응답기록](report/작성기록/최종제출본_SolarPro4_응답기록/) |
 
 ## 저장소 구조
 
@@ -18,13 +18,17 @@
 
 ```text
 experiment/               딥러닝·가상 스크리닝 계산 결과, 코드, 원자료 (세부 안내: experiment/README.md)
+  gate_justification/
+    positive_control/     선별 깔때기를 알려진 활성 분자에 그대로 돌린 양성 대조 감사(선언된 사후 점검).
+                          3절 종단 통과율 0/121·0/183·0/1과 관문별 탈락률, 유사도 반사실,
+                          5절 강건성(문턱 섭동 11종·상위 N 확장·부트스트랩 1,000회)의 원자료
   lead_optimization/      10절 목적 지향 설계. 생성·채점·여섯 단계 적용 코드와
                           설계 샌드박스(04_design_sandbox.py), 손설계 기록(sandbox_manual_design/)
 skill/epp-glyt1-report/   Solar Pro 4 집필 지침(SKILL.md), 근거 자료(references/evidence.md),
                           근거 검산(scripts/check_evidence.py), 제출본 점검(scripts/제출본_점검.py),
                           DOCX 조판(scripts/render_docx.py)
 report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 자산(그림/·표/),
-                          최종 응답 기록(작성기록/최종제출본_SolarPro4_응답기록_발견2건/),
+                          최종 응답 기록(작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/),
                           자산 동기화·보고서 생성·제출 검증 스크립트(*.py)
 ```
 
@@ -58,13 +62,19 @@ report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 �
 
 ### 1. 보고서 근거 · 도표 자산 · 핵심 결론 검산 (API 키 불필요)
 
-저장소 루트에서 원자료 집계, 도표 자산 동기화, 핵심 결론과 반례 수치를 검증한다. 마지막 `제출본_점검.py`는 제출본의 형식·금지어·필수 내용·쪽수 42건을 한 번에 본다(어느 폴더에서 실행해도 된다).
+저장소 루트에서 아래 네 가지를 차례로 실행한다. 모두 `exit=0`이어야 한다. `제출본_점검.py`는 제출본의 형식·쪽수·글자 크기·본문 글자 수·금지어·필수 내용 **48건**을 한 번에 본다(어느 폴더에서 실행해도 된다).
 
 ```powershell
+python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py
 python -X utf8 skill/epp-glyt1-report/scripts/check_evidence.py
 python -X utf8 report/collect_assets.py --check
 python -X utf8 report/check_counterexamples.py --check report/작성기록/핵심결론_원자료대조.json
-python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py
+```
+
+3절 양성 대조 감사와 5절 강건성 감사의 원자료는 [experiment/gate_justification/positive_control/](experiment/gate_justification/positive_control/)에 있다. 선언된 사후 점검이며 선별 결과도 후보 순위도 다시 계산하지 않았다.
+
+```powershell
+python -X utf8 experiment/gate_justification/positive_control/audit.py
 ```
 
 ### 2. Solar Pro 4 기반 보고서 독립 재현
@@ -72,8 +82,17 @@ python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py
 `skill/epp-glyt1-report/SKILL.md`와 `references/evidence.md`를 기반으로 `solar-pro4-260806`에서 새 원고를 독립 생성할 수 있다. 환경 변수 `UPSTAGE_API_KEY`를 설정한 뒤, 기존 제출본 덮어쓰기를 피하기 위해 별도 출력 경로를 지정해 실행한다.
 
 ```powershell
-python -m pip install requests python-docx==1.2.0 PyMuPDF
-python -X utf8 report/generate_report.py generate --provider upstage --records report/재현기록 --docx report/재현원고.docx
+python -m pip install requests python-docx==1.2.0 PyMuPDF pypdf
+python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY --records report/재현기록 --docx report/재현원고.docx --pdf report/재현원고.pdf
+```
+
+지정한 문단만 다시 쓸 때는 교정 지시 JSON을 만들고 직전 기록 폴더를 `--base`로 준다. 조판 결과 원고는 기록 폴더의 `manuscript.json`이며, 제출본으로 삼을 때 `report/manuscript.json`으로 복사한다.
+
+```powershell
+python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY `
+  --base report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축 `
+  --feedback report/작성기록/<교정지시>.json --records report/작성기록/<새 기록 폴더> `
+  --docx report/EPP_GlyT1_가상스크리닝_보고서.docx --pdf report/EPP_GlyT1_가상스크리닝_보고서.pdf
 ```
 
 세부 조판 규칙과 독립 재현 점검 절차는 [production.md](skill/epp-glyt1-report/references/production.md)를 참고한다.

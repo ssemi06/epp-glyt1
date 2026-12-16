@@ -50,9 +50,13 @@ check(not missing_cite, "본문에서 모든 도표 인용", ",".join(missing_ci
 if PDF.is_file():
     import pypdf
     pages = len(pypdf.PdfReader(str(PDF)).pages)
-    check(pages <= 13, f"PDF 쪽수 13쪽 이하 (상한 20)", f"{pages}쪽")
+    check(pages <= 20, "PDF 쪽수 20쪽 이하 (권장 13~14쪽)", f"{pages}쪽")
 else:
     check(False, "PDF 존재")
+
+# 본문 11pt 문단(초록 포함)의 글자 수 — 상한을 넘으면 권장 쪽수를 지킬 수 없다.
+body_chars = len(body) + len(man.get("abstract", ""))
+check(body_chars <= 13200, "본문 11pt 글자 수 13,200자 이하 (목표 12,800~13,200)", f"{body_chars}자")
 
 if DOCX.is_file():
     import docx
@@ -61,6 +65,23 @@ if DOCX.is_file():
     check(sizes.get("Normal") == 11, "본문 11pt", str(sizes))
 else:
     check(False, "DOCX 존재")
+
+# 1b. 9pt 미만 글자 0자 — 도표 아래 «원자료» 줄까지 포함해 문서 전체를 본다.
+if PDF.is_file():
+    try:
+        import pymupdf as _fitz
+    except ImportError:
+        notes.append("글자 크기 검사 건너뜀 (pymupdf 없음)")
+    else:
+        tiny = 0
+        with _fitz.open(str(PDF)) as document:
+            for page in document:
+                for chunk in page.get_text("dict")["blocks"]:
+                    for line in chunk.get("lines", []):
+                        for span in line["spans"]:
+                            if round(span["size"], 1) < 9:
+                                tiny += len(span["text"].replace(" ", ""))
+        check(tiny == 0, "9pt 미만 텍스트 0자", f"{tiny}자")
 
 # 2. 금지어·누출 0건
 banned = {
@@ -74,6 +95,12 @@ banned = {
     "메타 지시문(짧은 절 제목)": r"짧은 절 제목",
     "메타 지시문(이 절에 들어간다)": r"이 절에 들어간다",
     "메타 지시문(원문/교정)": r"지시한 부분 외에는|출력 값은",
+    # 집필 지시문이 본문 문장으로 새어 나온 사례가 실제로 있었다(10절 4문단).
+    # 독자에게 내리는 현재형 지시문과 자기지시 표현을 모두 막는다.
+    "집필 지시문(쓰지 않는다)": r"쓰지 않는다",
+    "집필 지시문(기재하지 않는다)": r"기재하지 않는다",
+    "집필 지시문(언급하지 않는다)": r"언급하지 않는다",
+    "자기지시(이 문단은)": r"이 문단은",
     "내부 파일명": r"\b0\d[a-z]?_[가-힣A-Za-z]|\.png|\.csv|\.json|\.gz",
     "내부 경로": r"experiment/|report/|skill/",
     "임시 기호 [L1]~[L7]": r"\[L[1-7]\]",
@@ -145,7 +172,7 @@ for label, text, tokens in required:
 first8 = sections[7]["paragraphs"][0].split(".")[0]
 check(re.search(r"사후", first8) is not None, "8절 첫 문장에 사후 분석 선언", first8[:60])
 
-# 4. 학술 완결성 4요소
+# 4. 학술 완결성 3요소 — 요약 · 3절 자료·실행 환경 메타데이터 · 10절 마감
 abstract = man.get("abstract", "")
 check(isinstance(abstract, str) and 250 <= len(abstract) <= 350, "초록 250~350자", f"{len(abstract)}자")
 check(len(re.split(r"(?<=다[.])\s+", abstract.strip())) in (3, 4), "초록 3~4문장",
@@ -153,16 +180,17 @@ check(len(re.split(r"(?<=다[.])\s+", abstract.strip())) in (3, 4), "초록 3~4�
 s1 = "\n".join(sections[0]["paragraphs"])
 overlap = [sentence for sentence in re.split(r"(?<=다[.])\s+", abstract.strip()) if sentence and sentence in s1]
 check(not overlap, "초록과 1절 문장 중복 없음", str(overlap[:1]))
-meta = "\n".join(sections[1]["paragraphs"]) + "\n" + s3
-check(all(token in meta for token in ("ChEMBL 37", "Python 3.14.6", "CPU")), "2·3절 자료·실행 환경 메타데이터")
+check(all(token in s3 for token in ("ChEMBL 37", "Python 3.14.6", "CPU")), "3절 자료·실행 환경 메타데이터")
 closing = sections[9]["paragraphs"][-1]
 check(all(token in closing for token in ("계산 가설", "처방", "IC₅₀", "용해도")), "10절 비임상·안전성 범위 마감")
 check(all(token in closing for token in ("305", "CPU")), "10절 통합 한계 요약")
 
+# 5. 역검사 — 제목 직후의 재현성 선언줄은 더 이상 넣지 않는다.
 if PDF.is_file():
-    first = pypdf.PdfReader(str(PDF)).pages[0].extract_text()
-    declared = all(token in first for token in ("solar-pro4-260806", "skill/epp-glyt1-report/SKILL.md", "수정하지 않았다"))
-    check(declared, "제목 직후 재현성 선언줄")
+    first = re.sub(r"\s+", " ", pypdf.PdfReader(str(PDF)).pages[0].extract_text())
+    leftover = [token for token in ("생성 모델 solar-pro4-260806", "참조 스킬 skill/epp-glyt1-report/SKILL.md",
+                                    "사람이 수정하지 않았다") if token in first]
+    check(not leftover, "제목 직후 재현성 선언줄 없음", ",".join(leftover))
 
 print("\n".join(notes))
 if fails:

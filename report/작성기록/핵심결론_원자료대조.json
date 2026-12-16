@@ -71,6 +71,63 @@
     "8WFJ_gnina_auc": 0.5,
     "8WFJ_vina_auc": 0.5
   },
+  "positive_control_audit": {
+    "similarity_floor_counterfactual": {
+      "0.3": {
+        "qualified": 24962,
+        "fixed_admet_pass": 1571,
+        "frozen_finalists_left": 3
+      },
+      "0.35": {
+        "qualified": 3695,
+        "fixed_admet_pass": 268,
+        "frozen_finalists_left": 0
+      },
+      "0.631": {
+        "qualified": 4,
+        "fixed_admet_pass": 0,
+        "frozen_finalists_left": 0
+      }
+    },
+    "cohort_end_to_end": {
+      "bitopertin": {
+        "start": 1,
+        "survivors": 0,
+        "survival_rate": 0.0
+      },
+      "heldout183": {
+        "start": 183,
+        "survivors": 0,
+        "survival_rate": 0.0
+      },
+      "potent121": {
+        "start": 121,
+        "survivors": 0,
+        "survival_rate": 0.0
+      }
+    },
+    "gate_dropout_on_potent121": {
+      "literature_lipinski_background": 0.0,
+      "literature_veber_background": 0.0036,
+      "project_esol": 0.9174,
+      "tool_default_fixed_admet5": 1.0
+    },
+    "lead_robustness": {
+      "id": "CHEMBL4575765",
+      "threshold_perturbations": 11,
+      "threshold_perturbations_kept": 11,
+      "intersection_size_by_top_n": {
+        "3": 1,
+        "5": 2,
+        "10": 5
+      },
+      "first_in_intersection_at_every_top_n": true,
+      "bootstrap_draws": 1000,
+      "bootstrap_median_rank1": 1000,
+      "bootstrap_in_intersection": 1000,
+      "bootstrap_intersection_size_one": 1000
+    }
+  },
   "input_sha256": {
     "model_results/predictions.csv": "ddbf3388e2de2b65ced815182891ca1e6586a7722ef594f5bd0a3ffaf7051531",
     "feedback/document_predictions.csv": "c87728dfde89c4ac52e1381a368ca053b850feee448e3b012b089c06637dd931",
@@ -87,6 +144,12 @@
     "glyt2_selectivity/pair_checks.csv": "f44aea13dbfe81ea0f945044935aef14285a2046bb4cb05edf14ba44df5e16c9",
     "selection_audit/finalist_decisions.csv": "cca94370650261e426f81dad412cd4aebb31ec9a45297891d519231886cd57ac",
     "glyt2_selectivity/selectivity_scores.csv.gz": "640df363ae95547098285505c79f28a7bf7e832e7371787a60a7c10316b1dcea",
+    "gate_justification/positive_control/similarity_counterfactual.csv": "15315b1cf644b359f753a4f23d88ab394ae6a2a4ee68b748593341ff76168c95",
+    "gate_justification/positive_control/funnel_positive_control.csv": "f70153976c3e93934921a71c18297291ba0faba10bba4cddad8e8232bc37089b",
+    "gate_justification/positive_control/gate_dropout_matrix.csv": "aad41d276438a00e0fb968d8d3531358832602d95d384731245a8b94dde7b319",
+    "gate_justification/positive_control/robustness_thresholds.csv": "6a56b44e61a2e862aceccd1cf6fd0e1d70dd65d87a6beb5d3bb679fdf06ffabe",
+    "gate_justification/positive_control/robustness_topn.csv": "2cece36bbeaf2c0bdf83188a78b6217a45270c110b483dbfe2b49939e55edfb9",
+    "gate_justification/positive_control/robustness_bootstrap_draws.csv": "1f78607cb75a9c3316c99007dd6b00fb09468ef7eb22499c6d84b4db194be945",
     "week3_docking/top_poses.csv": "53b15bf4c7ad9ba58807988e465424eedbd44e05a7661499596cbd4b30c5470c",
     "docking_engine_comparison/control_scores.csv": "644c562ca88984208747d84db2f41e6e2888b6e4dfbe39612195240442ad6861"
   }

@@ -89,13 +89,51 @@ def recalculate():
         wins = [(a > b) + 0.5 * (a == b) for a in strong for b in weak]
         return round(sum(wins) / len(wins), 3)
 
+    # 선언된 사후 양성 대조 감사. 보고서 3·5절이 인용하는 세 수치를 그 폴더에서만 다시 센다.
+    control = "gate_justification/positive_control/"
+    counterfactual = read(control + "similarity_counterfactual.csv").set_index(["유사도_하한", "ADMET_규칙"])
+    control_funnel = read(control + "funnel_positive_control.csv")
+    dropout = read(control + "gate_dropout_matrix.csv").set_index("관문ID")
+    thresholds = read(control + "robustness_thresholds.csv")
+    topn = read(control + "robustness_topn.csv").set_index("상위N")
+    draws = read(control + "robustness_bootstrap_draws.csv")
+    lead = "CHEMBL4575765"
+    ends = control_funnel.sort_values("단계").groupby("대조군").last()
+    starts = control_funnel.sort_values("단계").groupby("대조군").first()
+    positive_control = {
+        "similarity_floor_counterfactual": {
+            str(floor): {"qualified": int(counterfactual.loc[(floor, "fixed"), "통과군"]),
+                         "fixed_admet_pass": int(counterfactual.loc[(floor, "fixed"), "ADMET_통과"]),
+                         "frozen_finalists_left": int(counterfactual.loc[(floor, "fixed"), "동결_최종3_잔존"])}
+            for floor in (0.3, 0.35, 0.631)},
+        "cohort_end_to_end": {name: {"start": int(starts.loc[name, "입력"]),
+                                     "survivors": int(ends.loc[name, "생존"]),
+                                     "survival_rate": round(float(ends.loc[name, "출발_대비_생존율"]), 4)}
+                              for name in sorted(ends.index)},
+        "gate_dropout_on_potent121": {
+            key: round(float(dropout.loc[gate, column]), 4)
+            for key, gate, column in (("literature_lipinski_background", "G05", "배경_단독_탈락률"),
+                                      ("literature_veber_background", "G06", "배경_단독_탈락률"),
+                                      ("project_esol", "G04e", "potent121_탈락률"),
+                                      ("tool_default_fixed_admet5", "G07", "potent121_탈락률"))},
+        "lead_robustness": {
+            "id": lead, "threshold_perturbations": int(len(thresholds)),
+            "threshold_perturbations_kept": int(thresholds[f"{lead}_유지"].sum()),
+            "intersection_size_by_top_n": {str(size): int(topn.loc[size, "교집합_크기"]) for size in (3, 5, 10)},
+            "first_in_intersection_at_every_top_n": bool(topn["교집합"].str.split("|").str[0].eq(lead).all()),
+            "bootstrap_draws": int(len(draws)), "bootstrap_median_rank1": int(draws.rank1.sum()),
+            "bootstrap_in_intersection": int(draws.in_intersection.sum()),
+            "bootstrap_intersection_size_one": int(draws.intersection_size.eq(1).sum())},
+    }
+
     early = read("week3_docking/top_poses.csv")
     late = read("docking_engine_comparison/control_scores.csv")
     docking = {"9J8D_gnina_auc": auc(early, "CNNaffinity"), "9J8D_candidates": int(early.role.eq("candidate").sum()),
                "8WFJ_controls": len(late), "8WFJ_gnina_auc": auc(late, "gnina_CNNaffinity"),
                "8WFJ_vina_auc": auc(late, "vina_affinity_kcal_mol", -1)}
     return {"activity_models": models, "positive_recovery": recovery, "scaffold_sets": generation,
-            "first_candidate": priority, "selectivity_benchmark": direction, "docking": docking, "input_sha256": hashes}
+            "first_candidate": priority, "selectivity_benchmark": direction, "docking": docking,
+            "positive_control_audit": positive_control, "input_sha256": hashes}
 
 
 if __name__ == "__main__":

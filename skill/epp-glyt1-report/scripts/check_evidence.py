@@ -467,6 +467,135 @@ def gate_audit(exp):
     return lines
 
 
+def positive_control_audit(exp):
+    """3·5절 — 선언된 사후 양성 대조 감사.
+
+    세 가지를 원자료에서 다시 센다. ⑴ 유사도 하한을 0.30에서 학습 LOO 5백분위 0.631로
+    올렸을 때 남는 것, ⑵ 기존 실측 양성 대조군 세 집단의 깔때기 종단 통과율과 어느 관문이
+    제거를 주도했는지, ⑶ CHEMBL4575765 유일 교집합이 문턱 섭동·상위 N 확장·부트스트랩에서
+    버티는지. 기존 gate_justification/ 최상위 파일은 읽기만 하고 이 폴더만 새로 읽는다.
+    """
+    folder = exp / "gate_justification/positive_control"
+    summary = record(folder / "summary.json")
+    gate_summary = record(exp / "gate_justification/summary.json")
+    exact_p5 = gate_summary["applicability_domain"]["loo_nearest_neighbour_percentiles"]["p5"]
+    frozen_gate = gate_summary["frozen_thresholds"]["min_nearest_train_similarity"]
+    # 감사는 보고서가 인용하는 세 자리 값을 하한으로 쓴다. 원 백분위와 같은 값인지 확인한다.
+    p5 = summary["similarity_counterfactual"]["counterfactual_gate"]
+    match(folder / "summary.json", "counterfactual_gate", p5, round(exact_p5, 3))
+    match(folder / "summary.json", "frozen_gate",
+          summary["similarity_counterfactual"]["frozen_gate"], frozen_gate)
+
+    # ⑴ 반사실 — 통과군 24,962개에 하한만 바꿔 다시 적용한 결과.
+    counter_path = folder / "similarity_counterfactual.csv"
+    counter = {}
+    for row in rows(counter_path, "유사도_하한", "ADMET_규칙", "통과군", "ADMET_통과", "동결_최종3_잔존"):
+        counter[(float(row["유사도_하한"]), row["ADMET_규칙"])] = row
+    strict = counter[(p5, "fixed")]
+    loose = counter[(frozen_gate, "fixed")]
+    nudged = counter[(0.35, "fixed")]
+    require(int(loose["동결_최종3_잔존"]) == 3,
+            f"{counter_path}: 하한 {frozen_gate}에서는 최종 후보 3개가 모두 남아야 한다")
+    require(int(nudged["동결_최종3_잔존"]) == 0,
+            f"{counter_path}: 하한 0.35에서 최종 후보가 남으면 3절 서술을 다시 써야 한다")
+
+    pool = indexed(exp / "full_library/selection/qualified.csv.gz", "molecule_id",
+                   "nearest_train_similarity")
+    match(counter_path, f"{frozen_gate}/통과군", int(loose["통과군"]), len(pool))
+    survivors = sorted(ident for ident, row in pool.items()
+                       if float(row["nearest_train_similarity"]) >= p5)
+    match(counter_path, f"{p5}/통과군", int(strict["통과군"]), len(survivors))
+    require(int(strict["ADMET_통과"]) == 0,
+            f"{counter_path}: 하한 {p5}에서 고정 ADMET 통과가 0개가 아니다")
+    finalists = finalist_ids(exp)
+    similarity = sorted(round(float(pool[ident]["nearest_train_similarity"]), 3) for ident in finalists)
+    require(all(value < 0.35 for value in similarity),
+            f"최종 후보의 학습 최근접 유사도 {similarity}가 0.35 아래가 아니다")
+    herg = {}
+    for row in rows(exp / "admet_full/predictions.csv.gz", "molecule_id", "hERG"):
+        if row["molecule_id"] in set(survivors):
+            herg[row["molecule_id"]] = float(row["hERG"])
+    require(len(herg) == len(survivors) and all(value >= 0.5 for value in herg.values()),
+            f"하한 {p5} 생존 {survivors}의 hERG가 전원 0.5 이상이 아니다: {herg}")
+
+    # ⑵ 기존 실측 양성 대조군 세 집단의 종단 통과율.
+    funnel_path = folder / "funnel_positive_control.csv"
+    funnel = {}
+    for row in rows(funnel_path, "대조군", "단계", "입력", "생존", "출발_대비_생존율"):
+        funnel.setdefault(row["대조군"], []).append(row)
+    cohorts = {}
+    for name, stages in funnel.items():
+        start = int(stages[0]["입력"])
+        match(funnel_path, f"{name}/n", summary["cohorts"][name]["n"], start)
+        cohorts[name] = (start, int(stages[-1]["생존"]), float(stages[-1]["출발_대비_생존율"]))
+        require(cohorts[name][1] == 0 and cohorts[name][2] == 0.0,
+                f"{funnel_path}: {name}의 종단 생존이 0이 아니다 — 3절 서술을 다시 써야 한다")
+
+    gate_path = folder / "gate_dropout_matrix.csv"
+    gates = indexed(gate_path, "관문ID", "관문", "기준_출처등급", "배경_단독_탈락률", "potent121_탈락률")
+    literature = {name: float(gates[key]["배경_단독_탈락률"])
+                  for key, name in (("G05", "Lipinski"), ("G06", "Veber"))}
+    require(all(row["기준_출처등급"] == "문헌 정의" for row in (gates["G05"], gates["G06"])),
+            f"{gate_path}: Lipinski·Veber의 출처 등급이 문헌 정의가 아니다")
+    require(max(literature.values()) < 0.01,
+            f"{gate_path}: 문헌 기준이 배경에서 1% 넘게 걸렀다면 3절 서술을 다시 써야 한다")
+    esol = float(gates["G04e"]["potent121_탈락률"])
+    admet5 = float(gates["G07"]["potent121_탈락률"])
+    require(gates["G04e"]["기준_출처등급"] == "프로젝트 운영값"
+            and gates["G07"]["기준_출처등급"].startswith("혼합"),
+            f"{gate_path}: 제거를 주도한 두 관문의 출처 등급이 기록과 다르다")
+    require(esol > max(literature.values()) and admet5 == 1.0,
+            f"{gate_path}: 운영값·도구 기본값이 제거를 주도한다는 서술과 값이 어긋난다")
+
+    # ⑶ CHEMBL4575765 유일 교집합의 강건성 — 섭동·상위 N·부트스트랩.
+    lead = "CHEMBL4575765"
+    threshold_path = folder / "robustness_thresholds.csv"
+    perturbations = list(rows(threshold_path, "섭동", "대상", "문턱", "교집합", f"{lead}_유지"))
+    require(len(perturbations) == 11 and all(row[f"{lead}_유지"] == "True" for row in perturbations),
+            f"{threshold_path}: 문턱 섭동 11종 전부에서 {lead}가 교집합에 남아야 한다")
+    topn_path = folder / "robustness_topn.csv"
+    topn = {int(row["상위N"]): row for row in
+            rows(topn_path, "상위N", "교집합_크기", "교집합", f"{lead}_포함")}
+    for size, expected in ((3, 1), (5, 2), (10, 5)):
+        row = topn[size]
+        match(topn_path, f"상위{size}/교집합_크기", int(row["교집합_크기"]), expected)
+        require(row["교집합"].split("|")[0] == lead,
+                f"{topn_path}: 상위 {size}개의 교집합 1위가 {lead}가 아니다")
+    draws = list(rows(folder / "robustness_bootstrap_draws.csv", "rank1", "in_intersection",
+                      "intersection_size"))
+    bootstrap = summary["robustness"]["bootstrap"]
+    match(folder / "summary.json", "bootstrap/draws", bootstrap["draws"], len(draws))
+    rank1 = sum(row["rank1"] == "True" for row in draws)
+    kept = sum(row["in_intersection"] == "True" for row in draws)
+    alone = sum(int(row["intersection_size"]) == 1 for row in draws)
+    match(folder / "summary.json", "bootstrap/median_rank1_rate",
+          bootstrap["median_rank1_rate"], rank1 / len(draws))
+    match(folder / "summary.json", "bootstrap/intersection_rate",
+          bootstrap["intersection_rate"], kept / len(draws))
+    require(rank1 == kept == alone == len(draws),
+            f"부트스트랩 {len(draws)}회에서 1위·교집합·유일성이 모두 유지되지 않았다")
+
+    return [
+        f"[3절] 유사도 하한 반사실 · {frozen_gate:.2f}(기존) 통과군 {int(loose['통과군']):,} · "
+        f"고정 ADMET {int(loose['ADMET_통과']):,} · 최종 후보 잔존 {loose['동결_최종3_잔존']} → "
+        f"0.35 잔존 {nudged['동결_최종3_잔존']}(후보 유사도 {'·'.join(f'{v:.3f}' for v in similarity)}) → "
+        f"{p5:.3f}(학습 LOO 5백분위) 통과군 {int(strict['통과군'])} · 고정 ADMET "
+        f"{int(strict['ADMET_통과'])}(생존 {len(survivors)}개 전원 hERG "
+        f"{min(herg.values()):.3f}~{max(herg.values()):.3f} ≥ 0.5)",
+        "[3절] 양성 대조군 종단 통과율 · "
+        + " · ".join(f"{label} {kept}/{start} ({rate * 100:.1f}%)" for label, (start, kept, rate) in
+                     (("강력 억제제", cohorts["potent121"]), ("보관 실측", cohorts["heldout183"]),
+                      ("비토퍼틴", cohorts["bitopertin"])))
+        + f" · 문헌 기준 배경 단독 Lipinski {literature['Lipinski'] * 100:.2f}% · "
+        f"Veber {literature['Veber'] * 100:.2f}% · 제거 주도는 프로젝트 운영값 ESOL "
+        f"{esol * 100:.1f}%와 도구 기본값 고정 ADMET 5종 {admet5 * 100:.1f}% (121개 기준)",
+        f"[5절] {lead} 결론 강건성 · 고정 ADMET 문턱 섭동 {len(perturbations)}종 전부 교집합 잔존 · "
+        f"상위 3·5·10개 교집합 {topn[3]['교집합_크기']}·{topn[5]['교집합_크기']}·"
+        f"{topn[10]['교집합_크기']}개이며 모두 1위 · 부트스트랩 {rank1:,}/{len(draws):,}"
+        f"({rank1 / len(draws) * 100:.1f}%) 중앙값 1위이자 상위 3개 유일 교집합",
+    ]
+
+
 def limits(exp):
     """8절 — 방법의 한계를 자기 자료로 잰 네 점검."""
     lines = []
@@ -968,6 +1097,7 @@ def main():
         output += docking(exp)
         output += docked_total(exp)
         output += gate_audit(exp)
+        output += positive_control_audit(exp)
         output += limits(exp)
         output += model_is_not_noise(exp)
         output += attribution_audit(exp)
