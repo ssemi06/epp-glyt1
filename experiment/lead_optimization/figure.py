@@ -44,7 +44,7 @@ BBB_GATE, ACTIVITY_GATE = 0.50, 7.50
 TRACK_STYLE = {
     "track1_bitopertin": (BLUE, "Track 1 · 비토퍼틴 유래"),
     "track2_mpo": (TEAL, "Track 2 · 1차 후보 유래"),
-    "track3_clean_seed": (PLUM, "Track 3 · 무결함 seed 대조"),
+    "track3_clean_seed": (PLUM, "Track 3 · 대조 seed"),
 }
 SEED_STYLE = {
     "CHEMBL1171829": (AMBER, "D", "비토퍼틴"),
@@ -165,8 +165,12 @@ def panel_a(axis, summary, scored, pareto):
     axis.set_yticks([6.5, 7.0, 7.5, 8.0])
     axis.set_xlabel(subscripted("BBB_Martins 예측 — 낮을수록 유리"), fontsize=7.4, labelpad=3)
     axis.set_ylabel(subscripted("RF 예측 GlyT1 pIC₅₀"), fontsize=7.4, labelpad=3)
-    axis.legend(handles=handles, loc="lower left", bbox_to_anchor=(-.012, -.016), frameon=False,
-                fontsize=6.3, handlelength=.7, handletextpad=.35, labelspacing=.32, borderpad=.1)
+    # 범례가 산점도 위에 바로 놓이므로 반투명 흰 배경을 깔아 글자를 읽을 수 있게 한다.
+    legend = axis.legend(handles=handles, loc="lower left", bbox_to_anchor=(-.012, -.016),
+                         frameon=True, facecolor="white", framealpha=.88, edgecolor="none",
+                         fontsize=6.3, handlelength=.7, handletextpad=.35, labelspacing=.32,
+                         borderpad=.35)
+    legend.set_zorder(9)
     for spine in ("top", "right"):
         axis.spines[spine].set_visible(False)
     for spine in ("bottom", "left"):
