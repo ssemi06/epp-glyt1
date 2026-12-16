@@ -9,7 +9,8 @@
 | 보고서 파일 | [EPP_GlyT1_가상스크리닝_보고서.pdf](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [EPP_GlyT1_가상스크리닝_보고서.docx](report/EPP_GlyT1_가상스크리닝_보고서.docx) |
 | 문서 사양 | A4 **13쪽** · 본문 **11pt** (`맑은 고딕`) · 재현성 선언줄 · 초록 · 10개 절 · 그림 11개 · 표 4개 |
 | 작성 모델 | `solar-pro4-260806` (100% Solar Pro 4 작성) |
-| 원고 · 응답 기록 | [manuscript.json](report/manuscript.json) · [최종제출본_SolarPro4_응답기록_용어통일](report/작성기록/최종제출본_SolarPro4_응답기록_용어통일/) · [핵심결론_원자료대조.json](report/작성기록/핵심결론_원자료대조.json) |
+| 원고 · 응답 기록 | [manuscript.json](report/manuscript.json) · [최종제출본_SolarPro4_응답기록_발견2건](report/작성기록/최종제출본_SolarPro4_응답기록_발견2건/)(제출본과 일치하는 기록) · [핵심결론_원자료대조.json](report/작성기록/핵심결론_원자료대조.json) |
+| 이전 판 기록 | [응답기록_용어통일](report/작성기록/최종제출본_SolarPro4_응답기록_용어통일/)(10절 진단 2건 추가 전) · [응답기록](report/작성기록/최종제출본_SolarPro4_응답기록/) |
 
 ## 저장소 구조
 
@@ -17,11 +18,13 @@
 
 ```text
 experiment/               딥러닝·가상 스크리닝 계산 결과, 코드, 원자료 (세부 안내: experiment/README.md)
+  lead_optimization/      10절 목적 지향 설계. 생성·채점·여섯 단계 적용 코드와
+                          설계 샌드박스(04_design_sandbox.py), 손설계 기록(sandbox_manual_design/)
 skill/epp-glyt1-report/   Solar Pro 4 집필 지침(SKILL.md), 근거 자료(references/evidence.md),
                           근거 검산(scripts/check_evidence.py), 제출본 점검(scripts/제출본_점검.py),
                           DOCX 조판(scripts/render_docx.py)
 report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 자산(그림/·표/),
-                          최종 응답 기록(작성기록/최종제출본_SolarPro4_응답기록_용어통일/),
+                          최종 응답 기록(작성기록/최종제출본_SolarPro4_응답기록_발견2건/),
                           자산 동기화·보고서 생성·제출 검증 스크립트(*.py)
 ```
 
@@ -49,7 +52,7 @@ report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 �
 | 7절 · 표 3 | 8WFJ 기준 리간드 재도킹 RMSD는 GNINA 1.520 Å · Vina 1.45 Å로 기하 기준(≤2 Å)을 충족했다. | 8WFJ 대조군 4개 AUROC 0.500(짝 비교 1/2)으로 판별 기준 0.75 미달. 629개 확대 도킹은 기하 관찰에 한정한다. |
 | 8절 · 그림 8–9 · 표 4 | 라벨 500회 무작위화에서 시험 MAE는 두 모델 모두 치환 0/500(p = 0.002), 상위 1% 농축(EF 27.1×)은 RF만 유의(p = 0.006). | 90% 적합 예측구간 16개 전부 문턱 6.5를 가로지르며, Chemprop 순위상관(0.730)은 중원자수 기준선(0.776) 미만이다. |
 | 9절 · 그림 10 | 비토퍼틴(조현병, BBB 0.801)과 달리 EPP는 말초 표적 질환이다. BBB < 0.8 대안 풀 1위는 CHEMBL5005384(포기 활성 0.048 pIC₅₀). | 8·9절은 선언된 사후 분석으로 후보 순위를 재계산하지 않았다. 헴 경로 7효소 최종 후보 21행은 전부 등급 E(근거 부족). |
-| 10절 · 그림 11 | 3트랙 각 2,048회 생성에 사전 확정 6단계 엄격 기준 적용 결과 **0/2,048 세 번**(사후 임계값 완화 없음). | Track 1은 DILI(0.948), Track 2·3은 합성 복잡도 SCScore(>3.90)가 병목이었다. 다목적 RL은 후속 과제다. |
+| 10절 · 그림 11 | 세 Track 각 2,048회 생성에 사전 확정 6단계 엄격 기준 적용 결과 **0/2,048 세 번**(사후 임계값 완화 없음). | Track 1은 DILI(0.948), Track 2·3은 SCScore(>3.90)가 병목이었다. 다만 **실제 제약은 2단계 유사도 창**이다 — 손설계 28개 중 6개가 `TPSA 90~135`와 `SCScore ≤ 3.90`을 동시에 만족하나 전원 2단계에서 탈락한다. `SCScore ≤ 3.90`은 ChEMBL 통과군 24,962개의 75백분위이고, 실측 강력 억제제 121개의 **77.7%가 이를 넘는다**. 다목적 RL은 후속 과제다. |
 
 ## 재현 및 검산 절차
 
@@ -92,6 +95,37 @@ python experiment/selection_audit/whole_library_model_comparison/paired_uptake/r
 python experiment/glyt2_selectivity/lead_measurements/check.py --check experiment/glyt2_selectivity/lead_measurements/measurement_review.json
 python report/check_counterexamples.py --check "report/작성기록/핵심결론_원자료대조.json"
 ```
+
+### 4. 목적 지향 설계 샌드박스 (선택)
+
+10절의 여섯 단계를 직접 돌려 보는 탐색용 도구다. **제출본 수치를 만들지 않으며** 보고서의 어떤 파일도 쓰지 않는다.
+
+```powershell
+python experiment/lead_optimization/04_design_sandbox.py --sweep
+python experiment/lead_optimization/04_design_sandbox.py --smiles "<SMILES>" --seed CHEMBL5005384 --track track3_clean_seed
+python experiment/lead_optimization/04_design_sandbox.py --batch <분자목록.tsv> --save <결과.csv>
+```
+
+`--sweep`은 이미 채점된 분자 3,241개에 기준을 다시 적용하며 모델 추론을 하지 않는다. 기준을 바꾸려면
+`--tpsa-min`처럼 단계별 인자를 주면 되고, 하나라도 바꾸면 "이 결과는 제출본 수치가 아니다"라는 머리글이 붙는다.
+
+5단계 ADMET 예측에는 `admet-ai`가 필요하다. 기본 환경에 설치하면 RDKit이 2026.9.2로 올라가 제출본
+재현이 깨지므로 **별도 venv**에 설치한다. 저장소 **바로 위 폴더**에 `.venv-admet`이라는 이름으로 만들면
+자동으로 찾고, 다른 자리에 두었으면 `EPP_ADMET_PYTHON`에 인터프리터 경로를 준다. 둘 다 없으면 5단계를
+"평가 불가"로 표시하며 통과로 세지 않는다(없는 값을 통과로 세지 않는다).
+
+```powershell
+python -m venv ..\.venv-admet
+..\.venv-admet\Scripts\python -m pip install admet-ai==2.0.1
+```
+
+`admet-ai 2.0.1`은 `chemprop 2.3.1`·`torch 2.15.0`을 함께 설치하며, 이는
+[predict_manifest.json](experiment/admet_full/predict_manifest.json)에 기록된 제출본 ADMET 계산 환경과
+같은 조합이다. 설치 후 seed 5종의 ADMET 30개 값이 [seeds.csv](experiment/lead_optimization/seeds.csv)와
+소수점 넷째 자리까지 일치하는 것을 확인했다.
+
+사람이 직접 설계한 분자 28개를 이 도구로 돌린 기록과 해석은
+[sandbox_manual_design/README.md](experiment/lead_optimization/sandbox_manual_design/README.md)에 있다.
 
 ## 데이터 출처
 

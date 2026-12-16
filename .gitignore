@@ -1,6 +1,7 @@
 __pycache__/
 .ipynb_checkpoints/
 .venv/
+.venv-admet/
 *.tmp
 
 # --- 대용량 재생성 가능 파일 ---
