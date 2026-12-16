@@ -1295,10 +1295,10 @@ def unpack_response(folder):
         if set(authored) != set(assembly["corrected_slots"]):
             raise ValueError("교정한 문단 목록이 요청과 다릅니다.")
         for slot, paragraph in authored.items():
-            if slot == "title":
+            if slot in ("title", "abstract"):
                 if not isinstance(paragraph, str) or not paragraph.strip():
-                    raise ValueError("교정한 제목이 비었습니다.")
-                written["title"] = paragraph
+                    raise ValueError(f"교정한 {slot}이 비었습니다.")
+                written[slot] = paragraph
                 continue
             page, field = slot.split(":")
             section = written["sections"][int(page) - 1]

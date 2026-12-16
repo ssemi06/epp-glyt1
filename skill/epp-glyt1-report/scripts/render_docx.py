@@ -5,6 +5,7 @@ import json
 import math
 import re
 import sys
+from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
@@ -21,6 +22,7 @@ from docx.shared import Mm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[3]
 FONT = "맑은 고딕"
+SKILL_PATH = "skill/epp-glyt1-report/SKILL.md"
 BRANCH_LABEL = re.compile(r"^(?:활성 우선|고정 ADMET|중앙값 ADMET)\s+(?:[1-3]위(?:인)?\s+CHEMBL\d+|선발|세 후보)")
 
 
@@ -217,6 +219,29 @@ def insert_body(doc, paragraph, reading_layout, compact):
     body.paragraph_format.line_spacing = Pt(16 if compact else 17)
 
 
+def insert_provenance(doc, report):
+    """제목 직후 재현성 선언줄. 조판 스크립트가 넣는 메타데이터 한 줄이며 본문이 아니다."""
+    model = report.get("authoring_model", "")
+    found = re.search(r"solar-pro4-\d{6}", model)
+    stamp = report.get("generated_utc") or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    line = (f"생성 모델 {found.group() if found else model or '미기록'} · 생성 시각 {stamp} · "
+            f"참조 스킬 {SKILL_PATH} · 본문과 캡션은 생성 모델이 작성했으며 사람이 수정하지 않았다.")
+    paragraph = doc.add_paragraph(line, style="Caption")
+    paragraph.paragraph_format.space_after = Pt(8)
+    paragraph.paragraph_format.keep_with_next = True
+
+
+def insert_abstract(doc, value, compact):
+    """1절 직전의 짧은 초록. 집필 모델이 쓴 문자열을 그대로 조판한다."""
+    body = doc.add_paragraph()
+    body.add_run("요약  ").bold = True
+    body.add_run(text(value, "abstract"))
+    fmt = body.paragraph_format
+    fmt.left_indent = fmt.right_indent = Mm(4)
+    fmt.line_spacing = Pt(16 if compact else 17)
+    fmt.space_after = Pt(10)
+
+
 def render(input_path, output_path):
     if output_path.suffix.lower() != ".docx":
         raise ValueError("출력 파일의 확장자는 .docx여야 합니다.")
@@ -241,6 +266,9 @@ def render(input_path, output_path):
     doc.core_properties.title = title
     doc.core_properties.author = text(report["authoring_model"], "authoring_model") if "authoring_model" in report else ""
     doc.add_paragraph(title, style="Title")
+    insert_provenance(doc, report)
+    if "abstract" in report:
+        insert_abstract(doc, report["abstract"], compact)
     if not sections:
         raise ValueError("sections에 한 개 이상의 절이 필요합니다.")
     references = array(report.get("references", []), "references")

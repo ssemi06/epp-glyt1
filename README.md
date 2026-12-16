@@ -7,9 +7,9 @@
 | 항목 | 내용 |
 |---|---|
 | 보고서 파일 | [EPP_GlyT1_가상스크리닝_보고서.pdf](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [EPP_GlyT1_가상스크리닝_보고서.docx](report/EPP_GlyT1_가상스크리닝_보고서.docx) |
-| 문서 사양 | A4 **14쪽** · 본문 **11pt** (`맑은 고딕`) · 10개 절 · 그림 11개 · 표 4개 |
+| 문서 사양 | A4 **14쪽** · 본문 **11pt** (`맑은 고딕`) · 재현성 선언줄 · 초록 · 10개 절 · 그림 11개 · 표 4개 |
 | 작성 모델 | `solar-pro4-260806` (100% Solar Pro 4 작성) |
-| 원고 · 응답 기록 | [manuscript.json](report/manuscript.json) · [최종제출본_SolarPro4_응답기록](report/작성기록/최종제출본_SolarPro4_응답기록/) · [핵심결론_원자료대조.json](report/작성기록/핵심결론_원자료대조.json) |
+| 원고 · 응답 기록 | [manuscript.json](report/manuscript.json) · [최종제출본_SolarPro4_응답기록_용어통일](report/작성기록/최종제출본_SolarPro4_응답기록_용어통일/) · [핵심결론_원자료대조.json](report/작성기록/핵심결론_원자료대조.json) |
 
 ## 저장소 구조
 
@@ -20,7 +20,7 @@ experiment/               딥러닝·가상 스크리닝 계산 결과, 코드, 
 skill/epp-glyt1-report/   Solar Pro 4 집필 지침(SKILL.md), 근거 자료(references/evidence.md),
                           근거 검산(scripts/check_evidence.py), DOCX 조판(scripts/render_docx.py)
 report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 자산(그림/·표/),
-                          최종 응답 기록(작성기록/최종제출본_SolarPro4_응답기록/),
+                          최종 응답 기록(작성기록/최종제출본_SolarPro4_응답기록_용어통일/),
                           자산 동기화·보고서 생성·제출 검증 스크립트(*.py)
 ```
 
@@ -30,7 +30,7 @@ report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 �
 |---|---|
 | 표적 · 질환 | 사람 GlyT1 (SLC6A9) · FECH 결핍형 적혈구생성 프로토포르피린증 ([표적 비교](experiment/target_selection/README.md)) |
 | 탐색 모집단 | ChEMBL 37 **2,921,148개 ID 전수** (두 모델 점수화 **2,897,798개**, 863,127 골격) · REINVENT4 생성 · 외부 라이브러리 4종 |
-| 활성 예측 모델 | 랜덤 포레스트(순위 결정, 검증 MAE 0.781 · 시험 MAE 0.981) · Chemprop D-MPNN(교차 확인, 검증 MAE 0.786 · 시험 MAE 1.063) |
+| 활성 예측 모델 | Random Forest(RF, 순위 결정, 검증 MAE 0.781 · 시험 MAE 0.981) · Chemprop D-MPNN(교차 확인, 검증 MAE 0.786 · 시험 MAE 1.063) |
 | 고정 ADMET 최종 3후보 | CHEMBL4931612 (1위) · **CHEMBL4575765 (2위, 최우선 검증 후보)** · CHEMBL3717903 (3위) |
 | 최우선 후보 선정 근거 | RF 정렬 기준 고정 ADMET 2/996위 · 선별군 중앙값 ADMET 1/1,048위로 두 기준 상위 3개 교집합에 유일하게 잔존 ([후보 판정](experiment/selection_audit/finalist_decisions.csv)) |
 | 실행 환경 | Python 3.14.6 · **CPU 전용** |
