@@ -1,0 +1,115 @@
+"""제출본 품질 게이트: 형식·금지어·필수 내용 9건·쪽수. 원고를 수정하지 않고 검사만 한다."""
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
+MAN = ROOT / "report/manuscript.json"
+PDF = ROOT / "report/EPP_GlyT1_가상스크리닝_보고서.pdf"
+DOCX = ROOT / "report/EPP_GlyT1_가상스크리닝_보고서.docx"
+
+man = json.loads(MAN.read_text(encoding="utf-8"))
+sections = man["sections"]
+prose_parts = [man.get("title", "")]
+for s in sections:
+    prose_parts.append(s["heading"])
+    prose_parts.extend(s["paragraphs"])
+    for ex in s.get("exhibits", []):
+        for item in ex.values():
+            prose_parts.append(item.get("caption", ""))
+    for key in ("figure", "table"):
+        if key in s:
+            prose_parts.append(s[key].get("caption", ""))
+prose = "\n".join(prose_parts)
+body = "\n".join(p for s in sections for p in s["paragraphs"])
+
+fails, notes = [], []
+
+
+def check(ok, label, detail=""):
+    (notes if ok else fails).append(f"{'PASS' if ok else 'FAIL'} · {label}{(' · ' + detail) if detail else ''}")
+
+
+# 1. 형식·분량
+check(len(sections) == 10, "1~10절", f"{len(sections)}절")
+figs = sum(1 for s in sections for ex in s.get("exhibits", []) for k in ex if k == "figure") + \
+       sum(1 for s in sections if "figure" in s)
+tabs = sum(1 for s in sections for ex in s.get("exhibits", []) for k in ex if k == "table") + \
+       sum(1 for s in sections if "table" in s)
+check(figs == 11, "그림 11장", f"{figs}장")
+check(tabs == 4, "표 4개", f"{tabs}개")
+refs = man.get("references", [])
+check(len(refs) == 9 and all(f"[{n}]" in refs[n - 1] for n in range(1, 10)), "참고문헌 [1]~[9]", f"{len(refs)}건")
+cited = [f"그림 {n}" for n in range(1, 12)] + [f"표 {n}" for n in range(1, 5)]
+missing_cite = [c for c in cited if c not in body]
+check(not missing_cite, "본문에서 모든 도표 인용", ",".join(missing_cite))
+
+if PDF.is_file():
+    import pypdf
+    pages = len(pypdf.PdfReader(str(PDF)).pages)
+    check(14 <= pages <= 16, f"PDF 쪽수 14~16쪽 (상한 20)", f"{pages}쪽")
+else:
+    check(False, "PDF 존재")
+
+if DOCX.is_file():
+    import docx
+    sizes = {st.name: st.font.size.pt for st in docx.Document(str(DOCX)).styles
+             if st.name in ("Normal",) and st.font.size}
+    check(sizes.get("Normal") == 11, "본문 11pt", str(sizes))
+else:
+    check(False, "DOCX 존재")
+
+# 2. 금지어·누출 0건
+banned = {
+    "동결": r"동결",
+    "씨앗": r"씨앗",
+    "활성 의견": r"활성\s*의견",
+    "메타 지시문(짧은 절 제목)": r"짧은 절 제목",
+    "메타 지시문(이 절에 들어간다)": r"이 절에 들어간다",
+    "메타 지시문(원문/교정)": r"지시한 부분 외에는|출력 값은",
+    "내부 파일명": r"\b0\d[a-z]?_[가-힣A-Za-z]|\.png|\.csv|\.json|\.gz",
+    "내부 경로": r"experiment/|report/|skill/",
+    "임시 기호 [L1]~[L7]": r"\[L[1-7]\]",
+    "내부 실험 태그": r"W13 재분석|ro5_cap3",
+}
+for label, pattern in banned.items():
+    hits = re.findall(pattern, prose)
+    check(not hits, f"금지어 0건: {label}", f"{len(hits)}건 {hits[:3]}")
+
+s10 = "\n".join(sections[9]["paragraphs"])
+check(not re.search(r"(대표|LO_T1_0640|LO_T2_0813)[^.]{0,40}후보", s10)
+      and "대표 후보" not in s10, "10절 파레토 대표를 '후보'로 부르지 않음")
+
+# 3. 필수 내용 9건 (기존 6건 + 이번 보완 3건)
+s2 = "\n".join(sections[1]["paragraphs"])
+s3 = "\n".join(sections[2]["paragraphs"])
+s5 = "\n".join(sections[4]["paragraphs"])
+s7 = "\n".join(sections[6]["paragraphs"])
+s8 = "\n".join(sections[7]["paragraphs"])
+s9 = "\n".join(sections[8]["paragraphs"])
+required = [
+    ("2절 앙상블·SAscore·CPU", s2, ["1.021", "0.826", "0.00", "SAscore", "2.33", "16,886", "6,338"]),
+    ("3절 996개·97.4%·6.798", s3, ["996", "97.4", "6.798"]),
+    ("5절 코어·Murcko·물성·포켓", s5, ["Murcko", "TPSA", "SCScore", "17"]),
+    ("7절 표 3 6행", s7, ["629", "579", "459", "589", "35"]),
+    ("8절 학습 곡선·비트 기여도", s8, ["0.746", "0.730", "0.776", "84.6", "90.2"]),
+    ("9·10절 대안 패널·TPSA 병목·포켓 기하", s9 + "\n" + s10, ["317", "265", "0.048", "876", "29", "378", "215", "11", "15/17", "17/17"]),
+    ("보완1 · 2절 라벨 섞기 42/500 p=0.086", s2, ["42", "500", "0.086", "0.781"]),
+    ("보완2 · 8절 사후분석 선언·비토퍼틴 0.519·AUROC 0.588 133/500", s8,
+     ["사후", "0.519", "0.306", "0.329", "0.588", "133", "0.267"]),
+    ("보완3 · 9절 분모 25,407 = 24,962 ∪ 20,603", s9, ["25,407", "24,962", "20,603", "합집합"]),
+]
+for label, text, tokens in required:
+    missing = [t for t in tokens if t not in text]
+    check(not missing, f"필수 내용: {label}", "누락 " + ",".join(missing))
+
+first8 = sections[7]["paragraphs"][0].split(".")[0]
+check(re.search(r"사후", first8) is not None, "8절 첫 문장에 사후 분석 선언", first8[:60])
+
+print("\n".join(notes))
+if fails:
+    print("\n".join(fails))
+    print(f"\n실패 {len(fails)}건 / 전체 {len(fails) + len(notes)}건")
+    raise SystemExit(1)
+print(f"\n전체 {len(notes)}건 통과")

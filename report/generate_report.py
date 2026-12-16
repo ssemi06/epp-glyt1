@@ -22,6 +22,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILL = ROOT / "skill/epp-glyt1-report"
 ENDPOINT = "https://factchat-cloud.mindlogic.ai/v1/gateway/chat/completions/"
 MODEL = "solar-pro4"
+# Upstage 공식 엔드포인트에서는 응답 모델과 같은 고정 버전을 그대로 요청한다.
+UPSTAGE_MODEL = "solar-pro4-260806"
+# 허용 최고 추론 단계. 요청 본문에 남아 응답 영수증의 호출 파라미터로 기록된다.
+REASONING_EFFORT = "max"
 PERF = "experiment/model_selection_summary/performance.csv"
 TARGET = "experiment/target_selection/README.md"
 DOCK = "experiment/docking_8wfj/summary.json"
@@ -691,12 +695,13 @@ def generate(folder, feedback, base=None, provider="aimy", key_env=None):
     service = "Upstage" if official else "AIMy"
     req, assembly = correction_request(base, feedback) if base else (make_request(feedback), None)
     if official:
-        req["model"] = "solar-pro-4"
+        req["model"] = UPSTAGE_MODEL
     call_solar(folder, req, key, endpoint, service, assembly)
 
 
 def call_solar(folder, req, key, endpoint, service, assembly=None):
     folder.mkdir(exist_ok=True, parents=True)
+    req.setdefault("reasoning_effort", REASONING_EFFORT)
     save(folder / "solar-request.json", req)
     result = requests.post(endpoint, json=req, headers={"Authorization": "Bearer " + key},
                            timeout=(20, 300), allow_redirects=False)
@@ -709,6 +714,7 @@ def call_solar(folder, req, key, endpoint, service, assembly=None):
     choice = response["choices"][0]
     receipt = {k: response[k] for k in ("id", "created", "model", "usage") if k in response}
     receipt["provider"] = service
+    receipt["request_parameters"] = {name: req[name] for name in ("model", "reasoning_effort", "temperature") if name in req}
     receipt["finish_reason"] = choice.get("finish_reason")
     receipt["content"] = choice["message"]["content"]
     receipt["request_sha256"] = hashlib.sha256((folder / "solar-request.json").read_bytes()).hexdigest()
@@ -1002,15 +1008,18 @@ def review_sections(folder, provider, key_env):
                                     "단계별 수는 이 적용 순서에서의 값이고 순서를 바꾸면 귀속이 달라진다(생존 집합은 동일)."]
         plan.extend([
             {"figs": ["그림 8", "그림 9", "표 4"], "paragraph_notes": [
-                ["기존 골격 분할·후향 분석의 거리별 결과(그림 8)와 새 독립 표본을 명확히 구별한다. 새 분석의 실측 출처, 단위, 구조·문서 중복 제외, 유사도 0.30 양측 표본과 오차, 측정값 형태 및 독립성 한계에서 주요 결과를 선택한다."],
-                ["그림 9는 같은 두 검정을 Chemprop에도 돌린 결과다. 난수 시드까지 같은 치환 500개. 시험 MAE에서 따라온 치환은 두 모델 모두 0/500이고 p는 0.002다. 순위상관은 다르다 — 중원자수 한 변수만 쓴 선형회귀가 시험 46개에서 0.776을 내고, Chemprop의 0.730은 그 아래, RF 0.881의 몫은 그 위로 0.104다. 이 맞물림은 시험 46개의 성질이며 학습에서는 0.435, 검증에서는 -0.002다. 상위 1% 선별은 RF만 귀무를 벗어났다(p = 0.006 대 0.090)."],
+                ["이 절은 선언된 사후 분석이며 후보 순위도 선별 기준도 다시 계산하지 않았다. 이 구절을 절의 첫 문장에 넣는다.",
+                  "기존 골격 분할·후향 분석의 거리별 결과(그림 8)와 새 독립 표본을 명확히 구별한다. 새 분석의 실측 출처, 단위, 구조·문서 중복 제외, 유사도 0.30 양측 표본과 오차, 측정값 형태 및 독립성 한계에서 주요 결과를 선택한다.",
+                  "비토퍼틴의 학습 최근접 유사도는 0.519이고 최종 후보 세 개는 0.306~0.329다. 같은 거리가 아니므로 비토퍼틴 회수 결과를 후보에 대한 신뢰로 옮겨 쓸 수 없다."],
+                ["그림 9는 같은 두 검정을 Chemprop에도 돌린 결과다. 난수 시드까지 같은 치환 500개. 시험 MAE에서 따라온 치환은 두 모델 모두 0/500이고 p는 0.002다. 같은 치환 검정에서 후향 회수 AUROC 0.588은 500개 중 133개가 따라왔다(p = 0.267). 순위상관은 다르다 — 중원자수 한 변수만 쓴 선형회귀가 시험 46개에서 0.776을 내고, Chemprop의 0.730은 그 아래, RF 0.881의 몫은 그 위로 0.104다. 이 맞물림은 시험 46개의 성질이며 학습에서는 0.435, 검증에서는 -0.002다. 상위 1% 선별은 RF만 귀무를 벗어났다(p = 0.006 대 0.090)."],
                 ["표 4의 평균절대오차(MAE) 단위는 pIC₅₀. 빈 지문 예측, 비토퍼틴 회수·DILI와 90% 예측구간을 한계와 함께 간결하게 연결한다."]],
              "caption_notes": ["기존 후향 자료에서 최근접 학습 유사도 구간별 활성 회수. 활성 또는 배경 표본이 부족한 구간 포함.",
                                "같은 치환 500개와 같은 축소 자료를 두 모델에 돌린 결과. 시험 MAE·순위상관의 귀무분포와 중원자수 기준선, 자료량에 따른 두 지표의 변화.",
                                "비중복 실측 자료에서 최근접 학습 유사도 구간별 모분자 수와 RF·Chemprop 평균절대오차(pIC₅₀). 모분자가 있는 구간만 싣는다."]},
             {"figs": ["그림 10"], "paragraph_notes": [
                 ["EPP 목표는 말초 적혈구 계열. 그림 10의 BBB 점수와 피부 감작 예측은 추가 측정의 단서다. 일반 피부 감작 점수로 EPP 광독성이나 환자 광과민성을 예측했다고 단정할 수 없다."],
-                ["헴 경로 7종의 ChEMBL 대조. 별도 FECH 단독은 PubChem도 포함. E는 근거 부족, C는 시험 비활성. 분모와 제공처를 구분한다. 잔여 FECH·말초 적혈구 PPIX 및 헴·글리신 흡수·시험 용해도를 확인할 다음 측정을 제안한다."]],
+                ["헴 경로 7종의 ChEMBL 대조. 별도 FECH 단독은 PubChem도 포함. E는 근거 부족, C는 시험 비활성. 분모와 제공처를 구분한다. "
+                  "별도 FECH 단독 평가의 분모 25,407개는 앞 절의 24,962개와 다른 집단이다 — RF 선별 통과 24,962개와 Chemprop 선별 통과 20,603개의 합집합이며, 이 구절을 분모를 적은 문장에 함께 넣는다. 잔여 FECH·말초 적혈구 PPIX 및 헴·글리신 흡수·시험 용해도를 확인할 다음 측정을 제안한다."]],
              "caption_notes": ["후보와 비토퍼틴의 뇌 노출(BBB)·P-gp 예측과 대안 패널. EPP는 말초 질환이므로 높은 BBB 예측은 장점이 아니다."]},
             {"figs": ["그림 11"], "paragraph_notes": [
                 ["1~9절의 분자는 ChEMBL 37에 이미 등록된 것 중에서 선별했고, 이 절의 분자는 생성 모델로 새로 만들었다.",
@@ -1050,7 +1059,7 @@ def review_sections(folder, provider, key_env):
                 rule["print_layout"] = layout
             if idx == 2:
                 rule["paragraph_notes"] = [
-                    ["검증 MAE는 RF 0.781, Chemprop 0.786이고 차이는 Chemprop − RF = +0.005, 95% 짝지은 골격 재표집 구간은 −0.068~+0.141이라 우열을 가릴 수 없다. 시험 MAE는 RF 0.981, Chemprop 1.063. 사전에 확정한 규칙대로 RF를 순위 모델로 썼다(그림 1).",
+                    ["검증 MAE는 RF 0.781, Chemprop 0.786이고 차이는 Chemprop − RF = +0.005, 95% 짝지은 골격 재표집 구간은 −0.068~+0.141이라 우열을 가릴 수 없다. 같은 차이를 가릴 수 없다는 두 번째 근거는 라벨 섞기다 — 학습 213개의 라벨을 섞은 모델 500개 중 42개가 검증 MAE 0.781을 따라왔다(p = 0.086). 시험 MAE는 RF 0.981, Chemprop 1.063. 사전에 확정한 규칙대로 RF를 순위 모델로 썼다(그림 1).",
                      "개발 259분자에서 문헌 15편을 한 편씩 보류한 전체 MAE는 학습 중앙값 기준선 0.907, RF 0.932, Chemprop 1.009다.",
                      "두 모델을 앙상블하지 않았다. 저장된 예측으로 단순 평균을 사후 재집계하면 시험 MAE 1.021(RF 0.981), 순위 상관 0.826(RF 0.881), 외부 특허 특이도 0.00(Chemprop 1.00)으로 어느 축에서도 단일 모델을 이기지 못한다. 새 학습이나 후보 순위 재계산은 없다."],
                     ["같은 골격 분할의 대조 모델 세 종: 검증 MAE는 LightGBM 0.676 < RF 0.781 < Chemprop 0.786 < ChemBERTa-2 0.802 < AttentiveFP 0.822이고, 시험 MAE는 LightGBM 1.160으로 RF 0.981보다 나쁘다. 셋은 전수에 쓰지 않고 통과 모분자 24,962개와 외부 특허 49개에만 적용한 사후 비교다.",
