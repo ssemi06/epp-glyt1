@@ -106,6 +106,21 @@ def exhibits():
     ]
 
 
+# 표 성격의 도판은 본문 영역(174 × 257mm)에서 높이를 제한한다. 그림 2를 167mm로 두면 2쪽 하단이
+# 통째로 비고 전체가 한 쪽 늘어나므로, 조판 직전에 저장한 배치에도 같은 상한을 적용한다.
+FIGURE_HEIGHT_CAP = {"experiment/model_selection_summary/model_resources.png": 130}
+
+
+def apply_height_budget(layout):
+    for section in layout:
+        for item in section if isinstance(section, list) else [section]:
+            figure = item.get("figure")
+            if figure and figure.get("path") in FIGURE_HEIGHT_CAP:
+                figure.pop("width_mm", None)
+                figure["max_height_mm"] = FIGURE_HEIGHT_CAP[figure["path"]]
+    return layout
+
+
 def seed_table():
     path = "experiment/generative/seed_sensitivity/summary.csv"
     with (ROOT / path).open(encoding="utf-8-sig", newline="") as stream:
@@ -1340,7 +1355,7 @@ def unpack_response(folder):
     # Six-section editions made before layout options placed their references on page one.
     legacy_options = {"references_after_section": 1} if all(isinstance(ex, list) for ex in layout) else {}
     options = saved_options[0] if saved_options else legacy_options
-    return receipt, written, layout, refs, options
+    return receipt, written, apply_height_budget(layout), refs, options
 
 
 def typeset(folder, docx):
