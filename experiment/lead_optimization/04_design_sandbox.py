@@ -310,10 +310,11 @@ def run_single(args: argparse.Namespace) -> None:
 ADMET_BRIDGE = r"""
 import json, sys
 from admet_ai import ADMETModel
+smiles = json.loads(sys.argv[1])
 m = ADMETModel(include_physchem=False, drugbank_path=None, num_workers=0)
-p = m.predict(smiles=[sys.argv[1]])
-row = p.iloc[0].to_dict() if hasattr(p, "iloc") else p
-print("@@ADMET@@" + json.dumps({k: float(v) for k, v in row.items()}))
+p = m.predict(smiles=smiles)
+rows = [p.iloc[i].to_dict() for i in range(len(smiles))] if hasattr(p, "iloc") else [p]
+print("@@ADMET@@" + json.dumps([{k: float(v) for k, v in r.items()} for r in rows]))
 """
 
 
@@ -331,27 +332,161 @@ def admet_python() -> Path | None:
     return None
 
 
-def predict_admet_or_none(smiles: str):
+def run_batch(args: argparse.Namespace) -> None:
+    """Score many hand-drawn molecules at once: one table, one ADMET call."""
+    import joblib
+    from rdkit import Chem, DataStructs, RDLogger
+    RDLogger.DisableLog("rdApp.*")
+    import model as glyt1_model
+    from chemistry import standardize_smiles
+    from screen import descriptors, fingerprint
+    from rascore.rascore_model import score_smiles as ra_score_smiles
+    from scscore.scscore_model import score_smiles as sc_score_smiles
+
+    spec = pd.read_csv(args.batch, sep="\t", keep_default_na=False)
+    seeds = pd.concat([pd.read_csv(OUT / "seeds.csv", keep_default_na=False),
+                       pd.read_csv(OUT / "seeds_track3.csv", keep_default_na=False)],
+                      ignore_index=True).set_index("seed_id")
+
+    changed = changed_thresholds(args)
+    print("=" * 110)
+    banner(changed)
+    print("=" * 110)
+
+    smiles = [standardize_smiles(s) for s in spec["smiles"]]
+    bad = [n for n, s in zip(spec["name"], smiles) if s is None]
+    if bad:
+        print(f"RDKit이 읽지 못한 분자: {', '.join(bad)}")
+    keep = [i for i, s in enumerate(smiles) if s is not None]
+    spec = spec.iloc[keep].reset_index(drop=True)
+    smiles = [smiles[i] for i in keep]
+
+    train = pd.read_csv(EXP / "model_results" / "splits.csv")
+    train_fps = [fingerprint(s) for s in train["smiles"]]
+    rf1 = joblib.load(EXP / "model_results" / "random_forest.joblib")
+    rf2 = joblib.load(EXP / "glyt2_selectivity" / "single_forest.joblib")
+    fp_mat = glyt1_model.fingerprint_matrix(smiles)
+    pic50 = rf1.predict(fp_mat).astype(float)
+    delta = pic50 - rf2.predict(fp_mat).astype(float)
+    ra = np.asarray(ra_score_smiles(smiles), dtype=float)
+    sc = np.asarray(sc_score_smiles(smiles), dtype=float)
+    admet = predict_admet_many(smiles)
+
+    head = (f"{'분자':16}{'seed':15}{'TPSA':>7}{'SCS':>6}{'BBB':>7}{'DILI':>6}"
+            f"{'hERG':>6}{'pIC50':>7}{'Tc':>6}  {'1':^3}{'2':^3}{'3':^3}{'4':^3}{'5':^3}{'6':^3}  병목")
+    print(head)
+    print("-" * len(head))
+
+    rows = []
+    for i, r in spec.iterrows():
+        smi = smiles[i]
+        seed = seeds.loc[r["seed_id"]]
+        d = descriptors(Chem.MolFromSmiles(smi))
+        fp = fingerprint(smi)
+        tc_seed = float(DataStructs.TanimotoSimilarity(fp, fingerprint(seed["smiles"])))
+        tc_train = float(max(DataStructs.BulkTanimotoSimilarity(fp, train_fps)))
+        lo, hi = TC_SEED_WINDOW[r["track"]]
+        a = admet[i] if admet else None
+
+        ok = {1: True,
+              2: (lo <= tc_seed <= hi) and tc_train >= args.tc_train_min,
+              3: (d["mw_da"] <= args.mw_max and args.logp_min <= d["logP"] <= args.logp_max
+                  and d["esol_logS"] >= args.esol_min
+                  and args.tpsa_min <= d["tpsa_A2"] <= args.tpsa_max),
+              4: ra[i] >= args.rascore_min and sc[i] <= args.scscore_max,
+              5: None if a is None else (
+                  a["BBB_Martins"] < args.bbb_max and a["hERG"] < args.herg_max
+                  and a["AMES"] < args.ames_max and a["DILI"] < args.dili_max
+                  and a["CYP3A4_Veith"] < args.cyp3a4_max
+                  and a["Solubility_AqSolDB"] >= args.solubility_min),
+              6: (pic50[i] >= max(args.activity_min, float(seed["rf_glyt1_pic50"]) - 0.50)
+                  and delta[i] >= args.delta_min)}
+
+        reasons = []
+        if not ok[2]:
+            if not (lo <= tc_seed <= hi):
+                reasons.append(f"Tc {tc_seed:.2f}")
+            if tc_train < args.tc_train_min:
+                reasons.append(f"Tc학습 {tc_train:.2f}")
+        if not ok[3]:
+            if not (args.tpsa_min <= d["tpsa_A2"] <= args.tpsa_max):
+                reasons.append(f"TPSA {d['tpsa_A2']:.1f}")
+            if not (args.logp_min <= d["logP"] <= args.logp_max):
+                reasons.append(f"logP {d['logP']:.2f}")
+            if d["esol_logS"] < args.esol_min:
+                reasons.append(f"ESOL {d['esol_logS']:.2f}")
+            if d["mw_da"] > args.mw_max:
+                reasons.append(f"MW {d['mw_da']:.0f}")
+        if not ok[4]:
+            if sc[i] > args.scscore_max:
+                reasons.append(f"SCScore {sc[i]:.2f}")
+            if ra[i] < args.rascore_min:
+                reasons.append(f"RAscore {ra[i]:.2f}")
+        if a and ok[5] is False:
+            for label, key, limit, worse_is_high in (
+                    ("BBB", "BBB_Martins", args.bbb_max, True), ("hERG", "hERG", args.herg_max, True),
+                    ("AMES", "AMES", args.ames_max, True), ("DILI", "DILI", args.dili_max, True),
+                    ("CYP3A4", "CYP3A4_Veith", args.cyp3a4_max, True),
+                    ("용해도", "Solubility_AqSolDB", args.solubility_min, False)):
+                bad_val = a[key] >= limit if worse_is_high else a[key] < limit
+                if bad_val:
+                    reasons.append(f"{label} {a[key]:.2f}")
+        if not ok[6]:
+            thr = max(args.activity_min, float(seed["rf_glyt1_pic50"]) - 0.50)
+            if pic50[i] < thr:
+                reasons.append(f"활성 {pic50[i]:.2f}")
+            if delta[i] < args.delta_min:
+                reasons.append(f"선택성 {delta[i]:.2f}")
+
+        mark = {True: "O", False: "X", None: "?"}
+        flags = "".join(f"{mark[ok[s]]:^3}" for s in range(1, 7))
+        allpass = all(ok[s] is True for s in range(1, 7))
+        print(f"{r['name'][:15]:16}{r['seed_id'][:14]:15}{d['tpsa_A2']:>7.1f}{sc[i]:>6.2f}"
+              f"{(a['BBB_Martins'] if a else float('nan')):>7.3f}{(a['DILI'] if a else float('nan')):>6.2f}"
+              f"{(a['hERG'] if a else float('nan')):>6.2f}{pic50[i]:>7.2f}{tc_seed:>6.2f}  {flags}  "
+              + ("전단계 통과" if allpass else " · ".join(reasons)))
+        rows.append({"name": r["name"], "smiles": smi, "seed_id": r["seed_id"], "track": r["track"],
+                     "tpsa_A2": d["tpsa_A2"], "logP": d["logP"], "mw_da": d["mw_da"],
+                     "esol_logS": d["esol_logS"], "rascore": ra[i], "scscore": sc[i],
+                     "rf_glyt1_pic50": pic50[i], "rf_delta_glyt1_glyt2": delta[i],
+                     "tc_seed": tc_seed, "tc_train": tc_train,
+                     **({k: a[k] for k in ("BBB_Martins", "hERG", "AMES", "DILI",
+                                           "CYP3A4_Veith", "Solubility_AqSolDB")} if a else {}),
+                     **{f"pass_step{s}": ok[s] for s in range(1, 7)},
+                     "all_pass": allpass})
+
+    if args.save:
+        pd.DataFrame(rows).to_csv(args.save, index=False, encoding="utf-8")
+        print(f"\n저장: {args.save}")
+
+
+def predict_admet_many(smiles: list[str]):
+    """Return one dict per input SMILES, or None if admet-ai is unreachable."""
     try:
         from admet_ai import ADMETModel
     except ImportError:
         pass
     else:
         model = ADMETModel(include_physchem=False, drugbank_path=None, num_workers=0)
-        pred = model.predict(smiles=[smiles])
-        return pred.iloc[0].to_dict() if hasattr(pred, "iloc") else pred
+        pred = model.predict(smiles=smiles)
+        return [pred.iloc[i].to_dict() for i in range(len(smiles))]
 
     exe = admet_python()
     if exe is None:
         return None
     import json
     import subprocess
-    proc = subprocess.run([str(exe), "-c", ADMET_BRIDGE, smiles],
+    proc = subprocess.run([str(exe), "-c", ADMET_BRIDGE, json.dumps(smiles)],
                           capture_output=True, text=True, encoding="utf-8")
     for line in proc.stdout.splitlines():
         if line.startswith("@@ADMET@@"):
             return json.loads(line[len("@@ADMET@@"):])
     return None
+
+
+def predict_admet_or_none(smiles: str):
+    got = predict_admet_many([smiles])
+    return got[0] if got else None
 
 
 def main() -> None:
@@ -368,6 +503,8 @@ def main() -> None:
     mode.add_argument("--sweep", action="store_true",
                       help="이미 채점된 3,241개에 기준을 다시 적용한다")
     mode.add_argument("--smiles", help="새로 그린 분자 하나를 채점한다")
+    mode.add_argument("--batch", type=Path,
+                      help="name/smiles/seed_id/track 열을 가진 TSV를 한 번에 채점한다")
     p.add_argument("--seed", default="CHEMBL1171829", help="--smiles 모드의 비교 seed")
     p.add_argument("--track", default="track1_bitopertin", choices=list(TC_SEED_WINDOW),
                    help="--smiles 모드의 거리 조건")
@@ -378,6 +515,8 @@ def main() -> None:
 
     if args.sweep:
         run_sweep(args)
+    elif args.batch:
+        run_batch(args)
     else:
         run_single(args)
 

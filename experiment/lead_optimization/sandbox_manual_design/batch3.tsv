@@ -1,0 +1,7 @@
+name	smiles	seed_id	track
+I1_F1_nostereo	OC(=O)CN(C)C1CN(C(=O)c2ccc3c(c2)CCO3)CC1O	CHEMBL5005384	track3_clean_seed
+I2_pip_acid_EtOH	OC(=O)CN(CCO)C1CCN(C(=O)c2ccc3c(c2)CCO3)CC1	CHEMBL5005384	track3_clean_seed
+I6_pipmethyl	OC(=O)CN(CCO)CC1CCN(C(=O)c2ccc3c(c2)CCO3)CC1	CHEMBL5005384	track3_clean_seed
+I7_amide_EtOH	NC(=O)CN(CCO)C1CCN(C(=O)c2ccc3c(c2)CCO3)CC1	CHEMBL5005384	track3_clean_seed
+I8_quat_CH2OH	OCC1(N(C)CC(=O)O)CCN(C(=O)c2ccc3c(c2)CCO3)CC1	CHEMBL5005384	track3_clean_seed
+K1_spiro	O=C(O)CC(O)CC(=O)N1CCC2(CN(C(=O)c3cccc(C(F)(F)F)c3)C2)CC1	CHEMBL4931612	track2_mpo
