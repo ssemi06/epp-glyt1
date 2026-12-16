@@ -1,13 +1,13 @@
-"""10절 그림 11 — 말초 제한을 겨냥한 트랙 설계 결과를 두 패널로 그린다.
+"""10절 그림 11 — 말초 제한을 겨냥한 Track 설계 결과를 두 패널로 그린다.
 
-패널 A는 세 트랙 생성물 3,241개를 BBB 예측(가로)과 RF 예측 pIC50(세로)에 놓고,
-출발 시드 5종·BBB 0.50 기준선·RF 7.50 하한선과 함께 보인다. 엄격 기준 통과는 세
-트랙 모두 0/2,048이므로, 표시하는 분자는 완화 풀의 파레토 대표 2종이다.
+패널 A는 세 Track 생성물 3,241개를 BBB 예측(가로)과 RF 예측 pIC50(세로)에 놓고,
+출발 seed 5종·BBB 0.50 기준선·RF 7.50 하한선과 함께 보인다. 엄격 기준 통과는 세
+Track 모두 0/2,048이므로, 표시하는 분자는 완화 풀의 Pareto 대표 2종이다.
 
-Track 3은 Track 1·2의 출발 결함을 피해 고른 시드(CHEMBL3717903 · CHEMBL5005384)로
-같은 예산과 같은 여섯 단계를 돌린 대조 트랙이며, 8WFJ 도킹은 하지 않았으므로 패널 B에 넣지 않는다.
+Track 3은 Track 1·2의 출발 결함을 피해 고른 seed(CHEMBL3717903 · CHEMBL5005384)로
+같은 예산과 같은 여섯 단계를 돌린 대조 Track이며, 8WFJ 도킹은 하지 않았으므로 패널 B에 넣지 않는다.
 
-패널 B는 Track 1·2 대표 2종의 2D 구조와 출발 시드 대비 변화, 그리고 각자의 단일
+패널 B는 Track 1·2 대표 2종의 2D 구조와 출발 seed 대비 변화, 그리고 각자의 단일
 병목을 적는다.
 
 보고서 본문 폭 174mm에 들어가는 인쇄용 그림이다. 캔버스를 본문 폭(493pt)으로 잡고
@@ -44,7 +44,7 @@ BBB_GATE, ACTIVITY_GATE = 0.50, 7.50
 TRACK_STYLE = {
     "track1_bitopertin": (BLUE, "Track 1 · 비토퍼틴 유래"),
     "track2_mpo": (TEAL, "Track 2 · 1차 후보 유래"),
-    "track3_clean_seed": (PLUM, "Track 3 · 무결함 시드 대조"),
+    "track3_clean_seed": (PLUM, "Track 3 · 무결함 seed 대조"),
 }
 SEED_STYLE = {
     "CHEMBL1171829": (AMBER, "D", "비토퍼틴"),
@@ -53,12 +53,12 @@ SEED_STYLE = {
     "CHEMBL3717903": (PLUM, "v", "CHEMBL3717903"),
     "CHEMBL5005384": (PLUM, "P", "CHEMBL5005384"),
 }
-# 범례 줄 수를 줄이려고 Track 3 시드 2종은 한 줄로 묶는다.
+# 범례 줄 수를 줄이려고 Track 3 seed 2종은 한 줄로 묶는다.
 SEED_LEGEND = {
-    "CHEMBL1171829": "시드 비토퍼틴",
-    "CHEMBL4575765": "시드 CHEMBL4575765",
-    "CHEMBL4931612": "시드 CHEMBL4931612",
-    "CHEMBL3717903": "시드 CHEMBL3717903 · 5005384",
+    "CHEMBL1171829": "seed 비토퍼틴",
+    "CHEMBL4575765": "seed CHEMBL4575765",
+    "CHEMBL4931612": "seed CHEMBL4931612",
+    "CHEMBL3717903": "seed CHEMBL3717903 · 5005384",
     "CHEMBL5005384": None,
 }
 HIGHLIGHT = {"LO_T1_0640": "track1_bitopertin", "LO_T2_0813": "track2_mpo"}
@@ -115,7 +115,7 @@ def load():
             raise ValueError(f"{track}: 엄격 기준 통과가 0개라는 전제가 깨졌습니다")
     for name, track in HIGHLIGHT.items():
         if name not in pareto.index or pareto.loc[name, "track"] != track:
-            raise ValueError(f"{name}은 {track}의 파레토 대표가 아닙니다")
+            raise ValueError(f"{name}은 {track}의 Pareto 대표가 아닙니다")
         if not bool(docking.loc[name, "meets_pocket_geometry"]):
             raise ValueError(f"{name}의 8WFJ 포켓 기하가 통과가 아닙니다")
     return summary, scored, pareto, docking, seeds, funnel
@@ -146,7 +146,7 @@ def panel_a(axis, summary, scored, pareto):
         axis.scatter([row.BBB_Martins], [row.rf_glyt1_pic50], marker="o", s=46,
                      facecolor="none", edgecolor=INK, linewidth=1.2, zorder=7)
     handles.append(Line2D([], [], marker="o", ls="none", ms=4.2, color="none",
-                          markeredgecolor=INK, markeredgewidth=.9, label="완화 풀 파레토 대표"))
+                          markeredgecolor=INK, markeredgewidth=.9, label="완화 풀 Pareto 대표"))
     axis.annotate("LO_T1_0640", xy=(0.4325, 7.6853), xytext=(0.030, 7.615),
                   fontsize=6.5, color=INK, va="center",
                   arrowprops=dict(arrowstyle="-", color=MUTED, lw=.7, shrinkA=1, shrinkB=4))
@@ -178,7 +178,7 @@ def metric_rows(name, pareto, docking, seeds):
     molecule, pose = pareto.loc[name], docking.loc[name]
     seed = seeds.loc[molecule.seed_id]
     arrow = lambda before, after, spec: f"{before:{spec}} → {after:{spec}}"
-    rows = [("출발 시드", SEED_STYLE[molecule.seed_id][2]),
+    rows = [("출발 seed", SEED_STYLE[molecule.seed_id][2]),
             ("BBB_Martins", arrow(seed.BBB_Martins, molecule.BBB_Martins, ".3f")),
             ("TPSA", arrow(seed.tpsa_A2, molecule.tpsa_A2, ".1f") + " Å²"),
             ("RF pIC₅₀", arrow(seed.rf_glyt1_pic50, molecule.rf_glyt1_pic50, ".2f")),
@@ -186,7 +186,7 @@ def metric_rows(name, pareto, docking, seeds):
             ("8WFJ 포켓", f"{int(pose.shared_native_residues)}/"
                           f"{int(pose.native_pocket_residues)} 접촉 PASS")]
     if name == "LO_T1_0640":
-        rows.append(("단일 병목", f"DILI {molecule.DILI:.3f} (시드 {seed.DILI:.3f})"))
+        rows.append(("단일 병목", f"DILI {molecule.DILI:.3f} (seed {seed.DILI:.3f})"))
     else:
         rows.append(("단일 병목", f"SCScore {molecule.scscore:.2f} > 3.90"))
     return rows
@@ -198,7 +198,7 @@ def panel_b(canvas, text, rule, pareto, docking, seeds, boxes):
         track_colour, track_label = TRACK_STYLE[molecule.track]
         top = box["top"]
         text(box["left"], top, name, 8.6, track_colour, "bold")
-        text(box["left"] + 64, top, f"· {track_label.split(' · ')[0]} 파레토 대표", 6.9, MUTED)
+        text(box["left"] + 64, top, f"· {track_label.split(' · ')[0]} Pareto 대표", 6.9, MUTED)
         rule(top + 7, box["left"], box["right"])
         label_x = box["structure_right"] + 8
         value_x = label_x + 44
@@ -228,13 +228,13 @@ def render():
         canvas.plot([left, right], [y, y], color=colour, lw=.65, zorder=2)
 
     left, right = 24, PAGE_WIDTH - 20
-    text(left, 19, "말초 제한을 겨냥한 목적 지향 설계 — 세 트랙 모두 엄격 기준 통과 0개", 11.4,
+    text(left, 19, "말초 제한을 겨냥한 목적 지향 설계 — 세 Track 모두 엄격 기준 통과 0개", 11.4,
          weight="bold")
     text(left, 36,
-         "비토퍼틴(Track 1), 1차 후보 2종(Track 2), 대조 시드 2종(Track 3)에 "
+         "비토퍼틴(Track 1), 1차 후보 2종(Track 2), 대조 seed 2종(Track 3)에 "
          "같은 예산 2,048회씩을 적용했다. 사후 임계값 완화는 없다.", 7.2, MUTED)
     text(left, 47,
-         "표시한 두 분자는 엄격 기준 통과자가 아니라 완화 풀의 파레토 대표이며, "
+         "표시한 두 분자는 엄격 기준 통과자가 아니라 완화 풀의 Pareto 대표이며, "
          "8WFJ 포켓 기하는 점수 순위화가 아닌 사후 주석이다.", 7.2, MUTED)
     rule(57, left, right)
 
@@ -243,7 +243,7 @@ def render():
     text(left + 11, 71, f"1단계 통과 생성물 {len(scored):,}개의 분포", 7.4, INK)
     panel_left, panel_right = 248, right
     text(panel_left, 71, "B", 9.2, INK, "bold")
-    text(panel_left + 11, 71, "근접 통과 대표 2종 · 시드 대비 변화", 7.4, INK)
+    text(panel_left + 11, 71, "근접 통과 대표 2종 · seed 대비 변화", 7.4, INK)
 
     axis_box = {"left": 62, "right": 232, "top": 84, "bottom": 268}
     axis = fig.add_axes([axis_box["left"] / PAGE_WIDTH,
@@ -269,7 +269,7 @@ def render():
          + " · 물성(TPSA 90~135 Å²) 생존 "
          + " · ".join(f"{physchem[t]}개" for t in TRACK_STYLE), 7.0, INK)
     text(left, 321,
-         "병목은 Track 1 DILI · Track 2 SCScore로 둘 다 시드에서 왔고, 대조 Track 3도 "
+         "병목은 Track 1 DILI · Track 2 SCScore로 둘 다 seed에서 왔고, 대조 Track 3도 "
          "3단계 생존 11개가 전부 SCScore에서 멈춘다. 음영은 극성기.", 7.0, MUTED)
 
     buffer = io.BytesIO()

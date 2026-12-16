@@ -65,8 +65,8 @@
               "experiment/model_selection_summary/execution.csv",
               "experiment/model_selection_summary/unused.csv"
             ],
-            "width_mm": 174,
-            "caption": "그림 2. 12개 계산 항목의 적용 범위, CPU 시간의 추정과 실측, 자원 제약에 따른 선택"
+            "caption": "그림 2. 12개 계산 항목의 적용 범위, CPU 시간의 추정과 실측, 자원 제약에 따른 선택",
+            "max_height_mm": 130
           }
         }
       ]

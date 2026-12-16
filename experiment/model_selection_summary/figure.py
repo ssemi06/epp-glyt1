@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "full_library"))
 from funnel_figure import INK, MUTED, RULE, TEAL, korean_font
 
-LABELS = {"TrainMedian": "학습 중앙값", "RandomForest": "랜덤 포레스트"}
+LABELS = {"TrainMedian": "학습 중앙값", "RandomForest": "Random Forest"}
 EVALUATION = ("TrainMedian", "RandomForest", "Chemprop")
 EXECUTION = ("RandomForest", "Chemprop", "ADMET-AI", "GNINA", "AutoDock Vina", "REINVENT4",
              "ChemBERTa-2", "AttentiveFP", "LightGBM", "SCScore · RAscore",

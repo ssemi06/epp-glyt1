@@ -2,7 +2,7 @@
 
 [보고서 PDF](EPP_GlyT1_가상스크리닝_보고서.pdf) · [메모를 달 수 있는 Word 원본](EPP_GlyT1_가상스크리닝_보고서.docx)
 
-제출판은 본문 11pt, A4 14쪽이며 제목 직후 재현성 선언줄과 짧은 초록, 10개 절, 그림 11개·표 4개를 담았다(`solar-pro4-260806` 작성). 첫 실험 후보는 **CHEMBL4575765**다. Random Forest(RF)로 순위를 정하면 약물성과 독성의 고정 기준에서 2위, 같은 항목의 절단값을 모집단 중앙값으로 바꾸면 1위였으며, 두 기준의 상위 세 분자에 모두 든 유일한 후보였다. RF로 선별한 분자를 Chemprop으로 정렬하면 243위·309위였다. 활성 선별과 정렬을 모두 Chemprop으로 수행하면 고정 기준에서 668개 중 245위, 선별군별 중앙값에서 930개 중 421위였다. 최근접 학습 유사도 하한을 0.32로 올리면 후보에서 빠졌다. [전수 비교의 조건별 순위](../experiment/selection_audit/whole_library_model_comparison/comparison.csv) · [핵심 결론과 반례](../README.md#핵심-결론과-반례)
+제출판은 본문 11pt, A4 13쪽이며 제목 직후 재현성 선언줄과 짧은 초록, 10개 절, 그림 11개·표 4개를 담았다(`solar-pro4-260806` 작성). 첫 실험 후보는 **CHEMBL4575765**다. Random Forest(RF)로 순위를 정하면 약물성과 독성의 고정 기준에서 2위, 같은 항목의 절단값을 모집단 중앙값으로 바꾸면 1위였으며, 두 기준의 상위 세 분자에 모두 든 유일한 후보였다. RF로 선별한 분자를 Chemprop으로 정렬하면 243위·309위였다. 활성 선별과 정렬을 모두 Chemprop으로 수행하면 고정 기준에서 668개 중 245위, 선별군별 중앙값에서 930개 중 421위였다. 최근접 학습 유사도 하한을 0.32로 올리면 후보에서 빠졌다. [전수 비교의 조건별 순위](../experiment/selection_audit/whole_library_model_comparison/comparison.csv) · [핵심 결론과 반례](../README.md#핵심-결론과-반례)
 
 | 쪽 · 절 | 확인할 판단 | 원자료 |
 |---|---|---|
@@ -15,7 +15,7 @@
 | 8–9쪽 · 도킹 검증과 추가 표본 | 표 3에는 두 수용체의 초기 검증이 실렸다. 67개에서 579개로 확대한 근거, 3·7·40개를 더한 고유합 629개, 포켓 기준 통과 35/40과 459/589는 본문과 별도 원장에서 확인할 수 있다. | [선정 이력과 질문별 분모](../experiment/docking_selection_design/docking_history.md) · [포켓 기준 비교 원장](../experiment/docking_8wfj_disagreement/background_rate.csv) · [8WFJ 대조군](../experiment/docking_8wfj/summary.json) |
 | 9–11쪽 · 유사도 0.30과 예측 오차 | 그림 8은 학습 유사도에 따른 활성 회수, 그림 9는 시험 지표, 표 4는 유사도 0.30 양쪽에서 비교 가능한 실측 자료를 다룬다. | [실험별 측정·예측 오차](../experiment/independent_glyt1_boundary/README.md) · [별도 특허 원자료](../experiment/independent_glyt1_boundary/supplement/README.md) · [그림 9의 시험 지표](../experiment/chemprop_replication/null_comparison.csv) |
 | 11–12쪽 · 질환 맥락 | 그림 10은 후보와 비토퍼틴의 뇌 노출 예측과 대안 패널을 보여준다. 최종 후보의 FECH 등급 E는 직접 실측 근거가 부족하다는 뜻이다. | [뇌 노출 예측](../experiment/brain_exposure/summary.json) · [헴 경로 7개 효소](../experiment/heme_pathway/README.md) · [FECH 근거 등급](../experiment/fech_offtarget/README.md) |
-| 12–13쪽 · 목적 지향 설계 | 그림 11은 세 Track 생성물의 분포와 Pareto 대표 두 종의 병목을 보여준다. 엄격 기준 통과는 세 Track 모두 0/2,048이다. 참고문헌은 14쪽에 있다. | [단계별 생존](../experiment/lead_optimization/funnel_ab.csv) · [파레토 대표](../experiment/lead_optimization/pareto_front.csv) |
+| 12–13쪽 · 목적 지향 설계 | 그림 11은 세 Track 생성물의 분포와 Pareto 대표 두 종의 병목을 보여준다. 엄격 기준 통과는 세 Track 모두 0/2,048이다. 참고문헌은 13쪽에 있다. | [단계별 생존](../experiment/lead_optimization/funnel_ab.csv) · [파레토 대표](../experiment/lead_optimization/pareto_front.csv) |
 
 ## 집필 기록과 재현
 

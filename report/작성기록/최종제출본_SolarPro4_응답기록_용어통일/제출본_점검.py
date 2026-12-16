@@ -48,7 +48,7 @@ check(not missing_cite, "본문에서 모든 도표 인용", ",".join(missing_ci
 if PDF.is_file():
     import pypdf
     pages = len(pypdf.PdfReader(str(PDF)).pages)
-    check(14 <= pages <= 16, f"PDF 쪽수 14~16쪽 (상한 20)", f"{pages}쪽")
+    check(pages <= 13, f"PDF 쪽수 13쪽 이하 (상한 20)", f"{pages}쪽")
 else:
     check(False, "PDF 존재")
 
@@ -80,6 +80,33 @@ banned = {
 for label, pattern in banned.items():
     hits = re.findall(pattern, prose)
     check(not hits, f"금지어 0건: {label}", f"{len(hits)}건 {hits[:3]}")
+
+# 2b. 도판 내부 글자의 금지어 0건 — 본문·캡션만 보면 그림 안쪽을 놓친다.
+figure_banned = {k: v for k, v in banned.items()
+                 if k in ("씨앗", "시드", "랜덤 포레스트", "파레토", "한글 트랙")}
+try:
+    import pymupdf
+except ImportError:
+    notes.append("도판 금지어 검사 건너뜀 (pymupdf 없음)")
+else:
+    targets = []
+    for s in sections:
+        for ex in s.get("exhibits", []):
+            fig = ex.get("figure")
+            if fig:
+                targets.append(ROOT / fig["path"])
+    targets += sorted((ROOT / "report/그림").glob("*.png"))
+    dirty = []
+    for png in targets:
+        pdf = png.with_suffix(".pdf")
+        if not pdf.is_file():
+            continue
+        drawn = "".join(pg.get_text() for pg in pymupdf.open(pdf))
+        drawn = re.sub(r"\s+", " ", drawn)
+        for label, pattern in figure_banned.items():
+            if re.search(pattern, drawn):
+                dirty.append(f"{pdf.name}:{label}")
+    check(not dirty, "도판 내부 금지어 0건", f"{len(dirty)}건 {dirty[:3]}")
 
 s10 = "\n".join(sections[9]["paragraphs"])
 check(not re.search(r"(대표|LO_T1_0640|LO_T2_0813)[^.]{0,40}후보", s10)

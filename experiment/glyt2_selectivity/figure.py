@@ -59,9 +59,9 @@ def render(finalists=None, destination=HERE / "selectivity.png"):
     fig.suptitle("GlyT1과 GlyT2 흡수 억제 예측", x=.075 if report else .07,
                  y=.962 if report else .974, ha="left",
                  fontsize=11.8 if report else 18, fontweight="bold")
-    t2_label = {"RandomForest": "랜덤 포레스트", "Chemprop": "Chemprop"}[summary["axis_models"]["GlyT2"]]
+    t2_label = {"RandomForest": "Random Forest", "Chemprop": "Chemprop"}[summary["axis_models"]["GlyT2"]]
     fig.text(.075 if report else .07, .897 if report else .912,
-             f"예측 모델   GlyT1: 랜덤 포레스트   ·   GlyT2: {t2_label}   |   "
+             f"예측 모델   GlyT1: Random Forest   ·   GlyT2: {t2_label}   |   "
              r"점선 아래쪽은 GlyT1의 IC$_{50}$이 더 낮다는 예측이다.",
              fontsize=7.4 if report else 10)
 
@@ -108,7 +108,7 @@ def render(finalists=None, destination=HERE / "selectivity.png"):
                                label="한계값이 허용하는 방향")], loc="upper left",
                fontsize=6.6 if report else 8)
 
-    for j, (key, color, marker, label) in enumerate([("delta_rf", BLUE, "o", "단일작업 랜덤 포레스트"),
+    for j, (key, color, marker, label) in enumerate([("delta_rf", BLUE, "o", "단일작업 Random Forest"),
             ("delta_chemprop", TEAL, "s", "단일작업 Chemprop"),
             ("delta_multitask", OCHRE, "D", "다중작업 Chemprop")]):
         comp.scatter(reps[key], np.arange(len(reps))+(j-1)*.16, color=color, marker=marker,

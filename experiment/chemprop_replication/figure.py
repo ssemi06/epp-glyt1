@@ -161,7 +161,7 @@ def main():
     fig.suptitle("두 번째 모델에 같은 검정을 그대로 반복한다", fontsize=12.2, color=INK,
                  x=.028, y=.963, ha="left")
     fig.text(.028, .905,
-             "같은 씨앗으로 뽑은 치환 500개를 두 모델에 돌렸다. ①에서는 두 모델이 같고, "
+             "같은 seed로 뽑은 치환 500개를 두 모델에 돌렸다. ①에서는 두 모델이 같고, "
              "②에서 갈린다.", fontsize=7.8, color=MUTED)
 
     for suffix in ("png", "pdf"):
