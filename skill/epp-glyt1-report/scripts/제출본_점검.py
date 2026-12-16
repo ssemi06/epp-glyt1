@@ -4,7 +4,9 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.cwd()
+# skill/epp-glyt1-report/scripts/ 에 있으므로 저장소 루트는 네 단계 위다.
+# 인자로 다른 루트를 받으면 그쪽을 본다(사본 검증용).
+ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[3]
 MAN = ROOT / "report/manuscript.json"
 PDF = ROOT / "report/EPP_GlyT1_가상스크리닝_보고서.pdf"
 DOCX = ROOT / "report/EPP_GlyT1_가상스크리닝_보고서.docx"

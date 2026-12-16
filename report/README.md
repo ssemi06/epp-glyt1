@@ -27,4 +27,5 @@
 python -X utf8 experiment/selection_audit/figure_finalist_decisions.py --whole-library --check
 python -X utf8 skill/epp-glyt1-report/scripts/check_evidence.py
 python -X utf8 report/collect_assets.py --check
+python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py
 ```

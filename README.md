@@ -18,7 +18,8 @@
 ```text
 experiment/               딥러닝·가상 스크리닝 계산 결과, 코드, 원자료 (세부 안내: experiment/README.md)
 skill/epp-glyt1-report/   Solar Pro 4 집필 지침(SKILL.md), 근거 자료(references/evidence.md),
-                          근거 검산(scripts/check_evidence.py), DOCX 조판(scripts/render_docx.py)
+                          근거 검산(scripts/check_evidence.py), 제출본 점검(scripts/제출본_점검.py),
+                          DOCX 조판(scripts/render_docx.py)
 report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 자산(그림/·표/),
                           최종 응답 기록(작성기록/최종제출본_SolarPro4_응답기록_용어통일/),
                           자산 동기화·보고서 생성·제출 검증 스크립트(*.py)
@@ -54,12 +55,13 @@ report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 �
 
 ### 1. 보고서 근거 · 도표 자산 · 핵심 결론 검산 (API 키 불필요)
 
-저장소 루트에서 원자료 집계, 도표 자산 동기화, 핵심 결론과 반례 수치를 검증한다.
+저장소 루트에서 원자료 집계, 도표 자산 동기화, 핵심 결론과 반례 수치를 검증한다. 마지막 `제출본_점검.py`는 제출본의 형식·금지어·필수 내용·쪽수 42건을 한 번에 본다(어느 폴더에서 실행해도 된다).
 
 ```powershell
 python -X utf8 skill/epp-glyt1-report/scripts/check_evidence.py
 python -X utf8 report/collect_assets.py --check
 python -X utf8 report/check_counterexamples.py --check report/작성기록/핵심결론_원자료대조.json
+python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py
 ```
 
 ### 2. Solar Pro 4 기반 보고서 독립 재현
