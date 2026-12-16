@@ -1432,8 +1432,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("generate", "finish", "render"))
     parser.add_argument("--records", type=Path, help="작성 기록 폴더. render 기본값은 현재 제출판의 기록")
-    parser.add_argument("--docx", type=Path, default=ROOT / f"report/{STEM}.docx")
-    parser.add_argument("--pdf", type=Path, help="조판한 DOCX를 열어 PDF로도 내보낼 경로")
+    parser.add_argument("--docx", type=Path, default=ROOT / "report/재현본.docx",
+                        help="조판한 DOCX 출력 경로 (기본값: report/재현본.docx, 최종 제출본 덮어쓰기 방지)")
+    parser.add_argument("--pdf", type=Path, help="조판한 DOCX를 열어 PDF로도 내보낼 경로 (예: report/재현본.pdf)")
     parser.add_argument("--feedback", type=Path)
     parser.add_argument("--provider", choices=("aimy", "upstage"), default="aimy")
     parser.add_argument("--key-env", help="선택한 서비스의 API 키를 보관한 환경 변수 이름")

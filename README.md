@@ -12,6 +12,14 @@
 | 원고 · 응답 기록 | [manuscript.json](report/manuscript.json) · [최종제출본_SolarPro4_응답기록_결함교정_함축](report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/)(제출본과 일치하는 기록) · [핵심결론_원자료대조.json](report/작성기록/핵심결론_원자료대조.json) |
 | 이전 판 기록 | [응답기록_가독성_양성대조_2차](report/작성기록/최종제출본_SolarPro4_응답기록_가독성_양성대조_2차/)(3·5절 양성 대조·강건성 추가) · [응답기록_발견2건](report/작성기록/최종제출본_SolarPro4_응답기록_발견2건/) · [응답기록_용어통일](report/작성기록/최종제출본_SolarPro4_응답기록_용어통일/) · [응답기록](report/작성기록/최종제출본_SolarPro4_응답기록/) |
 
+## 작성 모델 및 무수정 재현 증빙 확인 경로
+
+> 보고서 본문의 인쇄 가독성을 위해 제목 직후 선언줄을 제거했다. 생성 모델(`solar-pro4-260806`, `temperature=0`, `reasoning_effort=max`)과 무수정 원고 증빙은 아래 경로에서 직접 확인할 수 있다.
+
+1. **`.docx` 파일 속성 (`core_properties.author`)**: [report/EPP_GlyT1_가상스크리닝_보고서.docx](report/EPP_GlyT1_가상스크리닝_보고서.docx)의 문서 속성에 `Solar Pro 4 (solar-pro4-260806, Upstage)`가 기록되어 있다.
+2. **API 응답 영수증**: [report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/solar-response.json](report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/solar-response.json)에서 응답 모델(`solar-pro4-260806`), 호출 파라미터(`temperature=0`, `reasoning_effort=max`), 요청 SHA-256 해시를 확인할 수 있다.
+3. **무수정 원고 JSON**: [report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/manuscript.json](report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/manuscript.json)은 최종 제출 원고 [report/manuscript.json](report/manuscript.json)과 바이트 단위로 동일하다.
+
 ## 저장소 구조
 
 제출 규격 3폴더(`experiment/`, `skill/`, `report/`)로 구성했다.
@@ -79,11 +87,11 @@ python -X utf8 experiment/gate_justification/positive_control/audit.py
 
 ### 2. Solar Pro 4 기반 보고서 독립 재현
 
-`skill/epp-glyt1-report/SKILL.md`와 `references/evidence.md`를 기반으로 `solar-pro4-260806`에서 새 원고를 독립 생성할 수 있다. 환경 변수 `UPSTAGE_API_KEY`를 설정한 뒤, 기존 제출본 덮어쓰기를 피하기 위해 별도 출력 경로를 지정해 실행한다.
+`skill/epp-glyt1-report/SKILL.md`와 `references/evidence.md`를 기반으로 `solar-pro4-260806`에서 새 원고를 독립 생성할 수 있다. 환경 변수 `UPSTAGE_API_KEY`를 설정한 뒤 실행하며, `--docx`를 생략해도 기본값인 `report/재현본.docx`로 저장되어 최종 제출본(`report/EPP_GlyT1_가상스크리닝_보고서.docx`)을 덮어쓰지 않는다(`--pdf`는 지정한 경우에만 내보낸다).
 
 ```powershell
 python -m pip install requests python-docx==1.2.0 PyMuPDF pypdf
-python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY --records report/재현기록 --docx report/재현원고.docx --pdf report/재현원고.pdf
+python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY --records report/재현기록 --docx report/재현본.docx --pdf report/재현본.pdf
 ```
 
 지정한 문단만 다시 쓸 때는 교정 지시 JSON을 만들고 직전 기록 폴더를 `--base`로 준다. 조판 결과 원고는 기록 폴더의 `manuscript.json`이며, 제출본으로 삼을 때 `report/manuscript.json`으로 복사한다.

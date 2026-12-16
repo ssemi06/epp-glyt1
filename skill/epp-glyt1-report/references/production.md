@@ -17,8 +17,10 @@
 기말보고서는 [집필 프로그램](../../../report/generate_report.py)이 로컬 스킬·실험값·도표를 Solar Pro 4에 전달해 작성한다. 기본 AIMy 경로는 `AIMY_API_KEY`, Upstage 공식 경로는 `UPSTAGE_API_KEY` 또는 `--key-env`에 지정한 이름을 사용한다. 독립 실측 대조 자료가 있는 현재 판은 Solar가 제목과 아홉 절의 주제를 정한 뒤 각 절의 본문과 캡션을 쓴다. 8절은 기존 거리별 회수 분석과 신규 실측 대조, 9절은 EPP 질환 맥락의 주의점을 담는다. [절별 검산 기준](section_review.json)과 첫 요청에 고정한 현 판의 실험값을 사용한다. 요청·응답의 해시와 `section-completion.json`으로 각 절의 원문을 추적할 수 있다. 과거 7절 판은 해당 작성기록으로 재조판할 수 있다.
 
 ```powershell
-python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY --records report/재현기록 --docx report/EPP_GlyT1_재현본.docx --pdf report/EPP_GlyT1_재현본.pdf
+python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY --records report/재현기록 --docx report/재현본.docx --pdf report/재현본.pdf
 ```
+
+`--docx`를 생략해도 기본 출력 경로가 `report/재현본.docx`로 설정되어 최종 제출본(`report/EPP_GlyT1_가상스크리닝_보고서.docx`)을 덮어쓰지 않는다. `--pdf`는 지정한 경우에만 내보낸다(예: `report/재현본.pdf`).
 
 지정한 문단만 다시 쓸 때는 교정 지시 JSON(`{"5:paragraphs": {"원문": [...], "교정": "..."}}`)을 만들고
 바로 앞 기록 폴더를 `--base`로 준다. 새 기록 폴더를 쓰고 기존 제출본 기록은 덮어쓰지 않는다.
