@@ -12,6 +12,7 @@ import re
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -26,6 +27,7 @@ MODEL = "solar-pro4"
 UPSTAGE_MODEL = "solar-pro4-260806"
 # 허용 최고 추론 단계. 요청 본문에 남아 응답 영수증의 호출 파라미터로 기록된다.
 REASONING_EFFORT = "max"
+REASONING_EFFORT_CHOICES = ("none", "minimal", "low", "medium", "high", "xhigh", "max", "off")
 PERF = "experiment/model_selection_summary/performance.csv"
 TARGET = "experiment/target_selection/README.md"
 DOCK = "experiment/docking_8wfj/summary.json"
@@ -39,6 +41,25 @@ REFERENCES = [
 # 7절 판에서만 쓰는 대안 표적 문헌이다. 10절 판의 [3]~[9]는 선별 기준의 원저다.
 LEGACY_ALTERNATIVE_TARGET = ("[3] Oustric V 외. 사람 EPP 세포에서 안티센스 올리고뉴클레오타이드로 FECH 스플라이싱 교정. "
                              "Am J Hum Genet (2014). https://doi.org/10.1016/j.ajhg.2014.02.010")
+
+# 제출본_점검.py가 본문에서 글자 그대로 찾는 토큰이다. SKILL.md에는 요구가 있으나 절별 요청에는
+# 빠져 있어서 단일 실행 재현본이 이 항목들을 놓쳤다. 요청에 함께 싣고 재시도 루프에서 누락을 되돌려 준다.
+SUBMISSION_TOKENS = {
+    3: ["ChEMBL 37", "Python 3.14.6", "CPU"],
+    8: ["사후", "0.519", "0.306", "0.329", "0.588", "133", "0.267"],
+    9: ["25,407", "24,962", "20,603", "합집합"],
+    10: ["28", "6", "2단계", "24,962", "75백분위", "4.57", "77.7", "121", "4.307"],
+}
+# 10절 마지막 문단에서만 확인하는 마감 토큰. 절 어딘가가 아니라 닫는 문단에 있어야 한다.
+CLOSING_TOKENS = ["계산 가설", "처방", "IC₅₀", "용해도", "305", "CPU"]
+# SKILL.md의 용어·금칙 규칙 중 본문 문장에 직접 영향을 주는 것. 시스템 메시지에만 두면 지켜지지 않았다.
+BODY_TERM_RULES = [
+    "'랜덤 포레스트'라고 쓰지 않고 Random Forest(RF)로 통일한다.",
+    "seed·Pareto·Track은 영문 그대로 쓴다. '시드'·'씨앗'·'파레토'·'트랙'은 금지어다.",
+    "'동결'·'활성 의견'·'P-gp'는 본문과 캡션에 넣지 않는다.",
+    "자리표시자와 자기지시 표현을 그대로 출력하지 않는다. 제목과 문단은 실제 내용으로 채운다.",
+    "내부 파일명·폴더 경로·CSV 열 이름과 임시 기호 [L1]~[L7]을 본문과 캡션에 쓰지 않는다.",
+]
 
 
 def read(path):
@@ -676,6 +697,11 @@ def make_request(feedback):
 
 
 def content_object(raw):
+    # Solar가 추론만 하고 본문을 비워 보내는 일이 있다(finish_reason=stop, content=None).
+    # 그대로 두면 .strip()이 AttributeError로 터져 재시도 루프를 빠져나가고 실행 전체가 멈춘다.
+    # 재시도 가능한 오류로 바꿔 같은 절을 다시 집필하게 한다.
+    if not raw or not str(raw).strip():
+        raise ValueError("응답 본문이 비어 있습니다(추론만 반환). 같은 요청으로 다시 집필하세요.")
     raw = raw.strip()
     if raw.startswith("```"):
         raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.IGNORECASE)
@@ -700,7 +726,7 @@ def correction_request(base, feedback):
                  "corrected_slots": list(slots)}
 
 
-def generate(folder, feedback, base=None, provider="aimy", key_env=None):
+def generate(folder, feedback, base=None, provider="aimy", key_env=None, reasoning_effort=REASONING_EFFORT):
     folder.mkdir(parents=True, exist_ok=True)
     if (folder / "solar-request.json").exists() or (folder / "solar-response.json").exists():
         raise ValueError("새 집필에는 새 기록 폴더를 지정하세요. 저장한 응답은 render로 조판할 수 있습니다.")
@@ -711,15 +737,29 @@ def generate(folder, feedback, base=None, provider="aimy", key_env=None):
     req, assembly = correction_request(base, feedback) if base else (make_request(feedback), None)
     if official:
         req["model"] = UPSTAGE_MODEL
-    call_solar(folder, req, key, endpoint, service, assembly)
+    call_solar(folder, req, key, endpoint, service, assembly, reasoning_effort=reasoning_effort)
 
 
-def call_solar(folder, req, key, endpoint, service, assembly=None):
+def call_solar(folder, req, key, endpoint, service, assembly=None, reasoning_effort=REASONING_EFFORT):
     folder.mkdir(exist_ok=True, parents=True)
-    req.setdefault("reasoning_effort", REASONING_EFFORT)
+    req.pop("max_tokens", None)
+    if reasoning_effort == "off":
+        req.pop("reasoning_effort", None)
+    elif reasoning_effort is not None:
+        req["reasoning_effort"] = reasoning_effort
     save(folder / "solar-request.json", req)
-    result = requests.post(endpoint, json=req, headers={"Authorization": "Bearer " + key},
-                           timeout=(20, 300), allow_redirects=False)
+    # reasoning_effort=max에서 교정 지시가 쌓인 무거운 절(3절)은 300초를 실제로 넘긴다.
+    # 읽기 제한을 늘리고, 끊긴 연결은 같은 요청으로 다시 보낸다. 재시도해도 안 되면 그대로 올린다.
+    for network_attempt in range(1, 4):
+        try:
+            result = requests.post(endpoint, json=req, headers={"Authorization": "Bearer " + key},
+                                   timeout=(20, 900), allow_redirects=False)
+            break
+        except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
+            if network_attempt == 3:
+                raise
+            print(service, "연결 실패, 재시도", network_attempt, "/2:", type(exc).__name__, flush=True)
+            time.sleep(10 * network_attempt)
     if result.status_code != 200:
         raise RuntimeError(f"{service} Solar HTTP {result.status_code}")
     response = result.json()
@@ -729,7 +769,13 @@ def call_solar(folder, req, key, endpoint, service, assembly=None):
     choice = response["choices"][0]
     receipt = {k: response[k] for k in ("id", "created", "model", "usage") if k in response}
     receipt["provider"] = service
-    receipt["request_parameters"] = {name: req[name] for name in ("model", "reasoning_effort", "temperature") if name in req}
+    receipt["request_parameters"] = {
+        "model": req["model"],
+        "provider": service,
+        "reasoning_effort": req.get("reasoning_effort"),
+        "max_tokens": req.get("max_tokens"),
+        **({"temperature": req["temperature"]} if "temperature" in req else {}),
+    }
     receipt["finish_reason"] = choice.get("finish_reason")
     receipt["content"] = choice["message"]["content"]
     receipt["request_sha256"] = hashlib.sha256((folder / "solar-request.json").read_bytes()).hexdigest()
@@ -805,6 +851,36 @@ def echoed_orders(body, instructions=()):
             if re.search(r"(?:쓴다|적는다|결산한다|남긴다|쓰지 않는다|기재하지 않는다|언급하지 않는다)$", s.strip().rstrip("."))]
 
 
+def submission_gaps(number, section, validation=None):
+    """제출본_점검.py가 본문에서 찾는 토큰의 누락을 집필 단계에서 되돌려 준다.
+
+    이 검사가 없으면 절별 검토는 통과해도 제출 게이트에서 떨어진다.
+    """
+    if not validation or not isinstance(section, dict):
+        return []
+    paragraphs = section.get("paragraphs") or []
+    if isinstance(paragraphs, str):
+        paragraphs = [block.strip() for block in re.split(r"\n\s*\n", paragraphs) if block.strip()]
+    if not all(isinstance(p, str) for p in paragraphs):
+        return []
+    body = "\n".join(paragraphs)
+    gaps = []
+    heading = section.get("heading")
+    if isinstance(heading, str) and re.search(r"짧은 절 제목|절 제목$|^\s*\d+\.\s*$", heading.strip()):
+        gaps.append(f"절 제목이 자리표시자 그대로다: \"{heading.strip()}\". 이 절의 내용을 가리키는 실제 제목으로 바꾼다.")
+    missing = [token for token in SUBMISSION_TOKENS.get(number, []) if token not in body]
+    if missing:
+        gaps.append("본문 문장에 다음 표기가 글자 그대로 빠졌다. 그대로 넣어 다시 쓴다: " + " · ".join(missing))
+    if number == 8 and paragraphs and "사후" not in paragraphs[0].split(".")[0]:
+        gaps.append("8절 첫 문장에 '선언된 사후 분석이며 후보 순위도 선별 기준도 다시 계산하지 않았다'를 넣는다.")
+    if number == 10 and paragraphs:
+        tail = [token for token in CLOSING_TOKENS if token not in paragraphs[-1]]
+        if tail:
+            gaps.append("10절 마지막 문단이 통합 한계와 비임상 범위로 닫히지 않았다. "
+                        "마지막 문단에 다음을 넣어 2~3문장으로 닫는다: " + " · ".join(tail))
+    return gaps
+
+
 def section_issues(number, section, figures, docking=None, validation=None, instructions=()):
     if not isinstance(section, dict):
         return ["Return one section object"]
@@ -845,9 +921,16 @@ def section_issues(number, section, figures, docking=None, validation=None, inst
              660 if number == 5 else 1400 if number == 2 else 980 if number in (3, 4, 7) else 850)
     if len(body) > limit:
         issues.append(f"본문이 너무 깁니다. 중복되는 정의·후보·숫자를 제거하고 {limit}자 이내로 줄이세요.")
-    if any(phrase in body for phrase in ("세 근거를 함께 인용", "표적은 적혈구", "문헌에 없는 골격", "중앙값 기준에서만 CYP3A4와 용해도를 제외",
-                                         "각 후보의 특징과 독성 예측", "고정 ADMET 세 후보의 전체 모분자 분포", "판별력이 있음을 보였다")):
-        issues.append("대상 질환/표적 단백질, ChEMBL 대조 범위, 탈락 주체와 자료의 집단을 관찰값 그대로 구별하세요.")
+    # "표적은 적혈구"는 표적 단백질을 질환명으로 바꿔 쓴 오류("표적은 적혈구생성 프로토포르피린증")를
+    # 잡으려던 것이다. 부분문자열로 두면 "이 표적은 적혈구 전구세포에 글리신을 공급하며"처럼 맞는 문장까지
+    # 걸리므로 질환명 쪽으로 좁힌다. 적중한 문구를 오류 메시지에 적어야 모델이 어디를 고칠지 안다.
+    conflated = [phrase for phrase in ("세 근거를 함께 인용", "표적은 적혈구생성", "문헌에 없는 골격",
+                                       "중앙값 기준에서만 CYP3A4와 용해도를 제외", "각 후보의 특징과 독성 예측",
+                                       "고정 ADMET 세 후보의 전체 모분자 분포", "판별력이 있음을 보였다")
+                 if phrase in body]
+    if conflated:
+        issues.append("대상 질환/표적 단백질, ChEMBL 대조 범위, 탈락 주체와 자료의 집단을 관찰값 그대로 구별하세요. "
+                      "다음 표현을 고쳐 쓰세요: " + " / ".join(f"\"{phrase}\"" for phrase in conflated))
     if number == 6 and any(t in body for t in ("신뢰 구간을 크게 벗어나", "신뢰 구간 내", "신뢰구간 내", "안전성 확보")):
         issues.append("0.315는 구조 유사도값이다. 이 후보의 예측 신뢰구간은 계산하지 않았다.")
     # 어간으로 받는다. "서로 다른"만 받으면 이 검사의 교정 문구("서로 다르고")를 그대로 써도 통과하지 못한다.
@@ -995,7 +1078,84 @@ def section_issues(number, section, figures, docking=None, validation=None, inst
     return issues
 
 
-def review_sections(folder, provider, key_env):
+def abstract_issues(text, section_one):
+    """제출본_점검.py의 초록 검사와 같은 기준으로 본다."""
+    if not isinstance(text, str) or not text.strip():
+        return ["초록이 비었다. {\"abstract\":\"...\"} 한 키만 반환한다."]
+    text = text.strip()
+    issues = []
+    if not 250 <= len(text) <= 350:
+        issues.append(f"초록은 공백 포함 250~350자다. 지금 {len(text)}자이므로 길이를 맞춰 다시 쓴다.")
+    parts = re.split(r"(?<=다[.])\s+", text)
+    if len(parts) not in (3, 4):
+        issues.append(f"초록은 3~4문장이다. 지금 {len(parts)}문장이며 모든 문장이 '다.'로 끝나야 한 문장으로 센다.")
+    repeated = [s for s in parts if s and s in section_one]
+    if repeated:
+        issues.append("1절 본문과 똑같은 문장을 쓰지 않는다. 다시 쓸 문장: " + repeated[0][:40])
+    return issues
+
+
+def author_abstract(folder, model, section_one, key, endpoint, service, reasoning_effort):
+    """절별 집필이 끝난 뒤 초록을 따로 쓴다.
+
+    1차 기획 요청은 제목과 절 제목만 받고, 절별 요청은 그 절만 쓴다. 그래서 초록을 쓰는 자리가
+    어디에도 없었고 단일 실행 재현본에는 초록이 비어 있었다. 1절 본문을 함께 주어 문장 중복을 막는다.
+    """
+    area = folder / "abstract"
+    if (area / "solar-response.json").is_file() and (area / "solar-request.json").is_file():
+        saved = json.loads(read(area / "solar-response.json"))
+        if saved.get("request_sha256") == file_sha(area / "solar-request.json"):
+            try:
+                kept = content_object(saved["content"])["abstract"]
+            except (ValueError, TypeError, KeyError, AttributeError):
+                kept = None
+            if kept and not abstract_issues(kept, section_one):
+                return
+    guide = ("한국어 연구 보고서의 초록을 쓴다. 정확히 JSON 객체 하나만 반환한다: {\"abstract\":\"한 문단\"}. "
+             "다른 키·해설·머리글을 넣지 않는다. 한 문단으로 쓰고 각 문장은 '다.'로 끝낸다.")
+    material = {
+        "분량": "3~4문장, 공백 포함 250~350자.",
+        "담을 것": [
+            "연구 질문 — FECH 결핍형 적혈구생성 프로토포르피린증(EPP)에서 비토퍼틴과 다른 골격의 "
+            "사람 글리신 수송체 1(GlyT1) 억제 후보를 선별하는 것.",
+            "핵심 결과 — ChEMBL 37 전수 2,921,148개 ID에서 선별해 고정 ADMET과 선별군 중앙값 ADMET 두 기준의 "
+            "상위 3개 교집합에 유일하게 남은 CHEMBL4575765를 최우선 검증 후보로 정했고, 말초 표적 목적 지향 설계 "
+            "세 Track은 사전 확정 기준에서 각각 0/2,048로 통과자가 없었다는 것.",
+            "비주장 범위 — 공개 데이터 기반 계산 가설이며 활성·안전성 실측은 아직 없다는 것.",
+        ],
+        "쓰지 말 것": "1절 본문의 문장을 그대로 되풀이하지 않는다. 질환·기전 설명을 1절처럼 길게 풀지 않는다.",
+        "1절 본문": section_one,
+        "용어_규칙": BODY_TERM_RULES,
+    }
+    corrections = []
+    for attempt in range(1, 7):
+        if (area / "solar-request.json").exists():
+            failed = area / f"previous-{attempt}-{file_sha(area / 'solar-request.json')[:10]}"
+            previous, suffix = failed, 1
+            while failed.exists():
+                suffix += 1
+                failed = previous.with_name(f"{previous.name}-{suffix}")
+            failed.mkdir(parents=True)
+            for filename in ("solar-request.json", "solar-response.json"):
+                old = area / filename
+                if old.is_file():
+                    old.replace(failed / filename)
+        req = {"model": model, "temperature": 0, "response_format": {"type": "json_object"},
+               "messages": [{"role": "system", "content": guide},
+                            {"role": "user", "content": json.dumps({**material, "추가_검산": corrections},
+                                                                   ensure_ascii=False)}]}
+        receipt = call_solar(area, req, key, endpoint, service, reasoning_effort=reasoning_effort)
+        try:
+            errors = abstract_issues(content_object(receipt["content"])["abstract"], section_one)
+        except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+            errors = [f"JSON 형식 확인: {exc}"]
+        if not errors:
+            return
+        corrections.extend(error for error in errors if error not in corrections)
+    raise ValueError(f"초록이 검증을 통과하지 못했습니다: {errors}")
+
+
+def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT):
     direct = provider == "upstage"
     service = "Upstage" if direct else "AIMy"
     endpoint = "https://api.upstage.ai/v1/chat/completions" if direct else ENDPOINT
@@ -1176,7 +1336,9 @@ def review_sections(folder, provider, key_env):
                  "절당 2~4문단, 전체 350~490자. 문장마다 새 사실 하나. 임상 및 후보 실측 여부에 유의한다. "
                  "반드시 JSON 한 개를 출력한다. heading, paragraphs(문단 배열), captions(캡션 문자열 배열)가 필요하다.")
         material = {
-            "heading_format":f"{idx}. 짧은 절 제목",
+            # 자리표시자를 그대로 보내면 모델이 그 문자열을 제목으로 받아쓴다("5. 짧은 절 제목").
+            # 그 문구 자체가 제출 게이트의 금지어이므로 기획 단계에서 정한 제목을 그대로 넘긴다.
+            "heading_format":f"{idx}. 로 시작하는 짧은 제목. 이 절의 제목은 \"{draft['sections'][idx-1]['heading']}\"이다.",
             "figures":rule["figs"],
             "문단별_실험_노트":rule["paragraph_notes"],
             "캡션별_도표내용":rule["caption_notes"],
@@ -1245,8 +1407,45 @@ def review_sections(folder, provider, key_env):
         if validation:
             layout_checks = [*layout_checks, *(entry["instruction"] for entry in
                              reproduction_review().get(str(idx), []) if "instruction" in entry)]
+        # SKILL.md에만 있던 용어·금칙 규칙과 제출 필수 토큰을 사용자 메시지로 함께 보낸다.
+        if validation:
+            material["용어_규칙"] = BODY_TERM_RULES
+            if idx in SUBMISSION_TOKENS:
+                layout_checks = [*layout_checks,
+                                 "다음 표기를 본문 문장에 글자 그대로 넣는다(쉼표·소수점까지 동일): "
+                                 + " · ".join(SUBMISSION_TOKENS[idx])]
+            if idx == 3:
+                layout_checks = [*layout_checks,
+                                 "자료·실행 환경을 한 구절로 밝힌다: ChEMBL 37 공개 스냅샷, Python 3.14.6, CPU 전용 실행. "
+                                 "[9]는 ADMET-AI 원저이므로 고정 ADMET 문장에 붙이고 Chemprop에 붙이지 않는다. "
+                                 "유사도 하한 0.30 대 사후 5백분위 0.631의 반사실과 0.35에서 최종 후보 전원 탈락, "
+                                 "양성 대조군 종단 통과율 0/121·0/183·0/1을 중립적 사실로 적는다."]
+            if idx == 8:
+                layout_checks = [*layout_checks,
+                                 "첫 문장에 '선언된 사후 분석이며 후보 순위도 선별 기준도 다시 계산하지 않았다'를 넣는다. "
+                                 "비토퍼틴 학습 최근접 유사도 0.519와 후보 0.306~0.329를 병기하고, "
+                                 "후향 회수 AUROC 0.588을 500개 중 133개가 따라왔다(p = 0.267)를 "
+                                 "시험 MAE 0/500(p = 0.002) 옆에 함께 적는다. 0.30 인접 두 구간([0.20, 0.30)·[0.30, 0.40))을 구별한다."]
+            if idx == 9:
+                layout_checks = [*layout_checks,
+                                 "별도 FECH 단독 평가의 분모 25,407개는 RF 선별 통과 24,962개와 Chemprop 선별 통과 20,603개의 "
+                                 "합집합이라고 같은 문장에 적는다. 그림 10은 뇌 노출 예측과 BBB < 0.8 대안 패널만 가리키며 "
+                                 "헴 경로 오프타깃과 섞지 않는다. P-gp는 쓰지 않는다."]
+            if idx == 10:
+                layout_checks = [*layout_checks,
+                                 "실제 제약이 2단계 유사도 창이었음을 적는다 — 손설계 분자 28개 중 6개가 "
+                                 "TPSA 90~135와 SCScore ≤ 3.90을 동시에 만족하나 전원 2단계에서 탈락한다. "
+                                 "개별 설계 분자의 ID와 물성값은 쓰지 않고 28개와 6개만 남긴다. "
+                                 "SCScore ≤ 3.90은 ChEMBL 선별 통과군 24,962개의 75백분위이며, 실측 강력 억제제 121개의 "
+                                 "SCScore 중앙값은 4.57이고 94개(77.7%)가 3.90을 넘고 비토퍼틴은 4.307이라고 적는다. "
+                                 "마지막 문단은 2~3문장으로 닫는다: 공개 학습 자료 305개와 CPU 자원 제약을 포함한 통합 한계, "
+                                 "본 결과는 공개 데이터 기반 계산 가설이며 임상적 안전성·효능 입증이나 처방 근거가 아니라는 것, "
+                                 "1차 검증은 사람 GlyT1·GlyT2 흡수 IC₅₀와 용해도 실측이라는 것."]
         corrections = list(errors)
-        for attempt in range(1, 4):
+        # 필수 수치가 많은 절(3·8·9절)은 매 시도마다 다른 항목을 빠뜨려 3회로는 수렴하지 않는다.
+        # 교정 지시는 시도마다 누적되므로 횟수를 늘리면 남은 항목만 좁혀 간다.
+        # 빈 응답 재시도도 이 횟수를 함께 쓴다.
+        for attempt in range(1, 7):
             if (area / "solar-request.json").exists():
                 failed = area / f"previous-{attempt}-{file_sha(area / 'solar-request.json')[:10]}"
                 previous = failed
@@ -1264,12 +1463,15 @@ def review_sections(folder, provider, key_env):
                   {"role":"user","content":json.dumps({**material, "추가_검산":[*layout_checks, *corrections]},ensure_ascii=False)}]}
             if validation:
                 req["response_format"] = {"type": "json_object"}
-            receipt = call_solar(area,req,key,endpoint,service)
+            receipt = call_solar(area, req, key, endpoint, service, reasoning_effort=reasoning_effort)
             try:
                 authored = content_object(receipt["content"])
                 errors = section_issues(idx, authored, rule["figs"], docking, validation,
                                         [*layout_checks, *corrections])
-            except (ValueError, TypeError, KeyError) as exc:
+                errors = [*errors, *submission_gaps(idx, authored, validation)]
+            except (ValueError, TypeError, KeyError, AttributeError, IndexError) as exc:
+                # 빈 응답·형식 오류는 이 절만 다시 집필해 넘긴다. 여기서 예외가 새어 나가면
+                # 다른 절이 모두 통과해도 실행 전체가 중단된다.
                 errors = [f"JSON 형식 확인: {exc}"]
             if not errors:
                 return
@@ -1278,10 +1480,17 @@ def review_sections(folder, provider, key_env):
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(edit, enumerate(plan, 1)))
-    save(folder / "section-completion.json", {
+    completion = {
         "primary_request_sha256": primary["request_sha256"], "review_plan_sha256":file_sha(review_file),
         "sections":[{"path":f"sections/{n:02d}", "response_sha256":file_sha(folder/f"sections/{n:02d}/solar-response.json")}
-                    for n in range(1,len(plan)+1)]})
+                    for n in range(1,len(plan)+1)]}
+    if validation:
+        # 초록은 절별 집필이 끝난 뒤에 쓴다. 1절 본문이 있어야 문장 중복을 피할 수 있다.
+        first = content_object(json.loads(read(folder / "sections/01/solar-response.json"))["content"])
+        author_abstract(folder, primary_request["model"], "\n".join(first["paragraphs"]),
+                        key, endpoint, service, reasoning_effort)
+        completion["abstract_response_sha256"] = file_sha(folder / "abstract/solar-response.json")
+    save(folder / "section-completion.json", completion)
 
 
 def final_sections(folder, written, receipt):
@@ -1303,6 +1512,14 @@ def final_sections(folder, written, receipt):
             written["title"] = section.pop("title")
         output.append({key:section[key] for key in ("heading","paragraphs","captions")})
     written["sections"] = output
+    area = folder / "abstract"
+    if "abstract_response_sha256" in handoff:
+        response = json.loads(read(area / "solar-response.json"))
+        if (response["request_sha256"] != file_sha(area / "solar-request.json")
+                or handoff["abstract_response_sha256"] != file_sha(area / "solar-response.json")
+                or response["model"] != receipt["model"] or response["finish_reason"] != "stop"):
+            raise ValueError("초록의 Solar 기록이 일치하지 않습니다")
+        written["abstract"] = content_object(response["content"])["abstract"].strip()
 
 
 
@@ -1437,6 +1654,8 @@ if __name__ == "__main__":
     parser.add_argument("--pdf", type=Path, help="조판한 DOCX를 열어 PDF로도 내보낼 경로 (예: report/재현본.pdf)")
     parser.add_argument("--feedback", type=Path)
     parser.add_argument("--provider", choices=("aimy", "upstage"), default="aimy")
+    parser.add_argument("--reasoning-effort", choices=REASONING_EFFORT_CHOICES, default=REASONING_EFFORT,
+                        help="추론 강도 (기본값: max, off 지정 시 요청에서 생략)")
     parser.add_argument("--key-env", help="선택한 서비스의 API 키를 보관한 환경 변수 이름")
     parser.add_argument("--base", type=Path, help="검토를 마친 전체 집필 응답으로부터 지정한 문단만 다시 집필")
     args = parser.parse_args()
@@ -1445,9 +1664,11 @@ if __name__ == "__main__":
             parser.error("새 집필 또는 집필 재개에는 --records로 작업 기록 폴더를 지정하세요.")
         args.records = ROOT / "report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정"
     if args.action == "generate":
-        generate(args.records, args.feedback, args.base, args.provider, args.key_env)
+        generate(args.records, args.feedback, args.base, args.provider, args.key_env,
+                 reasoning_effort=args.reasoning_effort)
     if args.action in ("generate", "finish") and not args.base:
-        review_sections(args.records, args.provider, args.key_env)
+        review_sections(args.records, args.provider, args.key_env,
+                        reasoning_effort=args.reasoning_effort)
     typeset(args.records.resolve(), args.docx.resolve())
     if args.pdf:
         export_pdf(args.docx.resolve(), args.pdf.resolve())

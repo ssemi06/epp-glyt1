@@ -5,6 +5,8 @@ description: FECH 결핍형 EPP의 사람 GlyT1 가상 스크리닝 기말보고
 
 # EPP·GlyT1 가상 스크리닝 보고서
 
+> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 이 스킬에서 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이다. 저장된 집필 응답을 `python -X utf8 report/generate_report.py render --docx report/재현본.docx --pdf report/재현본.pdf`로 다시 조판하면 API 키 없이 제출본 본문이 그대로 복원된다. 근거 자료를 읽고 사람이나 다른 모델이 직접 원고를 쓰거나 Markdown 파일로 대신하지 않는다 — 아래 가독성·검증 게이트는 조판된 `.docx`에서만 잴 수 있다. 재현성 테스트로 새 원고를 생성할 때의 집필 설정은 **모델 `solar-pro4`(Upstage 응답 ID `solar-pro4-260806`) · `reasoning_effort = max` · `temperature = 0` · `max_tokens` 생략(모델 기본 최대값)**으로 고정돼 있다. `solar-mini-4-5`는 채택 모델이 아니다.
+
 ## 재현성과 무수정 원칙
 
 - **집필 모델:** 본문과 캡션 전량을 `solar-pro4-260806`이 한국어로 작성한다.
@@ -301,7 +303,7 @@ python -X utf8 report/check_counterexamples.py --check report/작성기록/핵�
 
 `skill/epp-glyt1-report/`와 `experiment/`·`report/`가 나란히 있는 저장소 루트에서 아래를 순서대로 실행하면 제출본과 같은 파이프라인이 돈다. 다른 문서를 읽지 않아도 된다.
 
-1. **키 준비** — Upstage 공식 경로는 `UPSTAGE_API_KEY`(또는 `--key-env`로 지정한 이름)를 환경 변수에 둔다. 요청은 `solar-pro4-260806` · `reasoning_effort = max` · `temperature = 0`으로 고정돼 있다.
+1. **키 준비 및 호출 설정** — Upstage 공식 경로는 `UPSTAGE_API_KEY`, AIMy 경로는 `AIMY_API_KEY`(또는 `--key-env`로 지정한 이름)를 환경 변수에 둔다. 기본 요청 설정은 `solar-pro4-260806`(AIMy는 `solar-pro4`) · `reasoning_effort = max` · `max_tokens` 생략(모델 기본 최대값) · `temperature = 0`이며, 테스트 시 `--reasoning-effort <none|minimal|low|medium|high|xhigh|max|off>`(`off` 지정 시 생략)로 조절할 수 있다.
 2. **전체 집필(새 원고)**
 
    ```powershell
@@ -320,7 +322,7 @@ python -X utf8 report/check_counterexamples.py --check report/작성기록/핵�
    ```
 
 4. **키 없이 재조판** — `generate`를 `render`로 바꾸고 `--records`에 보관한 기록 폴더를 준다. 본문은 한 글자도 바뀌지 않고 조판만 다시 된다.
-5. **검산** — 위 «가독성·검증 게이트»의 4종을 모두 exit 0으로 확인하고, 쪽수·글자 크기·하단 공백을 [집필·조판·재현 방법](references/production.md)의 측정 명령으로 잰다.
+5. **영수증·로그 및 검산 확인** — 기록 폴더의 `solar-response.json`(및 `sections/NN/solar-response.json`)에서 `model`, `provider`, `finish_reason: "stop"`, `request_parameters`의 `reasoning_effort`·`max_tokens`(`null`)과 `usage`를 확인한 뒤, 위 «가독성·검증 게이트»의 4종을 모두 exit 0으로 확인하고 쪽수·글자 크기·하단 공백을 [집필·조판·재현 방법](references/production.md)의 측정 명령으로 잰다.
 
 원고를 사람이 직접 고치지 않는다. 문제가 보이면 이 `SKILL.md`·`references/`·스크립트를 고치고 3번으로 다시 생성한다. `최종원고_검증.py`는 `report/manuscript.json`을 덮어쓰므로 실행하지 않는다.
 

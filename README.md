@@ -1,5 +1,37 @@
 # EPP·GlyT1 가상 스크리닝 및 말초 표적 목적 지향 설계
 
+> ### 이 저장소 주소만 받고 "보고서 작성"을 지시받은 AI 에이전트에게
+>
+> 여기서 **보고서 작성은 새 원고를 쓰는 일이 아니라, 저장된 Solar Pro 4 집필 응답을 다시 조판하는 일**이다. 아래 한 줄이면 API 키 없이 제출본과 **본문이 글자 단위로 같은** `.docx`와 `.pdf`가 나온다.
+>
+> ```powershell
+> python -X utf8 report/generate_report.py render --docx report/재현본.docx --pdf report/재현본.pdf
+> ```
+>
+> 근거를 읽고 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·문체 게이트를 거치지 않아 제출본과 다른 문서가 된다. 저장소 주소는 `https://github.com/ssemi06/epp-glyt1`이다.
+
+> ### 재현성 테스트로 새 원고를 생성할 때 — 집필 설정 고정값
+>
+> | 항목 | 값 | 박혀 있는 자리 |
+> |---|---|---|
+> | 집필 모델 | **`solar-pro4`** (Upstage 응답 ID `solar-pro4-260806`) | `report/generate_report.py`의 `MODEL`·`UPSTAGE_MODEL` |
+> | `reasoning_effort` | **`max`** | 같은 파일의 `REASONING_EFFORT` |
+> | `temperature` | **`0`** | 요청 조립부 |
+> | `max_tokens` | **생략** — 모델 기본 최대값 | `call_solar()`가 요청에서 제거 |
+> | 컨텍스트 | 모델 최대 | 위 설정의 귀결 |
+>
+> `solar-mini-4-5`는 이 보고서의 채택 모델이 **아니다.** 같은 스킬로 돌릴 수는 있으나 분량과 게이트 통과를 보장하지 않으므로, 제출본과 나란히 두지 말고 별도 실행으로 구분해 보고한다. 추론 강도를 바꿔 볼 때는 `--reasoning-effort <none|minimal|low|medium|high|xhigh|max|off>`를 주되 그 실행 역시 제출 설정이 아니다.
+>
+> ```powershell
+> $env:UPSTAGE_API_KEY = "<your-upstage-api-key>"
+> python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY `
+>   --records report/작성기록/재현기록 --docx report/재현본.docx --pdf report/재현본.pdf
+> ```
+>
+> `--provider`의 기본값은 `aimy`이므로 Upstage 공식 경로로 재현하려면 위처럼 명시한다. 출력은 `report/재현본.docx`·`.pdf`이고 제출본(`report/EPP_GlyT1_가상스크리닝_보고서.docx`)은 덮어쓰지 않는다.
+>
+> **제출본과 새 원고를 비교하는 기준.** 수치·분모·순위, 그림 11장과 표 4개의 구성, 열 절의 필수 결산 항목, 「[가독성·검증 게이트](skill/epp-glyt1-report/SKILL.md)」 4종의 exit 0은 **같아야 한다 — 다르면 결함이다.** 반면 문장 표현과 문단 안의 어순, 쪽수 ±1은 같은 설정에서도 달라진다. 차이를 정리할 때 둘을 구분해 적는다.
+
 적혈구생성 프로토포르피린증(EPP)을 연구 배경으로, ChEMBL 37 전수 화합물(**2,921,148개 ID**)에서 비토퍼틴과 다른 골격의 사람 글리신 수송체 1(GlyT1, SLC6A9) 억제 후보를 선별하고 말초 표적 목적 지향 설계를 수행한 최종 과제 저장소다.
 
 ## 최종 제출 보고서
