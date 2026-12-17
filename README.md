@@ -9,16 +9,16 @@
 | 보고서 파일 | [EPP_GlyT1_가상스크리닝_보고서.pdf](report/EPP_GlyT1_가상스크리닝_보고서.pdf) · [EPP_GlyT1_가상스크리닝_보고서.docx](report/EPP_GlyT1_가상스크리닝_보고서.docx) |
 | 문서 사양 | A4 **14쪽** · 본문 **11pt** (`맑은 고딕`, 행간 고정 18pt) · **제목 직후 재현성 선언줄 없음** · 초록 287자 · 10개 절 **47문단** · 그림 **11개** · 표 **4개** · 참고문헌 **[1]~[9]** · 9pt 미만 글자 0자 |
 | 작성 모델 | `solar-pro4-260806` (100% Solar Pro 4 작성) |
-| 원고 · 응답 기록 | [manuscript.json](report/manuscript.json) · [최종제출본_SolarPro4_응답기록_결함교정_함축](report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/)(제출본과 일치하는 기록) · [핵심결론_원자료대조.json](report/작성기록/핵심결론_원자료대조.json) |
-| 이전 판 기록 | [응답기록_가독성_양성대조_2차](report/작성기록/최종제출본_SolarPro4_응답기록_가독성_양성대조_2차/)(3·5절 양성 대조·강건성 추가) · [응답기록_발견2건](report/작성기록/최종제출본_SolarPro4_응답기록_발견2건/) · [응답기록_용어통일](report/작성기록/최종제출본_SolarPro4_응답기록_용어통일/) · [응답기록](report/작성기록/최종제출본_SolarPro4_응답기록/) |
+| 원고 · 응답 기록 | [manuscript.json](report/manuscript.json) · [최종제출본_SolarPro4_응답기록_전수감사_교정](report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정/)(제출본과 일치하는 기록) · [핵심결론_원자료대조.json](report/작성기록/핵심결론_원자료대조.json) |
+| 이전 판 기록 | [응답기록_결함교정_함축](report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/) · [응답기록_가독성_양성대조_2차](report/작성기록/최종제출본_SolarPro4_응답기록_가독성_양성대조_2차/)(3·5절 양성 대조·강건성 추가) · [응답기록_발견2건](report/작성기록/최종제출본_SolarPro4_응답기록_발견2건/) · [응답기록_용어통일](report/작성기록/최종제출본_SolarPro4_응답기록_용어통일/) · [응답기록](report/작성기록/최종제출본_SolarPro4_응답기록/) |
 
 ## 작성 모델 및 무수정 재현 증빙 확인 경로
 
 > 보고서 본문의 인쇄 가독성을 위해 제목 직후 선언줄을 제거했다. 생성 모델(`solar-pro4-260806`, `temperature=0`, `reasoning_effort=max`)과 무수정 원고 증빙은 아래 경로에서 직접 확인할 수 있다.
 
 1. **`.docx` 파일 속성 (`core_properties.author`)**: [report/EPP_GlyT1_가상스크리닝_보고서.docx](report/EPP_GlyT1_가상스크리닝_보고서.docx)의 문서 속성에 `Solar Pro 4 (solar-pro4-260806, Upstage)`가 기록되어 있다.
-2. **API 응답 영수증**: [report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/solar-response.json](report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/solar-response.json)에서 응답 모델(`solar-pro4-260806`), 호출 파라미터(`temperature=0`, `reasoning_effort=max`), 요청 SHA-256 해시를 확인할 수 있다.
-3. **무수정 원고 JSON**: [report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/manuscript.json](report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/manuscript.json)은 최종 제출 원고 [report/manuscript.json](report/manuscript.json)과 바이트 단위로 동일하다.
+2. **API 응답 영수증**: [report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정/solar-response.json](report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정/solar-response.json)에서 응답 모델(`solar-pro4-260806`), 호출 파라미터(`temperature=0`, `reasoning_effort=max`), 요청 SHA-256 해시를 확인할 수 있다.
+3. **무수정 원고 JSON**: [report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정/manuscript.json](report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정/manuscript.json)은 최종 제출 원고 [report/manuscript.json](report/manuscript.json)과 바이트 단위로 동일하다.
 
 ## 저장소 구조
 
@@ -29,14 +29,14 @@ experiment/               딥러닝·가상 스크리닝 계산 결과, 코드, 
   gate_justification/
     positive_control/     선별 깔때기를 알려진 활성 분자에 그대로 돌린 양성 대조 감사(선언된 사후 점검).
                           3절 종단 통과율 0/121·0/183·0/1과 관문별 탈락률, 유사도 반사실,
-                          5절 강건성(문턱 섭동 11종·상위 N 확장·부트스트랩 1,000회)의 원자료
+                          5절 강건성(문턱 변동 11종·상위 N 확장·부트스트랩 1,000회)의 원자료
   lead_optimization/      10절 목적 지향 설계. 생성·채점·여섯 단계 적용 코드와
                           설계 샌드박스(04_design_sandbox.py), 손설계 기록(sandbox_manual_design/)
 skill/epp-glyt1-report/   Solar Pro 4 집필 지침(SKILL.md), 근거 자료(references/evidence.md),
                           근거 검산(scripts/check_evidence.py), 제출본 점검(scripts/제출본_점검.py),
                           DOCX 조판(scripts/render_docx.py)
 report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 자산(그림/·표/),
-                          최종 응답 기록(작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축/),
+                          최종 응답 기록(작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정/),
                           자산 동기화·보고서 생성·제출 검증 스크립트(*.py)
 ```
 
@@ -98,7 +98,7 @@ python -X utf8 report/generate_report.py generate --provider upstage --key-env U
 
 ```powershell
 python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY `
-  --base report/작성기록/최종제출본_SolarPro4_응답기록_결함교정_함축 `
+  --base report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정 `
   --feedback report/작성기록/<교정지시>.json --records report/작성기록/<새 기록 폴더> `
   --docx report/EPP_GlyT1_가상스크리닝_보고서.docx --pdf report/EPP_GlyT1_가상스크리닝_보고서.pdf
 ```

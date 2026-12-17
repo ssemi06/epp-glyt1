@@ -274,7 +274,7 @@ def render():
          + " · ".join(f"{physchem[t]}개" for t in TRACK_STYLE), 7.0, INK)
     text(left, 321,
          "병목은 Track 1 DILI · Track 2 SCScore로 둘 다 seed에서 왔고, 대조 Track 3도 "
-         "3단계 생존 11개가 전부 SCScore에서 멈춘다. 음영은 극성기.", 7.0, MUTED)
+         "3단계 생존 11개가 전부 SCScore에서 멈춘다.", 7.0, MUTED)
 
     buffer = io.BytesIO()
     fig.savefig(buffer, format="pdf",

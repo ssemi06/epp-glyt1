@@ -171,7 +171,7 @@ def sidelined_models(fixed):
                 "같은_분할_MAE": mae, "최종후보_순위_24962개중": ranks,
                 "외부_특허_49개_분류": selected_rows(base + "patent_metrics.csv",
                                             ["model", "n", "sensitivity", "specificity"], scope="pooled"),
-                "읽는_법": "검증 MAE가 가장 낮은 모델은 LightGBM(0.676)이고 시험 MAE가 가장 낮은 모델은 RF(0.981)다. 순위 규칙은 RF·Chemprop의 검증 MAE로 동결한 뒤 자료를 보고 바꾸지 않았다. 최종 세 후보의 상위 순위는 RF에서만 남는다."},
+                "읽는_법": "검증 MAE가 가장 낮은 모델은 LightGBM(0.676)이고 시험 MAE가 가장 낮은 모델은 RF(0.981)다. 순위 규칙은 RF·Chemprop의 검증 MAE로 사전에 확정한 뒤 자료를 보고 바꾸지 않았다. 최종 세 후보의 상위 순위는 RF에서만 남는다."},
             "합성_접근성": {
                 "채점_범위": "SCScore·RAscore·SAscore로 ChEMBL·생성물·외부 라이브러리 25,685행(고유 25,637개)을 채점",
                 "ChEMBL_통과군": pool, "생성물_잔존": generated, "최종_후보_점수": access,
@@ -365,7 +365,7 @@ def screening_rationale():
     held = audit["heldout_error_vs_similarity"]
     domain = audit["applicability_domain"]
     return {
-        "동결_기준": audit["frozen_thresholds"],
+        "사전확정_기준": audit["frozen_thresholds"],
         "최근접_학습_유사도": {
             "선별에_쓴_값": audit["frozen_thresholds"]["min_nearest_train_similarity"],
             "평가_분자": held["n"], "하한_미만": held["primary_comparison"]["below_gate"]["n"],
@@ -414,7 +414,7 @@ def docking_rationale():
                                 "고정_최종_재사용": sensitivity["reused_ligands"], "추가": sensitivity["new_ligands"]},
         "모델불일치": {"이유": "공통 적격·고정 ADMET 통과 미도킹 분자에서 RF와 Chemprop의 순위차가 큰 순서로 골격당 한 분자를 택했다.",
                     "기존과_겹침": replay["candidate_overlap_with_prior_589"], "추가": cohort["planned"],
-                    "계산전_동결한_포켓기준을_충족한_분자": cohort["meets"],
+                    "계산전_사전확정한_포켓기준을_충족한_분자": cohort["meets"],
                     "계산후_비교군_충족_전체": [sum(int(r["meets"]) for r in background), len(background)] if background else None},
         "고유_후보": replay["previously_docked_candidate_ids_checked"] + cohort["planned"] - replay["candidate_overlap_with_prior_589"],
         "이_분자들의_골격": replay["scaffolds_in_union"]}}
@@ -577,11 +577,11 @@ def additional_sections():
             selected_for_docking="True")
         pocket = {track: {key: value for key, value in body.items() if key != "molecules"}
                   for track, body in plan["docking_8wfj"]["by_track"].items()}
-        design = {"트랙": plan["tracks"], "사전확정_임계값": plan["thresholds_frozen_no_posthoc_relaxation"],
+        design = {"Track": plan["tracks"], "사전확정_임계값": plan["thresholds_frozen_no_posthoc_relaxation"],
                   "사후_임계값_완화": "없음", "단계별_생존": plan["funnel"],
-                  "Track2_시드별": plan["track2_by_seed"], "Track3_시드별": plan["track3_by_seed"],
-                  "시드_5종": seeds, "도킹한_대표": representatives, "8WFJ_포켓기하": pocket,
-                  "파레토_대표의_성격": "5단계 통과자가 0개여서 마지막으로 생존자가 있던 단계까지 되짚어 고른 대표. 기준 통과자가 아니므로 후보가 아니다.",
+                  "Track2_seed별": plan["track2_by_seed"], "Track3_seed별": plan["track3_by_seed"],
+                  "seed_5종": seeds, "도킹한_대표": representatives, "8WFJ_포켓기하": pocket,
+                  "Pareto_대표의_성격": "5단계 통과자가 0개여서 마지막으로 생존자가 있던 단계까지 되짚어 고른 대표. 기준 통과자가 아니므로 후보가 아니다.",
                   "적용_범위": "로컬 CPU 자원 제약으로 사전학습 Mol2Mol 샘플링에 한정. 다목적 RL(BBB·DILI·SCScore 동시 보상)은 후속 과제."}
     return {"8_검증": checks, "9_질환별_점검": disease, "10_목적지향설계": design}
 
@@ -931,13 +931,13 @@ def section_issues(number, section, figures, docking=None, validation=None, inst
     if echoed:
         issues.append("본문 문장이 집필 지시처럼 끝난다. 지시 동사로 끝나는 아래 문장을 지우고 "
                       "관찰한 사실을 서술하는 문장으로 바꾼다: " + " / ".join(echoed))
-    banned = [word for word in ("동결", "씨앗", "활성 의견", "무결함 시드", "두 패널 한 장",
+    banned = [word for word in ("동결", "씨앗", "시드", "트랙", "파레토", "활성 의견", "무결함 seed", "두 패널 한 장",
                                 "W13", "ro5_cap3", "fallback_step", "08f_", "09c_",
                                 "[L1]", "[L2]", "[L3]", "[L4]", "[L5]", "[L6]", "[L7]")
               if word in body]
     if banned:
         issues.append("금지한 번역투·내부 표기를 본문에서 뺀다: " + ", ".join(banned)
-                      + ". '동결'은 '사전에 확정한', '씨앗'은 '시드', '활성 의견'은 '활성 기록'으로 쓴다.")
+                      + ". '동결'은 '사전에 확정한', '씨앗'·'시드'는 'seed', '트랙'은 'Track', '파레토'는 'Pareto', '활성 의견'은 '활성 기록'으로 쓴다.")
     if number == 10:
         plain = body.replace(",", "")
         missing = [token for token in ("0/2048", "LO_T1_0640", "LO_T2_0813", "CHEMBL3717903",
@@ -945,10 +945,10 @@ def section_issues(number, section, figures, docking=None, validation=None, inst
                    if token not in plain]
         if missing:
             issues.append("10절의 필수 항목을 본문에 적는다: " + " ".join(missing)
-                          + ". 세 트랙의 0/2,048과 사후 완화 없음, 두 대표의 단일 병목, "
+                          + ". 세 Track의 0/2,048과 사후 완화 없음, 두 대표의 단일 병목, "
                             "Track 3의 869 → 215 → 11 → 0을 모두 담는다.")
         if "후보" in body and re.search(r"(?:LO_T1_0640|LO_T2_0813)[^.]{0,40}후보", body):
-            issues.append("파레토 대표 2종은 기준 통과자가 아니므로 후보라고 쓰지 않는다.")
+            issues.append("Pareto 대표 2종은 기준 통과자가 아니므로 후보라고 쓰지 않는다.")
     if number == 3 and "모든 필터의 분모" in body:
         issues.append("모든 필터의 분모는 같지 않습니다. ADMET 분모는 24,962개 모분자입니다.")
     if number == 2 and ("0.907" not in body or "0.932" not in body or "0.981" not in body):
@@ -1020,7 +1020,7 @@ def review_sections(folder, provider, key_env):
         first = [list(notes) for notes in plan[0]["paragraph_notes"]]
         first[-1] = [note.replace(" 교정 [3]과", " 교정과") for note in first[-1]]
         plan[0] = {**plan[0], "paragraph_notes": first}
-        plan[2]["caption_notes"] = ["ChEMBL 전수에서 활성 우선과 고정 ADMET 두 선발 경로로 갈라지는 분자·골격 수. 제외율의 분모는 각 직전 단계. "
+        plan[2]["caption_notes"] = ["ChEMBL 전수에서 활성 우선과 고정 ADMET 두 선발 경로로 갈라지는 분자·골격 수. "
                                     "단계별 수는 이 적용 순서에서의 값이고 순서를 바꾸면 귀속이 달라진다(생존 집합은 동일)."]
         plan.extend([
             {"figs": ["그림 8", "그림 9", "표 4"], "paragraph_notes": [
@@ -1036,22 +1036,22 @@ def review_sections(folder, provider, key_env):
                 ["EPP 목표는 말초 적혈구 계열. 그림 10의 BBB 점수와 피부 감작 예측은 추가 측정의 단서다. 일반 피부 감작 점수로 EPP 광독성이나 환자 광과민성을 예측했다고 단정할 수 없다."],
                 ["헴 경로 7종의 ChEMBL 대조. 별도 FECH 단독은 PubChem도 포함. E는 근거 부족, C는 시험 비활성. 분모와 제공처를 구분한다. "
                   "별도 FECH 단독 평가의 분모 25,407개는 앞 절의 24,962개와 다른 집단이다 — RF 선별 통과 24,962개와 Chemprop 선별 통과 20,603개의 합집합이며, 이 구절을 분모를 적은 문장에 함께 넣는다. 잔여 FECH·말초 적혈구 PPIX 및 헴·글리신 흡수·시험 용해도를 확인할 다음 측정을 제안한다."]],
-             "caption_notes": ["후보와 비토퍼틴의 뇌 노출(BBB)·P-gp 예측과 대안 패널. EPP는 말초 질환이므로 높은 BBB 예측은 장점이 아니다."]},
+             "caption_notes": ["후보와 비토퍼틴의 뇌 노출 예측과 대안 패널. EPP는 말초 질환이므로 높은 BBB 예측은 장점이 아니다."]},
             {"figs": ["그림 11"], "paragraph_notes": [
                 ["1~9절의 분자는 ChEMBL 37에 이미 등록된 것 중에서 선별했고, 이 절의 분자는 생성 모델로 새로 만들었다.",
                  "비토퍼틴을 출발점으로 한 Track 1과 1차 후보 2종(CHEMBL4575765·CHEMBL4931612)을 출발점으로 한 Track 2에 같은 예산 2,048회씩. 사전에 확정한 1~6단계를 그대로 적용했고 사후 임계값 완화는 없다.",
-                 "엄격 기준 최종 통과는 두 트랙 모두 0/2,048이다."],
-                ["LO_T1_0640은 BBB를 0.801에서 0.432로 내리고 6단계까지 통과하지만 시드 비토퍼틴에서 온 DILI 0.948 하나에 걸린다.",
-                 "LO_T2_0813은 BBB를 0.899에서 0.421로 내리고 고정 ADMET 5종을 모두 통과하지만 시드 CHEMBL4931612에서 온 SCScore 4.555 > 3.90 하나에 걸린다.",
+                 "엄격 기준 최종 통과는 두 Track 모두 0/2,048이다."],
+                ["LO_T1_0640은 BBB를 0.801에서 0.432로 내리고 6단계까지 통과하지만 seed 비토퍼틴에서 온 DILI 0.948 하나에 걸린다.",
+                 "LO_T2_0813은 BBB를 0.899에서 0.421로 내리고 고정 ADMET 5종을 모두 통과하지만 seed CHEMBL4931612에서 온 SCScore 4.555 > 3.90 하나에 걸린다.",
                  "두 대표는 5단계 통과자가 0개여서 생존자가 있던 단계까지 되짚어 고른 것이다. 기준을 통과한 분자가 아니며 1차 실측 패널에 들어가지 않는다."],
-                ["대조 Track 3은 시드가 처음부터 탈락 분자였다는 반론을 막으려고 두었다. 시드 2종에 같은 예산 2,048회와 같은 여섯 단계를 적용했고 8WFJ 도킹만 뺐다.",
-                 "두 시드의 성격은 다르다. CHEMBL3717903은 DILI 0.443·SCScore 3.87로 Track 1·2를 막은 두 조건을 모두 통과하는 유일한 1차 후보이고, CHEMBL5005384는 고정 ADMET 5종을 통과하며 BBB 0.709로 다섯 시드 중 가장 낮지만 SCScore는 4.27로 3.90을 넘는다.",
+                ["대조 Track 3은 seed가 처음부터 탈락 분자였다는 반론을 막으려고 두었다. seed 2종에 같은 예산 2,048회와 같은 여섯 단계를 적용했고 8WFJ 도킹만 뺐다.",
+                 "두 seed의 성격은 다르다. CHEMBL3717903은 DILI 0.443·SCScore 3.87로 Track 1·2를 막은 두 조건을 모두 통과하는 유일한 1차 후보이고, CHEMBL5005384는 고정 ADMET 5종을 통과하며 BBB 0.709로 다섯 seed 중 가장 낮지만 SCScore는 4.27로 3.90을 넘는다.",
                  "3단계의 TPSA 하한 90 Å²가 가장 많이 걸렀다. Track 1은 876에서 29로, Track 2는 378에서 4로, Track 3은 215에서 11로 줄었다.",
                  "두 대표의 8WFJ 포켓 기하는 15/17과 17/17이고 선언된 사후 주석이다. 7절 표 3의 629개에 합치지 않는다.",
                  "결과는 또 0/2,048이고 단계별 생존은 869 → 215 → 11 → 0이다. 3단계를 넘은 11개가 전부 4단계 SCScore(4.10~4.76 > 3.90)에서 걸리고 그중 6개는 탈락 조건이 SCScore 하나뿐이다.",
                  "2단계 생존 215개에서 TPSA 90~135를 만족하는 11개와 SCScore ≤ 3.90을 만족하는 34개의 교집합은 0개다. CHEMBL3717903 갈래는 542 → 62 → 0으로 3단계 TPSA에서 전멸하고 11개는 전부 CHEMBL5005384 갈래에서 나왔다.",
-                 "단순 유사도 기반 생성만으로는 말초 제한(TPSA 90~135 Å², BBB < 0.50)과 합성 접근성(SCScore ≤ 3.90)을 동시에 달성하지 못했고 시드를 바꿔도 달라지지 않았다. 로컬 CPU 자원 제약으로 사전학습 Mol2Mol 샘플링에 한정했으며 다목적 RL은 후속 과제다."]],
-             "caption_notes": ["세 트랙 생성물의 BBB와 RF 예측 pIC₅₀ 분포, 시드 5종의 위치와 두 기준선, 두 대표의 시드 대비 변화와 단일 병목. 엄격 기준 통과는 세 트랙 모두 0/2,048."]},
+                 "단순 유사도 기반 생성만으로는 말초 제한(TPSA 90~135 Å², BBB < 0.50)과 합성 접근성(SCScore ≤ 3.90)을 동시에 달성하지 못했고 seed를 바꿔도 달라지지 않았다. 로컬 CPU 자원 제약으로 사전학습 Mol2Mol 샘플링에 한정했으며 다목적 RL은 후속 과제다."]],
+             "caption_notes": ["세 Track 생성물의 BBB와 RF 예측 pIC₅₀ 분포, seed 5종의 위치와 두 기준선, 두 대표의 seed 대비 변화와 단일 병목. 엄격 기준 통과는 세 Track 모두 0/2,048."]},
         ])
     save(folder / "section-start.json", {"primary_request_sha256": primary["request_sha256"], "review_plan_sha256":file_sha(review_file)})
 
@@ -1443,7 +1443,7 @@ if __name__ == "__main__":
     if args.records is None:
         if args.action != "render":
             parser.error("새 집필 또는 집필 재개에는 --records로 작업 기록 폴더를 지정하세요.")
-        args.records = ROOT / "report/작성기록/최종제출본_SolarPro4_응답기록"
+        args.records = ROOT / "report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정"
     if args.action == "generate":
         generate(args.records, args.feedback, args.base, args.provider, args.key_env)
     if args.action in ("generate", "finish") and not args.base:
