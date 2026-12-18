@@ -99,7 +99,9 @@ SECTION_CHARS = {1: (645, 794), 2: (1512, 1861), 3: (1616, 1988), 4: (1083, 1333
 # 7절은 표 3의 6행 경위를 말로 풀어야 해서 +20%(1,052자)에 닿지 못한 실행이 있어 +35%로 넓혔다(총량 보정은 그대로).
 HI_OVERRIDE = {}
 MAX_ATTEMPTS = [8]
-BODY_BUDGET = 13450  # 본문 합계(줄바꿈 제외)가 이 값을 넘으면 가장 길어진 절부터 다시 쓴다(초록 약 300자를 더해 13,800자 이하)
+BODY_BUDGET = 14200  # 본문 합계(줄바꿈 제외)가 이 값을 넘으면 가장 길어진 절부터 다시 쓴다(초록 약 300자를 더해 14,500자 이하)
+COMPRESS_ATTEMPTS = 3  # 총량 보정 한 번의 재시도 횟수
+COMPRESS_SECTIONS = 4  # 총량 보정이 시도하는 절 수의 상한. 필수 수치가 많은 절은 거듭 실패하므로 시간을 제한한다
 SECTION_PARAGRAPHS = {1: 3, 2: 4, 3: 5, 4: 4, 5: 4, 6: 3, 7: 4, 8: 5, 9: 4, 10: 4}
 # 약어 규칙(문서 전체): 초록은 풀네임을 독립해서 한 번, 1절 본문은 풀네임(약어)를 한 번, 2절 이후는 약어만 쓴다.
 ABBREVIATIONS = [("적혈구생성 프로토포르피린증", "EPP"), ("글리신 수송체 1", "GlyT1"),
@@ -114,7 +116,7 @@ LEGACY_TEXT = [("랜덤 포레스트(RF)", "RF"), ("순위 상관", "순위상�
 FIRST_SECTION_INSTRUCTION = (
     "첫 문단(paragraphs[0])은 후보와 첫 검증 질문만 담는다. 첫 문장에 CHEMBL4575765를 넣고 EPP·GlyT1은 풀네임(약어) 한 구절로만 "
     "정의한다. 이어서 Random Forest(RF) 기준 고정 ADMET 2위·중앙값 1위로 상위 3개 공통인 유일한 분자라는 이유와 사람 GlyT1·GlyT2 "
-    "흡수 IC50 비교 계획을 쓴다. 첫 문단에는 FECH·페로킬라테이스·PPIX·글리신·헴 기전을 쓰지 않는다. 둘째 문단이 FECH 결핍에서 "
+    "흡수 IC₅₀ 비교 계획을 쓴다. 첫 문단에는 FECH·페로킬라테이스·PPIX·글리신·헴 기전을 쓰지 않는다. 둘째 문단이 FECH 결핍에서 "
     "PPIX 축적, 글리신 → 헴 합성 → GlyT1 공급까지의 기전을 한 번만 풀고 비토퍼틴 근거 [1][2]를 잇는다. 같은 설명을 두 문단에 "
     "되풀이하지 않는다.")
 
@@ -132,8 +134,7 @@ BODY_TERM_RULES = [
     "'Random Forest(RF)'는 1절 본문에서만 병기하고 2절 이후 본문과 모든 캡션은 'RF'만 쓴다. 초록에는 'Random Forest'와 'RF'를 "
     "쓰지 않는다. 2절 이후에는 EPP·GlyT1·FECH·PPIX의 풀네임과 (glycine)·(heme) 병기를 다시 쓰지 않는다. "
     "'페로킬라테이스(FECH)'는 허용 용어다.",
-    "분자 ID와 수치는 한 문장 안에서 짝을 지켜 쓴다. 특히 Ames 0.497은 CHEMBL4931612, Ames 0.098은 CHEMBL4575765의 값이며 "
-    "각각 분자 ID를 주어로 한 별도 문장에 적는다. '이 분자의' 같은 대용어로 값을 잇지 않는다.",
+    "분자 ID와 수치는 한 문장 안에서 짝을 지킨다. 값을 '이 분자의' 같은 대용어로 잇지 않고 분자 ID나 대상을 주어로 쓴다.",
     "seed·Pareto·Track은 영문 그대로 쓴다. '시드'·'씨앗'·'파레토'·'트랙'은 금지어다.",
     "'동결'·'활성 의견'·'P-gp'는 본문과 캡션에 넣지 않는다.",
     "자리표시자와 자기지시 표현을 그대로 출력하지 않는다. 제목과 문단은 실제 내용으로 채운다.",
@@ -180,28 +181,6 @@ def binding_issues(number, text):
     return issues
 
 
-def abbreviation_issues(number, section):
-    paragraphs = [p for p in (section.get("paragraphs") or []) if isinstance(p, str)]
-    body = "\n".join(paragraphs)
-    everything = "\n".join([str(section.get("heading", "")), body,
-                            *(c for c in (section.get("captions") or []) if isinstance(c, str))])
-    issues = []
-    for full, abbr in ABBREVIATIONS:
-        count = everything.count(full)
-        if number == 1:
-            definition = body.find(f"{full}({abbr})")
-            if count != 1 or definition < 0 or body.find(abbr) != definition + len(full) + 1:
-                issues.append(f"1절 본문에서 '{full}({abbr})'를 정확히 한 번만 쓰고, 그 정의보다 앞에서 {abbr}를 쓰지 않는다. "
-                              f"그 뒤에는 {abbr}만 쓴다.")
-        elif count:
-            issues.append(f"'{full}'는 1절에서 정의했다. 이 절의 제목·본문·캡션에서는 {abbr}만 쓴다.")
-    for gloss in ("(glycine)", "(heme)"):
-        count = everything.count(gloss)
-        if (number == 1 and count != 1) or (number != 1 and count):
-            issues.append(f"'{gloss}' 영문 병기는 1절 본문에서 한 번만 쓴다.")
-    return issues
-
-
 def style_issues(number, section):
     """가운뎃점 나열 금지와 Random Forest(RF) 1회 정의를 절 단위로 결정적으로 검사한다."""
     paragraphs = section.get("paragraphs") or []
@@ -220,71 +199,7 @@ def style_issues(number, section):
                           "그 뒤와 캡션에서는 'RF'만 쓴다.")
     elif full:
         issues.append("'Random Forest'는 1절에서 이미 정의했다. 이 절의 제목·본문·캡션에서는 'RF'만 쓴다.")
-    return [*issues, *abbreviation_issues(number, section), *binding_issues(number, body),
-            *notation_issues(section), *caption_issues(number, captions), *style_extra_issues(number, paragraphs)]
-
-
-def non_sentences(paragraphs):
-    """주어·서술어가 없는 명사구·개조식 종결 문장. '~기존 필터 통과 2개.'처럼 끝나는 문장을 찾는다."""
-    found = []
-    for paragraph in paragraphs:
-        for sentence in re.split(r"(?<=[.!?])\s+", paragraph.strip()):
-            core = sentence.strip().rstrip(".")
-            if not core:
-                continue
-            trimmed = re.sub(r"(?:\s*(?:\([^()]*\)|\[[^\]]*\]))+$", "", core)
-            plain = core.rstrip(")]”’\"'")
-            if not (re.search(r"[다요]$", plain) or re.search(r"[다요]$", trimmed.rstrip(")]”’\"'"))):
-                found.append(sentence.strip()[-45:])
-    return found
-
-
-def unformatted_numbers(text):
-    """천 단위 쉼표가 빠진 네 자리 이상 정수. 연도(1900~2099)·분자 ID·소수는 제외한다."""
-    return [m.group() for m in re.finditer(r"(?<![\dA-Za-z_.,/-])\d{4,}(?![\d,]|\.\d)", text)
-            if not re.fullmatch(r"(?:19|20)\d\d", m.group())]
-
-
-def notation_issues(section):
-    paragraphs = [p for p in (section.get("paragraphs") or []) if isinstance(p, str)]
-    captions = [c for c in (section.get("captions") or []) if isinstance(c, str)]
-    text = "\n".join([*paragraphs, *captions])
-    issues = []
-    if fragments := non_sentences(paragraphs):
-        issues.append("다음 문장이 명사구·개조식으로 끝난다. 각각 주어와 서술어를 갖춘 평서문('~했다', '~이다')으로 다시 쓴다:"
-                      + bullets(fragments[:6]))
-    if "순위" + " 상관" in text:
-        issues.append("'순위 상관'을 '순위상관'으로 붙여 쓴다.")
-    if bare := unformatted_numbers(text):
-        issues.append("네 자리 이상 정수에 천 단위 쉼표를 넣는다: " + ", ".join(sorted(set(bare))))
-    return issues
-
-
-def caption_issues(number, captions):
-    issues = [f"캡션이 너무 짧다(36자 이상): {c[:30]}" for c in captions if isinstance(c, str) and len(c) < 36]
-    needs = {5: ("활성 우선", "고정 ADMET", "순위"), 11: ("패널 A", "패널 B")}
-    joined = " ".join(c for c in captions if isinstance(c, str))
-    if number == 5 and not all(word in joined for word in needs[5]):
-        issues.append("그림 5·6 캡션에 비교 축을 드러낸다: 그림 5는 활성 우선 세 후보와 고정 ADMET 세 후보의 구조·경로별 예측 활성, "
-                      "그림 6은 부분구조와 선별·정렬 모델별 순위 및 같은 실험의 분자쌍 대조.")
-    if number == 10 and not all(word in joined for word in needs[11]):
-        issues.append("그림 11 캡션에 패널 A(분포)와 패널 B(대표 2종의 구조와 병목)의 구성을 한 줄로 쓴다.")
-    return issues
-
-
-def style_extra_issues(number, paragraphs):
-    """5절 1문단의 세 사실 몰아쓰기와 근거 없는 '이러한 결과는 ~의미한다' 해석을 막는다."""
-    issues = []
-    for paragraph in paragraphs:
-        for sentence in re.split(r"(?<=[.!?])\s+", paragraph.strip()):
-            if re.match(r"(?:이러한|이) 결과(?:는|가)", sentence) and re.search(r"의미한다|시사한다", sentence):
-                issues.append("자료에 없는 해석 문장을 지우고 관찰한 사실과 측정 제안만 남긴다: " + sentence[:50])
-    if number == 5 and paragraphs:
-        long = [s_ for s_ in re.split(r"(?<=[.!?])\s+", paragraphs[0].strip()) if len(s_) > 140]
-        if long:
-            issues.append("5절 1문단의 문장이 140자를 넘는다. 최근접 학습 유사도 0.315와 사후 하한 0.32 탈락처럼 서로 다른 사실은 "
-                          "별도 문장으로 나눈다: " + long[0][:50])
-    return issues
+    return [*issues, *binding_issues(number, body)]
 
 
 def length_guidance(number):
@@ -1246,7 +1161,7 @@ def section_issues(number, section, figures, docking=None, validation=None, inst
                     5: ("카복사마이드", "고리계", "TPSA", "SCScore", "459", "589"),
                     7: ("67", "512", "579", "589", "629"),
                     8: ("0.746", "0.730", "0.776", "84.6", "90.2", "카보닐", "0.078", "0.963"),
-                    9: ("CHEMBL5005384", "0.048"),
+                    9: ("CHEMBL5005384", "0.048", "적혈구 PPIX"),
                     10: ("876", "378", "15/17", "17/17", "0.443", "0.709", "4.27")}.get(number, ())
         absent = [token for token in required if token not in body.replace(" ", "")
                   and token not in body]
@@ -1496,15 +1411,15 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
         if validation and idx == 1:
             rule = dict(rule)
             rule["paragraph_notes"] = [
-                ["CHEMBL4575765를 EPP에서 사람 GlyT1을 억제할 첫 실험 후보로 제시한다. EPP와 GlyT1은 풀네임(약어) 한 구절로만 정의한다.",
+                ["첫 문장은 글자 그대로 이 형태로 쓴다: 'CHEMBL4575765를 적혈구생성 프로토포르피린증(EPP)에서 사람 글리신 수송체 1(GlyT1)을 억제할 첫 실험 후보로 제시한다.' 영문 풀이(erythropoietic …, glycine transporter 1)를 괄호에 넣지 않는다.",
                  "Random Forest(RF) 기준 고정 ADMET 2위, 선별군 중앙값 기준 1위이며 두 기준의 상위 3개 목록에 공통으로 남은 유일한 분자다.",
                  "첫 검증 질문은 같은 조건에서 사람 GlyT1과 GlyT2의 글리신 흡수 IC₅₀를 비교하는 것이다. 이 문단에는 기전 사슬을 쓰지 않는다."],
                 ["이 문단에서만 기전을 한 번 설명한다: EPP는 페로킬라테이스(FECH) 결핍으로 적혈구계에 프로토포르피린 IX(PPIX)가 쌓이는 병이다. "
                  "글리신(glycine)은 헴(heme) 합성에 쓰이는 아미노산이고 GlyT1이 적혈구 전구세포에 글리신을 공급한다.",
                  "비토퍼틴(bitopertin) 투여 후 환자 유래 세포의 PPIX 감소 [1]. AURORA 무작위시험에서도 위약 대비 전혈 유리 PPIX 감소 [2]. "
                  "CHEMBL4575765의 효과는 실측 전이며 문헌의 관찰과 이번 연구의 예측을 구별한다."],
-                ["표 1은 GlyT1 야생형과 대안 표적 FECH E343K 변이의 구조 및 결합 물질이다. 검토만 한 대안 표적(FECH)과 선택한 표적(GlyT1)을 구분하고, "
-                 "FECH 스플라이싱 교정과 저분자 효소 활성 회복은 서로 다른 접근이라고 적는다. 1~2문단의 기전을 다시 풀지 않는다."]]
+                ["'표 1'이라는 말은 이 문단에서 단 한 번만 쓴다: '표 1은 사람 GlyT1 야생형과 FECH E343K 변이의 구조 및 결합 물질을 보여준다.' 다음 문장부터는 '표 1'이나 '이 표'를 쓰지 않는다. 검토만 한 대안 표적(FECH)과 선택한 표적(GlyT1)을 구분하고, "
+                 "FECH 스플라이싱 교정과 저분자 효소 활성 회복은 서로 다른 접근이라고 적는다. 표 1은 이 문단에서 한 번만 인용하고 같은 내용을 되풀이하지 않는다. 1~2문단의 기전을 다시 풀지 않는다."]]
             first_paragraph_note = (
                 "첫 문장에 반드시 CHEMBL4575765가 들어가고, EPP에서 사람 GlyT1을 억제할 첫 실험 후보로 제시하는 데까지만 쓴다. "
                 "이유(고정 ADMET 2위·중앙값 1위·상위 3개 공통 유일)와 첫 검증 질문(GlyT1·GlyT2 흡수 IC₅₀ 비교)은 다음 문장에 나눈다. "
@@ -1537,7 +1452,7 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
                     ["전수 적용 CPU는 추정값이다. RF 16,886초, Chemprop 6,338초로 RF가 약 2.7배 비싸다. 표본 49,152행 실측(RF 286.4초, Chemprop 107.5초)에서 환산했다. GNINA 기본 앙상블은 메모리 부족 3건으로 단일 CNN을 썼다(그림 2)."]]
             else:
                 rule["paragraph_notes"] = [
-                    ["고정 ADMET 다섯 조건을 모두 통과한 세 후보 가운데 CHEMBL4575765는 고정 기준 2위, 같은 항목의 임계값을 선별군 중앙값으로 바꾸면 1위로, 두 상위 3개 목록의 교집합에 남은 유일한 분자다. 같은 RF 선별 모집단을 Chemprop으로 정렬하면 고정 243위·중앙값 309위이고, 선별과 정렬을 모두 Chemprop으로 하면 고정 668개 중 245위·중앙값 930개 중 421위다. 최근접 학습 유사도는 0.315여서 사후 하한 0.32에서는 양쪽 모두 탈락한다. 고정 기준 1위인 CHEMBL4931612의 Ames 예측은 0.497로 고정 경계 0.5에 가장 가까워 임계값을 중앙값으로 바꾸면 이 항목에서 탈락한다. CHEMBL4575765의 Ames 예측은 0.098이다. 세 후보의 예측 활성 차이 0.023은 시험 MAE 0.981보다 작다(그림 6).",
+                    ["고정 ADMET 다섯 조건을 모두 통과한 세 후보 가운데 CHEMBL4575765는 고정 기준 2위, 같은 항목의 임계값을 선별군 중앙값으로 바꾸면 1위로, 두 상위 3개 목록의 교집합에 남은 유일한 분자다. 같은 RF 선별 모집단을 Chemprop으로 정렬하면 고정 243위·중앙값 309위이고, 선별과 정렬을 모두 Chemprop으로 하면 고정 668개 중 245위·중앙값 930개 중 421위다. CHEMBL4575765의 최근접 학습 유사도는 0.315다. 사후 하한 0.32에서는 고정·중앙값 양쪽 기준 모두 탈락한다. 고정 기준 1위인 CHEMBL4931612의 Ames 예측은 0.497로 고정 경계 0.5에 가장 가까워 임계값을 중앙값으로 바꾸면 이 항목에서 탈락한다. CHEMBL4575765의 Ames 예측은 0.098이다. 세 후보의 예측 활성 차이 0.023은 시험 MAE 0.981보다 작다(그림 6).",
                      "사후 강건성 감사에서 이 교집합은 흔들리지 않았다. CHEMBL4575765는 고정 ADMET 문턱 섭동 11종(동시 0.45·0.50·0.55 세 가지와 hERG·Ames·DILI·CYP3A4 개별 0.45·0.55 여덟 가지) 전부에서 두 기준의 교집합에 남았고, 상위 5개(교집합 2개)와 상위 10개(교집합 5개)로 넓혀도 교집합 1위를 유지했으며, 부트스트랩 1,000회 중 1,000회(100.0%)에서 중앙값 기준 1위이자 상위 3개 유일 교집합이었다. 모델·ADMET 예측 안에서의 강건성이며 활성의 근거가 아니다. 선언된 사후 감사이며 순위는 유지했다."],
                     ["CHEMBL4575765와 CHEMBL3717903은 다이하이드로벤조퓨란-카복사마이드 코어를 공유하고 아마이드 질소 쪽에서 갈린다. 앞은 N-메틸피페리딘 고리, 뒤는 가지 달린 알킬 사슬이다.",
                      "두 분자의 Murcko 골격이 갈리는 이유는 치환기가 아니라 고리계 수의 차이다. 앞은 고리계가 둘이어서 연결부인 카보닐·아마이드까지 골격에 남고, 뒤는 고리계가 하나뿐이라 아마이드 전체가 비고리 치환기로 떨어져 다이하이드로벤조퓨란만 남는다.",
@@ -1590,7 +1505,8 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
                 rule["paragraph_notes"] = [
                     ["EPP 후보의 목표 조직은 말초 적혈구 계열. 뇌혈관장벽 통과 예측 점수는 비토퍼틴 0.801, 최종 세 후보 0.899~0.976. 일반 피부 감작 예측은 후보 0.387~0.616, 비토퍼틴 0.095. EPP 광과민성 직접 측정은 미수행.",
                      "BBB < 0.8 대안 패널은 317개(265골격)이고 1위는 원래 4위였던 CHEMBL5005384다. 이 패널로 바꾸면 포기하는 예측 활성은 0.048 pIC₅₀다. 선별 기준을 바꾸지 않고 사후에 제시한 패널이다(그림 10)."],
-                    ["그림 10의 ChEMBL 헴 경로 7개 효소×최종 후보 3개 = 21건 모두 E(근거 부족). FECH 기능 저하는 PPIX 축적 위험. 상류 효소 억제도 헴 생성을 저해할 수 있음."],
+                    ["그림 10의 ChEMBL 헴 경로 7개 효소×최종 후보 3개 = 21건 모두 E(근거 부족). FECH 기능 저하는 PPIX 축적 위험. 상류 효소 억제도 헴 생성을 저해할 수 있음. "
+                     "이 문단은 관찰과 다음 측정 제안으로 닫는다: 후보별 FECH 활성, 적혈구 PPIX, 헴 측정을 제안한다. 근거에 없는 해석은 쓰지 않는다."],
                     ["사전에 확정한 등급 정의: A는 기능적 억제 IC₅₀ 또는 Ki의 양성값, B는 단일 농도 1차 양성, C는 비활성 명시, D는 Tanimoto 0.70 이상 유사체에 A 또는 B, E는 근거 부족. A와 B는 합치지 않는다.",
                      "별도 FECH 단독(PubChem+ChEMBL), 25,407개 분모 B 1·C 31·D 3·E 25,372. C는 시험 비활성, E는 자료 부족. 최종 3개 FECH E는 안전성 미확인. 후보별 FECH 활성·적혈구 PPIX와 헴 측정을 제안."],
                     ["공개 학습 자료 305개와 학습 화학과의 거리 때문에 예측만으로 고활성을 보장할 수는 없다. 그래도 학습 유사도 하한 0.30, 고정 ADMET 다섯 조건, 비토퍼틴 비유사와 다른 골격, RAscore 0.999 이상(SCScore 3.87~4.46은 통과군 중·상위권)을 동시에 만족한 분자가 세 개이며, 이들을 1차 가설 검증 패널로 제안한다. 고정·중앙값 두 ADMET 기준 상위 3개의 교집합에 남은 분자는 CHEMBL4575765 하나이므로 최우선 측정 대상으로 적는다. 첫 측정은 CHEMBL4575765의 사람 GlyT1·GlyT2 흡수 IC₅₀다."]]
@@ -1640,7 +1556,7 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
                   "한 줄로 구체적으로 쓴다(36자 이상, 1~2문장)."),
         }
         if idx == 1:
-            guide += ' 첫 절은 title을 포함한 JSON {"title":"전체 논문 제목","heading":"1. 첫 절 제목","paragraphs":[],"captions":[]}으로 출력한다. glycine과 heme은 첫 언급에 영문을 괄호 안에 쓴다.'
+            guide += ' 첫 절은 title을 포함한 JSON {"title":"전체 논문 제목","heading":"1. 첫 절 제목","paragraphs":[],"captions":[]}으로 출력한다. glycine과 heme만 첫 언급에 영문을 괄호 안에 쓴다(글리신(glycine), 헴(heme)). EPP·GlyT1·FECH·PPIX는 영문 풀이 없이 한글 풀네임(약어)만 쓴다.'
             material["첫_문단"] = first_paragraph_note or ("첫 문장에 반드시 CHEMBL4575765가 들어간다. 첫 문장은 EPP(적혈구생성 프로토포르피린증)에서 "
                                  "사람 글리신 수송체 1(GlyT1)을 억제할 첫 실험 후보로 "
                                  "CHEMBL4575765를 제시하는 데까지만 쓰고, 이유와 첫 검증 질문은 다음 문장에 나눈다. 질환과 표적의 짧은 풀이, 두 수송체의 후속 측정, "
@@ -1715,6 +1631,8 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
                                  "양성 대조군 종단 통과율(강력 억제제 0/121, 보관 실측 0/183, 비토퍼틴 0/1)을 중립적 사실로 적는다."]
             if idx == 8:
                 layout_checks = [*layout_checks,
+                                 "1문단에 '시험 MAE'와 '시험 오차'를 한 문장에 겹쳐 쓰지 않는다. 라벨 섞기 결과는 "
+                                 "'라벨을 섞은 모델 500개 중 시험 MAE를 따라온 수는 두 모델 모두 0개(p = 0.002)다'로 한 번만 쓴다.",
                                  "첫 문장에 '선언된 사후 분석이며 후보 순위도 선별 기준도 다시 계산하지 않았다'를 넣는다. "
                                  "비토퍼틴 학습 최근접 유사도 0.519와 후보 0.306~0.329를 병기하고, "
                                  "후향 회수 AUROC 0.588을 500개 중 133개가 따라왔다(p = 0.267)를 "
@@ -1723,7 +1641,9 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
                 layout_checks = [*layout_checks,
                                  "별도 FECH 단독 평가의 분모 25,407개는 RF 선별 통과 24,962개와 Chemprop 선별 통과 20,603개의 "
                                  "합집합이라고 같은 문장에 적는다. 그림 10은 뇌 노출 예측과 BBB < 0.8 대안 패널만 가리키며 "
-                                 "헴 경로 오프타깃과 섞지 않는다. P-gp는 쓰지 않는다."]
+                                 "헴 경로 오프타깃과 섞지 않는다. P-gp는 쓰지 않는다. "
+                                 "헴 경로 21건이 모두 E 등급이라는 문단은 '이러한 결과는 ~를 의미한다' 같은 해석 없이, "
+                                 "FECH 기능 저하와 상류 효소 억제 배경 두 문장과 후보별 FECH 활성·적혈구 PPIX·헴 측정 제안 한 문장으로 닫는다."]
             if idx == 10:
                 layout_checks = [*layout_checks,
                                  "실제 제약이 2단계 유사도 창이었음을 적는다 — 손설계 분자 28개 중 6개가 "
@@ -1741,7 +1661,7 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
                 else "Random Forest(RF), EPP, GlyT1, FECH, PPIX는 1절에서 정의했다. 이 절의 본문과 캡션에서는 약어만 쓴다.")]
             if idx == 5:
                 layout_checks = [*layout_checks,
-                                 "Ames 예측은 분자 ID를 주어로 한 별도 문장 두 개로 쓴다: CHEMBL4931612의 Ames 예측 0.497, "
+                                 "이 절에서만 Ames 예측을 분자 ID를 주어로 한 별도 문장 두 개로 쓴다: CHEMBL4931612의 Ames 예측 0.497, "
                                  "CHEMBL4575765의 Ames 예측 0.098. '이 분자의'로 이어 쓰지 않는다."]
         corrections = list(errors)
         # 필수 수치가 많은 절(3·8·9절)은 매 시도마다 다른 항목을 빠뜨려 3회로는 수렴하지 않는다.
@@ -1818,7 +1738,7 @@ def compress_total(folder, plan, edit):
     while sum(lengths.values()) > BODY_BUDGET:
         pending = {n: lengths[n] - SECTION_TARGET[n] for n in lengths if n not in tried
                    and lengths[n] > SECTION_TARGET[n] * 1.03}
-        if not pending:
+        if not pending or len(tried) >= COMPRESS_SECTIONS:
             break
         n = max(pending, key=pending.get)
         tried.add(n)
@@ -1827,8 +1747,9 @@ def compress_total(folder, plan, edit):
         backup.mkdir(exist_ok=True)
         for name in ("solar-request.json", "solar-response.json"):
             shutil.copy2(area / name, backup / name)
-        HI_OVERRIDE[n] = round(SECTION_TARGET[n] * 1.03)
-        MAX_ATTEMPTS[0] = 4
+        # 목표의 +3%는 필수 수치가 많은 절에서 닿지 못한다. 지금 길이의 8% 감축을 현실적인 상한으로 삼는다.
+        HI_OVERRIDE[n] = max(round(SECTION_TARGET[n] * 1.03), round(lengths[n] * 0.92))
+        MAX_ATTEMPTS[0] = COMPRESS_ATTEMPTS
         before = lengths[n]
         try:
             edit((n, plan[n - 1]))

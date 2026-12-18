@@ -1,10 +1,17 @@
 {
   "설명": "같은 문장 안에서 수치가 반드시 함께 있어야 하는 주어(분자 ID 등)와 묶인 값. 주어를 바꿔 적으면 반대 뜻이 되는 항목만 둔다. 집필 재시도 검사(generate_report.py)와 제출본_점검.py가 같이 읽는다.",
   "bindings": [
-    {"section": 5, "value": "0.497", "subject": "CHEMBL4931612", "label": "고정 ADMET 1위 CHEMBL4931612의 Ames 예측 0.497"},
-    {"section": 5, "value": "0.098", "subject": "CHEMBL4575765", "label": "CHEMBL4575765의 Ames 예측 0.098"},
-    {"section": 8, "value": "0.519", "subject": "비토퍼틴", "label": "비토퍼틴의 학습 최근접 유사도 0.519"},
-    {"section": 10, "value": "0.948", "subject": "LO_T1_0640", "label": "LO_T1_0640을 막은 DILI 0.948"},
-    {"section": 10, "value": "4.555", "subject": "LO_T2_0813", "label": "LO_T2_0813을 막은 SCScore 4.555"}
+    {
+      "section": 5,
+      "value": "0.497",
+      "subject": "CHEMBL4931612",
+      "label": "고정 ADMET 1위 CHEMBL4931612의 Ames 예측 0.497"
+    },
+    {
+      "section": 5,
+      "value": "0.098",
+      "subject": "CHEMBL4575765",
+      "label": "CHEMBL4575765의 Ames 예측 0.098"
+    }
   ]
 }

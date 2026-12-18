@@ -124,7 +124,7 @@ def source_line(doc, value):
 def configure(doc, compact, extended):
     section = doc.sections[0]
     section.page_width, section.page_height = Mm(210), Mm(297)
-    section.left_margin = section.right_margin = Mm(18)
+    section.left_margin = section.right_margin = Mm(16.5)
     # 줄간격·문단 간격을 넓힌 만큼 위아래 여백을 조여 쪽수가 과하게 늘지 않게 한다.
     section.top_margin = section.bottom_margin = Mm(13.5 if extended else 19)
     section.footer_distance = Mm(9)
@@ -265,7 +265,7 @@ def insert_reference(doc, reference, keep_with_next, print_identifiers=False):
     paragraph = doc.add_paragraph()
     fmt = paragraph.paragraph_format
     fmt.left_indent, fmt.first_line_indent = Mm(5.5), Mm(-5.5)
-    fmt.space_after, fmt.line_spacing = Pt(3), Pt(15)
+    fmt.space_after, fmt.line_spacing = Pt(2), Pt(13.5)  # 참고문헌은 9pt 안팎의 목록이므로 본문보다 조밀하게 둔다
     fmt.keep_together, fmt.keep_with_next = True, keep_with_next
     citation, _, url = reference.rpartition(" ")
     if not citation or not url.startswith(("https://", "http://")):
