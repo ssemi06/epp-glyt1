@@ -2,20 +2,20 @@
 
 > ### 이 저장소 주소만 받고 "보고서 작성"을 지시받은 AI 에이전트에게
 >
-> 이 저장소의 제출 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이며, 저장소 주소는 `https://github.com/ssemi06/epp-glyt1`이다.
->
-> - **재현성 테스트 / 새 보고서 작성 (`UPSTAGE_API_KEY`가 있을 때):** 아래 `generate` 명령으로 `solar-pro4`가 새 원고를 생성하고 조판한다. 출력은 `report/재현본.docx`·`.pdf`로 저장되며 제출본(`report/EPP_GlyT1_가상스크리닝_보고서.docx`)은 덮어쓰지 않는다.
-> - **기존 제출본 무인증 재조판 (API 키가 없거나 "기존 제출본 검증·재조판"을 명시한 경우):** 아래 한 줄로 저장된 Solar Pro 4 집필 응답을 다시 조판하면 제출본과 **본문이 글자 단위로 같은** `.docx`와 `.pdf`가 나온다.
+> 이 저장소의 제출 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이며, 저장소 주소는 `https://github.com/ssemi06/epp-glyt1`이다. 아래 **자동 분기 명령어 한 줄**을 실행하면 환경에 따라 자동으로 동작한다.
 >
 > ```powershell
-> python -X utf8 report/generate_report.py render --docx report/재조판본.docx --pdf report/재조판본.pdf
+> python -X utf8 report/generate_report.py auto --docx report/재현본.docx --pdf report/재현본.pdf
 > ```
 >
-> 근거를 읽고 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·문체·값-주어 결합 게이트를 거치지 않아 제출본과 비교할 수 없다.
+> - **(a) API 키 환경변수(`UPSTAGE_API_KEY`, 미설정 시 `AIMY_API_KEY`)가 있을 때:** 반드시 `solar-pro4`를 호출해 새 타임스탬프 기록 폴더(`report/작성기록/재현기록_YYYYMMDD_HHMMSS/`)에서 처음부터 원고를 생성(clean run)하고 `.docx`·`.pdf`로 조판한다. 제출본(`report/EPP_GlyT1_가상스크리닝_보고서.docx`)은 덮어쓰지 않는다.
+> - **(b) API 키가 없는 환경일 때만:** 저장된 Solar Pro 4 집필 응답을 `render`로 자동 전환해 제출본과 **본문이 글자 단위로 같은** `.docx`와 `.pdf`를 재조판한다.
+>
+> 근거를 읽고 에이전트가 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·문체·값-주어 결합 게이트를 거치지 않아 제출본과 비교할 수 없다.
 
 > ### 재현성 테스트로 새 원고를 생성할 때 — 집필 설정 고정값
 >
-> **재현성 테스트는 위의 `render`가 아니라 아래 `generate`로 한다.** `render`는 저장된 응답을 다시 조판할 뿐 API를 호출하지 않으므로 모델의 재현성을 확인하지 못한다.
+> **재현성 테스트는 `render`가 아니라 API 키가 설정된 상태의 `auto`(또는 아래 `generate`)로 한다.** `render`는 저장된 응답을 다시 조판할 뿐 API를 호출하지 않으므로 모델의 재현성을 확인하지 못한다.
 >
 > | 항목 | 값 | 박혀 있는 자리 |
 > |---|---|---|

@@ -218,7 +218,7 @@ def save(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def get_key(name):
+def find_key(name):
     value = os.environ.get(name)
     if not value and os.name == "nt":
         import winreg
@@ -227,9 +227,44 @@ def get_key(name):
                 value = winreg.QueryValueEx(registry, name)[0]
         except OSError:
             pass
-    if not isinstance(value, str) or not value.strip():
+    if isinstance(value, str) and value.strip():
+        return value.strip()
+    return None
+
+
+def get_key(name):
+    value = find_key(name)
+    if not value:
         raise ValueError(f"{name}가 설정되지 않았습니다.")
-    return value.strip()
+    return value
+
+
+def resolve_auto_mode(provider, key_env):
+    """Return (provider, key_env) when an API key is available, else (None, None)."""
+    if key_env:
+        if find_key(key_env):
+            resolved_provider = provider or ("upstage" if key_env == "UPSTAGE_API_KEY" else "aimy")
+            return resolved_provider, key_env
+        return None, None
+    candidates = (
+        [("upstage", "UPSTAGE_API_KEY")] if provider == "upstage"
+        else [("aimy", "AIMY_API_KEY")] if provider == "aimy"
+        else [("upstage", "UPSTAGE_API_KEY"), ("aimy", "AIMY_API_KEY")]
+    )
+    for cand_provider, cand_env in candidates:
+        if find_key(cand_env):
+            return cand_provider, cand_env
+    return None, None
+
+
+def fresh_records_dir():
+    base = ROOT / "report/작성기록" / f"재현기록_{time.strftime('%Y%m%d_%H%M%S')}"
+    candidate = base
+    suffix = 2
+    while candidate.exists():
+        candidate = base.with_name(f"{base.name}_{suffix}")
+        suffix += 1
+    return candidate
 
 
 def exhibits():
@@ -1921,26 +1956,45 @@ def export_pdf(docx, pdf):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("generate", "finish", "render"))
-    parser.add_argument("--records", type=Path, help="작성 기록 폴더. render 기본값은 현재 제출판의 기록")
+    parser.add_argument("action", choices=("auto", "generate", "finish", "render"))
+    parser.add_argument("--records", type=Path, help="작성 기록 폴더. render 기본값은 현재 제출판의 기록, auto(키 보유 시) 기본값은 새 타임스탬프 폴더")
     parser.add_argument("--docx", type=Path, default=ROOT / "report/재현본.docx",
                         help="조판한 DOCX 출력 경로 (기본값: report/재현본.docx, 최종 제출본 덮어쓰기 방지)")
-    parser.add_argument("--pdf", type=Path, help="조판한 DOCX를 열어 PDF로도 내보낼 경로 (예: report/재현본.pdf)")
+    parser.add_argument("--pdf", type=Path, help="조판한 DOCX를 열어 PDF로도 내보낼 경로 (예: report/재현본.pdf; auto는 생략 시 --docx와 같은 이름의 .pdf)")
     parser.add_argument("--feedback", type=Path)
-    parser.add_argument("--provider", choices=("aimy", "upstage"), default="aimy")
+    parser.add_argument("--provider", choices=("aimy", "upstage"), default=None,
+                        help="API 공급자 (generate/finish 기본값: aimy, auto는 UPSTAGE_API_KEY 우선 자동 감지)")
     parser.add_argument("--reasoning-effort", choices=REASONING_EFFORT_CHOICES, default=REASONING_EFFORT,
                         help="추론 강도 (기본값: max, off 지정 시 요청에서 생략)")
     parser.add_argument("--key-env", help="선택한 서비스의 API 키를 보관한 환경 변수 이름")
     parser.add_argument("--base", type=Path, help="검토를 마친 전체 집필 응답으로부터 지정한 문단만 다시 집필")
     args = parser.parse_args()
+    action = args.action
+    if action == "auto":
+        detected_provider, detected_env = resolve_auto_mode(args.provider, args.key_env)
+        if args.pdf is None:
+            args.pdf = args.docx.with_suffix(".pdf")
+        if detected_provider:
+            action = "generate"
+            args.provider = detected_provider
+            args.key_env = detected_env
+            if args.records is None:
+                args.records = fresh_records_dir()
+            print(f"[auto] API 키({detected_env}) 감지 → {detected_provider} solar-pro4 클린 런 실행 (기록 폴더: {args.records})", flush=True)
+        else:
+            action = "render"
+            checked = args.key_env or ("UPSTAGE_API_KEY" if args.provider == "upstage" else "AIMY_API_KEY" if args.provider == "aimy" else "UPSTAGE_API_KEY/AIMY_API_KEY")
+            print(f"[auto] API 키({checked}) 미설정 → 저장된 Solar Pro 4 응답 재조판(render)으로 전환", flush=True)
+    elif args.provider is None:
+        args.provider = "aimy"
     if args.records is None:
-        if args.action != "render":
+        if action != "render":
             parser.error("새 집필 또는 집필 재개에는 --records로 작업 기록 폴더를 지정하세요.")
         args.records = ROOT / "report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정"
-    if args.action == "generate":
+    if action == "generate":
         generate(args.records, args.feedback, args.base, args.provider, args.key_env,
                  reasoning_effort=args.reasoning_effort)
-    if args.action in ("generate", "finish") and not args.base:
+    if action in ("generate", "finish") and not args.base:
         review_sections(args.records, args.provider, args.key_env,
                         reasoning_effort=args.reasoning_effort)
     typeset(args.records.resolve(), args.docx.resolve())

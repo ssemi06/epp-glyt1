@@ -5,9 +5,18 @@ description: FECH 결핍형 EPP의 사람 GlyT1 가상 스크리닝 기말보고
 
 # EPP·GlyT1 가상 스크리닝 보고서
 
-> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 이 스킬에서 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이다. 저장된 집필 응답을 `python -X utf8 report/generate_report.py render --docx report/재조판본.docx --pdf report/재조판본.pdf`로 다시 조판하면 API 키 없이 제출본 본문이 그대로 복원된다. 근거 자료를 읽고 사람이나 다른 모델이 직접 원고를 쓰거나 Markdown 파일로 대신하지 않는다 — 아래 가독성·검증 게이트는 조판된 `.docx`에서만 잴 수 있다.
+> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 이 스킬에서 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이다. 먼저 아래 자동 분기 명령을 실행한다.
 >
-> **재현성 테스트 — 새 원고 생성.** `render`(재조판, API 호출 없음)가 아니라 `generate`(신규 API 호출)를 실행한다. 명령은 아래 «이 스킬만 보고 재현하는 절차» 2번이고, 집필 설정은 다음으로 고정돼 있다.
+> ```powershell
+> python -X utf8 report/generate_report.py auto --docx report/재현본.docx --pdf report/재현본.pdf
+> ```
+>
+> - **(a) Upstage API 키 환경변수(`UPSTAGE_API_KEY`, 미설정 시 `AIMY_API_KEY`)가 있으면:** 반드시 `solar-pro4`를 호출해 새 기록 폴더(`report/작성기록/재현기록_YYYYMMDD_HHMMSS/`)에서 처음부터 원고를 생성(clean run)하고 `.docx`·`.pdf`로 조판한다. 제출본은 덮어쓰지 않는다.
+> - **(b) API 키가 없는 환경에서만:** 저장된 Solar Pro 4 집필 응답을 `render`로 자동 전환해 제출본과 본문이 같은 `.docx`·`.pdf`를 재조판한다.
+>
+> 근거 자료를 읽고 사람이나 다른 모델이 직접 원고를 쓰거나 Markdown 파일로 대신하지 않는다 — 아래 가독성·검증 게이트는 조판된 `.docx`에서만 잴 수 있다.
+>
+> **재현성 테스트 — 새 원고 생성.** `render`(재조판, API 호출 없음)가 아니라 API 키가 설정된 상태의 `auto` 또는 아래 «이 스킬만 보고 재현하는 절차» 2번의 `generate`(신규 API 호출)를 실행한다. 집필 설정은 다음으로 고정돼 있다.
 >
 > - **집필 모델:** `solar-pro4` (Upstage 응답 ID `solar-pro4-260806`, `solar-mini-4-5`는 채택 모델이 아니다)
 > - **추론 레벨:** `reasoning_effort="max"` · `temperature=0`
@@ -327,9 +336,13 @@ python -X utf8 report/check_counterexamples.py --check report/작성기록/핵�
 `skill/epp-glyt1-report/`와 `experiment/`·`report/`가 나란히 있는 저장소 루트에서 아래를 순서대로 실행하면 제출본과 같은 파이프라인이 돈다. 다른 문서를 읽지 않아도 된다.
 
 1. **키 준비 및 호출 설정** — Upstage 공식 경로는 `UPSTAGE_API_KEY`, AIMy 경로는 `AIMY_API_KEY`(또는 `--key-env`로 지정한 이름)를 환경 변수에 둔다. 기본 요청 설정은 `solar-pro4-260806`(AIMy는 `solar-pro4`) · `reasoning_effort = max` · `max_tokens` 생략(모델 기본 최대값) · `temperature = 0`이며, 테스트 시 `--reasoning-effort <none|minimal|low|medium|high|xhigh|max|off>`(`off` 지정 시 생략)로 조절할 수 있다.
-2. **전체 집필(새 원고)**
+2. **자동 분기 실행(권장) 또는 명시적 전체 집필(새 원고)** — `auto`는 `UPSTAGE_API_KEY`(미설정 시 `AIMY_API_KEY`)가 있으면 새 타임스탬프 기록 폴더에서 `solar-pro4` 클린 런을 수행하고, 키가 없으면 저장된 응답을 `render`로 재조판한다.
 
    ```powershell
+   # 환경에 따라 자동 분기 (API 키 있음 → 새 기록 폴더 클린 런 / 없음 → render 재조판)
+   python -X utf8 report/generate_report.py auto --docx report/재현본.docx --pdf report/재현본.pdf
+
+   # 기록 폴더를 직접 지정해 Upstage로 새 원고 생성
    python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY `
      --records report/작성기록/재현기록 `
      --docx report/재현본.docx --pdf report/재현본.pdf
