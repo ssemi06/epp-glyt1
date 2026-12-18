@@ -82,10 +82,19 @@ def table_frame(table):
     properties.append(margins)
 
 
+_IC50 = re.compile(r"(?<![A-Za-z0-9_])(p?IC)50(?![A-Za-z0-9_])")
+
+
+def normalize_typography(value):
+    """조판 직전 표기 정규화(LLM 재시도 게이트와 무관): pIC50→pIC₅₀, IC50→IC₅₀, 순위 상관→순위상관."""
+    value = _IC50.sub(lambda m: m.group(1) + "\u2085\u2080", value)
+    return value.replace("순위 상관", "순위상관")
+
+
 def text(value, field):
     if not isinstance(value, str) or not value.strip():
         raise ValueError(f"{field}에 비어 있지 않은 문자열이 필요합니다.")
-    return value.strip()
+    return normalize_typography(value.strip())
 
 
 def array(value, field):
@@ -198,7 +207,7 @@ def insert_table(doc, data):
             p.paragraph_format.line_spacing = 1.12
             if numeric[column]:
                 p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
-            run = p.add_run(value)
+            run = p.add_run(normalize_typography(value))
             run.bold = idx == 0
             if idx == 0:
                 shade(cell._tc.get_or_add_tcPr(), "E2EBEE")
