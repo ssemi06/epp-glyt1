@@ -2,15 +2,20 @@
 
 > ### 이 저장소 주소만 받고 "보고서 작성"을 지시받은 AI 에이전트에게
 >
-> 여기서 **보고서 작성은 새 원고를 쓰는 일이 아니라, 저장된 Solar Pro 4 집필 응답을 다시 조판하는 일**이다. 아래 한 줄이면 API 키 없이 제출본과 **본문이 글자 단위로 같은** `.docx`와 `.pdf`가 나온다.
+> 이 저장소의 제출 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이며, 저장소 주소는 `https://github.com/ssemi06/epp-glyt1`이다.
+>
+> - **재현성 테스트 / 새 보고서 작성 (`UPSTAGE_API_KEY`가 있을 때):** 아래 `generate` 명령으로 `solar-pro4`가 새 원고를 생성하고 조판한다. 출력은 `report/재현본.docx`·`.pdf`로 저장되며 제출본(`report/EPP_GlyT1_가상스크리닝_보고서.docx`)은 덮어쓰지 않는다.
+> - **기존 제출본 무인증 재조판 (API 키가 없거나 "기존 제출본 검증·재조판"을 명시한 경우):** 아래 한 줄로 저장된 Solar Pro 4 집필 응답을 다시 조판하면 제출본과 **본문이 글자 단위로 같은** `.docx`와 `.pdf`가 나온다.
 >
 > ```powershell
-> python -X utf8 report/generate_report.py render --docx report/재현본.docx --pdf report/재현본.pdf
+> python -X utf8 report/generate_report.py render --docx report/재조판본.docx --pdf report/재조판본.pdf
 > ```
 >
-> 근거를 읽고 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·문체 게이트를 거치지 않아 제출본과 다른 문서가 된다. 저장소 주소는 `https://github.com/ssemi06/epp-glyt1`이다.
+> 근거를 읽고 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·문체·값-주어 결합 게이트를 거치지 않아 제출본과 비교할 수 없다.
 
 > ### 재현성 테스트로 새 원고를 생성할 때 — 집필 설정 고정값
+>
+> **재현성 테스트는 위의 `render`가 아니라 아래 `generate`로 한다.** `render`는 저장된 응답을 다시 조판할 뿐 API를 호출하지 않으므로 모델의 재현성을 확인하지 못한다.
 >
 > | 항목 | 값 | 박혀 있는 자리 |
 > |---|---|---|
@@ -30,7 +35,7 @@
 >
 > `--provider`의 기본값은 `aimy`이므로 Upstage 공식 경로로 재현하려면 위처럼 명시한다. 출력은 `report/재현본.docx`·`.pdf`이고 제출본(`report/EPP_GlyT1_가상스크리닝_보고서.docx`)은 덮어쓰지 않는다.
 >
-> **제출본과 새 원고를 비교하는 기준.** 수치·분모·순위, 그림 11장과 표 4개의 구성, 열 절의 필수 결산 항목, 「[가독성·검증 게이트](skill/epp-glyt1-report/SKILL.md)」 4종의 exit 0은 **같아야 한다 — 다르면 결함이다.** 반면 문장 표현과 문단 안의 어순, 쪽수 ±1은 같은 설정에서도 달라진다. 차이를 정리할 때 둘을 구분해 적는다.
+> **제출본과 새 원고를 비교하는 기준.** 수치·분모·순위, 그림 11장과 표 4개의 구성, 열 절의 필수 결산 항목, 값-주어 결합(`value_bindings.json`)·약어·표기 규칙을 포함한 「[가독성·검증 게이트](skill/epp-glyt1-report/SKILL.md)」 4종의 exit 0은 **같아야 한다 — 다르면 결함이다.** 반면 문장 표현과 문단 안의 어순, 쪽수 ±1은 같은 설정에서도 달라진다. 차이를 정리할 때 둘을 구분해 적는다.
 
 적혈구생성 프로토포르피린증(EPP)을 연구 배경으로, ChEMBL 37 전수 화합물(**2,921,148개 ID**)에서 비토퍼틴과 다른 골격의 사람 글리신 수송체 1(GlyT1, SLC6A9) 억제 후보를 선별하고 말초 표적 목적 지향 설계를 수행한 최종 과제 저장소다.
 
@@ -65,6 +70,7 @@ experiment/               딥러닝·가상 스크리닝 계산 결과, 코드, 
   lead_optimization/      10절 목적 지향 설계. 생성·채점·여섯 단계 적용 코드와
                           설계 샌드박스(04_design_sandbox.py), 손설계 기록(sandbox_manual_design/)
 skill/epp-glyt1-report/   Solar Pro 4 집필 지침(SKILL.md), 근거 자료(references/evidence.md),
+                          값-주어 결합 규칙(references/value_bindings.json),
                           근거 검산(scripts/check_evidence.py), 제출본 점검(scripts/제출본_점검.py),
                           DOCX 조판(scripts/render_docx.py)
 report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 자산(그림/·표/),
@@ -102,7 +108,7 @@ report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 �
 
 ### 1. 보고서 근거 · 도표 자산 · 핵심 결론 검산 (API 키 불필요)
 
-저장소 루트에서 아래 네 가지를 차례로 실행한다. 모두 `exit=0`이어야 한다. `제출본_점검.py`는 제출본의 형식·쪽수·글자 크기·본문 글자 수·금지어·필수 내용 **48건**을 한 번에 본다(어느 폴더에서 실행해도 된다).
+저장소 루트에서 아래 네 가지를 차례로 실행한다. `제출본_점검.py`는 형식·쪽수·글자 크기·본문 11pt 글자 수(`12,800~13,800자`)·금지어·필수 내용·값-주어 결합(`references/value_bindings.json`)·약어 정의(1절 1회, 2절 이후 풀네임 0회)·체크리스트식 가운뎃점 나열 0건·명사구/개조식 종결 0건·표기 통일(`순위상관`, 천 단위 쉼표) 등 총 **68건**을 한 번에 점검한다(어느 폴더에서 실행해도 되며, 인자로 다른 루트 경로를 넘겨 재현본 사본을 검증할 수도 있다). 참고로 값-주어 결합과 표기 통일 검사는 최근 재현성 강화 과정에서 추가된 규칙이므로, 새 `generate` 실행본에서는 자동 재시도·압축으로 68/68 통과를 강제하고 기존 동결 제출본에서는 추가된 3건이 실패로 보고된다.
 
 ```powershell
 python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py
@@ -119,7 +125,7 @@ python -X utf8 experiment/gate_justification/positive_control/audit.py
 
 ### 2. Solar Pro 4 기반 보고서 독립 재현
 
-`skill/epp-glyt1-report/SKILL.md`와 `references/evidence.md`를 기반으로 `solar-pro4-260806`에서 새 원고를 독립 생성할 수 있다. 환경 변수 `UPSTAGE_API_KEY`를 설정한 뒤 실행하며, `--docx`를 생략해도 기본값인 `report/재현본.docx`로 저장되어 최종 제출본(`report/EPP_GlyT1_가상스크리닝_보고서.docx`)을 덮어쓰지 않는다(`--pdf`는 지정한 경우에만 내보낸다).
+`skill/epp-glyt1-report/SKILL.md`와 `references/evidence.md`, `references/value_bindings.json`을 기반으로 `solar-pro4-260806`에서 새 원고를 독립 생성할 수 있다. `generate` 실행 중 값-주어 결합, 약어 정의·반복, 체크리스트식 가운뎃점 나열, 개조식 종결, 표기 통일(`순위상관`, 천 단위 쉼표), 절별·전체 본문 글자 수(`12,800~13,800자`)를 자동 점검해 위반 절은 재시도·압축한 뒤 조판한다. 환경 변수 `UPSTAGE_API_KEY`를 설정한 뒤 실행하며, `--docx`를 생략해도 기본값인 `report/재현본.docx`로 저장되어 최종 제출본(`report/EPP_GlyT1_가상스크리닝_보고서.docx`)을 덮어쓰지 않는다(`--pdf`는 지정한 경우에만 내보낸다).
 
 ```powershell
 python -m pip install requests python-docx==1.2.0 PyMuPDF pypdf
@@ -132,7 +138,7 @@ python -X utf8 report/generate_report.py generate --provider upstage --key-env U
 python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY `
   --base report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정 `
   --feedback report/작성기록/<교정지시>.json --records report/작성기록/<새 기록 폴더> `
-  --docx report/EPP_GlyT1_가상스크리닝_보고서.docx --pdf report/EPP_GlyT1_가상스크리닝_보고서.pdf
+  --docx report/교정본.docx --pdf report/교정본.pdf
 ```
 
 세부 조판 규칙과 독립 재현 점검 절차는 [production.md](skill/epp-glyt1-report/references/production.md)를 참고한다.

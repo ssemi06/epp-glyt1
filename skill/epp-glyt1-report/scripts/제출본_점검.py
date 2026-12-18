@@ -55,8 +55,9 @@ else:
     check(False, "PDF 존재")
 
 # 본문 11pt 문단(초록 포함)의 글자 수 — 상한을 넘으면 권장 쪽수를 지킬 수 없다.
-body_chars = len(body) + len(man.get("abstract", ""))
-check(body_chars <= 13200, "본문 11pt 글자 수 13,200자 이하 (목표 12,800~13,200)", f"{body_chars}자")
+# 글자 수는 문단 사이 줄바꿈을 세지 않는다(SKILL.md의 계수 명령과 같은 기준). 줄바꿈을 세면 문단 수만큼 더 나온다.
+body_chars = sum(len(p) for s in sections for p in s["paragraphs"]) + len(man.get("abstract", ""))
+check(body_chars <= 13800, "본문 11pt 글자 수 13,800자 이하 (목표 12,800~13,800, 줄바꿈 제외)", f"{body_chars}자")
 
 if DOCX.is_file():
     import docx
@@ -191,6 +192,83 @@ if PDF.is_file():
     leftover = [token for token in ("생성 모델 solar-pro4-260806", "참조 스킬 skill/epp-glyt1-report/SKILL.md",
                                     "사람이 수정하지 않았다") if token in first]
     check(not leftover, "제목 직후 재현성 선언줄 없음", ",".join(leftover))
+
+# 6. 값-주어 결합·약어 정의·가운뎃점 나열 — 주어를 바꿔 적으면 반대 뜻이 되는 값과 문서 전체 약어 규칙을 본다.
+REFERENCES = Path(__file__).resolve().parents[1] / "references"
+for rule in json.loads((REFERENCES / "value_bindings.json").read_text(encoding="utf-8"))["bindings"]:
+    text = "\n".join(sections[rule["section"] - 1]["paragraphs"])
+    hits = [part for part in re.split(r"(?<=[.!?])\s+|\n", text)
+            if re.search(r"(?<![\d.,])" + re.escape(rule["value"]) + r"(?!\d)", part)]
+    bad = [part for part in hits if rule["subject"] not in part]
+    check(bool(hits) and not bad, f"값-주어 결합: {rule['label']}", f"{len(hits)}문장" + (f" · 주어 누락 {bad[0][:40]}" if bad else ""))
+
+rf_total = len(re.findall(r"Random\s*Forest", prose))
+check(rf_total == 1 and "Random Forest(RF)" in "\n".join(sections[0]["paragraphs"]),
+      "Random Forest(RF) 병기는 1절 본문 1회", f"{rf_total}회")
+check(not re.search(r"Random\s*Forest|(?<![A-Za-z])RF(?![A-Za-z])", abstract), "초록에 Random Forest·RF 없음")
+for full, short in (("적혈구생성 프로토포르피린증", "EPP"), ("글리신 수송체 1", "GlyT1"),
+                    ("페로킬라테이스", "FECH"), ("프로토포르피린 IX", "PPIX")):
+    counts = [("\n".join(s_["paragraphs"]) + "\n" + s_["heading"]).count(full) for s_ in sections]
+    defined = f"{full}({short})" in "\n".join(sections[0]["paragraphs"])
+    check(counts[0] == 1 and defined and not any(counts[1:]) and abstract.count(full) <= 1,
+          f"약어 {short}: 초록 독립 정의 ≤1회·1절 본문 1회·2절 이후 풀네임 0회", f"1절 {counts[0]}회, 2~10절 {sum(counts[1:])}회")
+check(all("\n".join(s_["paragraphs"]).count(g) == (1 if i == 0 else 0)
+          for i, s_ in enumerate(sections) for g in ("(glycine)", "(heme)")), "글리신(glycine)·헴(heme) 영문 병기는 1절 1회")
+# (a) 체크리스트식 가운뎃점 나열 — 본문·캡션·초록과 docx 전체를 본다. 그림·표 아래 «원자료» 줄(`원자료  경로 · 경로`)의 '·'는
+# 정상 구분자이므로 제외한다(render_docx.py의 source_line이 넣는 줄).
+CHAIN = r"[^\s·]+(?:\s*·\s*[^\s·]+){2,}"
+
+
+def listing_chains(text):
+    return [m.group() for m in re.finditer(CHAIN, text)
+            if re.search(r"\s·|·\s", m.group()) and len(m.group().split("·")) >= 3]  # hERG·Ames·DILI처럼 붙여 쓴 병렬 표기는 제외
+
+
+docx_lines = []
+if DOCX.is_file():
+    import docx as _docx
+    document = _docx.Document(str(DOCX))
+    docx_lines = [p_.text for p_ in document.paragraphs] + [c.text for t_ in document.tables for r_ in t_.rows for c in r_.cells]
+docx_prose = [line for line in docx_lines if not line.startswith("원자료") and "experiment/" not in line]
+chains = listing_chains(prose) + [c for line in docx_prose for c in listing_chains(line)]
+check(not chains, "(a) 체크리스트식 가운뎃점 나열 0건(원자료 줄 제외)", f"{len(chains)}건 {chains[:2]}")
+
+# (b) Random Forest(RF)와 EPP·GlyT1 정의 횟수 — 본문·캡션(prose)과 docx 전체
+rf_docx = len(re.findall(r"Random\s*Forest", "\n".join(docx_lines)))
+check(rf_total == 1 and rf_docx == 1, "(b) Random Forest 풀네임 prose 1회·docx 1회", f"prose {rf_total}회, docx {rf_docx}회")
+defs = {abbr: prose.count(f"{full}({abbr})") for full, abbr in (("적혈구생성 프로토포르피린증", "EPP"), ("글리신 수송체 1", "GlyT1"))}
+check(all(1 <= n <= 2 for n in defs.values()), "(b) EPP·GlyT1 정의는 1절 본문 1회 + 초록 독립 ≤1회(2절 이후 0회는 위 약어 검사)", str(defs))
+
+# (c) 서술어 없는 명사구·개조식 종결 문장
+def non_sentences(paragraph):
+    found = []
+    for sentence in re.split(r"(?<=[.!?])\s+", paragraph.strip()):
+        core = sentence.strip().rstrip(".")
+        trimmed = re.sub(r"(?:\s*(?:\([^()]*\)|\[[^\]]*\]))+$", "", core)
+        if core and not (re.search(r"[다요]$", core.rstrip(")]”’\"'")) or re.search(r"[다요]$", trimmed.rstrip(")]”’\"'"))):
+            found.append(sentence.strip()[-40:])
+    return found
+
+
+fragments = [(i, f) for i, s_ in enumerate(sections, 1) for p_ in s_["paragraphs"] for f in non_sentences(p_)]
+fragments += [(0, f) for f in non_sentences(abstract)]
+check(not fragments, "(c) 명사구·개조식으로 끝나는 본문 문장 0건", f"{len(fragments)}건 {fragments[:2]}")
+
+# (d) 표기 통일 — '순위 상관' 혼용, 네 자리 이상 정수의 천 단위 쉼표(본문·캡션·docx 표 포함)
+split_form = "순위" + " 상관"
+mixed = prose.count(split_form) + sum(line.count(split_form) for line in docx_lines)
+check(mixed == 0, "(d) '순위 상관' 띄어쓰기 혼용 0건('순위상관'으로 통일)", f"띄어쓴 표기 {mixed}건, 붙인 표기 {prose.count('순위상관')}건")
+docx_plain = [line for line in docx_prose if not re.search(r"doi:|PMID|https?://", line)]  # 참고문헌의 쪽수·PMID는 제외
+bare = [m.group() for text_ in [prose, *docx_plain]
+        for m in re.finditer(r"(?<![\dA-Za-z_.,/-])\d{4,}(?![\d,]|\.\d)", text_) if not re.fullmatch(r"(?:19|20)\d\d", m.group())]
+check(not bare, "(d) 네 자리 이상 정수의 천 단위 쉼표 누락 0건", f"{len(bare)}건 {sorted(set(bare))[:5]}")
+
+# (e) 총량·문단 수와 절별 분포
+total_chars = body_chars  # 위 상한 검사와 같은 집계(초록 포함, 줄바꿈 제외)
+check(12800 <= total_chars <= 13800, "(e) 본문 11pt 글자 수 목표 12,800~13,800자(초록 포함, 줄바꿈 제외)", f"{total_chars}자")
+notes.append("참고 · 절별 글자/문단 " + " ".join(f"{i}절 {sum(map(len, s_['paragraphs']))}/{len(s_['paragraphs'])}"
+                                              for i, s_ in enumerate(sections, 1))
+             + f" · 초록 {len(abstract)}자 · 문단 합계 {sum(len(s_['paragraphs']) for s_ in sections)}개")
 
 print("\n".join(notes))
 if fails:

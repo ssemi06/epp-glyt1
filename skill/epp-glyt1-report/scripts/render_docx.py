@@ -190,6 +190,8 @@ def insert_table(doc, data):
         for column, (cell, value) in enumerate(zip(row.cells, values)):
             if not isinstance(value, str):
                 raise ValueError(f"표의 {idx}행에 문자열이 아닌 값이 있습니다.")
+            if idx and re.fullmatch(r"\d{4,}", value.strip()) and not re.fullmatch(r"(?:19|20)\d\d", value.strip()):
+                value = f"{int(value):,}"  # 네 자리 이상 정수는 본문과 같이 천 단위 쉼표를 넣는다
             p = cell.paragraphs[0]
             p.paragraph_format.space_before = Pt(3)
             p.paragraph_format.space_after = Pt(3)
