@@ -166,7 +166,7 @@ def section_receipts(project, records, receipt, manuscript):
     return calls
 
 
-def read_run(project, records, docx):
+def read_run(project, records, docx, current_skill_required=True):
     request = read_json(records / "solar-request.json")
     receipt = read_json(records / "solar-response.json")
     manifest = read_json(records / "manuscript.json")
@@ -180,7 +180,11 @@ def read_run(project, records, docx):
     current = len(manifest["sections"]) >= 9
     if current:
         skill = project / "skill/epp-glyt1-report/SKILL.md"
-        require(request["messages"][0]["content"] == skill.read_text(encoding="utf-8-sig"),
+        # 스킬은 제출 뒤에도 고쳐 가므로, 과거 기록(참조 쪽)은 자기 스냅샷을 담고 있는지만 본다.
+        # 새로 생성한 기록(복제본 쪽)은 그 복제본의 현행 스킬과 정확히 같아야 한다.
+        snapshot = request["messages"][0]["content"]
+        require(snapshot.startswith("---\nname: epp-glyt1-report"), "시스템 메시지에 epp-glyt1-report 스킬 스냅샷이 없음")
+        require(not current_skill_required or snapshot == skill.read_text(encoding="utf-8-sig"),
                 "제출 스킬과 Solar의 실제 시스템 메시지가 다름")
         require(re.fullmatch(r"(?:upstage/)?solar-pro-?4(?:-\d{6})?", request["model"]), "집필 요청 모델 불일치")
 
@@ -261,9 +265,13 @@ def compare(args):
         require(not forbidden, "독립 집필 커밋에 이전 원고 또는 작성 기록이 있음")
     require(not git(clone, "status", "--porcelain", "--untracked-files=all"),
             "독립 복제본의 작업 트리가 수정됨. 새 결과는 복제본 밖에 저장하세요.")
-    reference = read_run(ROOT, args.reference, args.reference_docx)
+    reference = read_run(ROOT, args.reference, args.reference_docx, current_skill_required=False)
     fresh = read_run(clone, args.fresh, args.fresh_docx)
     require(reference["id"] != fresh["id"], "두 파일이 같은 응답 ID를 사용함")
+    if current:
+        old_skill = read_json(args.reference / "solar-request.json")["messages"][0]["content"]
+        require(old_skill == read_json(args.fresh / "solar-request.json")["messages"][0]["content"],
+                "참조 기록과 새 기록이 서로 다른 스킬 판으로 집필됨. 스킬을 고친 뒤에는 같은 스킬 커밋의 두 생성 기록끼리 비교한다")
     require(reference["scientific_request_sha256"] == fresh["scientific_request_sha256"], "두 집필 입력이 다름")
     if current:
         require(fresh["scientific_request_sha256"] == regenerated_input_hash(clone),

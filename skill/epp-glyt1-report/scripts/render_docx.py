@@ -278,7 +278,24 @@ def insert_reference(doc, reference, keep_with_next, print_identifiers=False):
     fmt.keep_together, fmt.keep_with_next = True, keep_with_next
     citation, _, url = reference.rpartition(" ")
     if not citation or not url.startswith(("https://", "http://")):
-        paragraph.add_run(reference)
+        # "doi:10.… · PMID …"처럼 끝에 URL이 없는 표기도 식별자마다 링크를 건다. 보이는 글자는 그대로 둔다.
+        # 예전에는 이 분기가 통째로 평문이어서 [1]~[9]의 DOI·PMID가 PDF에서 눌리지 않았다.
+        cursor = 0
+        for match in re.finditer(r"doi:(10\.\d{4,9}/\S+?)(?=[\s·,;]|$)|PMID\s+(\d+)", reference):
+            doi, pmid = match.groups()
+            target = f"https://doi.org/{doi.rstrip('.')}" if doi else f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/"
+            if match.start() > cursor:
+                paragraph.add_run(reference[cursor:match.start()])
+            link = OxmlElement("w:hyperlink")
+            link.set(qn("r:id"), doc.part.relate_to(target, RT.HYPERLINK, is_external=True))
+            run = paragraph.add_run(match.group())
+            run.font.color.rgb = RGBColor.from_string("235C72")
+            run.underline = True
+            link.append(run._r)
+            paragraph._p.append(link)
+            cursor = match.end()
+        if cursor < len(reference):
+            paragraph.add_run(reference[cursor:])
         return
     pmid = re.search(r"PMID\s+\d+\.?(?=\s*$)", citation)
     label = pmid.group().rstrip(".") if pmid else "원문"

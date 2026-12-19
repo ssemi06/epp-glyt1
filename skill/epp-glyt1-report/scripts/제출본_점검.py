@@ -253,6 +253,26 @@ meta = [f"{i}절" for i, s_ in enumerate(sections, 1) for p_ in s_["paragraphs"]
 if meta:
     warnings.append(f"WARN · '이 비교는' 메타 설명 {len(meta)}건({', '.join(dict.fromkeys(meta))}) · 사실 전달에 필요한 문장만 남긴다")
 
+# 권장 안내(하드 게이트 아님): 분량 과포화, 이중 ADMET 수치, 문체 세 가지.
+if body_chars > 14200:
+    warnings.append(f"WARN · 본문 {body_chars}자(초록 포함) — 14,200자를 넘으면 권장 13~14쪽을 지키기 어렵다 · 3·5·8·10절을 목표 +10% 안으로 줄인다")
+if PDF.is_file() and pages > 14:
+    warnings.append(f"WARN · {pages}쪽 — 권장 13~14쪽을 넘었다(하드 상한은 20쪽)")
+s5_text = "\n".join(sections[4]["paragraphs"])
+lost = [t for t in ("309", "421", "668", "930", "0.32") if not re.search(r"(?<![\d.])" + re.escape(t) + r"(?!\d)", s5_text)]
+if lost:
+    warnings.append(f"WARN · 5절 이중 ADMET 수치 누락 {','.join(lost)} · 중앙값 기준 Chemprop 순위(309·421위), 선별 모집단(668·930개), 사후 하한 0.32 양쪽 탈락을 남긴다")
+double = [m.group()[:50] for p_ in sections[3]["paragraphs"] for m in re.finditer(r"이유는[^.!?]{0,150}때문이다", p_)]
+if double:
+    warnings.append(f"WARN · 4절 이중 이유 {len(double)}건('…이유는 …때문이다') · …{double[0]}…")
+awkward = [m.group()[:50] for p_ in sections[4]["paragraphs"]
+           for m in re.finditer(r"(?<!\d)24[35](?:와|과)\s*24[35]는[^.!?]*|[^.!?]*함께\s*적어야\s*한다", p_)]
+if awkward:
+    warnings.append(f"WARN · 5절 비교 문장 어색 {len(awkward)}건 · …{awkward[0].strip()}… · 두 값을 바로 대비해 쓴다")
+confirmed = [m.group() for p_ in sections[9]["paragraphs"] for m in re.finditer(r"[^.!?]*확인했다", p_)]
+if confirmed:
+    warnings.append(f"WARN · 10절 '확인했다' {len(confirmed)}건 · …{confirmed[0].strip()[-40:]} · 실측이 없는 절이므로 값이 나온 단계·표를 주어로 쓴다")
+
 print("\n".join(notes))
 if warnings:
     print("\n".join(warnings))

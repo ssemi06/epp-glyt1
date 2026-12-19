@@ -74,7 +74,7 @@ def check_word(path, manuscript):
     return figures, tables, {s: digest(ROOT / s.partition("#")[0]) for s in sorted(sources)}
 
 
-def check_pdf(path, manuscript, figures, preview_dir):
+def check_pdf(path, manuscript, figures, preview_dir, require_links=False):
     pdf = pymupdf.open(path)
     require(1 <= len(pdf) <= 20 and not pdf.needs_pass, "PDF is locked or outside the 1–20 page limit")
     meta = pdf.metadata
@@ -120,13 +120,29 @@ def check_pdf(path, manuscript, figures, preview_dir):
             caption = next(iter(exhibit.values()))["caption"]
             require(any(compact(caption) in text for text in pages), f"Missing or split PDF caption: {caption[:60]}")
     require(compact(manuscript["title"]) in pages[0], "First page does not show the title")
-    dois = [ref.rsplit(" ", 1)[-1] for ref in manuscript["references"]]
+    # 현행 참고문헌은 "… doi:10.… · PMID …" 꼴이라 끝 토큰이 URL이 아니다. 예전 방식(끝 토큰=URL)은
+    # PMID 숫자를 URL로 읽어 [1]부터 실패했다. 식별자마다 인쇄된 글자와 PDF 링크를 함께 요구한다.
+    expected = []
+    for ref in manuscript["references"]:
+        before = len(expected)
+        tail = ref.rsplit(" ", 1)[-1]
+        if tail.startswith(("https://", "http://")):
+            expected.append((tail, tail.removeprefix("https://doi.org/")))
+            continue
+        for doi in re.findall(r"doi:(10\.\d{4,9}/\S+?)(?=[\s·,;]|$)", ref):
+            expected.append((f"https://doi.org/{doi.rstrip('.')}", f"doi:{doi.rstrip('.')}"))
+        for pmid in re.findall(r"PMID\s+(\d+)", ref):
+            expected.append((f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", f"PMID{pmid}"))
+        require(len(expected) > before, f"Reference without DOI or PMID: {ref[:50]}")
     bibliography = document_text[document_text.rindex("참고문헌"):]
-    for uri in dois:
-        require(uri in urls and compact(uri.removeprefix("https://doi.org/")) in bibliography,
-                f"Reference missing visible DOI or active PDF link: {uri}")
+    # 인쇄본 규칙(SKILL.md)은 식별자를 글자로 적는 것이다. 활성 링크는 현행 조판기가 넣는 덧붙임이라
+    # 링크가 없던 기존 제출본은 통과시키고, 새로 조판한 PDF는 --require-links로 엄격히 본다.
+    for uri, printed in expected:
+        require(compact(printed) in bibliography, f"Reference missing visible identifier: {printed}")
+        require(uri in urls or not require_links, f"Reference missing active PDF link: {uri}")
+    dois = [{"url": uri, "linked_in_pdf": uri in urls} for uri, _ in expected]
     prose = " ".join(p for section in manuscript["sections"] for p in section["paragraphs"])
-    for i, _ in enumerate(dois, 1):
+    for i, _ in enumerate(manuscript["references"], 1):
         require(f"[{i}]" in prose, f"Missing body citation [{i}]")
     pdf.close()
     return pages, headings, [dict(path=f, **im) for f, im in zip(figures, images, strict=True)], dois, meta
@@ -228,6 +244,10 @@ def main():
     parser.add_argument("--preview-dir", type=Path, help="모든 PDF 쪽을 검사할 PNG로 내보낼 폴더")
     parser.add_argument("--reviewed-pdf-sha256", help="모든 쪽의 그림·글자를 눈으로 확인한 PDF의 SHA-256")
     parser.add_argument("--output", type=Path, help="검증 JSON 저장 경로. 생략하면 출력만 한다")
+    parser.add_argument("--require-links", action="store_true",
+                        help="참고문헌 DOI·PMID가 PDF에서 눌리는 링크여야 한다(현행 조판기로 새로 조판한 PDF용)")
+    parser.add_argument("--require-current-skill", action="store_true",
+                        help="기록 속 스킬 스냅샷이 현행 SKILL.md를 그대로 담고 있어야 한다(새로 생성한 기록용)")
     args = parser.parse_args()
     records = args.records.resolve()
     manuscript = read_json(records / "manuscript.json")
@@ -237,10 +257,16 @@ def main():
             "Invalid Solar model or recorded request hash")
     skill = (SKILL / "SKILL.md").read_text(encoding="utf-8-sig")
     request = read_json(records / "solar-request.json")
-    require(any(skill.strip() in msg["content"] for msg in request["messages"]),
-            "Current writing skill differs from the skill supplied to Solar")
+    # 스킬은 원고를 고치는 대신 고쳐 가는 파일이라, 제출 뒤에는 현행 SKILL.md가 기록 속 스냅샷과 다른 것이 정상이다.
+    # 기본은 기록에 스킬 스냅샷이 실려 있는지만 보고 두 해시를 남긴다. 방금 새로 생성한 기록은 --require-current-skill로 엄격히 대조한다.
+    snapshot = next((m["content"] for m in request["messages"] if m["content"].startswith("---\nname: epp-glyt1-report")), None)
+    require(snapshot is not None, "The request carries no epp-glyt1-report skill snapshot")
+    skill_matches = skill.strip() in snapshot
+    require(skill_matches or not args.require_current_skill,
+            "Current writing skill differs from the skill supplied to Solar (재생성 기록이면 현행 스킬로 다시 생성, "
+            "과거 제출 기록이면 --require-current-skill 없이 실행)")
     figures, tables, sources = check_word(args.docx, manuscript)
-    pages, headings, placements, doi, pdf_meta = check_pdf(args.pdf, manuscript, figures, args.preview_dir)
+    pages, headings, placements, doi, pdf_meta = check_pdf(args.pdf, manuscript, figures, args.preview_dir, args.require_links)
     if records.is_relative_to(ROOT):
         record_location = {"records": records.relative_to(ROOT).as_posix()}
     elif args.output and records.is_relative_to(args.output.resolve().parent):
@@ -251,11 +277,13 @@ def main():
     result = {
         "authoring_model": manuscript["authoring_model"], "receipt_id": receipt["id"],
         **record_location, "current_skill_sha256": digest(SKILL / "SKILL.md"),
+        "record_skill_snapshot_sha256": hashlib.sha256(snapshot.encode("utf-8")).hexdigest(),
+        "record_skill_matches_current": skill_matches,
         "solar_section_receipts": section_receipts(records, manuscript),
         "pages": len(pages), "page_size": "A4", "body_font_pt": 11, "figures": len(figures), "tables": tables,
         "pdf_metadata": {k: pdf_meta[k] for k in ("title", "author", "creator")},
         "numbered_body_sections": len(headings), "section_start_pages": headings, "exhibits_in_pdf": placements,
-        "doi_visible_in_print_and_linked": doi, "finalist_decision": check_decision(pages, manuscript["sections"]),
+        "references_visible_and_links": doi, "finalist_decision": check_decision(pages, manuscript["sections"]),
         "source_sha256": sources, "embedded_figures_match_source_png": True,
         "finalist_panel_sha256": check_finalist_images(figures),
         "saved_response_replay": check_replay(records, args.docx),
