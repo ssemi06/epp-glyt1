@@ -115,7 +115,7 @@ report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 �
 저장소 루트에서 아래 네 가지를 차례로 실행한다. `제출본_점검.py`는 형식·쪽수·글자 크기·본문 11pt 글자 수(`12,800~13,800자`)·금지어·필수 내용·값-주어 결합(`references/value_bindings.json`)·약어 정의(1절 1회, 2절 이후 풀네임 0회)·체크리스트식 가운뎃점 나열 0건·명사구/개조식 종결 0건·표기 통일(`순위상관`, 천 단위 쉼표) 등 총 **68건**을 한 번에 점검한다(어느 폴더에서 실행해도 되며, 인자로 다른 루트 경로를 넘겨 재현본 사본을 검증할 수도 있다). 참고로 값-주어 결합과 표기 통일 검사는 최근 재현성 강화 과정에서 추가된 규칙이므로, 새 `generate` 실행본에서는 자동 재시도·압축으로 68/68 통과를 강제하고 기존 동결 제출본에서는 추가된 3건이 실패로 보고된다.
 
 ```powershell
-python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py
+python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py --submission
 python -X utf8 skill/epp-glyt1-report/scripts/check_evidence.py
 python -X utf8 report/collect_assets.py --check
 python -X utf8 report/check_counterexamples.py --check report/작성기록/핵심결론_원자료대조.json

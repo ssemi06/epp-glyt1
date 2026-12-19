@@ -1,12 +1,20 @@
 """제출본 품질 게이트: 형식·금지어·필수 내용 11건·쪽수. 원고를 수정하지 않고 검사만 한다."""
+import argparse
 import json
 import re
-import sys
 from pathlib import Path
 
 # skill/epp-glyt1-report/scripts/ 에 있으므로 저장소 루트는 네 단계 위다.
-# 인자로 다른 루트를 받으면 그쪽을 본다(사본 검증용).
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parents[3]
+# 검사 대상은 반드시 명시한다. 새 원고를 쓰고도 기존 제출본의 통과 결과를 받는 일을 막는다.
+parser = argparse.ArgumentParser(description=__doc__)
+target = parser.add_mutually_exclusive_group()
+target.add_argument("root", nargs="?", help="검사할 원고가 든 루트 경로 (새 원고는 임시 사본 루트)")
+target.add_argument("--submission", action="store_true", help="이 저장소의 기존 제출본을 검사")
+args = parser.parse_args()
+if not (args.root or args.submission):
+    parser.error("검사 대상이 없습니다. 새 원고는 사본 루트 경로를, 기존 제출본은 --submission을 지정하세요.")
+ROOT = Path(__file__).resolve().parents[3] if args.submission else Path(args.root).resolve()
+print(f"검사 대상: {ROOT / 'report'}")
 MAN = ROOT / "report/manuscript.json"
 PDF = ROOT / "report/EPP_GlyT1_가상스크리닝_보고서.pdf"
 DOCX = ROOT / "report/EPP_GlyT1_가상스크리닝_보고서.docx"

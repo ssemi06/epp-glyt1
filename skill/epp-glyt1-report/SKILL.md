@@ -5,6 +5,8 @@ description: FECH 결핍형 EPP의 사람 GlyT1 가상 스크리닝 기말보고
 
 # EPP·GlyT1 가상 스크리닝 보고서
 
+생성기는 `report/generate_report.py`에 있으며 이 스킬의 실행 범위에 포함된다.
+
 > **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 이 스킬에서 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이다. API 키 유무에 따라 두 갈래 중 하나를 실행한다. 제출본은 어느 갈래에서도 덮어쓰지 않는다.
 >
 > - **(a) `UPSTAGE_API_KEY`(또는 `AIMY_API_KEY`)가 설정돼 있으면:** `generate`를 실행한다. `solar-pro4`가 새 기록 폴더에서 처음부터 원고를 생성(clean run)하고 `.docx`·`.pdf`를 조판한다.
@@ -65,7 +67,7 @@ description: FECH 결핍형 EPP의 사람 GlyT1 가상 스크리닝 기말보고
 자동 게이트는 **아래 4종**이며 모두 exit 0이어야 한다. 이 검사들은 원고의 문체를 보지 않는다 — 문체·분량은 사람이 본다.
 
 ```powershell
-python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py
+python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py --submission
 python -X utf8 skill/epp-glyt1-report/scripts/check_evidence.py
 python -X utf8 report/collect_assets.py --check
 python -X utf8 report/check_counterexamples.py --check report/작성기록/핵심결론_원자료대조.json
@@ -366,7 +368,7 @@ python -X utf8 report/check_counterexamples.py --check report/작성기록/핵�
      --docx report/교정본.docx --pdf report/교정본.pdf
    ```
 
-4. **기존 제출본 재조판(명시적으로 요청받은 경우만)** — `generate`를 `render`로 바꾸고 `--records`에 보관한 기록 폴더를 준다. 본문은 한 글자도 바뀌지 않고 조판만 다시 된다. API를 호출하지 않으므로 재현성 테스트가 아니다.
+4. **기존 제출본 재조판(명시적으로 요청받은 경우만)** — `generate`를 `render`로 바꾸고 `--records`에 보관한 기록 폴더를 준다. 최종 제출 기록 폴더(`…전수감사_교정/`)는 직접 지정할 수 없으므로 다른 폴더에 복사해서 준다. 본문은 한 글자도 바뀌지 않고 조판만 다시 된다. API를 호출하지 않으므로 재현성 테스트가 아니다.
 5. **영수증·로그 및 검산 확인** — 기록 폴더의 `solar-response.json`(및 `sections/NN/solar-response.json`)에서 `model`, `provider`, `finish_reason: "stop"`, `request_parameters`의 `reasoning_effort`·`max_tokens`(`null`)과 `usage`를 확인한 뒤, 위 «가독성·검증 게이트»의 4종을 모두 exit 0으로 확인하고 쪽수·글자 크기·하단 공백을 [집필·조판·재현 방법](references/production.md)의 측정 명령으로 잰다.
 
 `solar-pro4` 원고는 사람이 직접 고치지 않는다. 문제가 보이면 이 `SKILL.md`·`references/`·스크립트를 고치고 3번으로 다시 생성한다. `최종원고_검증.py`는 `report/manuscript.json`을 덮어쓰므로 실행하지 않는다.
@@ -409,7 +411,7 @@ python -X utf8 report/check_counterexamples.py --check report/작성기록/핵�
    python -X utf8 -c "import sys; sys.path.insert(0,'report'); from pathlib import Path; from generate_report import export_pdf; export_pdf(Path('report/재현본.docx').resolve(), Path('report/재현본.pdf').resolve())"
    ```
 
-4. **검증 게이트** — `제출본_점검.py`는 인자로 받은 루트의 `report/manuscript.json`과 제출본 파일명을 읽는다. 인자 없이 실행하면 새 원고가 아니라 기존 제출본을 검사하므로, 임시 사본 루트를 만들어 넘긴다.
+4. **검증 게이트** — `제출본_점검.py`는 인자로 받은 루트의 `report/manuscript.json`과 제출본 파일명을 읽는다. 검사 대상 없이 실행하면 실패한다. `--submission`은 기존 제출본 전용이므로, 새 원고는 임시 사본 루트를 만들어 넘긴다.
 
    ```powershell
    $v = Join-Path $env:TEMP ("epp_verify_" + (Get-Date -Format yyyyMMdd_HHmmss))

@@ -24,7 +24,7 @@
 제출용 후보 도판과 선택성 수치를 다시 그려 대조할 때와 전체 집계를 검산할 때에는 프로젝트 루트에서 다음 명령을 사용한다.
 
 ```powershell
-python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py
+python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py --submission
 python -X utf8 skill/epp-glyt1-report/scripts/check_evidence.py
 python -X utf8 report/collect_assets.py --check
 python -X utf8 report/check_counterexamples.py --check report/작성기록/핵심결론_원자료대조.json

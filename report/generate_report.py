@@ -33,6 +33,8 @@ TARGET = "experiment/target_selection/README.md"
 DOCK = "experiment/docking_8wfj/summary.json"
 RANK_COMPARISON = "experiment/selection_audit/whole_library_model_comparison/"
 STEM = "EPP_GlyT1_가상스크리닝_보고서"
+# 최종 제출 기록. 이 폴더에는 어떤 작업도 쓰지 않는다.
+SUBMITTED_RECORDS = ROOT / "report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정"
 # Raw inputs are selected at the field/row level in evidence_for_writing.
 REFERENCES = [
     "[1] Ducamp S 외. 비토퍼틴으로 적혈구계 PPIX 생성 감소(환자 유래 적혈모세포). J Clin Invest 2025. doi:10.1172/JCI181875 · PMID 40663422",
@@ -1989,7 +1991,7 @@ def export_pdf(docx, pdf):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("auto", "generate", "finish", "render"))
-    parser.add_argument("--records", type=Path, help="작성 기록 폴더. render 기본값은 현재 제출판의 기록, auto(키 보유 시) 기본값은 새 타임스탬프 폴더")
+    parser.add_argument("--records", type=Path, help="작성 기록 폴더 (auto 외에는 필수, 최종 제출 기록 폴더는 지정 불가). auto(키 보유 시) 기본값은 새 타임스탬프 폴더")
     parser.add_argument("--docx", type=Path, default=ROOT / "report/재현본.docx",
                         help="조판한 DOCX 출력 경로 (기본값: report/재현본.docx, 최종 제출본 덮어쓰기 방지)")
     parser.add_argument("--pdf", type=Path, help="조판한 DOCX를 열어 PDF로도 내보낼 경로 (예: report/재현본.pdf; auto는 생략 시 --docx와 같은 이름의 .pdf)")
@@ -2018,9 +2020,9 @@ if __name__ == "__main__":
     elif args.provider is None:
         args.provider = "aimy"
     if args.records is None:
-        if action != "render":
-            parser.error("새 집필 또는 집필 재개에는 --records로 작업 기록 폴더를 지정하세요.")
-        args.records = ROOT / "report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정"
+        parser.error("--records로 작업 기록 폴더를 지정하세요. render도 그 폴더의 manuscript.json을 다시 씁니다.")
+    if args.records.exists() and SUBMITTED_RECORDS.exists() and args.records.samefile(SUBMITTED_RECORDS):
+        parser.error("최종 제출 기록 폴더의 manuscript.json은 덮어쓰지 않습니다. 기록을 다른 폴더에 복사해 --records로 지정하세요.")
     if action == "generate":
         generate(args.records, args.feedback, args.base, args.provider, args.key_env,
                  reasoning_effort=args.reasoning_effort)

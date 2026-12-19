@@ -35,7 +35,7 @@ python -X utf8 report/generate_report.py generate --provider upstage --key-env U
 **조판은 기록 폴더 안의 `manuscript.json`을 만든다.** 제출본으로 삼을 때는 그 파일을
 `report/manuscript.json`으로 복사해야 `제출본_점검.py`가 같은 원고를 본다.
 
-키를 다른 이름으로 저장했다면 `--key-env`에 그 환경 변수 이름을 지정한다. `--pdf`는 Windows에서는 Microsoft Word와 pywin32, 다른 운영체제에서는 LibreOffice를 사용해 출력한다. 보관한 응답은 `generate`를 `render`로 바꾸고 `--records`에 기록 폴더를 지정해 키 없이 재조판할 수 있다.
+키를 다른 이름으로 저장했다면 `--key-env`에 그 환경 변수 이름을 지정한다. `--pdf`는 Windows에서는 Microsoft Word와 pywin32, 다른 운영체제에서는 LibreOffice를 사용해 출력한다. 보관한 응답은 `generate`를 `render`로 바꾸고 `--records`에 기록 폴더를 지정해 키 없이 재조판할 수 있다. 최종 제출 기록 폴더(`…전수감사_교정/`)는 직접 지정할 수 없으므로 다른 폴더에 복사해서 지정한다.
 
 제출본은 한 절의 도표를 `exhibits` 배열 순서대로 배치한다. 모델 오차와 자원 결정은 두 도판에 담고 최종 후보 구조 및 선택성은 같은 세 후보 ID로 연결한다. `reading_layout`은 후보 문단의 첫머리를 강조하고 `print_identifiers`는 마지막 참고문헌 DOI를 인쇄한다. 실제 Word와 PDF에서 본문 인용과 그림 번호를 확인한다.
 
