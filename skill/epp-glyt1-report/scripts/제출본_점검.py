@@ -240,7 +240,7 @@ notes.append("참고 · 절별 글자/문단 " + " ".join(f"{i}절 {sum(map(len,
 warnings = []
 typo = [line for line in (prose.split("\n") + docx_lines) if "수용도" in line]
 if typo:
-    warnings.append(f"WARN · '수용도' 오기 의심('수용해도'로 쓴다) · {list(dict.fromkeys(typo))[0][:60]}")
+    warnings.append(f"WARN · '수용도' 오기 의심('수용해도'로 쓴다) · {len(set(typo))}곳 · …{typo[0][max(0, typo[0].find('수용도') - 25):typo[0].find('수용도') + 25]}…")
 meta = [f"{i}절" for i, s_ in enumerate(sections, 1) for p_ in s_["paragraphs"] for _ in re.findall(r"이 비교는", p_)]
 if meta:
     warnings.append(f"WARN · '이 비교는' 메타 설명 {len(meta)}건({', '.join(dict.fromkeys(meta))}) · 사실 전달에 필요한 문장만 남긴다")
