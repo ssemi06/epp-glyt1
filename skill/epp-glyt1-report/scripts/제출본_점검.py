@@ -203,11 +203,19 @@ if PDF.is_file():
 
 # 6. 값-주어 결합·약어 정의·가운뎃점 나열 — 주어를 바꿔 적으면 반대 뜻이 되는 값과 문서 전체 약어 규칙을 본다.
 REFERENCES = Path(__file__).resolve().parents[1] / "references"
+# 동결 제출본은 이 수치를 싣기 전 판이다. --submission에서 수치가 아예 없을 때만 WARN으로 두고,
+# 수치가 있는데 주어가 빠졌거나 새 원고(root 지정)를 검사할 때는 그대로 FAIL이다.
+BASELINE_ABSENT = {("CHEMBL4575765", "0.098")}
+baseline_warns = 0
 for rule in json.loads((REFERENCES / "value_bindings.json").read_text(encoding="utf-8"))["bindings"]:
     text = "\n".join(sections[rule["section"] - 1]["paragraphs"])
     hits = [part for part in re.split(r"(?<=[.!?])\s+|\n", text)
             if re.search(r"(?<![\d.,])" + re.escape(rule["value"]) + r"(?!\d)", part)]
     bad = [part for part in hits if rule["subject"] not in part]
+    if args.submission and not hits and (rule["subject"], rule["value"]) in BASELINE_ABSENT:
+        notes.append(f"WARN · 값-주어 결합: {rule['label']} · 0문장 · 동결 제출본 기준선 예외")
+        baseline_warns += 1
+        continue
     check(bool(hits) and not bad, f"값-주어 결합: {rule['label']}", f"{len(hits)}문장" + (f" · 주어 누락 {bad[0][:40]}" if bad else ""))
 
 rf_total = len(re.findall(r"Random\s*Forest", prose))
@@ -310,4 +318,5 @@ if fails:
     print("\n".join(fails))
     print(f"\n실패 {len(fails)}건 / 전체 {len(fails) + len(notes)}건")
     raise SystemExit(1)
-print(f"\n전체 {len(notes)}건 통과")
+print(f"\n전체 {len(notes)}건 통과" if not baseline_warns else
+      f"\n전체 {len(notes)}건 · 실패 0건 · 기준선 예외 WARN {baseline_warns}건")
