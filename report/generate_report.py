@@ -72,8 +72,8 @@ SUBMISSION_FACTS = {
         ("1,000", "부트스트랩 - 복원추출 횟수 - 1,000회")],
     8: [("사후", "8절 첫 문장 - 분석 성격 - 사후 분석(후보 순위와 선별 기준은 다시 계산하지 않음)"),
         ("0.519", "비토퍼틴 - 학습 최근접 유사도 - 0.519"),
-        ("0.306", "최종 후보 세 개 - 학습 최근접 유사도 하한 - 0.306"),
-        ("0.329", "최종 후보 세 개 - 학습 최근접 유사도 상한 - 0.329"),
+        ("0.306", "최종 후보 세 개 - 학습 최근접 유사도 범위의 작은 끝 - 0.306"),
+        ("0.329", "최종 후보 세 개 - 학습 최근접 유사도 범위의 큰 끝 - 0.329"),
         ("0.588", "후향 회수 - AUROC - 0.588"),
         ("133", "후향 회수 AUROC 0.588 - 라벨을 섞은 모델 중 따라온 수 - 500개 중 133개"),
         ("0.267", "후향 회수 AUROC 0.588의 섞기 검정 - p값 - 0.267")],
@@ -101,7 +101,7 @@ SECTION_CHARS = {1: (645, 794), 2: (1512, 1861), 3: (1616, 1988), 4: (1083, 1333
 # 7절은 표 3의 6행 경위를 말로 풀어야 해서 +20%(1,052자)에 닿지 못한 실행이 있어 +35%로 넓혔다(총량 보정은 그대로).
 HI_OVERRIDE = {}
 MAX_ATTEMPTS = [8]
-BODY_BUDGET = 14200  # 본문 합계(줄바꿈 제외)가 이 값을 넘으면 가장 길어진 절부터 다시 쓴다(초록 약 300자를 더해 14,500자 이하)
+BODY_BUDGET = 13800  # 초록을 포함한 합계(줄바꿈 제외, 제출본_점검.py와 같은 기준)가 이 값을 넘으면 가장 길어진 절부터 다시 쓴다
 COMPRESS_ATTEMPTS = 3  # 총량 보정 한 번의 재시도 횟수
 COMPRESS_SECTIONS = 4  # 총량 보정이 시도하는 절 수의 상한. 필수 수치가 많은 절은 거듭 실패하므로 시간을 제한한다
 SECTION_PARAGRAPHS = {1: 3, 2: 4, 3: 5, 4: 4, 5: 4, 6: 3, 7: 4, 8: 5, 9: 4, 10: 4}
@@ -110,7 +110,7 @@ ABBREVIATIONS = [("적혈구생성 프로토포르피린증", "EPP"), ("글리�
                  ("페로킬라테이스", "FECH"), ("프로토포르피린 IX", "PPIX")]
 # 지침 JSON에 남은 옛 분량 상한과 옛 표기. 해시로 검증하는 파일은 두고, 읽을 때만 바꾼다.
 LEGACY_TEXT = [("랜덤 포레스트(RF)", "RF"), ("순위 상관", "순위상관"),
-               ("캡션은 각각 번호 포함 22자 이내", "캡션은 각각 번호를 포함해 패널 구성과 비교 축이 드러나는 한 줄(36자 이상)"),
+               ("캡션은 각각 번호 포함 22자 이내", "캡션은 각각 번호를 포함해 패널 구성과 비교 축이 드러나는 한 줄(36~90자)"),
                ("캡션별 노트는 원자료이므로 핵심을 22자 안으로 축약한다", "캡션별 노트의 패널 구성과 비교 축을 한 줄로 구체화한다"),
                ("결산 네 가지를 넣되 본문 전체를 950자 이내로 쓴다", "결산 네 가지를 모두 넣는다"),
                ("한 문단을 400자 안쪽으로 맞춘다. 숫자가 열 개를 넘어가면 문단을 더 쪼갠다", "한 문단은 3~4문장으로 맞춘다"),
@@ -129,7 +129,7 @@ BODY_TERM_RULES = [
     "한 문장에는 사실 하나나 둘만 담는다. 쉼표와 연결어미로 세 가지 이상을 잇지 말고 문장을 나눈다.",
     "자료에 없는 해석('이러한 결과는 ~를 의미한다', '이는 ~를 시사한다')을 문단 끝에 덧붙이지 않는다. 관찰한 사실과 측정 제안만 쓴다.",
     "'순위상관'으로 붙여 쓴다('순위 상관' 금지). 네 자리 이상 정수에는 천 단위 쉼표를 넣는다(1,024).",
-    "그림·표 캡션은 패널 구성이나 비교 축이 드러나게 한 줄(36자 이상)로 구체적으로 쓴다.",
+    "그림·표 캡션은 패널 구성이나 비교 축이 드러나게 한 줄(36~90자, 길어도 110자)로 쓴다. 본문 수치를 캡션에 되풀이하지 않는다.",
     "필수 수치를 'A · B · C' 형태의 가운뎃점 나열문으로 본문에 복사하지 않는다. 모든 수치는 주어·서술어·비교 대상이 "
     "드러나는 완결 문장으로 풀어 쓴다.",
     "약어는 정의를 한 번만 한다. 초록은 풀네임(약어)를 독립해서 한 번 쓰고, 본문은 1절에서 풀네임(약어)를 한 번 쓴 뒤 약어만 쓴다. "
@@ -145,6 +145,11 @@ BODY_TERM_RULES = [
     "반복해 붙이지 않는다. 용해도는 '수용해도' 또는 '용해도'로 쓰고, 본문·표·캡션 어디에도 '수용도'로 쓰지 않는다.",
     "'이 비교는 ~' 형태의 메타 설명 문장은 되도록 쓰지 않고 판단을 주어·수치·서술어로 바로 쓴다. "
     "비교 대상·조건·해석 한계처럼 사실 전달에 꼭 필요한 내용은 남긴다.",
+    "편집 과정('값만 남겨 비교했다', '범위로 줄였다')과 인용 지침('원저를 인용하지 않는다', '이 문단에서만 인용한다')은 본문에 쓰지 않는다. "
+    "캡션에는 그려진 것만 적고 없는 것('좌표축은 없다')을 적지 않는다.",
+    "(권장) 265는 대안 패널 317개에 든 서로 다른 Murcko 골격 수다('265개가 골격 기반'이 아니다). 0.306~0.329는 세 후보의 관측 범위이며 "
+    "'하한'·'상한'으로 부르지 않는다. 선별 하한은 0.30이다. 표 3 캡션에는 누적 629개를 적는다.",
+    "(권장) 같은 문장이나 측정 제안을 두 번 쓰지 않는다. 10절은 문단당 3~6문장, 600자 안팎으로 나누고 '…않는다/없다'를 잇달아 되풀이하지 않는다.",
     # 권장 안내다. 새 재시도 조건을 만들지 않고 제출본_점검.py가 WARN으로만 알린다.
     "(권장) 한 문장에 '…이유는 …때문이다'로 이유를 두 번 말하지 않는다. 독자에게 쓰는 방법을 말하는 문장"
     "('…함께 적어야 한다', '243과 245는 정렬 모델이 같고 …')도 쓰지 않고 두 값을 바로 대비한다. "
@@ -245,7 +250,7 @@ def length_guidance(number):
             f"문단 {SECTION_PARAGRAPHS[number]}개 이상으로 쓴다. {high}자를 넘기지 않는다. "
             "문단마다 3~4문장이며 문단 하나에 한 주제만 담는다. 앞 절 요약은 덧붙이지 않되, 이 절의 필수 설명·한계·근거는 줄이지 않는다. "
             f"허용 상한은 채울 분량이 아니다. {SECTION_TARGET[number]}자에 가깝게, 필수 수치가 많은 절도 목표의 약 +10%(약 {round(SECTION_TARGET[number] * 1.1)}자) 안에서 끝낸다. "
-            "모든 절이 상한을 채우면 본문 합계가 14,500자를 넘고 권장 13~14쪽을 지키지 못한다.")
+            "초록을 포함한 합계가 13,800자를 넘으면 권장 13~14쪽을 지키기 어렵다.")
 
 
 def read(path):
@@ -949,7 +954,7 @@ def correction_request(base, feedback):
 
 def generate(folder, feedback, base=None, provider="aimy", key_env=None, reasoning_effort=REASONING_EFFORT):
     folder.mkdir(parents=True, exist_ok=True)
-    if (folder / "solar-request.json").exists() or (folder / "solar-response.json").exists():
+    if ((folder / "solar-request.json").exists() and not rate_limited(folder)) or (folder / "solar-response.json").exists():
         raise ValueError("새 집필에는 새 기록 폴더를 지정하세요. 저장한 응답은 render로 조판할 수 있습니다.")
     official = provider == "upstage"
     key = get_key(key_env or ("UPSTAGE_API_KEY" if official else "AIMY_API_KEY"))
@@ -959,6 +964,17 @@ def generate(folder, feedback, base=None, provider="aimy", key_env=None, reasoni
     if official:
         req["model"] = UPSTAGE_MODEL
     call_solar(folder, req, key, endpoint, service, assembly, reasoning_effort=reasoning_effort)
+
+
+RATE_LIMIT_WAITS = (10, 20, 40, 80, 160)
+RATE_LIMIT_RECEIPT = "solar-rate-limit.json"
+
+
+def rate_limited(folder):
+    """저장한 요청이 응답 없이 429 영수증만 남긴 상태인지 본다."""
+    request, receipt = folder / "solar-request.json", folder / RATE_LIMIT_RECEIPT
+    return (request.is_file() and receipt.is_file() and not (folder / "solar-response.json").exists()
+            and json.loads(read(receipt))["request_sha256"] == file_sha(request))
 
 
 def call_solar(folder, req, key, endpoint, service, assembly=None, reasoning_effort=REASONING_EFFORT):
@@ -971,16 +987,32 @@ def call_solar(folder, req, key, endpoint, service, assembly=None, reasoning_eff
     save(folder / "solar-request.json", req)
     # reasoning_effort=max에서 교정 지시가 쌓인 무거운 절(3절)은 300초를 실제로 넘긴다.
     # 읽기 제한을 늘리고, 끊긴 연결은 같은 요청으로 다시 보낸다. 재시도해도 안 되면 그대로 올린다.
-    for network_attempt in range(1, 4):
+    network_attempt, limited = 1, []
+    while True:
         try:
             result = requests.post(endpoint, json=req, headers={"Authorization": "Bearer " + key},
                                    timeout=(20, 900), allow_redirects=False)
-            break
         except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
             if network_attempt == 3:
                 raise
             print(service, "연결 실패, 재시도", network_attempt, "/2:", type(exc).__name__, flush=True)
             time.sleep(10 * network_attempt)
+            network_attempt += 1
+            continue
+        if result.status_code != 429:
+            break
+        # 요청 한도(429)는 잠시 뒤 풀린다. 10초부터 두 배씩(Retry-After가 더 길면 그 값, 최대 300초) 다섯 번 기다린다.
+        wait = None
+        if len(limited) < len(RATE_LIMIT_WAITS):
+            after = str(result.headers.get("Retry-After", ""))
+            wait = min(300, max(RATE_LIMIT_WAITS[len(limited)], int(after) if after.isdigit() else 0))
+        limited.append({"time": time.strftime("%Y-%m-%dT%H:%M:%S"), "wait_seconds": wait})
+        save(folder / RATE_LIMIT_RECEIPT, {"request_sha256": file_sha(folder / "solar-request.json"),
+                                           "status": 429, "attempts": limited})
+        if wait is None:
+            break
+        print(service, f"요청 한도(429), {wait}초 뒤 재시도", len(limited), "/", len(RATE_LIMIT_WAITS), flush=True)
+        time.sleep(wait)
     if result.status_code != 200:
         raise RuntimeError(f"{service} Solar HTTP {result.status_code}")
     response = result.json()
@@ -1378,6 +1410,8 @@ def author_abstract(folder, model, section_one, key, endpoint, service, reasonin
         "용어_규칙": BODY_TERM_RULES,
     }
     corrections = []
+    if rate_limited(area):
+        corrections = json.loads(json.loads(read(area / "solar-request.json"))["messages"][-1]["content"]).get("추가_검산", [])
     for attempt in range(1, 7):
         if (area / "solar-request.json").exists():
             failed = area / f"previous-{attempt}-{file_sha(area / 'solar-request.json')[:10]}"
@@ -1439,8 +1473,8 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
         first[-1] = [note.replace(" 교정 [3]과", " 교정과") for note in first[-1]]
         plan[0] = {**plan[0], "paragraph_notes": first}
         plan[4]["caption_notes"] = [
-            "2행×3열 구조 비교도. 상단 활성 우선 선발 세 후보(CHEMBL1314552·CHEMBL1336897·CHEMBL1317922)와 하단 고정 ADMET 기준 적용 후 세 후보(CHEMBL4931612·CHEMBL4575765·CHEMBL3717903)의 2D 구조식과 RF 예측 pIC₅₀ 수치만 있다(막대·좌표축 없음)",
-            "세로형 요약 패널. 상단 고정 ADMET 세 후보의 핵심 부분구조 강조 2D 구조와 우선 측정 항목, 중단 선별·정렬 모델별 CHEMBL4575765 순위표, 하단 같은 실험 183쌍(역전 76쌍, RF 40·Chemprop 36) 한 줄 요약(산점도·좌표축 없음)"]
+            "2행×3열 구조 비교도. 상단 활성 우선 선발 세 후보(CHEMBL1314552·CHEMBL1336897·CHEMBL1317922)와 하단 고정 ADMET 기준 적용 후 세 후보(CHEMBL4931612·CHEMBL4575765·CHEMBL3717903)의 2D 구조식과 RF 예측 pIC₅₀ 수치를 보인다",
+            "세로형 요약 패널. 상단 고정 ADMET 세 후보의 핵심 부분구조 강조 2D 구조와 우선 측정 항목, 중단 선별·정렬 모델별 CHEMBL4575765 순위표, 하단 같은 실험 183쌍(역전 76쌍, RF 40·Chemprop 36) 한 줄 요약"]
         plan[2]["caption_notes"] = ["ChEMBL 전수에서 활성 우선과 고정 ADMET 두 선발 경로로 갈라지는 분자·골격 수. "
                                     "단계별 수는 이 적용 순서에서의 값이고 순서를 바꾸면 귀속이 달라진다(생존 집합은 동일)."]
         plan.extend([
@@ -1489,7 +1523,7 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
                  "첫 검증 질문은 같은 조건에서 사람 GlyT1과 GlyT2의 글리신 흡수 IC₅₀를 비교하는 것이다. 이 문단에는 기전 사슬을 쓰지 않는다."],
                 ["이 문단에서만 기전을 한 번 설명한다: EPP는 페로킬라테이스(FECH) 결핍으로 적혈구계에 프로토포르피린 IX(PPIX)가 쌓이는 병이다. "
                  "글리신(glycine)은 헴(heme) 합성에 쓰이는 아미노산이고 GlyT1이 적혈구 전구세포에 글리신을 공급한다.",
-                 "비토퍼틴(bitopertin) 투여 후 환자 유래 세포의 PPIX 감소 [1]. AURORA 무작위시험에서도 위약 대비 전혈 유리 PPIX 감소 [2]. "
+                 "비토퍼틴(bitopertin)을 투여한 환자 유래 세포에서 PPIX가 감소했다 [1]. AURORA 무작위시험에서도 전혈 유리 PPIX가 위약보다 감소했다 [2]. "
                  "CHEMBL4575765의 효과는 실측 전이며 문헌의 관찰과 이번 연구의 예측을 구별한다."],
                 ["'표 1'이라는 말은 이 문단에서 단 한 번만 쓴다: '표 1은 사람 GlyT1 야생형과 FECH E343K 변이의 구조 및 결합 물질을 보여준다.' 다음 문장부터는 '표 1'이나 '이 표'를 쓰지 않는다. 검토만 한 대안 표적(FECH)과 선택한 표적(GlyT1)을 구분하고, "
                  "FECH 스플라이싱 교정과 저분자 효소 활성 회복은 서로 다른 접근이라고 적는다. 표 1은 이 문단에서 한 번만 인용하고 같은 내용을 되풀이하지 않는다. 1~2문단의 기전을 다시 풀지 않는다."]]
@@ -1541,10 +1575,10 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
             if idx == 3:
                 rule["paragraph_notes"] = [
                     ["그림 3. 등록 ID 2,921,148 → 구조를 처리해 두 모델로 점수를 낸 ID 2,897,798 → 기준약·기측정 분자·범위 밖 구조·중복을 제외한 모분자 2,595,427. 이후에 RF pIC₅₀≥6.5, 비토퍼틴과 다른 골격·유사도≤0.45를 적용했다."],
-                    ["Martin 등(2002) [5]의 유사도-활성 관찰은 비토퍼틴과 다른 골격·Tanimoto ≤0.45 기준의 근거. 골격 정의는 Bemis·Murcko(1996) [6]. RF와 함께 쓴 Chemprop D-MPNN은 별도 원저를 인용하지 않는다. Swanson 등(2024) [9]는 이 문단에서 쓰지 않는다.",
+                    ["Martin 등(2002) [5]의 유사도-활성 관찰은 비토퍼틴과 다른 골격·Tanimoto ≤0.45 기준의 근거. 골격 정의는 Bemis·Murcko(1996) [6].",
                      "Sahigara 등(2013) [8]은 적용 영역을 다루고, 0.30은 이 프로젝트가 선언한 허용적 하한. 2,528,290→51,247(−97.97%). 학습 5백분위 0.631은 사후 요약."],
                     ["Lipinski(1997) [3]에서 500 Da·logP 5, 이번 범위는 550 Da와 logP −1~5. Veber(2002) [4]의 쥐 경구 흡수에서 극성표면적 상한 140 Å². Delaney(2004) [7]는 ESOL 계산법, −5는 이번 하한. 전수에서 ESOL만 미달 16,888개. 별도의 실측 활성 특허 46개 재현에서는 5개가 ESOL만 미달했다. 두 수의 모집단을 구별한다."],
-                    ["24,962개에서 활성 우선 16,697개와 고정 ADMET 1,571개로 갈라진다. 고정 ADMET 경로는 골격당 3개 상한을 적용하면 996개(749골격)가 남고, 그중 상위 3개를 선발했다. 고정 ADMET 예측 도구인 ADMET-AI의 원저는 Swanson 등(2024) [9]이며 이 문단에서만 인용한다. 별도 후향 시험은 실측 활성 70개 중 RF 상위 1%에 19개, 기존 필터 통과 2개.",
+                    ["24,962개에서 활성 우선 16,697개와 고정 ADMET 1,571개로 갈라진다. 고정 ADMET 경로는 골격당 3개 상한을 적용하면 996개(749골격)가 남고, 그중 상위 3개를 선발했다. 고정 ADMET 예측 도구인 ADMET-AI의 원저는 Swanson 등(2024) [9]이다. 별도 후향 시험은 실측 활성 70개 중 RF 상위 1%에 19개, 기존 필터 통과 2개.",
                      "RF 활성 기준은 전수의 97.4%를 통과시켰다. 아무 비트도 켜지지 않은 빈 지문의 예측이 6.798로 활성 하한 6.5보다 높기 때문이다."],
                     # 양성 대조 감사는 선언된 사후 점검이며 선별 결과도 후보 순위도 바꾸지 않았다.
                     ["아래 양성 대조 감사는 선언된 사후 점검이며 선별 결과도 후보 순위도 다시 계산하지 않았다. 문단을 '이 문단은'으로 시작하지 않는다.",
@@ -1577,11 +1611,11 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
             elif idx == 9:
                 rule["paragraph_notes"] = [
                     ["EPP 후보의 목표 조직은 말초 적혈구 계열. 뇌혈관장벽 통과 예측 점수는 비토퍼틴 0.801, 최종 세 후보 0.899~0.976. 일반 피부 감작 예측은 후보 0.387~0.616, 비토퍼틴 0.095. EPP 광과민성 직접 측정은 미수행.",
-                     "BBB < 0.8 대안 패널은 317개(265골격)이고 1위는 원래 4위였던 CHEMBL5005384다. 이 패널로 바꾸면 포기하는 예측 활성은 0.048 pIC₅₀다. 선별 기준을 바꾸지 않고 사후에 제시한 패널이다(그림 10)."],
+                     "BBB < 0.8 대안 패널은 분자 317개이고 그 안의 서로 다른 Murcko 골격은 265종이며 1위는 원래 4위였던 CHEMBL5005384다. 이 패널로 바꾸면 포기하는 예측 활성은 0.048 pIC₅₀다. 선별 기준을 바꾸지 않고 사후에 제시한 패널이다(그림 10)."],
                     ["그림 10의 ChEMBL 헴 경로 7개 효소×최종 후보 3개 = 21건 모두 E(근거 부족). FECH 기능 저하는 PPIX 축적 위험. 상류 효소 억제도 헴 생성을 저해할 수 있음. "
                      "이 문단은 관찰과 다음 측정 제안으로 닫는다: 후보별 FECH 활성, 적혈구 PPIX, 헴 측정을 제안한다. 근거에 없는 해석은 쓰지 않는다."],
                     ["사전에 확정한 등급 정의: A는 기능적 억제 IC₅₀ 또는 Ki의 양성값, B는 단일 농도 1차 양성, C는 비활성 명시, D는 Tanimoto 0.70 이상 유사체에 A 또는 B, E는 근거 부족. A와 B는 합치지 않는다.",
-                     "별도 FECH 단독(PubChem+ChEMBL), 25,407개 분모 B 1·C 31·D 3·E 25,372. C는 시험 비활성, E는 자료 부족. 최종 3개 FECH E는 안전성 미확인. 후보별 FECH 활성·적혈구 PPIX와 헴 측정을 제안."],
+                     "별도 FECH 단독(PubChem+ChEMBL), 25,407개 분모 B 1·C 31·D 3·E 25,372. C는 시험 비활성, E는 자료 부족. 최종 3개 FECH E는 안전성 미확인."],
                     ["공개 학습 자료 305개와 학습 화학과의 거리 때문에 예측만으로 고활성을 보장할 수는 없다. 그래도 학습 유사도 하한 0.30, 고정 ADMET 다섯 조건, 비토퍼틴 비유사와 다른 골격, RAscore 0.999 이상(SCScore 3.87~4.46은 통과군 중·상위권)을 동시에 만족한 분자가 세 개이며, 이들을 1차 가설 검증 패널로 제안한다. 고정·중앙값 두 ADMET 기준 상위 3개의 교집합에 남은 분자는 CHEMBL4575765 하나이므로 최우선 측정 대상으로 적는다. 첫 측정은 CHEMBL4575765의 사람 GlyT1·GlyT2 흡수 IC₅₀다."]]
         section = draft["sections"][idx-1]
         area = folder / "sections" / f"{idx:02d}"
@@ -1626,7 +1660,7 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
                   "학부생이 읽는 논문 문단 하나로 표현한다. 숫자와 분모, 통과 여부를 정확히 유지한다. "
                   "근거를 보탤 수 없는 주장이나 글쓰기 지시는 본문에 넣지 않는다. 모든 도표 번호를 해당 문단에서 자연스럽게 인용한다. "
                   "각 캡션은 캡션별 도표내용에서만 작성하며 '그림 N. ' 또는 '표 N. ' 뒤에 패널 구성이나 비교 축이 드러나는 "
-                  "한 줄로 구체적으로 쓴다(36자 이상, 1~2문장)."),
+                  "한 줄로 구체적으로 쓴다(36~90자, 길어도 110자. 그림 3의 순서 경고 문장은 예외)."),
         }
         if idx == 1:
             guide += ' 첫 절은 title을 포함한 JSON {"title":"전체 논문 제목","heading":"1. 첫 절 제목","paragraphs":[],"captions":[]}으로 출력한다. glycine과 heme만 첫 언급에 영문을 괄호 안에 쓴다(글리신(glycine), 헴(heme)). EPP·GlyT1·FECH·PPIX는 영문 풀이 없이 한글 풀네임(약어)만 쓴다.'
@@ -1742,6 +1776,10 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
                                  "이 절에서만 Ames 예측을 분자 ID를 주어로 한 별도 문장 두 개로 쓴다: CHEMBL4931612의 Ames 예측 0.497, "
                                  "CHEMBL4575765의 Ames 예측 0.098. '이 분자의'로 이어 쓰지 않는다."]
         corrections = list(errors)
+        if rate_limited(area):
+            sent = json.loads(json.loads(read(area / "solar-request.json"))["messages"][-1]["content"]).get("추가_검산", [])
+            if sent[:len(layout_checks)] == layout_checks:
+                corrections = sent[len(layout_checks):]
         # 필수 수치가 많은 절(3·8·9절)은 매 시도마다 다른 항목을 빠뜨려 3회로는 수렴하지 않는다.
         # 교정 지시는 시도마다 누적되므로 횟수를 늘리면 남은 항목만 좁혀 간다.
         # 빈 응답 재시도도 이 횟수를 함께 쓴다.
@@ -1788,21 +1826,26 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
     with ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(edit, enumerate(plan, 1)))
     if validation:
-        compress_total(folder, plan, edit)
+        # 초록은 절별 집필이 끝난 뒤에 쓴다. 1절 본문이 있어야 문장 중복을 피할 수 있다.
+        # 총량 보정이 초록 길이까지 세므로 보정보다 먼저 쓰고, 1절이 바뀌면 다시 확인한다.
+        def abstract():
+            first = content_object(json.loads(read(folder / "sections/01/solar-response.json"))["content"])
+            author_abstract(folder, primary_request["model"], "\n".join(first["paragraphs"]),
+                            key, endpoint, service, reasoning_effort)
+            return content_object(json.loads(read(folder / "abstract/solar-response.json"))["content"])["abstract"]
+
+        compress_total(folder, plan, edit, len(abstract().strip()))
+        abstract()
     completion = {
         "primary_request_sha256": primary["request_sha256"], "review_plan_sha256":file_sha(review_file),
         "sections":[{"path":f"sections/{n:02d}", "response_sha256":file_sha(folder/f"sections/{n:02d}/solar-response.json")}
                     for n in range(1,len(plan)+1)]}
     if validation:
-        # 초록은 절별 집필이 끝난 뒤에 쓴다. 1절 본문이 있어야 문장 중복을 피할 수 있다.
-        first = content_object(json.loads(read(folder / "sections/01/solar-response.json"))["content"])
-        author_abstract(folder, primary_request["model"], "\n".join(first["paragraphs"]),
-                        key, endpoint, service, reasoning_effort)
         completion["abstract_response_sha256"] = file_sha(folder / "abstract/solar-response.json")
     save(folder / "section-completion.json", completion)
 
 
-def compress_total(folder, plan, edit):
+def compress_total(folder, plan, edit, abstract_chars=0):
     """본문 합계가 예산을 넘으면 목표보다 가장 길어진 절을 좁힌 상한으로 다시 쓴다. 사람이 고치는 단계가 아니라 같은 실행 안의 재집필이다.
 
     다시 쓴 응답이 검사를 통과하지 못하면 원래 응답으로 되돌린다."""
@@ -1813,7 +1856,7 @@ def compress_total(folder, plan, edit):
     lengths = {n: length(n) for n in range(1, len(plan) + 1)}
     tried = set()
     log = []
-    while sum(lengths.values()) > BODY_BUDGET:
+    while abstract_chars + sum(lengths.values()) > BODY_BUDGET:
         pending = {n: lengths[n] - SECTION_TARGET[n] for n in lengths if n not in tried
                    and lengths[n] > SECTION_TARGET[n] * 1.03}
         if not pending or len(tried) >= COMPRESS_SECTIONS:
@@ -1836,13 +1879,19 @@ def compress_total(folder, plan, edit):
             for name in ("solar-request.json", "solar-response.json"):
                 shutil.copy2(backup / name, area / name)
             outcome = "검사 실패로 원래 응답 유지"
+        except RuntimeError:
+            # 요청 한도 등으로 중단되면 원래 응답을 되돌려 놓고 finish가 이어받게 한다.
+            for name in ("solar-request.json", "solar-response.json"):
+                shutil.copy2(backup / name, area / name)
+            raise
         finally:
             HI_OVERRIDE.pop(n, None)
             MAX_ATTEMPTS[0] = 8
         lengths[n] = length(n)
         log.append({"section": n, "before": before, "after": lengths[n], "outcome": outcome})
-        print(f"총량 보정 {n}절: {before}자 -> {lengths[n]}자 ({outcome}), 합계 {sum(lengths.values())}자", flush=True)
-    save(folder / "length-compression.json", {"budget": BODY_BUDGET, "final_total": sum(lengths.values()), "steps": log})
+        print(f"총량 보정 {n}절: {before}자 -> {lengths[n]}자 ({outcome}), 합계(초록 포함) {abstract_chars + sum(lengths.values())}자", flush=True)
+    save(folder / "length-compression.json", {"budget": BODY_BUDGET, "abstract_chars": abstract_chars,
+                                             "final_total": abstract_chars + sum(lengths.values()), "steps": log})
 
 
 def final_sections(folder, written, receipt):

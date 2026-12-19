@@ -254,8 +254,8 @@ if meta:
     warnings.append(f"WARN · '이 비교는' 메타 설명 {len(meta)}건({', '.join(dict.fromkeys(meta))}) · 사실 전달에 필요한 문장만 남긴다")
 
 # 권장 안내(하드 게이트 아님): 분량 과포화, 이중 ADMET 수치, 문체 세 가지.
-if body_chars > 14200:
-    warnings.append(f"WARN · 본문 {body_chars}자(초록 포함) — 14,200자를 넘으면 권장 13~14쪽을 지키기 어렵다 · 3·5·8·10절을 목표 +10% 안으로 줄인다")
+if body_chars > 13800:
+    warnings.append(f"WARN · 본문 {body_chars}자(초록 포함) — 13,800자를 넘으면 권장 13~14쪽을 지키기 어렵다 · 3·5·8·10절을 목표 +10% 안으로 줄인다")
 if PDF.is_file() and pages > 14:
     warnings.append(f"WARN · {pages}쪽 — 권장 13~14쪽을 넘었다(하드 상한은 20쪽)")
 s5_text = "\n".join(sections[4]["paragraphs"])
@@ -272,6 +272,36 @@ if awkward:
 confirmed = [m.group() for p_ in sections[9]["paragraphs"] for m in re.finditer(r"[^.!?]*확인했다", p_)]
 if confirmed:
     warnings.append(f"WARN · 10절 '확인했다' {len(confirmed)}건 · …{confirmed[0].strip()[-40:]} · 실측이 없는 절이므로 값이 나온 단계·표를 주어로 쓴다")
+
+captions = [item.get("caption", "") for s_ in sections for ex in s_.get("exhibits", []) for item in ex.values()]
+captions += [s_[k].get("caption", "") for s_ in sections for k in ("figure", "table") if k in s_]
+long_captions = [c for c in captions if len(c) > 130 and not c.startswith("그림 3.")]
+if long_captions:
+    warnings.append(f"WARN · 130자 넘는 캡션 {len(long_captions)}개 · {long_captions[0][:30]}… · 36~90자를 권장한다")
+for label, pattern, text in (
+    ("편집 과정·인용 지침·없는 시각 요소 노출", r"값만 남겨|범위로 줄였|원저를 인용하지 않|이 문단에서만|좌표축(?:은|이)? ?없", prose),
+    ("명사구로 끝난 문장", r"(?:감소|증가|통과|미달) ?(?:\[\d\])?\.(?=\s|$)", body),
+    ("265를 '골격 기반' 분자 수로 적음", r"265개(?:가|는)? ?골격 ?기반", prose),
+    ("0.306~0.329를 하한·상한으로 적음", r"(?:하한|상한)(?:은|는|이)? ?0\.3(?:06|29)", prose),
+):
+    hit = re.search(pattern, text)
+    if hit:
+        warnings.append(f"WARN · {label} · …{text[max(0, hit.start() - 20):hit.end() + 10]}…".replace("\n", " "))
+if any(c.startswith("표 3") and "629" not in c for c in captions):
+    warnings.append("WARN · 표 3 캡션에 누적 629개가 없다")
+said = [x.strip() for x in re.split(r"(?<=다\.)\s+", "\n".join(sections[8]["paragraphs"])) if x.strip()]
+if len(said) != len(set(said)):
+    warnings.append("WARN · 9절에 같은 문장이 두 번 있다")
+dense = [p_ for p_ in sections[9]["paragraphs"] if len(p_) >= 750 or len(re.findall(r"다\.(?=\s|$)", p_)) >= 12]
+if dense:
+    warnings.append(f"WARN · 10절 과밀 단락 {len(dense)}개(750자 또는 12문장 이상) · 문단을 나눈다")
+negated = [x for p_ in sections[9]["paragraphs"] for x in re.split(r"(?<=다\.)\s+", p_) if re.search(r"않|없|아니|못", x)]
+if len(negated) >= 12:
+    warnings.append(f"WARN · 10절 부정문 {len(negated)}개 · 같은 부정을 되풀이하지 않는다")
+if PDF.is_file():
+    tail = [x.strip() for x in pypdf.PdfReader(str(PDF)).pages[-1].extract_text().split("\n") if x.strip() and not x.strip().isdigit()]
+    if tail and (tail[0].startswith("참고문헌") or re.match(r"\[\d\]|doi", tail[0])):
+        warnings.append("WARN · 마지막 쪽에 참고문헌만 남았다 · 본문과 캡션을 줄인다")
 
 print("\n".join(notes))
 if warnings:
