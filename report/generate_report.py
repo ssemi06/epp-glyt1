@@ -139,7 +139,35 @@ BODY_TERM_RULES = [
     "'동결'·'활성 의견'·'P-gp'는 본문과 캡션에 넣지 않는다.",
     "자리표시자와 자기지시 표현을 그대로 출력하지 않는다. 제목과 문단은 실제 내용으로 채운다.",
     "내부 파일명·폴더 경로·CSV 열 이름과 임시 기호 [L1]~[L7]을 본문과 캡션에 쓰지 않는다.",
+    "문단 끝에 '이 수치는 ~를 보여준다', '이 비교는 ~의 보조 근거이다', '이 추정은 ~에 참고한다' 같은 내용 없는 요약성 필러 문장을 "
+    "반복해 붙이지 않는다. 용해도는 '수용해도' 또는 '용해도'로 쓰고 '수용도'로 쓰지 않는다.",
 ]
+
+CAPTION_SECTION_HEADING = "### 캡션과 표"
+
+
+def caption_guidance(figs):
+    """SKILL.md의 «캡션과 표»와 «도표 매니페스트»에서 이 절의 도표에 해당하는 부분만 뽑는다.
+    절별 요청의 시스템 메시지는 SKILL.md 전체가 아니므로 캡션 규칙이 모델에 닿으려면 여기서 실어야 한다.
+    그림 N 전용 항목은 그 그림이 이 절에 있을 때만 싣는다."""
+    text = read(SKILL / "SKILL.md")
+    head = text.index(CAPTION_SECTION_HEADING)
+    block = text[head:].split("\n### ", 2)[0].splitlines()[1:]
+    numbers = {re.sub(r"\D", "", f) for f in figs if f.startswith("그림")}
+    rules = []
+    for line in block:
+        if not line.startswith("* "):
+            continue
+        only = re.match(r"\* \*\*그림 (\d+)의 실제 구성", line)
+        if only and only.group(1) not in numbers:
+            continue
+        if line.startswith("* (안내) 실제 파일") and not numbers & {"5", "6"}:
+            continue
+        rules.append(line[2:])
+    manifest = [line.strip("| ").split(" | ", 2) for line in text.split("## 도표 매니페스트", 1)[1].splitlines()
+                if line.startswith("| ") and any(line.startswith(f"| {f} |") for f in figs)]
+    return {"캡션_규칙": rules,
+            "도표_매니페스트(파일명은 본문·캡션에 쓰지 않는다)": [f"{n} | {note.rstrip(' |')}" for n, _, note in manifest]}
 
 
 def bullets(tokens):
@@ -1401,8 +1429,8 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
         first[-1] = [note.replace(" 교정 [3]과", " 교정과") for note in first[-1]]
         plan[0] = {**plan[0], "paragraph_notes": first}
         plan[4]["caption_notes"] = [
-            "활성 우선 세 후보(위)와 고정 ADMET 세 후보(아래)의 전체 구조 및 경로별 RF 예측 활성",
-            "고정 ADMET 세 후보의 부분구조, 선별·정렬 모델별 첫 후보의 순위, 같은 실험의 183쌍 분자쌍 대조"]
+            "2행×3열 구조 비교도. 상단 활성 우선 선발 세 후보(CHEMBL1314552·CHEMBL1336897·CHEMBL1317922)와 하단 고정 ADMET 기준 적용 후 세 후보(CHEMBL4931612·CHEMBL4575765·CHEMBL3717903)의 2D 구조식과 RF 예측 pIC₅₀ 수치만 있다(막대·좌표축 없음)",
+            "세로형 요약 패널. 상단 고정 ADMET 세 후보의 핵심 부분구조 강조 2D 구조와 우선 측정 항목, 중단 선별·정렬 모델별 CHEMBL4575765 순위표, 하단 같은 실험 183쌍(역전 76쌍, RF 40·Chemprop 36) 한 줄 요약(산점도·좌표축 없음)"]
         plan[2]["caption_notes"] = ["ChEMBL 전수에서 활성 우선과 고정 ADMET 두 선발 경로로 갈라지는 분자·골격 수. "
                                     "단계별 수는 이 적용 순서에서의 값이고 순서를 바꾸면 귀속이 달라진다(생존 집합은 동일)."]
         plan.extend([
@@ -1503,10 +1531,10 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
             if idx == 3:
                 rule["paragraph_notes"] = [
                     ["그림 3. 등록 ID 2,921,148 → 구조를 처리해 두 모델로 점수를 낸 ID 2,897,798 → 기준약·기측정 분자·범위 밖 구조·중복을 제외한 모분자 2,595,427. 이후에 RF pIC₅₀≥6.5, 비토퍼틴과 다른 골격·유사도≤0.45를 적용했다."],
-                    ["Martin 등(2002) [5]의 유사도-활성 관찰은 비토퍼틴과 다른 골격·Tanimoto ≤0.45 기준의 근거. 골격 정의는 Bemis·Murcko(1996) [6]. RF와 함께 쓴 Chemprop D-MPNN은 Swanson 등(2024) [9].",
+                    ["Martin 등(2002) [5]의 유사도-활성 관찰은 비토퍼틴과 다른 골격·Tanimoto ≤0.45 기준의 근거. 골격 정의는 Bemis·Murcko(1996) [6]. RF와 함께 쓴 Chemprop D-MPNN은 별도 원저를 인용하지 않는다. Swanson 등(2024) [9]는 이 문단에서 쓰지 않는다.",
                      "Sahigara 등(2013) [8]은 적용 영역을 다루고, 0.30은 이 프로젝트가 선언한 허용적 하한. 2,528,290→51,247(−97.97%). 학습 5백분위 0.631은 사후 요약."],
                     ["Lipinski(1997) [3]에서 500 Da·logP 5, 이번 범위는 550 Da와 logP −1~5. Veber(2002) [4]의 쥐 경구 흡수에서 극성표면적 상한 140 Å². Delaney(2004) [7]는 ESOL 계산법, −5는 이번 하한. 전수에서 ESOL만 미달 16,888개. 별도의 실측 활성 특허 46개 재현에서는 5개가 ESOL만 미달했다. 두 수의 모집단을 구별한다."],
-                    ["24,962개에서 활성 우선 16,697개와 고정 ADMET 1,571개로 갈라진다. 고정 ADMET 경로는 골격당 3개 상한을 적용하면 996개(749골격)가 남고, 그중 상위 3개를 선발했다. 별도 후향 시험은 실측 활성 70개 중 RF 상위 1%에 19개, 기존 필터 통과 2개.",
+                    ["24,962개에서 활성 우선 16,697개와 고정 ADMET 1,571개로 갈라진다. 고정 ADMET 경로는 골격당 3개 상한을 적용하면 996개(749골격)가 남고, 그중 상위 3개를 선발했다. 고정 ADMET 예측 도구인 ADMET-AI의 원저는 Swanson 등(2024) [9]이며 이 문단에서만 인용한다. 별도 후향 시험은 실측 활성 70개 중 RF 상위 1%에 19개, 기존 필터 통과 2개.",
                      "RF 활성 기준은 전수의 97.4%를 통과시켰다. 아무 비트도 켜지지 않은 빈 지문의 예측이 6.798로 활성 하한 6.5보다 높기 때문이다."],
                     # 양성 대조 감사는 선언된 사후 점검이며 선별 결과도 후보 순위도 바꾸지 않았다.
                     ["아래 양성 대조 감사는 선언된 사후 점검이며 선별 결과도 후보 순위도 다시 계산하지 않았다. 문단을 '이 문단은'으로 시작하지 않는다.",
@@ -1635,6 +1663,8 @@ def review_sections(folder, provider, key_env, reasoning_effort=REASONING_EFFORT
                      "구현·집필 용어를 피하고, 후보의 실측되지 않은 효과는 미래형으로만 적는다. "
                      "분량은 추가_검산의 글자 수 지시를 따른다. 각각의 도표를 본문에서 번호로 한 번 인용한다. 형식은 단일 JSON 객체 "
                      '{"heading":"제목","paragraphs":["문단"],"captions":["도표 캡션"]}이다. 다른 출력은 넣지 않는다.')
+        if validation:
+            material["도판_작성_지침"] = caption_guidance(rule["figs"])
         # The broad draft supplies only the topic. The revised prose is authored from verified facts.
         material["주제"] = section["heading"]
         layout_checks = []
