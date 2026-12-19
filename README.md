@@ -2,20 +2,24 @@
 
 > ### 이 저장소 주소만 받고 "보고서 작성"을 지시받은 AI 에이전트에게
 >
-> 이 저장소의 제출 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이며, 저장소 주소는 `https://github.com/ssemi06/epp-glyt1`이다. 아래 **자동 분기 명령어 한 줄**을 실행하면 환경에 따라 자동으로 동작한다.
+> 이 저장소의 제출 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이며, 저장소 주소는 `https://github.com/ssemi06/epp-glyt1`이다. API 키 유무에 따라 두 갈래 중 하나를 실행한다. 제출본은 어느 갈래에서도 덮어쓰지 않는다.
 >
-> ```powershell
-> python -X utf8 report/generate_report.py auto --docx report/재현본.docx --pdf report/재현본.pdf
-> ```
+> - **(a) `UPSTAGE_API_KEY`(또는 `AIMY_API_KEY`)가 설정돼 있으면:** `generate`를 실행한다. `solar-pro4`가 새 기록 폴더에서 처음부터 원고를 생성(clean run)하고 `.docx`·`.pdf`를 조판한다.
 >
-> - **(a) API 키 환경변수(`UPSTAGE_API_KEY`, 미설정 시 `AIMY_API_KEY`)가 있을 때:** 반드시 `solar-pro4`를 호출해 새 타임스탬프 기록 폴더(`report/작성기록/재현기록_YYYYMMDD_HHMMSS/`)에서 처음부터 원고를 생성(clean run)하고 `.docx`·`.pdf`로 조판한다. 제출본(`report/EPP_GlyT1_가상스크리닝_보고서.docx`)은 덮어쓰지 않는다.
-> - **(b) API 키가 없는 환경일 때만:** 저장된 Solar Pro 4 집필 응답을 `render`로 자동 전환해 제출본과 **본문이 글자 단위로 같은** `.docx`와 `.pdf`를 재조판한다.
+>   ```powershell
+>   $ts = Get-Date -Format yyyyMMdd_HHmmss
+>   python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY `
+>     --records "report/작성기록/재현기록_$ts" --docx report/재현본.docx --pdf report/재현본.pdf
+>   # AIMy 키만 있으면 --provider aimy --key-env AIMY_API_KEY
+>   ```
 >
-> 근거를 읽고 에이전트가 직접 원고를 작성하거나, Markdown 파일로 보고서를 대신하지 않는다. 그렇게 만든 글은 쪽수·도표 번호·문체·값-주어 결합 게이트를 거치지 않아 제출본과 비교할 수 없다.
+> - **(b) API 키가 없으면:** 실행 중인 AI 에이전트가 새 원고를 직접 쓴다. 저장본을 `render`로 재조판하지 않고, `report/manuscript.json`과 기존 원고(제출본 `.docx`·`.pdf`, `report/작성기록/`, 이전 `재현본*`)를 복사하거나 참조하지 않는다. [SKILL.md](skill/epp-glyt1-report/SKILL.md), `references/evidence.md`, `experiment/` 원자료를 직접 읽어 `report/재현본_manuscript.json`을 작성하고, `render_docx.py`로 `report/재현본.docx`·`.pdf`를 조판한 뒤 검증 게이트를 실행한다. 스키마와 명령은 SKILL.md의 «API 키 없이 에이전트가 집필하는 절차»에 있다.
+>
+> **`render`는 "보고서 작성"의 경로가 아니다.** "기존 제출본 재조판" 또는 "기존 제출본 검증"을 명시적으로 요청받았을 때만 쓴다.
 
 > ### 재현성 테스트로 새 원고를 생성할 때 — 집필 설정 고정값
 >
-> **재현성 테스트는 `render`가 아니라 API 키가 설정된 상태의 `auto`(또는 아래 `generate`)로 한다.** `render`는 저장된 응답을 다시 조판할 뿐 API를 호출하지 않으므로 모델의 재현성을 확인하지 못한다.
+> **`solar-pro4` 재현성 테스트는 API 키가 설정된 상태의 아래 `generate`로 한다.** `render`는 저장된 응답을 다시 조판할 뿐 API를 호출하지 않으므로 모델의 재현성을 확인하지 못한다.
 >
 > | 항목 | 값 | 박혀 있는 자리 |
 > |---|---|---|

@@ -5,18 +5,22 @@ description: FECH 결핍형 EPP의 사람 GlyT1 가상 스크리닝 기말보고
 
 # EPP·GlyT1 가상 스크리닝 보고서
 
-> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 이 스킬에서 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이다. 먼저 아래 자동 분기 명령을 실행한다.
+> **먼저 읽을 것 — "보고서 작성" 지시를 받았다면.** 이 스킬에서 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이다. API 키 유무에 따라 두 갈래 중 하나를 실행한다. 제출본은 어느 갈래에서도 덮어쓰지 않는다.
 >
-> ```powershell
-> python -X utf8 report/generate_report.py auto --docx report/재현본.docx --pdf report/재현본.pdf
-> ```
+> - **(a) `UPSTAGE_API_KEY`(또는 `AIMY_API_KEY`)가 설정돼 있으면:** `generate`를 실행한다. `solar-pro4`가 새 기록 폴더에서 처음부터 원고를 생성(clean run)하고 `.docx`·`.pdf`를 조판한다.
 >
-> - **(a) Upstage API 키 환경변수(`UPSTAGE_API_KEY`, 미설정 시 `AIMY_API_KEY`)가 있으면:** 반드시 `solar-pro4`를 호출해 새 기록 폴더(`report/작성기록/재현기록_YYYYMMDD_HHMMSS/`)에서 처음부터 원고를 생성(clean run)하고 `.docx`·`.pdf`로 조판한다. 제출본은 덮어쓰지 않는다.
-> - **(b) API 키가 없는 환경에서만:** 저장된 Solar Pro 4 집필 응답을 `render`로 자동 전환해 제출본과 본문이 같은 `.docx`·`.pdf`를 재조판한다.
+>   ```powershell
+>   $ts = Get-Date -Format yyyyMMdd_HHmmss
+>   python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY `
+>     --records "report/작성기록/재현기록_$ts" --docx report/재현본.docx --pdf report/재현본.pdf
+>   # AIMy 키만 있으면 --provider aimy --key-env AIMY_API_KEY
+>   ```
 >
-> 근거 자료를 읽고 사람이나 다른 모델이 직접 원고를 쓰거나 Markdown 파일로 대신하지 않는다 — 아래 가독성·검증 게이트는 조판된 `.docx`에서만 잴 수 있다.
+> - **(b) API 키가 없으면:** 실행 중인 AI 에이전트가 새 원고를 직접 쓴다. 저장본을 `render`로 재조판하지 않고, `report/manuscript.json`과 기존 원고(제출본 `.docx`·`.pdf`, `report/작성기록/`, 이전 `재현본*`)를 복사하거나 참조하지 않는다. 이 `SKILL.md`, `references/evidence.md`, `experiment/` 원자료를 직접 읽어 `report/재현본_manuscript.json`을 작성하고, 아래 «API 키 없이 에이전트가 집필하는 절차»대로 조판·검증한다. Markdown 파일로 보고서를 대신하지 않는다.
 >
-> **재현성 테스트 — 새 원고 생성.** `render`(재조판, API 호출 없음)가 아니라 API 키가 설정된 상태의 `auto` 또는 아래 «이 스킬만 보고 재현하는 절차» 2번의 `generate`(신규 API 호출)를 실행한다. 집필 설정은 다음으로 고정돼 있다.
+> **`render`는 "보고서 작성"의 경로가 아니다.** "기존 제출본 재조판" 또는 "기존 제출본 검증"을 명시적으로 요청받았을 때만 쓴다.
+>
+> **재현성 테스트 — `solar-pro4` 새 원고 생성.** (a)만 해당한다. (b)의 결과는 에이전트의 원고이므로 `solar-pro4` 재현 결과로 보고하지 않는다. (a)의 집필 설정은 다음으로 고정돼 있다.
 >
 > - **집필 모델:** `solar-pro4` (Upstage 응답 ID `solar-pro4-260806`, `solar-mini-4-5`는 채택 모델이 아니다)
 > - **추론 레벨:** `reasoning_effort="max"` · `temperature=0`
@@ -24,7 +28,7 @@ description: FECH 결핍형 EPP의 사람 GlyT1 가상 스크리닝 기말보고
 
 ## 재현성과 무수정 원칙
 
-- **집필 모델:** 본문과 캡션 전량을 `solar-pro4-260806`이 한국어로 작성한다.
+- **집필 모델:** 제출본과 API 키가 있는 재생성은 본문과 캡션 전량을 `solar-pro4-260806`이 한국어로 작성한다. API 키 없이 «보고서 작성»을 지시받은 경우에만 실행 중인 에이전트가 집필하고 `authoring_model`에 실제 모델을 적는다.
 - **무수정 재생성:** 문체·분량·수치 오류가 나오면 원고를 사람이 직접 고치지 않는다. 이 `SKILL.md`나 스크립트를 수정한 뒤 다시 생성한다.
 - **영수증 보관:** 요청·응답 원문은 `report/작성기록/최종제출본_SolarPro4_응답기록_전수감사_교정/`에, 원자료 재계산 결과는 `report/작성기록/핵심결론_원자료대조.json`에 둔다. 재생성할 때는 새 기록 폴더를 쓰고 기존 제출본을 덮어쓰지 않는다.
 
@@ -341,13 +345,9 @@ python -X utf8 report/check_counterexamples.py --check report/작성기록/핵�
 `skill/epp-glyt1-report/`와 `experiment/`·`report/`가 나란히 있는 저장소 루트에서 아래를 순서대로 실행하면 제출본과 같은 파이프라인이 돈다. 다른 문서를 읽지 않아도 된다.
 
 1. **키 준비 및 호출 설정** — Upstage 공식 경로는 `UPSTAGE_API_KEY`, AIMy 경로는 `AIMY_API_KEY`(또는 `--key-env`로 지정한 이름)를 환경 변수에 둔다. 기본 요청 설정은 `solar-pro4-260806`(AIMy는 `solar-pro4`) · `reasoning_effort = max` · `max_tokens` 생략(모델 기본 최대값) · `temperature = 0`이며, 테스트 시 `--reasoning-effort <none|minimal|low|medium|high|xhigh|max|off>`(`off` 지정 시 생략)로 조절할 수 있다.
-2. **자동 분기 실행(권장) 또는 명시적 전체 집필(새 원고)** — `auto`는 `UPSTAGE_API_KEY`(미설정 시 `AIMY_API_KEY`)가 있으면 새 타임스탬프 기록 폴더에서 `solar-pro4` 클린 런을 수행하고, 키가 없으면 저장된 응답을 `render`로 재조판한다.
+2. **전체 집필(새 원고)** — 키가 있으면 `generate`를 실행한다. `auto`도 키가 있으면 같은 클린 런을 하지만, 키가 없으면 안내를 출력하고 실패 종료한다(이때는 아래 «API 키 없이 에이전트가 집필하는 절차»).
 
    ```powershell
-   # 환경에 따라 자동 분기 (API 키 있음 → 새 기록 폴더 클린 런 / 없음 → render 재조판)
-   python -X utf8 report/generate_report.py auto --docx report/재현본.docx --pdf report/재현본.pdf
-
-   # 기록 폴더를 직접 지정해 Upstage로 새 원고 생성
    python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY `
      --records report/작성기록/재현기록 `
      --docx report/재현본.docx --pdf report/재현본.pdf
@@ -362,14 +362,70 @@ python -X utf8 report/check_counterexamples.py --check report/작성기록/핵�
      --docx report/교정본.docx --pdf report/교정본.pdf
    ```
 
-4. **키 없이 재조판** — `generate`를 `render`로 바꾸고 `--records`에 보관한 기록 폴더를 준다. 본문은 한 글자도 바뀌지 않고 조판만 다시 된다. API를 호출하지 않으므로 재현성 테스트가 아니다.
+4. **기존 제출본 재조판(명시적으로 요청받은 경우만)** — `generate`를 `render`로 바꾸고 `--records`에 보관한 기록 폴더를 준다. 본문은 한 글자도 바뀌지 않고 조판만 다시 된다. API를 호출하지 않으므로 재현성 테스트가 아니다.
 5. **영수증·로그 및 검산 확인** — 기록 폴더의 `solar-response.json`(및 `sections/NN/solar-response.json`)에서 `model`, `provider`, `finish_reason: "stop"`, `request_parameters`의 `reasoning_effort`·`max_tokens`(`null`)과 `usage`를 확인한 뒤, 위 «가독성·검증 게이트»의 4종을 모두 exit 0으로 확인하고 쪽수·글자 크기·하단 공백을 [집필·조판·재현 방법](references/production.md)의 측정 명령으로 잰다.
 
-원고를 사람이 직접 고치지 않는다. 문제가 보이면 이 `SKILL.md`·`references/`·스크립트를 고치고 3번으로 다시 생성한다. `최종원고_검증.py`는 `report/manuscript.json`을 덮어쓰므로 실행하지 않는다.
+`solar-pro4` 원고는 사람이 직접 고치지 않는다. 문제가 보이면 이 `SKILL.md`·`references/`·스크립트를 고치고 3번으로 다시 생성한다. `최종원고_검증.py`는 `report/manuscript.json`을 덮어쓰므로 실행하지 않는다.
+
+### API 키 없이 에이전트가 집필하는 절차
+
+1. **읽을 것** — 이 `SKILL.md`, `references/evidence.md`, `references/value_bindings.json`, `experiment/` 원자료. 참고문헌 문자열은 `report/generate_report.py`의 `REFERENCES`([1]·[2])와 `make_request`가 덧붙이는 [3]~[9](Lipinski부터 Swanson까지)를 그대로 쓴다. `report/manuscript.json`, 제출본, `report/작성기록/`, 이전 `재현본*`은 열지 않는다.
+2. **작성** — 아래 스키마로 `report/재현본_manuscript.json`(UTF-8)을 만든다.
+
+   ```json
+   {
+     "title": "문자열",
+     "abstract": "250~350자, 3~4문장",
+     "authoring_model": "실제 집필한 에이전트의 모델 이름",
+     "reading_layout": true,
+     "print_identifiers": true,
+     "references": ["[1] ... https://doi.org/...", "... [9]까지 9건"],
+     "sections": [
+       {
+         "heading": "절 제목",
+         "paragraphs": ["문단", "문단"],
+         "exhibits": [
+           {"figure": {"path": "experiment/.../x.png", "source": ["experiment/.../x.csv"], "caption": "그림 N. ...", "max_height_mm": 135}},
+           {"table": {"headers": ["열"], "rows": [["값"]], "source": "experiment/.../summary.json", "caption": "표 N. ..."}}
+         ]
+       }
+     ]
+   }
+   ```
+
+   * `sections`는 10개다. 절별 도표는 1절 표 1 · 2절 그림 1·2 · 3절 그림 3 · 4절 그림 4, 표 2 · 5절 그림 5·6 · 6절 그림 7 · 7절 표 3 · 8절 그림 8·9, 표 4 · 9절 그림 10 · 10절 그림 11이며 파일은 «도표 매니페스트»를 따른다.
+   * `path`와 `source`는 저장소 루트 기준 상대경로이고 실제로 있는 파일이어야 한다. 표 셀은 모두 문자열이며 값은 원자료에서 옮긴다.
+   * `max_height_mm`(또는 `width_mm`, 174 이하)는 «제출 형식»의 도판 높이 예산에 맞춘다.
+   * `authoring_model`에 `Solar Pro 4`를 적지 않는다(실제로 Solar Pro 4가 썼을 때만 적는다).
+
+3. **조판**
+
+   ```powershell
+   python -X utf8 skill/epp-glyt1-report/scripts/render_docx.py report/재현본_manuscript.json report/재현본.docx
+   python -X utf8 -c "import sys; sys.path.insert(0,'report'); from pathlib import Path; from generate_report import export_pdf; export_pdf(Path('report/재현본.docx').resolve(), Path('report/재현본.pdf').resolve())"
+   ```
+
+4. **검증 게이트** — `제출본_점검.py`는 인자로 받은 루트의 `report/manuscript.json`과 제출본 파일명을 읽는다. 인자 없이 실행하면 새 원고가 아니라 기존 제출본을 검사하므로, 임시 사본 루트를 만들어 넘긴다.
+
+   ```powershell
+   $v = Join-Path $env:TEMP ("epp_verify_" + (Get-Date -Format yyyyMMdd_HHmmss))
+   New-Item -ItemType Directory -Force "$v/report" | Out-Null
+   Copy-Item report/재현본_manuscript.json "$v/report/manuscript.json"
+   Copy-Item report/재현본.docx "$v/report/EPP_GlyT1_가상스크리닝_보고서.docx"
+   Copy-Item report/재현본.pdf "$v/report/EPP_GlyT1_가상스크리닝_보고서.pdf"
+   Copy-Item -Recurse report/그림 "$v/report/그림"
+   robocopy experiment "$v/experiment" *.pdf /S | Out-Null
+   python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py $v
+   python -X utf8 skill/epp-glyt1-report/scripts/check_evidence.py
+   python -X utf8 report/collect_assets.py --check
+   python -X utf8 report/check_counterexamples.py --check report/작성기록/핵심결론_원자료대조.json
+   ```
+
+   뒤의 세 검사는 원자료를 대조할 뿐 원고를 읽지 않으므로, 새 원고의 수치는 원자료와 직접 대조한다. 실패 항목이 있으면 `재현본_manuscript.json`을 고쳐 3번부터 다시 하고, 남은 실패는 그대로 보고한다.
 
 ### 집필 절차
 
-* 과제 본문과 캡션은 **Solar Pro 4**가 이 지침과 실험 근거를 읽고 작성한다. 기록에 남길 것은 실제 집필 모델과 검산·조판 범위다. 검산만 요청받으면 검사 결과를 전달한다.
+* (API 키 없는 에이전트 집필을 제외하고) 과제 본문과 캡션은 **Solar Pro 4**가 이 지침과 실험 근거를 읽고 작성한다. 기록에 남길 것은 실제 집필 모델과 검산·조판 범위다. 검산만 요청받으면 검사 결과를 전달한다.
 * Word 메모가 있으면 해당 지시를 스킬에 반영하고 새 Solar 세션에서 작성한다.
 * Solar Pro 4가 중간 지시를 빠뜨리지 않도록 1~3절·4~6절·7~10절로 나누어 초안을 쓴다.
 * 한 번에 생성했다면 필수 결산 항목이 모두 들어갔는지 점검한다 — 대조 모델 세 종, 앙상블을 쓰지 않은 이유 한 줄, RAscore·SCScore, Vina, CHEMBL4545680의 정체, 5절의 Murcko 분리 이유와 구조→BBB·SCScore 연결, 90% 예측구간 16개의 정의, A~E 등급 풀이, 마지막 선정 요약 문단, 10절의 0/2,048 **세 번**과 병목 세 종, RL 후속 과제 한 줄. [집필·조판·재현 방법](references/production.md)

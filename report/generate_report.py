@@ -1982,9 +1982,7 @@ if __name__ == "__main__":
                 args.records = fresh_records_dir()
             print(f"[auto] API 키({detected_env}) 감지 → {detected_provider} solar-pro4 클린 런 실행 (기록 폴더: {args.records})", flush=True)
         else:
-            action = "render"
-            checked = args.key_env or ("UPSTAGE_API_KEY" if args.provider == "upstage" else "AIMY_API_KEY" if args.provider == "aimy" else "UPSTAGE_API_KEY/AIMY_API_KEY")
-            print(f"[auto] API 키({checked}) 미설정 → 저장된 Solar Pro 4 응답 재조판(render)으로 전환", flush=True)
+            sys.exit("API 키가 없어 자동 생성을 중단합니다. 에이전트가 SKILL.md와 원자료로 새 원고 JSON을 작성한 뒤 render_docx.py로 조판하세요.")
     elif args.provider is None:
         args.provider = "aimy"
     if args.records is None:
