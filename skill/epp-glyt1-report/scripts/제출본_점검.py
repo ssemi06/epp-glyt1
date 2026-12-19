@@ -236,7 +236,18 @@ notes.append("참고 · 절별 글자/문단 " + " ".join(f"{i}절 {sum(map(len,
                                               for i, s_ in enumerate(sections, 1))
              + f" · 초록 {len(abstract)}자 · 문단 합계 {sum(len(s_['paragraphs']) for s_ in sections)}개")
 
+# 권장(advisory) — 알리기만 하고 실패 건수·종료 코드에는 넣지 않는다. 표 셀까지 보도록 원고와 docx를 함께 본다.
+warnings = []
+typo = [line for line in (prose.split("\n") + docx_lines) if "수용도" in line]
+if typo:
+    warnings.append(f"WARN · '수용도' 오기 의심('수용해도'로 쓴다) · {list(dict.fromkeys(typo))[0][:60]}")
+meta = [f"{i}절" for i, s_ in enumerate(sections, 1) for p_ in s_["paragraphs"] for _ in re.findall(r"이 비교는", p_)]
+if meta:
+    warnings.append(f"WARN · '이 비교는' 메타 설명 {len(meta)}건({', '.join(dict.fromkeys(meta))}) · 사실 전달에 필요한 문장만 남긴다")
+
 print("\n".join(notes))
+if warnings:
+    print("\n".join(warnings))
 if fails:
     print("\n".join(fails))
     print(f"\n실패 {len(fails)}건 / 전체 {len(fails) + len(notes)}건")
