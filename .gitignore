@@ -1,8 +1,23 @@
 __pycache__/
+*.pyc
 .ipynb_checkpoints/
 .venv/
 .venv-admet/
+.env
+.env.*
 *.tmp
+~$*
+.DS_Store
+Thumbs.db
+
+# 보고서 재현·교정 임시 산출물 (최종 제출본과 분리)
+report/재현본*
+report/교정본*
+report/작성기록/재현기록*/
+report/재현기록/
+
+# 병렬 도킹 런타임 중지 신호 파일
+experiment/docking_8wfj_expanded/acceleration/DRAIN
 
 # --- 대용량 재생성 가능 파일 ---
 # GitHub은 파일 하나당 100 MB를 넘기면 거부한다. 아래 항목은 모두
