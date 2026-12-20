@@ -4,12 +4,13 @@
 >
 > 이 저장소의 제출 산출물은 `report/` 아래의 `.docx`와 `.pdf`뿐이며, 저장소 주소는 `https://github.com/ssemi06/epp-glyt1`이다. API 키 유무에 따라 두 갈래 중 하나를 실행한다. 제출본은 어느 갈래에서도 덮어쓰지 않는다.
 >
-> - **(a) `UPSTAGE_API_KEY`(또는 `AIMY_API_KEY`)가 설정돼 있으면:** `generate`를 실행한다. `solar-pro4`가 새 기록 폴더에서 처음부터 원고를 생성(clean run)하고 `.docx`·`.pdf`를 조판한다.
+> - **(a) `UPSTAGE_API_KEY`(또는 `AIMY_API_KEY`)가 설정돼 있으면:** `auto`(또는 `generate`)를 실행한다. `auto`는 설정된 API 키(`UPSTAGE_API_KEY` 우선)를 자동 감지해 새 타임스탬프 기록 폴더(`report/작성기록/재현기록_YYYYMMDD_HHMMSS`)에서 `solar-pro4` 클린 런으로 원고를 생성하고 `report/재현본.docx`·`.pdf`를 조판한다.
 >
 >   ```powershell
->   $ts = Get-Date -Format yyyyMMdd_HHmmss
->   python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY `
->     --records "report/작성기록/재현기록_$ts" --docx report/재현본.docx --pdf report/재현본.pdf
+>   python -X utf8 report/generate_report.py auto
+>   # 공급자·기록 폴더를 직접 지정할 때:
+>   # python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY `
+>   #   --records "report/작성기록/재현기록_$(Get-Date -Format yyyyMMdd_HHmmss)" --docx report/재현본.docx --pdf report/재현본.pdf
 >   # AIMy 키만 있으면 --provider aimy --key-env AIMY_API_KEY
 >   ```
 >
@@ -112,7 +113,7 @@ report/                   최종 보고서(PDF·DOCX·manuscript.json), 도표 �
 
 ### 1. 보고서 근거 · 도표 자산 · 핵심 결론 검산 (API 키 불필요)
 
-저장소 루트에서 아래 네 가지를 차례로 실행한다. `제출본_점검.py`는 형식·쪽수·글자 크기·본문 11pt 글자 수(`12,800~13,800자`)·금지어·필수 내용·값-주어 결합(`references/value_bindings.json`)·약어 정의(1절 1회, 2절 이후 풀네임 0회)·체크리스트식 가운뎃점 나열 0건·명사구/개조식 종결 0건·표기 통일(`순위상관`, 천 단위 쉼표) 등 총 **56건**을 한 번에 점검한다(어느 폴더에서 실행해도 되며, 인자로 다른 루트 경로를 넘겨 재현본 사본을 검증할 수도 있다). 기존 동결 제출본(`--submission`)은 56건 중 실패 0건, 기준선 예외 WARN 1건(값-주어 결합: CHEMBL4575765의 Ames 예측 0.098이 본문에 없음)으로 EXIT 0이다. 새 원고를 루트 경로로 검사하면 이 항목도 FAIL 기준이다.
+저장소 루트에서 아래 네 가지를 차례로 실행한다. `제출본_점검.py`는 형식·쪽수·글자 크기·본문 11pt 글자 수(`12,800~14,500자`, 권장 `13,800자 이하`)·금지어·필수 내용·값-주어 결합(`references/value_bindings.json`)·약어 정의(1절 1회, 2절 이후 풀네임 0회)·체크리스트식 가운뎃점 나열 0건·명사구/개조식 종결 0건·표기 통일(`순위상관`, 천 단위 쉼표) 등 총 **56건**을 한 번에 점검한다(어느 폴더에서 실행해도 되며, 인자로 다른 루트 경로를 넘겨 재현본 사본을 검증할 수도 있다). 기존 동결 제출본(`--submission`)은 56건 중 실패 0건, 기준선 예외 WARN 1건(값-주어 결합: CHEMBL4575765의 Ames 예측 0.098이 본문에 없음)으로 EXIT 0이다. 새 원고를 루트 경로로 검사하면 이 항목도 FAIL 기준이다.
 
 ```powershell
 python -X utf8 skill/epp-glyt1-report/scripts/제출본_점검.py --submission
@@ -133,7 +134,7 @@ python -X utf8 experiment/gate_justification/positive_control/audit.py
 
 ```powershell
 python -m pip install requests python-docx==1.2.0 PyMuPDF pypdf
-python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY --records report/재현기록 --docx report/재현본.docx --pdf report/재현본.pdf
+python -X utf8 report/generate_report.py generate --provider upstage --key-env UPSTAGE_API_KEY --records report/작성기록/재현기록 --docx report/재현본.docx --pdf report/재현본.pdf
 ```
 
 지정한 문단만 다시 쓸 때는 교정 지시 JSON을 만들고 직전 기록 폴더를 `--base`로 준다. 조판 결과 원고는 기록 폴더의 `manuscript.json`이며, 제출본으로 삼을 때 `report/manuscript.json`으로 복사한다.
@@ -162,7 +163,6 @@ python -m notebook experiment/full_library/whole_release.ipynb
 python experiment/selection_audit/rank_admet.py --check
 python experiment/selection_audit/whole_library_model_comparison/paired_uptake/review.py --check
 python experiment/glyt2_selectivity/lead_measurements/check.py --check experiment/glyt2_selectivity/lead_measurements/measurement_review.json
-python report/check_counterexamples.py --check "report/작성기록/핵심결론_원자료대조.json"
 ```
 
 ### 4. 목적 지향 설계 샌드박스 (선택)
