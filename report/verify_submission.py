@@ -292,10 +292,6 @@ def main():
     if args.reviewed_pdf_sha256:
         require(args.reviewed_pdf_sha256.lower() == digest(args.pdf), "Visual review was for a different PDF")
         result["visual_review_pdf_sha256"] = digest(args.pdf)
-    archive = REPORT / ("작성기록/전수비교_검증결과.json" if len(headings) >= 9
-                        else "작성기록/독립도판/확정/검증결과.json")
-    if archive.is_file():
-        result["previous_edition_verification"] = {"path": archive.relative_to(ROOT).as_posix(), "sha256": digest(archive)}
     out = json.dumps(result, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         args.output.write_text(out, encoding="utf-8")

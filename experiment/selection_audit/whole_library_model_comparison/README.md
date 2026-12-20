@@ -33,7 +33,7 @@
 
 ```powershell
 $analysisDir = 'experiment/selection_audit/whole_library_model_comparison'
-& '..\..\w10\.venv-admet\Scripts\python.exe' -B -X utf8 "$analysisDir/compare.py" --rerun-admet --check
+& '..\.venv-admet\Scripts\python.exe' -B -X utf8 "$analysisDir/compare.py" --rerun-admet --check
 python -B -X utf8 "$analysisDir/verify_ranks.py"
 python -B -X utf8 "$analysisDir/figure.py"
 ```

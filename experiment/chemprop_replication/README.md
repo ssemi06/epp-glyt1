@@ -6,7 +6,7 @@
 
 ## 1. 왜 다시 돌렸나
 
-[y-무작위화](../y_randomization/)와 [학습 곡선](../learning_curve/)은 둘 다 같은 한계를 달고 끝났다 — "이 환경에 torch와 chemprop이 없어 Random Forest만 검증했다." 격리된 가상환경(`C:\Users\DS\.venvs\chemprop`)에 torch 2.15.0+cpu와 chemprop 2.3.1을 깔아 그 한계를 없앴다. 사용자의 anaconda 환경은 건드리지 않았다.
+[y-무작위화](../y_randomization/)와 [학습 곡선](../learning_curve/)은 둘 다 같은 한계를 달고 끝났다 — "이 환경에 torch와 chemprop이 없어 Random Forest만 검증했다." 격리된 가상환경(`%USERPROFILE%\.venvs\chemprop`)에 torch 2.15.0+cpu와 chemprop 2.3.1을 깔아 그 한계를 없앴다. 사용자의 anaconda 환경은 건드리지 않았다.
 
 **새 질문은 묻지 않는다.** 치환 수(500), 씨앗(20261207), 주 평가지표(시험 MAE), 유의수준(0.05), 비율(0.2~1.0), 반복(25), 두 갈래, 비교할 지표 여섯 개 — 전부 원 설계 파일에서 **코드가 직접 읽어 온다.** 바뀌는 것은 모델 하나뿐이다.
 
