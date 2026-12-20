@@ -1,7 +1,7 @@
 param([switch]$AfterPilot, [switch]$Watch, [switch]$WatchStandby, [switch]$Observe, [switch]$QosAudit)
 
 $ErrorActionPreference = 'Stop'
-$python = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\..\..\..\w10\.venv-admet\Scripts\python.exe')).Path
+$python = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '..\..\..\..\.venv-admet\Scripts\python.exe')).Path
 $producer = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'produce.py')).Path
 if ($Watch -or $WatchStandby) {
     $python = (Resolve-Path -LiteralPath (Join-Path $env:USERPROFILE 'anaconda3\python.exe')).Path
